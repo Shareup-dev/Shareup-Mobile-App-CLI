@@ -2,7 +2,7 @@ import axios from 'axios';
 // import sessionStorage from '../Storage.jsx';
 
 import EncryptedStorage from 'react-native-encrypted-storage';
-import settings from '../config/settings';
+import settings from '../../config/settings';
 
 const url = `${settings.apiUrl}/api/v1/users`;
 let authAxios = null;

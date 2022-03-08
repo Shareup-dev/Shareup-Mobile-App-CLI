@@ -1,5 +1,5 @@
 import axios from 'axios';
-import settings from '../config/settings';
+import settings from '../../config/settings';
 import AuthService from './auth.services';
 
 const servers_api = 'http://192.168.100.2:8080';
