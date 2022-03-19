@@ -53,7 +53,7 @@ export default function PasswordResetOTP({navigation, route}) {
 
     setLoading(true);
     authService
-      .verifyOTP(username, values.otp)
+      .verifyPasswordResetOTP(username, values.otp)
       .then(res => {
         if (res.status === 200) {
           navigation.navigate(routes.PASSWORD_RESET, {
