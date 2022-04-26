@@ -6,6 +6,7 @@ import defaultStyles from "../config/styles";
 import Icon from "../components/Icon";
 import { Header, HeaderTitle, HeaderCloseIcon } from "../components/headers";
 import colors from "../config/colors";
+import routes from "../navigation/routes";
 
 
 
@@ -17,7 +18,7 @@ export default function SettingPrivacy({ navigation }) {
       title: "Settings",
       icon: { image: require("../assets/icons/gray-feed-icon.png") },
       onPress: () => {
-        
+        navigation.navigate(routes.ACCOUNT_SETTINGS)
       },
     },
     {
