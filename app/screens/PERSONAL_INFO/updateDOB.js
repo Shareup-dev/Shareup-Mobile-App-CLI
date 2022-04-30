@@ -19,13 +19,13 @@ import userService from '../../services/user.service';
 
 export default function UpdateDOB({navigation}) {
   const {
-    userState: {userData, username},
+    userState: {userData, username,birthday_date},
     authActions,
   } = useContext(AuthContext);
 
   const [loading, setLoading] = useState(false);
   const [dob, setDOB] = useState(
-    userData.birthday_date ? new Date(userData.birthday_date) : new Date(),
+    birthday_date ? new Date(birthday_date) : new Date(),
   );
 
   const handleSubmit = _ => {
