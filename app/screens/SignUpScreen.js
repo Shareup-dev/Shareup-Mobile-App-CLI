@@ -9,7 +9,7 @@ import routes from '../navigation/routes';
 import defaultStyles from '../config/styles';
 import RegistrationContainer from '../components/forms/RegistrationContainer';
 import LinkButton from '../components/buttons/LinkButton';
-import { authServiceLegacy as OldAuthService } from '../services';
+import { authService } from '../services';
 import userService from '../services/userService';
 import colors from '../config/colors';
 import AlternativeRegistrationContainer from '../components/AlternativeRegistrationContainer';
