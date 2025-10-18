@@ -17,6 +17,8 @@ If you are reviewing this repository, the main changes are:
 - Small service layer improvements and resilience fixes
 - Smoke test script for local WebSocket handshake
 
+CI Status: ![CI](https://github.com/Shareup-dev/Shareup-Mobile-App-CLI/actions/workflows/ci.yml/badge.svg)
+
 How to push the prepared branch (if you receive a bundle)
 
 ```bash
