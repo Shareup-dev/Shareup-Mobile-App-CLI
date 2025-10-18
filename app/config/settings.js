@@ -5,13 +5,13 @@
 
 const settings = {
   dev: {
-    apiUrl: process.env.API_URL || 'https://shareuptime.com',
+    apiUrl: process.env.API_URL || 'https://www.shareuptime.com',
   },
   staging: {
-    apiUrl: process.env.API_URL || 'https://shareuptime.com',
+    apiUrl: process.env.API_URL || 'https://www.shareuptime.com',
   },
   prod: {
-    apiUrl: process.env.API_URL || 'https://shareuptime.com',
+    apiUrl: process.env.API_URL || 'https://www.shareuptime.com',
   },
 };
 
