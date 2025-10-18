@@ -11,6 +11,7 @@ import AuthContext from '../authContext';
 import { NotificationsProvider } from '../contexts/NotificationsContext';
 import {AuthNavigator} from '../navigation';
 import userService from '../services/user.service';
+import { authService } from '../services';
 import HomeNavigator from '../navigation/HomeNavigator';
 
 export default function ShareupAuthentication() {
@@ -83,7 +84,7 @@ export default function ShareupAuthentication() {
           setTokenForAxios(token);
           // verify token with backend and get user
           try {
-            const verifyRes = await (await import('../services/authService')).default.verify();
+            const verifyRes = await authService.verify();
             const user = verifyRes.data?.user || verifyRes.user;
             if (user) {
               await gettingUserInfo(user.email || user.username, token);
