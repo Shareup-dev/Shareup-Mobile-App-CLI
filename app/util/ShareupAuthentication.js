@@ -3,9 +3,12 @@ import {View, StyleSheet, Dimensions, ActivityIndicator} from 'react-native';
 import colors from '../config/colors';
 import tokenStorage from '../auth/tokenStorage';
 import {removeAxiosToken, setTokenForAxios} from '../services/authHeader';
+import {onUnauthorized} from '../auth/unauthorized';
+import websocketClient from '../services/websocketClient';
 import store from '../redux/store';
 import {Provider} from 'react-redux';
 import AuthContext from '../authContext';
+import { NotificationsProvider } from '../contexts/NotificationsContext';
 import {AuthNavigator} from '../navigation';
 import userService from '../services/user.service';
 import HomeNavigator from '../navigation/HomeNavigator';
@@ -122,6 +125,46 @@ export default function ShareupAuthentication() {
   useEffect(() => {
     authActions.retrieveToken();
   }, []);
+
+  // subscribe to global unauthorized (401) events and logout when triggered
+  useEffect(() => {
+    const unsub = onUnauthorized(() => {
+      // perform logout using authActions to ensure proper state clearing
+      authActions.logout();
+    });
+    return () => unsub();
+  }, []);
+
+  // connect websocket when a userToken is available, disconnect on logout
+  useEffect(() => {
+    let unsubNotif;
+    let unsubMessage;
+    (async () => {
+      const token = await tokenStorage.getToken();
+      if (token) {
+        websocketClient.connect(token);
+        unsubNotif = websocketClient.on('notification', (data) => {
+          try {
+            // notify central notifications context (if mounted)
+            if (typeof window !== 'undefined' && window.__shareup_notify__) {
+              window.__shareup_notify__(data);
+            }
+          } catch (e) {}
+        });
+        unsubMessage = websocketClient.on('new_message', (data) => {
+          // For now we keep message handling local; apps can subscribe via websocketClient.on
+        });
+      }
+    })();
+
+    return () => {
+      try {
+        if (unsubNotif) unsubNotif();
+        if (unsubMessage) unsubMessage();
+      } catch (e) {}
+      websocketClient.disconnect();
+    };
+  }, [userState.userToken]);
 
   if (userState.isLoading) {
     return (

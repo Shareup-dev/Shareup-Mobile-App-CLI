@@ -7,6 +7,7 @@
     "ios": "react-native run-ios",
     "start": "react-native start",
     "test": "jest",
+    "socket-test-local": "node scripts/socket_test.js",
     "lint": "eslint ."
   },
   "dependencies": {
@@ -54,6 +55,7 @@
     "react-native-video": "^6.17.0",
     "react-redux": "^9.2.0",
     "reanimated-bottom-sheet": "^1.0.0-alpha.22",
+    "socket.io-client": "^4.8.1",
     "uuid": "^13.0.0",
     "yup": "^1.7.1"
   },

@@ -7,6 +7,8 @@ import OfflineNotice from './app/components/OfflineNotice';
 import Toast from 'react-native-toast-message';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import ShareupAuthentication from './app/util/ShareupAuthentication';
+import { NotificationsProvider } from './app/contexts/NotificationsContext';
+import React, { useEffect, useContext } from 'react';
 
 export default function App() {
   return (
@@ -15,9 +17,11 @@ export default function App() {
       <SafeAreaView></SafeAreaView>
       <OfflineNotice />
       <GestureHandlerRootView style={{flex: 1}}>
-        <NavigationContainer>
-          <ShareupAuthentication />
-        </NavigationContainer>
+        <NotificationsProvider>
+          <NavigationContainer>
+            <ShareupAuthentication />
+          </NavigationContainer>
+        </NotificationsProvider>
       </GestureHandlerRootView>
       <Toast />
     </>

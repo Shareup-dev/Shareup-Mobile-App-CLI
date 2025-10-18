@@ -15,6 +15,7 @@ import routes from '../navigation/routes';
 import authContext from '../authContext';
 import UserService from '../services/user.service';
 import FriendService from '../services/FriendService';
+import notificationService from '../services/notificationService';
 import store from '../redux/store';
 import {sentRequestsActions} from '../redux/sentRequests';
 import {receivedRequestsAction} from '../redux/receivedRequest';
@@ -22,11 +23,15 @@ import {useSelector} from 'react-redux';
 import Toast from 'react-native-toast-message';
 import userService from '../services/user.service';
 import {useFocusEffect} from '@react-navigation/native';
+import NotificationsContext from '../contexts/NotificationsContext';
 
 export default function ActivityScreen({navigation}) {
   const [users, setusers] = useState([]);
+  const [notifications, setNotifications] = useState([]);
+  const [unreadCount, setUnreadCount] = useState(0);
   const [sentto, setSentto] = useState([]);
   const {userState} = useContext(authContext);
+  const notificationsCtx = useContext(NotificationsContext);
   const [searchResult, setSearchResult] = useState([]);
   const [isSearch, setIsSearch] = useState(false);
   const {user: loggedInUser} = useContext(authContext).userState;
@@ -35,6 +40,7 @@ export default function ActivityScreen({navigation}) {
 
   useFocusEffect(
     useCallback(() => {
+      // load users + notifications when screen is focused
       UserService.getUsers()
         .then(resp => {
           let allUsers = resp.data.filter(
@@ -73,9 +79,45 @@ export default function ActivityScreen({navigation}) {
             .catch(e => console.error('error', e));
         })
         .catch(e => console.error('error', e));
+
+      // fetch notifications for the logged in user (no UI mutation)
+      (async () => {
+        try {
+          const notifs = await notificationService.getUserNotifications();
+          setNotifications(notifs || []);
+        } catch (err) {
+          console.debug('ActivityScreen: failed to load notifications', err);
+        }
+
+        try {
+          const countRes = await notificationService.getUnreadCount();
+          // backend returns { count: number } or a number directly depending on implementation
+          const count = typeof countRes === 'object' && countRes !== null ? (countRes.count ?? countRes.total ?? 0) : (Number(countRes) || 0);
+          setUnreadCount(count);
+        } catch (err) {
+          console.debug('ActivityScreen: failed to load unread count', err);
+        }
+      })();
       return;
     }, []),
   );
+
+  // Merge real-time notifications from NotificationsContext into local list
+  useEffect(() => {
+    try {
+      const live = notificationsCtx?.notifications || [];
+      if (!live || live.length === 0) return;
+
+      setNotifications(prev => {
+        const existingIds = new Set(prev.map(i => i.id || i.notificationId));
+        const newOnes = live.filter(n => !(existingIds.has(n.id || n.notificationId)));
+        if (newOnes.length === 0) return prev;
+        return [...newOnes, ...prev];
+      });
+    } catch (e) {
+      // swallow
+    }
+  }, [notificationsCtx && notificationsCtx.notifications]);
 
   // const redirectToProfile = (userEmail) => {
 
@@ -136,6 +178,36 @@ export default function ActivityScreen({navigation}) {
         title="Activity"
         rightComponent={<UserProfilePicture size={35} />}
       />
+      {/* Notifications list (minimal, non-invasive) */}
+      {notifications && notifications.length > 0 && (
+        <View style={{ paddingHorizontal: 20, paddingTop: 10 }}>
+          <ListHeader title={`Notifications (${unreadCount})`} />
+          <FlatList
+            data={notifications}
+            keyExtractor={item => item.id?.toString() || item.notificationId || Math.random().toString()}
+            renderItem={({ item }) => (
+              <ListItem
+                title={item.message || item.activity || item.type || 'Notification'}
+                subTitle={item.created_at || item.createdAt}
+                image={item.actor_profile_picture || item.actor?.profilePicturePath}
+                onPress={() => {
+                  // minimal behavior: mark as read and navigate to post/user if payload exists
+                  if (item.id) {
+                    notificationService.markAsRead(item.id).catch(() => {});
+                  }
+                  if (item.post_id || item.postId) {
+                    navigation.navigate(routes.POST_DETAIL, { postId: item.post_id || item.postId });
+                  } else if (item.actor_id || item.actor?.id) {
+                    navigation.navigate(routes.USER_PROFILE, item.actor?.email || item.actor_email || item.actor?.id);
+                  }
+                }}
+                style={[defaultStyles.listItemStyle, defaultStyles.lightShadow]}
+                displayLeft={false}
+              />
+            )}
+          />
+        </View>
+      )}
       <View style={styles.searchContainer}>
         <TextField
           placeholder="Search Friends"
