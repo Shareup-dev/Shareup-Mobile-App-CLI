@@ -15,6 +15,14 @@ const getUserProfile = async (userId) => {
   return res.data;
 };
 
+// convenience helper: attempt to find a user by email using search endpoint
+const getUserByEmail = async (email) => {
+  const res = await AuthAxios.get('/users/search', { params: { q: email } });
+  // backend search may return array; return first match
+  const users = res.data?.data || res.data;
+  return users && users.length ? users[0] : null;
+};
+
 const updateUserProfile = async (userId, payload) => {
   const res = await AuthAxios.put(`/users/${userId}`, payload);
   return res.data;

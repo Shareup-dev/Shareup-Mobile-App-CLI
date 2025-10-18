@@ -1,7 +1,7 @@
 import React, {useEffect, useReducer, useMemo} from 'react';
 import {View, StyleSheet, Dimensions, ActivityIndicator} from 'react-native';
 import colors from '../config/colors';
-import EncryptedStorage from 'react-native-encrypted-storage';
+import tokenStorage from '../auth/tokenStorage';
 import {removeAxiosToken, setTokenForAxios} from '../services/authHeader';
 import store from '../redux/store';
 import {Provider} from 'react-redux';
@@ -74,43 +74,42 @@ export default function ShareupAuthentication() {
     () => ({
       //   retrieving Token from the secure
       retrieveToken: async () => {
-        const session = await EncryptedStorage.getItem('auth_session');
-        if (session) {
-          const {username, userToken} = JSON.parse(session);
-          setTokenForAxios(userToken);
-          await gettingUserInfo(username, userToken);
+        const token = await tokenStorage.getToken();
+        if (token) {
+          // In earlier flow username was kept in auth_session; attempt to retrieve user via verify endpoint
+          setTokenForAxios(token);
+          // verify token with backend and get user
+          try {
+            const verifyRes = await (await import('../services/authService')).default.verify();
+            const user = verifyRes.data?.user || verifyRes.user;
+            if (user) {
+              await gettingUserInfo(user.email || user.username, token);
+            } else {
+              dispatch({type: actions.CLEAR_STATE});
+            }
+          } catch (err) {
+            dispatch({type: actions.CLEAR_STATE});
+          }
         } else {
           dispatch({type: actions.CLEAR_STATE});
         }
       },
       // Login
       login: async (username, userToken) => {
-        await EncryptedStorage.setItem(
-          'auth_session',
-          JSON.stringify({
-            userToken,
-            username,
-          }),
-        );
+        await tokenStorage.saveToken(userToken);
         setTokenForAxios(userToken);
         // getting user information
         await gettingUserInfo(username, userToken);
       },
       // logout
       logout: async () => {
-        await EncryptedStorage.removeItem('auth_session');
-        removeAxiosToken();
-        dispatch({type: actions.CLEAR_STATE});
+    await tokenStorage.clearToken();
+    removeAxiosToken();
+    dispatch({type: actions.CLEAR_STATE});
       },
       // signup
       signup: async (username, userToken) => {
-        await EncryptedStorage.setItem(
-          'auth_session',
-          JSON.stringify({
-            userToken,
-            username,
-          }),
-        );
+        await tokenStorage.saveToken(userToken);
         setTokenForAxios(userToken);
         // getting user information
         await gettingUserInfo(username, userToken);
