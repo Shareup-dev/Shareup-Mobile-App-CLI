@@ -14,7 +14,7 @@ import colors from '../config/colors';
 import SwapCard from '../components/lists/SwapCard';
 
 import TrendingComponent from '../components/trending/TrendingComponent';
-import postService from '../services/post.service';
+import postService from '../services/postService';
 import { useFocusEffect } from '@react-navigation/native';
 
 export default function NewsFeedScreen({navigation, route}) {
@@ -30,12 +30,13 @@ export default function NewsFeedScreen({navigation, route}) {
   }, [])
 )
   const loadNews = async () => {
-    postService.getNewsFeed(userState?.userData?.email)
-    .then(res =>{ 
-      const postArray = res.data.reverse();
-      setPosts(postArray)
-    })
-    .catch(e => console.error(e))
+    try {
+      const res = await postService.getPosts({ page: 1, limit: 20 });
+      const postArray = res.data?.data || res.data || [];
+      setPosts(postArray.reverse());
+    } catch (e) {
+      console.error('Error loading posts', e);
+    }
   };
 
   const renderItem = ({item}) => {
@@ -99,8 +100,7 @@ return (
     <Screen style={styles.container} statusPadding={false}>
       <FlatList
         initialNumToRender={10}
-        // data={posts}
-        data={[]}
+        data={posts}
         ListHeaderComponent={ListHeader}
         ListFooterComponent={ActivityIndicatorComponent}
         keyExtractor={post => post.id.toString()}

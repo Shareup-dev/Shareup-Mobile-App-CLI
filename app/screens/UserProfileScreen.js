@@ -6,7 +6,8 @@ import Icon from '../components/Icon';
 import Screen from '../components/Screen';
 import colors from '../config/colors';
 import authContext from '../authContext';
-import UserService from '../services/user.service';
+import UserService from '../services/userService';
+import postService from '../services/postService';
 import Card from '../components/lists/Card';
 
 import {
@@ -41,20 +42,18 @@ export default function UserProfileScreen({navigation, route}) {
   };
 
   const getUserPosts = () => {
-    // PostService.getPostsForUser(userEmail)
-    //   .then(res => {
-    //     setPosts(res.data);
-
-    //   })
-    //   .catch(err => console.error(err));
+    postService
+      .getUserPosts(userEmail)
+      .then(res => {
+        const postArray = res.data?.data || res.data || [];
+        setPosts(postArray);
+      })
+      .catch(err => console.error(err));
   };
   const getUserData = () => {
-
-    UserService.getUserByEmail(userEmail)
+    UserService.getUserProfile(userEmail)
       .then(res => {
-    
-        setUserData(res.data);
-      
+        setUserData(res.data || res);
       })
       .catch(err => console.error(err));
   };
