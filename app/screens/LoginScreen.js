@@ -23,7 +23,6 @@ import settings from '../config/settings';
 import defaultStyles from '../config/styles';
 import LoginContainer from '../components/forms/LoginContainer';
 import Loading from '../components/Loading';
-import authService from '../services/authService';
 import tokenStorage from '../auth/tokenStorage';
 import { ScrollView } from 'react-native-gesture-handler';
 

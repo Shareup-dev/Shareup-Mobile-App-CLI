@@ -9,12 +9,10 @@ import notificationService from './notificationService';
 import websocketClient from './websocketClient';
 import authAxios from './authAxios';
 // Legacy compatibility
-import authServiceLegacy from './auth.service';
 
 export {
   authService,
-  // legacy alias - prefer migrating to `authService` when ready
-  authServiceLegacy,
+  // NOTE: legacy `authService` removed — all app code should import the canonical `authService`.
   userService,
   postService,
   messageService,
