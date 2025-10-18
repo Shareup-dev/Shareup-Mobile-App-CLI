@@ -8,7 +8,7 @@ import routes from '../navigation/routes';
 import defaultStyles from '../config/styles';
 import RegistrationContainer from '../components/forms/RegistrationContainer';
 import colors from '../config/colors';
-import { authServiceLegacy as authService } from '../services';
+import { authService as authService } from '../services';
 import authContext from '../authContext';
 import Loading from '../components/Loading';
 
