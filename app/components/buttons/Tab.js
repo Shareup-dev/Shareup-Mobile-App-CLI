@@ -48,6 +48,7 @@ export default function AppButton({
           backgroundSizeRatio={0.9}
         />
       );
+    return null;
   };
 
   return (

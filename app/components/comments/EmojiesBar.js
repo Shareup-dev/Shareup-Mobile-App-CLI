@@ -51,7 +51,6 @@ export default function EmojiesBar(props) {
   return (
     <View style={styles.container}>
       <FlatList
-        // contentContainerStyle={styles.container}
         horizontal
         data={emojisList}
         keyExtractor={(emoji) => emoji.id.toString()}

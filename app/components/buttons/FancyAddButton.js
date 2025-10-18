@@ -24,7 +24,7 @@ export default function FancyAddButton({ style, sizeRatio = 1 }) {
             borderRadius: 15 * sizeRatio,
           },
         ]}
-      ></View>
+  />
       <View
         style={[
           styles.backShade,

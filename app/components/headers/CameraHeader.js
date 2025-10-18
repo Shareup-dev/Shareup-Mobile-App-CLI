@@ -39,7 +39,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingBottom: 5,
     zIndex: 1,
-    // backgroundColor: "red",
+  // ...
   },
   title: {
     fontSize: 32,
