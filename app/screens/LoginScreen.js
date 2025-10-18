@@ -11,7 +11,7 @@ import Toast from 'react-native-toast-message';
 
 import {ErrorMessage, Form, FormField, SubmitButton} from '../components/forms';
 import AlternativeRegistrationContainer from '../components/AlternativeRegistrationContainer';
-import OldAuthService from '../services/auth.service';
+import { authServiceLegacy as OldAuthService } from '../services';
 import LinkButton from '../components/buttons/LinkButton';
 import Separator from '../components/Separator';
 import authContext from '../authContext';
