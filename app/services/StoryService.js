@@ -1,31 +1,9 @@
-import axios from 'axios';
-import settings from '../config/settings';
-import AuthService from './old/auth.services';
+import authAxios from './authAxios';
 
-const baseURL = `${settings.apiUrl}`;
-let authAxios = null;
-
-const authenticate = async () => {
-  await AuthService.getCurrentUser().then(
-    res => {
-      authAxios = axios.create({
-        baseURL: `${baseURL}/api/v1/`,
-        headers: {
-          Authorization: `Bearer ${res.jwt}`,
-          'Access-Control-Allow-Origin': '*',
-        },
-      });
-    },
-    error => {
-      console.error(error);
-    },
-  );
-};
-authenticate();
 class StoryService {
   addStory = async (userId, storyData) => {
     try {
-      const result = await authAxios.post(`/Stories/${userId}`, storyData);
+      const result = await authAxios.post(`/v1/Stories/${userId}`, storyData);
       return result;
     } catch (error) {
       console.error('An error occurred while posting stories: ', error);
@@ -34,7 +12,7 @@ class StoryService {
   };
   getStories = async () => {
     try {
-      const result = await authAxios.get(`/stories`);
+      const result = await authAxios.get(`/v1/stories`);
       return result;
     } catch (error) {
       console.error('An error occurred while getting stories: ', error);
