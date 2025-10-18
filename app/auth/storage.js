@@ -1,11 +1,11 @@
-import EncryptedStorage from 'react-native-encrypted-storage';
-
 import JwtDecode from 'jwt-decode';
+import tokenStorage from '../auth/tokenStorage';
 
-const key = 'authToken';
-const storeToken = async authToken => {
+const key = 'authToken'; // kept for backwards compatibility if needed
+
+const storeToken = async (authToken) => {
   try {
-    await EncryptedStorage.setItem(key, authToken);
+    await tokenStorage.saveToken(authToken);
   } catch (error) {
     console.error('Error storing the auth token', error);
   }
@@ -13,7 +13,7 @@ const storeToken = async authToken => {
 
 const getToken = async () => {
   try {
-    return await EncryptedStorage.getItem(key);
+    return await tokenStorage.getToken();
   } catch (error) {
     console.error('Error getting the auth token', error);
   }
@@ -26,7 +26,7 @@ const getUser = async () => {
 
 const removeToken = async () => {
   try {
-    await EncryptedStorage.removeItem(key);
+    await tokenStorage.clearToken();
   } catch (error) {
     console.error('Error removing the auth token', error);
   }
