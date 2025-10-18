@@ -7,7 +7,7 @@ import routes from '../navigation/routes';
 
 import defaultStyles from '../config/styles';
 import RegistrationContainer from '../components/forms/RegistrationContainer';
-import { authServiceLegacy as authService } from '../services';
+import { authService as authService } from '../services';
 
 const validationSchema = Yup.object().shape({
   email: Yup.string().required().email().label('Email'),
