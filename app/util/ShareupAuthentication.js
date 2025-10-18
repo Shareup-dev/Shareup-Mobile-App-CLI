@@ -152,7 +152,11 @@ export default function ShareupAuthentication() {
           } catch (e) {}
         });
         unsubMessage = websocketClient.on('new_message', (data) => {
-          // For now we keep message handling local; apps can subscribe via websocketClient.on
+          try {
+            if (typeof window !== 'undefined' && window.__shareup_new_message__) {
+              window.__shareup_new_message__(data);
+            }
+          } catch (e) {}
         });
       }
     })();

@@ -6,6 +6,33 @@ Overview
 - Frontend: React Native app in the repo root and `app/` folder.
 - Backend (cloned for local testing): `shareuptime-backend/backend` (TypeScript/Express + Socket.IO).
 
+## Modernization Summary
+
+This branch `upgrade/modernize-backend-integration` contains a focused modernization to integrate the frontend with the new ShareUpTime backend at `https://www.shareuptime.com` without changing UI/UX. See `docs/UPGRADE_MODERNIZE_BACKEND.md` for a full change log and developer instructions.
+
+If you are reviewing this repository, the main changes are:
+
+- WebSocket client and real-time hooks (Notifications & Messages)
+- Centralized axios/token handling
+- Small service layer improvements and resilience fixes
+- Smoke test script for local WebSocket handshake
+
+How to push the prepared branch (if you receive a bundle)
+
+```bash
+# verify bundle (if provided)
+git bundle verify /path/to/upgrade_modernize_v2.bundle
+
+# fetch branch from bundle
+git fetch /path/to/upgrade_modernize_v2.bundle upgrade/modernize-backend-integration:upgrade/modernize-backend-integration
+
+# checkout and push
+git checkout upgrade/modernize-backend-integration
+git push -u origin upgrade/modernize-backend-integration
+```
+
+If you prefer not to share credentials, apply the bundle locally and push from a machine with repo access.
+
 Quick start (frontend)
 1. Install dependencies:
 
