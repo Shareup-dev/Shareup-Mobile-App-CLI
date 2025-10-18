@@ -5,7 +5,7 @@ import Toast from 'react-native-toast-message';
 
 import {StyleSheet, TouchableOpacity, View} from 'react-native';
 import Text from '../components/Text';
-import { authServiceLegacy as AuthService } from '../services';
+import { authService as AuthService } from '../services';
 import Icon from '../components/Icon';
 import FormRadio from '../components/forms/FormRadio';
 
