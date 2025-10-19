@@ -48,13 +48,13 @@ export default function AppTextField({
 }
 
 const styles = StyleSheet.create({
-  text: {
-    width: '75%',
-    color: colors.dark,
-  },
   container: {
-    flexDirection: 'row',
     alignItems: 'center',
     borderRadius: 25,
+    flexDirection: 'row',
+  },
+  text: {
+    color: colors.dark,
+    width: '75%',
   },
 });
