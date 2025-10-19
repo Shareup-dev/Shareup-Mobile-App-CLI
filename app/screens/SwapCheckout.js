@@ -78,8 +78,51 @@ const SwapCheckout = ({ navigation, route }) => {
   );
 };
 const styles = StyleSheet.create({
+  actionButton: {
+    borderRadius: 8,
+    elevation: 0,
+  },
+  actionButtons: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginBottom: 10,
+  },
+  inputLabel: {
+    color: colors.LightGray,
+    fontSize: 18,
+    marginVertical: 5,
+  },
+  logoStyle: {
+    height: 80,
+    marginVertical: 10,
+    width: "100%",
+  },
+  logosContainer: {
+    flexDirection: "row",
+    justifyContent: "space-around",
+    // backgroundColor: "coral",
+  },
   mainContainer: {
     padding: 20,
+  },
+  paymentMethodLabel: {
+    fontSize: 18,
+    fontWeight: "700",
+  },
+  pricingSeparator: {
+    color: colors.LightGray,
+    fontSize: 32,
+  },
+  shippingCharges: {
+    fontSize: 32,
+  },
+  textInput: {
+    borderColor: colors.LightGray,
+    borderRadius: 7,
+    borderWidth: 1,
+    height: 50,
+    marginBottom: 20,
+    paddingHorizontal: 10,
   },
   title: {
     fontSize: 22,
@@ -91,52 +134,9 @@ const styles = StyleSheet.create({
     marginVertical: 15,
   },
   totalLabel: {
-    fontSize: 32,
     color: colors.LightGray,
+    fontSize: 32,
     fontWeight: "500",
-  },
-  pricingSeparator: {
-    fontSize: 32,
-    color: colors.LightGray,
-  },
-  shippingCharges: {
-    fontSize: 32,
-  },
-  paymentMethodLabel: {
-    fontSize: 18,
-    fontWeight: "700",
-  },
-  inputLabel: {
-    fontSize: 18,
-    color: colors.LightGray,
-    marginVertical: 5,
-  },
-  textInput: {
-    borderWidth: 1,
-    borderColor: colors.LightGray,
-    paddingHorizontal: 10,
-    borderRadius: 7,
-    height: 50,
-    marginBottom: 20,
-  },
-  actionButtons: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginBottom: 10,
-  },
-  actionButton: {
-    borderRadius: 8,
-    elevation: 0,
-  },
-  logosContainer: {
-    flexDirection: "row",
-    justifyContent: "space-around",
-    // backgroundColor: "coral",
-  },
-  logoStyle: {
-    height: 80,
-    width: "100%",
-    marginVertical: 10,
   },
 });
 
