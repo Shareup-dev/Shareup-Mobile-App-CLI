@@ -79,51 +79,51 @@ export default function FeelingAndActivity({ navigation }) {
 }
 
 const styles = StyleSheet.create({
+  card: {
+    alignItems: "center",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginHorizontal: 10,
+    marginVertical: 5,
+  },
   container: {
     flex: 1,
   },
   feelImg: {
-    width: 40,
     height: 40,
     marginHorizontal: 5,
-  },
-  card: {
-    marginHorizontal: 10,
-    marginVertical: 5,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-  },
-  usersInfo: {
-    flexDirection: "row",
-    alignItems: "center",
+    width: 40,
   },
   img: {
+    borderRadius: 50,
     height: 40,
     width: 40,
-    borderRadius: 50,
-  },
-  titleContainer: {
-    marginLeft: 20,
-  },
-  title: {
-    fontWeight: "700",
-    fontSize: 16,
   },
   searchbar: {
     width: "100%",
   },
-
+  selectedState: {
+    alignItems: "center",
+    flexDirection: "row",
+    height: 50,
+    justifyContent: "center",
+  },
   separator: {
     backgroundColor: colors.LightGray,
-    width: "100%",
     height: 10,
     marginTop: 15,
+    width: "100%",
   },
-  selectedState: {
-    height: 50,
-    flexDirection: "row",
+  title: {
+    fontSize: 16,
+    fontWeight: "700",
+  },
+
+  titleContainer: {
+    marginLeft: 20,
+  },
+  usersInfo: {
     alignItems: "center",
-    justifyContent: "center",
+    flexDirection: "row",
   },
 });
