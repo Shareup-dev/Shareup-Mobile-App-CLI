@@ -76,25 +76,25 @@ export default function ImageInput({imageUri, onChangeImage, isSwap}) {
 }
 
 const styles = StyleSheet.create({
+  Image: {
+    height: '100%',
+    width: '100%',
+  },
+  closeIcon: {
+    opacity: 0.8,
+    position: 'absolute',
+    right: 5,
+    top: 5,
+    zIndex: 1,
+  },
   container: {
     alignItems: 'center',
     height: 250,
     justifyContent: 'center',
     width: '100%',
   },
-  Image: {
-    width: '100%',
-    height: '100%',
-  },
   swapIcon: {
-    width: 100,
     height: 100,
-  },
-  closeIcon: {
-    position: 'absolute',
-    top: 5,
-    right: 5,
-    zIndex: 1,
-    opacity: 0.8,
+    width: 100,
   },
 });
