@@ -251,7 +251,7 @@ const loadComments = async () => {
     <Screen style={styles.container}>
        <Header
         left={<HeaderCloseIcon onPress={handleCancel} />}
-        middle={<HeaderTitle>Comments</HeaderTitle>}
+  middle={<HeaderTitle><Text>Comments</Text></HeaderTitle>}
       />
 
       <FlatList
