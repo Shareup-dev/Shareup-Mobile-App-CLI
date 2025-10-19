@@ -120,7 +120,7 @@ export default function AllFriendsScreen({navigation}) {
             />
           </TouchableWithoutFeedback>
         }
-        middle={<HeaderTitle>All Friends</HeaderTitle>}
+  middle={<HeaderTitle><Text>All Friends</Text></HeaderTitle>}
       />
       {renderFriendsList()}
     </Screen>
