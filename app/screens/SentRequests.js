@@ -138,64 +138,64 @@ export default function SentRequests({navigation}) {
 }
 
 const styles = StyleSheet.create({
+  actions: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    flex: 1,
+    justifyContent: 'space-around',
+  },
+  container: {
+    backgroundColor: 'white',
+    flex: 1,
+    paddingTop: 30,
+  },
   emptyText: {
-    textAlign: 'center',
-    marginTop: 150,
     fontSize: 18,
+    marginTop: 150,
+    textAlign: 'center',
+  },
+  friendCard: {
+    alignItems: 'center',
+    borderRadius: 12,
+    borderWidth: 0,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginVertical: 10,
+    paddingHorizontal: 20,
+    paddingVertical: 20,
+  },
+  left: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    flex: 1,
+  },
+  name: {
+    color: colors.dark,
+    fontSize: 16,
+    fontWeight: '700',
+  },
+  recommendation: {
+    display: 'flex',
+    flexDirection: 'column',
+  },
+  requestBtn: {
+    borderRadius: 6,
+    elevation: 0,
+    height: 35,
+    paddingHorizontal: 1,
+    padding: 1,
+    shadowColor: 'red',
   },
   shadowBox: {
     backgroundColor: 'coral',
     height: 50,
     shadowColor: 'red',
   },
-  container: {
-    flex: 1,
-    paddingTop: 30,
-    backgroundColor: 'white',
+  subTitle: {
+    fontSize: 12,
   },
   title: {
     fontSize: 18,
     fontWeight: '700',
-  },
-  subTitle: {
-    fontSize: 12,
-  },
-  friendCard: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginVertical: 10,
-    borderWidth: 0,
-    alignItems: 'center',
-    paddingVertical: 20,
-    paddingHorizontal: 20,
-    borderRadius: 12,
-  },
-  left: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flex: 1,
-  },
-  recommendation: {
-    display: 'flex',
-    flexDirection: 'column',
-  },
-  name: {
-    fontSize: 16,
-    color: colors.dark,
-    fontWeight: '700',
-  },
-  actions: {
-    flexDirection: 'row',
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'space-around',
-  },
-  requestBtn: {
-    paddingHorizontal: 1,
-    padding: 1,
-    borderRadius: 6,
-    shadowColor: 'red',
-    elevation: 0,
-    height: 35,
   },
 });
