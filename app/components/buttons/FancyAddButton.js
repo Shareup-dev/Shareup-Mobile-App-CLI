@@ -51,19 +51,19 @@ export default function FancyAddButton({ style, sizeRatio = 1 }) {
 }
 
 const styles = StyleSheet.create({
-  backShade: {
-    backgroundColor: colors.lighterGray,
+  addIcon: {
     position: "absolute",
-    justifyContent: "center",
+  },
+  backShade: {
     alignItems: "center",
+    backgroundColor: colors.lighterGray,
+    justifyContent: "center",
+    position: "absolute",
   },
   frontShade: {
-    justifyContent: "center",
     alignItems: "center",
     backgroundColor: colors.LightGray,
-    position: "absolute",
-  },
-  addIcon: {
+    justifyContent: "center",
     position: "absolute",
   },
 });
