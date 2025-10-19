@@ -404,9 +404,11 @@ export default function AddPostScreen({navigation, route}) {
           left={<HeaderCloseIcon onPress={handleCancel} />}
           middle={
             <HeaderTitle>
-              {postType === postTypes.SWAP && 'Swap'}
-              {postType === postTypes.CREATE_POST && postTypes.CREATE_POST}
-              {postType === postTypes.SHARE_UP && postTypes.SHARE_UP}
+              <Text>
+                {postType === postTypes.SWAP && 'Swap'}
+                {postType === postTypes.CREATE_POST && postTypes.CREATE_POST}
+                {postType === postTypes.SHARE_UP && postTypes.SHARE_UP}
+              </Text>
             </HeaderTitle>
           }
           right={
