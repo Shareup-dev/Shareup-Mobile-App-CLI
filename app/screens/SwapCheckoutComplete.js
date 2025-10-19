@@ -43,41 +43,41 @@ const SwapCheckoutComplete = ({ navigation, route }) => {
   );
 };
 const styles = StyleSheet.create({
-  mainContainer: {
-    padding: 10,
-    flex: 1,
-    alignItems: "center",
-  },
-  congrats: {
-    fontSize: 26,
-    fontWeight: "600",
-    textAlign: "center",
-  },
-  infoContainer: {
-    width: "60%",
-    marginHorizontal: "20%",
-  },
   checkoutMessage: {
     color: colors.LightGray,
     fontSize: 18,
     marginVertical: 10,
     textAlign: "center",
   },
+  congrats: {
+    fontSize: 26,
+    fontWeight: "600",
+    textAlign: "center",
+  },
   goBackButton: {
-    flexDirection: "row",
-    justifyContent: "center",
     alignItems: "center",
-    marginVertical: 30,
     backgroundColor: "rgba(4, 69, 102, .19)",
     borderRadius: 25,
+    flexDirection: "row",
     height: 50,
+    justifyContent: "center",
+    marginVertical: 30,
     paddingBottom: 5,
   },
   goBackLabel: {
-    fontSize: 22,
     color: colors.iondigoDye,
+    fontSize: 22,
     opacity: 1,
     // position:'absolute'
+  },
+  infoContainer: {
+    marginHorizontal: "20%",
+    width: "60%",
+  },
+  mainContainer: {
+    alignItems: "center",
+    flex: 1,
+    padding: 10,
   },
 });
 
