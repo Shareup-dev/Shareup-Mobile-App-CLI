@@ -1,5 +1,5 @@
 import React from "react";
-import { StyleSheet, Text, View, FlatList, Image } from "react-native";
+import { StyleSheet, Text, View, FlatList, Image, Platform } from "react-native";
 import Screen from "../components/Screen";
 import ListItem from "../components/lists/ListItem";
 import defaultStyles from "../config/styles";
@@ -47,7 +47,7 @@ export default function SettingPrivacy({ navigation }) {
         left={<HeaderCloseIcon onPress={() => navigation.goBack()} />}
         middle={
           <HeaderTitle titleStyle={styles.headerTitle}>
-            Setting & Privacy
+            <Text>Setting & Privacy</Text>
           </HeaderTitle>
         }
        

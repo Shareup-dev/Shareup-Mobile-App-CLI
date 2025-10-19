@@ -25,7 +25,17 @@ module.exports.push({
     'react-native/no-color-literals': 'off',
     'react-native/sort-styles': 'off',
     'react-native/no-unused-styles': 'off',
+    // Keep raw-text off globally, but we'll re-enable it specifically for
+    // app/screens and app/components below to find UI issues.
     'react-native/no-raw-text': 'off',
+  },
+});
+
+// Re-enable `no-raw-text` only for UI folders so we can fix them iteratively.
+module.exports.push({
+  files: ['app/screens/**/*.js', 'app/components/**/*.js'],
+  rules: {
+    'react-native/no-raw-text': 'error',
   },
 });
 
