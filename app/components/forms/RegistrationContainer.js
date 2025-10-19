@@ -29,22 +29,22 @@ export default function RegistrationContainer({children, title = 'Register'}) {
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
-    paddingHorizontal: 20,
     alignItems: 'center',
     backgroundColor: colors.white,
+    flex: 1,
+    paddingHorizontal: 20,
   },
   logo: {
     alignSelf: 'center',
-    marginTop: 20,
-    width: LOGO_SIZE,
     height: LOGO_SIZE,
+    marginTop: 20,
     resizeMode: 'contain',
+    width: LOGO_SIZE,
   },
   title: {
-    fontWeight: '600',
-    fontSize: 30,
     alignSelf: 'center',
+    fontSize: 30,
+    fontWeight: '600',
     margin: 10,
     marginTop: 20,
   },
