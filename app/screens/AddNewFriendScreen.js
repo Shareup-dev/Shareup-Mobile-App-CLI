@@ -1,5 +1,5 @@
 import React, {useEffect, useState, useContext} from 'react';
-import {FlatList, StyleSheet} from 'react-native';
+import {FlatList, StyleSheet, Text} from 'react-native';
 import {useSelector} from 'react-redux';
 
 import Screen from '../components/Screen';
@@ -71,7 +71,7 @@ export default function AddNewFriendScreen({navigation}) {
             />
           </TouchableWithoutFeedback>
         }
-        middle={<HeaderTitle>Add New Friends</HeaderTitle>}
+  middle={<HeaderTitle><Text>Add New Friends</Text></HeaderTitle>}
       />
       <FlatList
         contentContainerStyle={styles.groupsList}
