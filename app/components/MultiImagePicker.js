@@ -39,7 +39,7 @@ export default function MultiImagePicker({isVisible, setIsVisible}) {
       <View style={styles.container}>
         <Header
           left={<HeaderButton title="Cancel" isActive={true} />}
-          middle={<HeaderTitle>Photos</HeaderTitle>}
+          middle={<HeaderTitle><Text>Photos</Text></HeaderTitle>}
           right={<HeaderButton title="Done" isActive={true} />}
           headerContainerStyle={styles.header}
         />
