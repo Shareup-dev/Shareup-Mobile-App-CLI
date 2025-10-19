@@ -33,7 +33,7 @@ export default function ChoosePrivacyDrawer({
             backgroundColor={colors.white}
           />
         }
-        middle={<HeaderTitle>Group Privacy</HeaderTitle>}
+  middle={<HeaderTitle><Text>Group Privacy</Text></HeaderTitle>}
         backgroundColor={colors.white}
         right={
           <HeaderButton onPress={handleAddGroup} title="Done" isActive={true} />
