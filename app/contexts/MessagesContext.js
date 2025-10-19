@@ -1,4 +1,3 @@
-```javascript
 import React, { createContext, useCallback, useMemo, useState, useEffect } from 'react';
 
 const MessagesContext = createContext({
@@ -51,5 +50,3 @@ export const MessagesProvider = ({ children }) => {
 };
 
 export default MessagesContext;
-
-```
