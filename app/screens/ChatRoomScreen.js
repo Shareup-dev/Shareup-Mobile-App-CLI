@@ -52,7 +52,7 @@ export default function ChatRoomScreen({navigation, route}) {
 
   const renderListEmpty = () => (
     <View style={styles.emptyMessagesContainer}>
-      0
+      <Text>0</Text>
       <Text style={[defaultStyles.fontWeightMedium, styles.emptyMarginBottom]}>
         {contact.firstName + ' ' + contact.lastName}
       </Text>
