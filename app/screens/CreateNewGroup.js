@@ -45,7 +45,7 @@ export default function CreateNewGroup({navigation}) {
     <Screen>
       <Header
         left={<HeaderCloseIcon onPress={() => navigation.goBack()} />}
-        middle={<HeaderTitle>Create Group</HeaderTitle>}
+  middle={<HeaderTitle><Text>Create Group</Text></HeaderTitle>}
       />
       <View style={styles.container}>
         <ScrollView>
