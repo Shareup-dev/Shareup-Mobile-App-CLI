@@ -94,19 +94,19 @@ export default function GiftDrawer({isVisible, setIsVisible}) {
 }
 
 const styles = StyleSheet.create({
-  modal: {
-    padding: 0,
-    margin: 0,
-  },
-  container: {
-    flex: 1,
-    padding: 10,
-    marginTop: StatusBar.currentHeight,
-    backgroundColor: colors.white,
-    width: '75%',
-    alignSelf: 'flex-end',
-  },
   DropDownListItems: {
     marginVertical: 7,
+  },
+  container: {
+    alignSelf: 'flex-end',
+    backgroundColor: colors.white,
+    flex: 1,
+    marginTop: StatusBar.currentHeight,
+    padding: 10,
+    width: '75%',
+  },
+  modal: {
+    margin: 0,
+    padding: 0,
   },
 });
