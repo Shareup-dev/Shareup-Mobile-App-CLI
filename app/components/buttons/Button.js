@@ -31,17 +31,17 @@ export default function AppButton({
 
 const styles = StyleSheet.create({
   button: {
-    borderRadius: 25,
-    justifyContent: 'center',
     alignItems: 'center',
-    padding: 15,
-    marginVertical: 10,
+    borderRadius: 25,
     elevation: 6,
+    height: 50,
+    justifyContent: 'center',
+    marginVertical: 10,
+    padding: 15,
+    paddingHorizontal: 40,
     shadowColor: 'rgba(0, 0, 0, 0.1)',
+    shadowOffset: { width: 1, height: 13 },
     shadowOpacity: 0.8,
     shadowRadius: 15,
-    shadowOffset: { width: 1, height: 13 },
-    paddingHorizontal: 40,
-    height: 50,
   },
 });
