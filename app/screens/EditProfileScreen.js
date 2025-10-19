@@ -123,7 +123,7 @@ export default function EditProfileScreen({navigation}) {
         }
         middle={
           <HeaderTitle titleStyle={styles.headerTitle}>
-            Edit Profile
+            <Text>Edit Profile</Text>
           </HeaderTitle>
         }
         right={
