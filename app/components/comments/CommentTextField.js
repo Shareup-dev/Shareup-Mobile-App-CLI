@@ -33,14 +33,14 @@ export default React.forwardRef(function CommentTextField(
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: "row",
-    backgroundColor: colors.lighterGray,
-    width: "100%",
-    height: 45,
     alignItems: "center",
+    backgroundColor: colors.lighterGray,
+    borderRadius: 20,
+    flexDirection: "row",
+    height: 45,
     paddingLeft: 15,
     paddingRight: 6,
-    borderRadius: 20,
+    width: "100%",
   },
   textInput: {
     flex: 1,
