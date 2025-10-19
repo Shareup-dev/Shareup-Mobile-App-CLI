@@ -167,10 +167,10 @@ const styles = StyleSheet.create({
     marginRight: 5,
   },
   listEmptyText: {
-    marginVertical: 30,
     alignSelf: 'center',
-    fontSize: 15,
     color: colors.LightGray,
+    fontSize: 15,
+    marginVertical: 30,
   },
   listFooter: {
     marginBottom: 50,
