@@ -204,7 +204,7 @@ const styles = StyleSheet.create({
   },
   submitButton: {
     alignSelf: 'center',
-    width: '60%',
     paddingTop: '10%',
+    width: '60%',
   },
 });
