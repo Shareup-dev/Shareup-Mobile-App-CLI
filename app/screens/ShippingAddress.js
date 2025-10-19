@@ -59,49 +59,49 @@ const ShippingAddress = ({ navigation, route }) => {
 
 export default ShippingAddress;
 const styles = StyleSheet.create({
-  title: {
-    fontSize: 25,
-    textAlign: "center",
-    fontWeight: "500",
-    marginTop: 20,
-    marginVertical: 20,
-  },
-  subTitle: {
-    fontSize: 20,
-    color: colors.LightGray,
-    textAlign: "center",
+  counteryCode: {
+    fontSize: 16,
+    fontWeight: "400",
+    marginRight: 20,
   },
   imageContainer: {
     flexDirection: "row",
     justifyContent: "center",
     marginVertical: 20,
   },
-  counteryCode: {
-    fontSize: 16,
-    fontWeight: "400",
-    marginRight: 20,
-  },
-  phoneNumberContainer: {
-    borderWidth: 1,
-    borderColor: colors.LightGray,
-    padding: 5,
-    paddingHorizontal: 15,
-    flexDirection: "row",
-    alignItems: "center",
-    width: "70%",
-    marginHorizontal: "15%",
-    borderRadius: 8,
-    marginVertical: 10,
-    height: 50,
+  partners: {
+    color: colors.iondigoDye,
+    fontSize: 18,
+    textAlign: "center",
   },
   payButton: {
     borderRadius: 12,
-    marginVertical: 50,
     marginHorizontal: "15%",
+    marginVertical: 50,
   },
-  partners: {
-    color: colors.iondigoDye,
+  phoneNumberContainer: {
+    alignItems: "center",
+    borderColor: colors.LightGray,
+    borderRadius: 8,
+    borderWidth: 1,
+    flexDirection: "row",
+    height: 50,
+    marginHorizontal: "15%",
+    marginVertical: 10,
+    padding: 5,
+    paddingHorizontal: 15,
+    width: "70%",
+  },
+  subTitle: {
+    color: colors.LightGray,
+    fontSize: 20,
     textAlign: "center",
-    fontSize: 18,
+  },
+  title: {
+    fontSize: 25,
+    fontWeight: "500",
+    marginTop: 20,
+    marginVertical: 20,
+    textAlign: "center",
   },
 });
