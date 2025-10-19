@@ -109,38 +109,38 @@ export default function SwapScreen({navigation, route}) {
 }
 
 const styles = StyleSheet.create({
-  content: {
-    flex: 1,
-    paddingHorizontal: 20,
-    marginTop: 50,
-    justifyContent: 'space-between',
-  },
-  text: {
-    fontSize: 18,
-    textAlign: 'center',
-  },
-  image: {
-    width: 100,
-    height: 100,
-    alignSelf: 'center',
-    marginTop: 40,
-  },
-  lowerContainer: {
-    paddingBottom: 50,
-    paddingHorizontal: 20,
-  },
   button: {
     height: 40,
   },
   buttonTitleStyle: {
-    fontWeight: 'bold',
     color: colors.white,
+    fontWeight: 'bold',
+  },
+  content: {
+    flex: 1,
+    justifyContent: 'space-between',
+    marginTop: 50,
+    paddingHorizontal: 20,
+  },
+  image: {
+    alignSelf: 'center',
+    height: 100,
+    marginTop: 40,
+    width: 100,
   },
   linkButton: {
     alignSelf: 'center',
     marginBottom: 20,
   },
+  lowerContainer: {
+    paddingBottom: 50,
+    paddingHorizontal: 20,
+  },
   separator: {
     marginVertical: 20,
+  },
+  text: {
+    fontSize: 18,
+    textAlign: 'center',
   },
 });
