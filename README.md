@@ -19,6 +19,11 @@ If you are reviewing this repository, the main changes are:
 
 CI Status: ![CI](https://github.com/Shareup-dev/Shareup-Mobile-App-CLI/actions/workflows/ci.yml/badge.svg)
 
+Docs
+- Setup: `docs/SETUP.md`
+- Testing: `docs/TESTING.md`
+- Architecture: `docs/ARCHITECTURE.md`
+
 How to push the prepared branch (if you receive a bundle)
 
 ```bash
@@ -86,6 +91,6 @@ What I changed
 Next steps
 - Stabilize the WebSocket connection in dev (investigate `websocket error` and adjust server/client transports if needed).
 - Add Redux integration for real-time notifications/messages without changing UI.
-- Add docs and smoke tests for the team.
+- Keep CI green: fix test/lint failures per PR.
 
 If you want me to continue, tell me whether you'd like me to (A) debug the backend locally and fix the websocket connect issue now, or (B) continue implementing frontend refactors and Redux integration so the app is ready once the backend accepts connections.
