@@ -193,28 +193,28 @@ export default function ShareupAuthentication() {
 }
 
 const styles = StyleSheet.create({
-  loadingOverlay: {
-    flex: 1,
-    position: 'absolute',
-    zIndex: 1,
-    elevation: 1,
-    opacity: 1,
-    height: Dimensions.get('screen').height,
-    width: Dimensions.get('screen').width,
-    alignContent: 'center',
-    justifyContent: 'center',
-  },
   listItem: {
-    borderRadius: 10,
     backgroundColor: colors.white,
+    borderRadius: 10,
+    elevation: 6,
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
       height: 2,
     },
     shadowOpacity: 0.25,
-    shadowRadius: 3.84,
 
-    elevation: 6,
+    shadowRadius: 3.84,
+  },
+  loadingOverlay: {
+    alignContent: 'center',
+    elevation: 1,
+    flex: 1,
+    height: Dimensions.get('screen').height,
+    justifyContent: 'center',
+    opacity: 1,
+    position: 'absolute',
+    width: Dimensions.get('screen').width,
+    zIndex: 1,
   },
 });
