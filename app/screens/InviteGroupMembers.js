@@ -68,7 +68,7 @@ const InviteGroupMembers = ({navigation, route}) => {
             />
           </TouchableWithoutFeedback>
         }
-        middle={<HeaderTitle>Invite People</HeaderTitle>}
+  middle={<HeaderTitle><Text>Invite People</Text></HeaderTitle>}
         right={
           <TouchableOpacity
             onPress={() => navigation.navigate(routes.GROUP_FEED, groupData)}>

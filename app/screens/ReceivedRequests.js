@@ -146,7 +146,7 @@ export default function ReceivedRequests({navigation}) {
             />
           </TouchableWithoutFeedback>
         }
-        middle={<HeaderTitle>Pending Requests</HeaderTitle>}
+  middle={<HeaderTitle><Text>Pending Requests</Text></HeaderTitle>}
       />
       {renderRequestsList()}
     </Screen>

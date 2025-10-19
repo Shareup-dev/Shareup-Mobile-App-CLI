@@ -60,7 +60,7 @@ export default function EditGroup({navigation, route}) {
             <Screen>
               <Header
                 left={<HeaderCloseIcon onPress={() => navigation.goBack()} />}
-                middle={<HeaderTitle>Edit Group</HeaderTitle>}
+                middle={<HeaderTitle><Text>Edit Group</Text></HeaderTitle>}
                 right={
                   <TouchableOpacity onPress={handleSubmit}>
                     <Text>Save</Text>

@@ -20,7 +20,7 @@ const ShippingAddress = ({ navigation, route }) => {
             }}
           />
         }
-        middle={<HeaderTitle>Shipping Address</HeaderTitle>}
+  middle={<HeaderTitle><Text>Shipping Address</Text></HeaderTitle>}
       />
       <View>
         <Text style={styles.title}>Please provide your address</Text>

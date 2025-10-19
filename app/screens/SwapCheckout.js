@@ -18,7 +18,7 @@ const SwapCheckout = ({ navigation, route }) => {
             }}
           />
         }
-        middle={<HeaderTitle>Shipping Address</HeaderTitle>}
+  middle={<HeaderTitle><Text>Shipping Address</Text></HeaderTitle>}
       />
       <View style={styles.mainContainer}>
         <View>

@@ -79,7 +79,7 @@ const UpdateGroupPhoto = ({navigation, route}) => {
             />
           </TouchableWithoutFeedback>
         }
-        middle={<HeaderTitle>Change Group Photo</HeaderTitle>}
+  middle={<HeaderTitle><Text>Change Group Photo</Text></HeaderTitle>}
         right={
           <TouchableOpacity disabled={loading} onPress={proceedHandler}>
             <Text>{loading?'Saving':'Save'}</Text>

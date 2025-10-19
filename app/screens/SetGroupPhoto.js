@@ -108,7 +108,7 @@ const SetGroupPhoto = ({navigation, route}) => {
             />
           </TouchableWithoutFeedback>
         }
-        middle={<HeaderTitle>Add Group Photo</HeaderTitle>}
+  middle={<HeaderTitle><Text>Add Group Photo</Text></HeaderTitle>}
         right={
           <TouchableOpacity
             onPress={() =>
