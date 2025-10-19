@@ -18,14 +18,14 @@ export default function HangCard({ title, image, onPress }) {
 
 const styles = StyleSheet.create({
   container: {
+    alignItems: "center",
     backgroundColor: colors.white,
-    width: 100,
-    height: 100,
+    borderColor: colors.lighterGray,
     borderRadius: 5,
     borderWidth: 1,
-    borderColor: colors.lighterGray,
-    margin: 10,
+    height: 100,
     justifyContent: "center",
-    alignItems: "center",
+    margin: 10,
+    width: 100,
   },
 });
