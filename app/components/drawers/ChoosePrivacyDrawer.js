@@ -91,35 +91,35 @@ export default function ChoosePrivacyDrawer({
 }
 
 const styles = StyleSheet.create({
-  radioGroupWrapper: {
-    paddingBottom: 20,
+  RadioLabelStyle: {
+    width: '90%',
+  },
+  radioButtonDescription: {
+    color: colors.mediumGray,
+    left: '10%',
+    position: 'absolute',
+    top: '65%',
   },
   radioButtonItem: {
     flexDirection: 'row',
     height: 70,
   },
-  RadioLabelStyle: {
-    width: '90%',
+  radioButtonItemWrapper: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    marginHorizontal: 20,
   },
   radioButtonText: {
     width: '90%',
   },
-  radioButtonItemWrapper: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginHorizontal: 20,
-  },
-  radioButtonDescription: {
-    position: 'absolute',
-    top: '65%',
-    left: '10%',
-    color: colors.mediumGray,
+  radioGroupWrapper: {
+    paddingBottom: 20,
   },
   separator: {
-    height: 2,
-    width: '90%',
     alignSelf: 'center',
     backgroundColor: colors.lighterGray,
+    height: 2,
     marginVertical: 10,
+    width: '90%',
   },
 });
