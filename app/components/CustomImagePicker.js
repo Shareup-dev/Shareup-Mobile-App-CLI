@@ -15,7 +15,7 @@ export default function CustomImagePicker({onCancel}) {
           left={
             <HeaderButton title="Cancel" isActive={true} onPress={onCancel} />
           }
-          middle={<HeaderTitle>Photos</HeaderTitle>}
+          middle={<HeaderTitle><Text>Photos</Text></HeaderTitle>}
           right={<HeaderButton title="Done" isActive={true} />}
           headerContainerStyle={styles.header}
         />
