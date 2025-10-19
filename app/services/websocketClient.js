@@ -20,7 +20,7 @@ const emitLocal = (event, data) => {
       cb(data);
     } catch (e) {
       // swallow listener errors to avoid breaking emitter
-      // eslint-disable-next-line no-console
+       
       if (process.env.NODE_ENV === 'development') console.warn('websocket listener error', e);
     }
   }
