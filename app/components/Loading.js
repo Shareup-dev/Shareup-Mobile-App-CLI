@@ -13,14 +13,14 @@ export default React.memo(function Loading(props) {
 });
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
-    backgroundColor: '#fdfdfd20',
-    justifyContent: 'center',
     alignItems: 'center',
+    backgroundColor: '#fdfdfd20',
+    flex: 1,
+    justifyContent: 'center',
   },
   text: {
-    marginTop: 10,
-    fontWeight: '700',
     color: '#585858',
+    fontWeight: '700',
+    marginTop: 10,
   },
 });
