@@ -171,68 +171,68 @@ function LogoutButton({onPress}) {
 }
 
 const styles = StyleSheet.create({
+  LinkButtonWrapper: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    margin: PixelRatio.get() < 3 ? 3 : 10,
+  },
+  center: {
+    justifyContent: 'center',
+  },
   container: {
-    borderRadius: 20,
     alignSelf: 'flex-end',
+    backgroundColor: colors.white,
+    borderRadius: 20,
+    height: PixelRatio.get() < 3 ? '100%' : '90%',
     overflow: 'hidden',
     padding: 10,
-    backgroundColor: colors.white,
-    height: PixelRatio.get() < 3 ? '100%' : '90%',
-  },
-  userName: {
-    fontSize: 23,
-    color: colors.iondigoDye,
-    fontWeight: '500',
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    paddingHorizontal: 10,
-  },
-  separator: {
-    height: 2,
-    backgroundColor: colors.LightGray,
-    marginTop: 6,
-  },
-  innerContainer: {
-    backgroundColor: colors.lighterGray,
-    flex: 1,
-    marginTop: 30,
-    borderRadius: 20,
-    justifyContent: 'space-between',
-  },
-  tab: {
-    marginHorizontal: 0,
   },
   flatList: {
-    justifyContent: 'center',
     alignItems: 'center',
+    justifyContent: 'center',
     padding: 5,
     width: '100%',
   },
   footer: {
     margin: 5,
   },
-  LinkButtonWrapper: {
+  header: {
+    alignItems: 'flex-end',
     flexDirection: 'row',
-    alignItems: 'center',
-    margin: PixelRatio.get() < 3 ? 3 : 10,
+    paddingHorizontal: 10,
+  },
+  innerContainer: {
+    backgroundColor: colors.lighterGray,
+    borderRadius: 20,
+    flex: 1,
+    justifyContent: 'space-between',
+    marginTop: 30,
   },
   linkButton: {
     color: colors.dark,
     fontSize: 16,
     marginLeft: 20,
   },
-  center: {
-    justifyContent: 'center',
-  },
   logoutButton: {
-    justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: '#C4C4C4',
-    height: 35,
     borderRadius: 5,
+    height: 35,
+    justifyContent: 'center',
     margin: 5,
     marginVertical: 20,
+  },
+  separator: {
+    backgroundColor: colors.LightGray,
+    height: 2,
+    marginTop: 6,
+  },
+  tab: {
+    marginHorizontal: 0,
+  },
+  userName: {
+    color: colors.iondigoDye,
+    fontSize: 23,
+    fontWeight: '500',
   },
 });

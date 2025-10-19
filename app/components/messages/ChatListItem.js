@@ -65,34 +65,34 @@ export default function ChatListItem({
 
 const styles = StyleSheet.create({
   container: {
+    alignItems: "center",
     flexDirection: "row",
     marginHorizontal: 20,
     marginVertical: 10,
-    alignItems: "center",
+  },
+  dot: {
+    backgroundColor: colors.LightGray,
+    borderRadius: 100,
+    height: 5,
+    justifyContent: "center",
+    marginHorizontal: 5,
+    width: 5,
   },
   middle: {
     flexDirection: "column",
     width: "70%",
   },
-  right: {
-    alignSelf: "flex-start",
-    marginTop: 10,
-    alignItems: "center",
-    flexDirection: "row",
-  },
   profilePicture: {
     marginRight: 10,
   },
-  time: {
-    fontSize: 11,
-    color: colors.dimGray,
+  right: {
+    alignItems: "center",
+    alignSelf: "flex-start",
+    flexDirection: "row",
+    marginTop: 10,
   },
-  dot: {
-    width: 5,
-    height: 5,
-    backgroundColor: colors.LightGray,
-    borderRadius: 100,
-    justifyContent: "center",
-    marginHorizontal: 5,
+  time: {
+    color: colors.dimGray,
+    fontSize: 11,
   },
 });

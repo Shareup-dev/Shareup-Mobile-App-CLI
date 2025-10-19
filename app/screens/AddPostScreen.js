@@ -422,7 +422,7 @@ export default function AddPostScreen({navigation, route}) {
   return (
     <Screen>
       {renderHeader()}
-      <View style={[styles.topContainer]}>
+      <View style={styles.topContainer}>
         {/** User */}
         <View style={styles.row}>
           <Image
@@ -575,57 +575,76 @@ export default function AddPostScreen({navigation, route}) {
 }
 
 const styles = StyleSheet.create({
-  topContainer: {
-    padding: 10,
-    paddingHorizontal: 20,
-    flex: 1,
-  },
   column: {
     display: 'flex',
     flexDirection: 'column',
     width: '70%',
   },
-  row: {
-    display: 'flex',
-    flexDirection: 'row',
-    alignItems: 'center',
+  fancyAddButton: {
+    marginLeft: 10,
   },
-  userName: {
+  feelImg: {
+    height: 30,
+    marginRight: 5,
+    width: 30,
+  },
+  feelingContainer: {
+    alignItems: 'center',
+    flexDirection: 'row',
+  },
+  hangShareHeaderTitle: {
+    fontSize: 12,
     fontWeight: 'bold',
   },
   headerTab: {
+    alignItems: 'center',
+    borderColor: colors.dimGray,
+    borderRadius: 5,
+    borderWidth: 1,
     display: 'flex',
     justifyContent: 'center',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: colors.dimGray,
     margin: 5,
-    borderRadius: 5,
     padding: 2,
   },
   headerTabText: {
-    fontSize: 14,
     color: colors.dimGray,
+    fontSize: 14,
     marginHorizontal: 5,
+  },
+  image: {
+    height: 250,
+    resizeMode: 'contain',
+    width: '100%',
   },
   modal: {
     justifyContent: 'flex-end',
     margin: 0,
   },
   modalView: {
-    height: 100,
-    justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: 'white',
-    flex: 0.5,
-    borderTopStartRadius: 15,
     borderTopEndRadius: 15,
+    borderTopStartRadius: 15,
+    flex: 0.5,
+    height: 100,
+    justifyContent: 'center',
+  },
+  postFeelText: {
+    color: '#333333',
+    fontSize: 14,
+    marginTop: 10,
+  },
+  row: {
+    alignItems: 'center',
+    display: 'flex',
+    flexDirection: 'row',
   },
   tempModal: {
-    marginTop: 10,
+    backgroundColor: colors.white,
+    elevation: 24,
     flex: 0.4,
     height: '100%',
-    backgroundColor: colors.white,
+    marginTop: 10,
     shadowColor: colors.dark,
     shadowOffset: {
       width: 0,
@@ -633,37 +652,18 @@ const styles = StyleSheet.create({
     },
     shadowOpacity: 0.8,
     shadowRadius: 4.65,
-    elevation: 24,
   },
+  textInput: {height: '10%', marginTop: 10, textAlignVertical: 'top'},
   topBorderRadius: {
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
   },
-  textInput: {height: '10%', textAlignVertical: 'top', marginTop: 10},
-  image: {
-    width: '100%',
-    height: 250,
-    resizeMode: 'contain',
+  topContainer: {
+    flex: 1,
+    padding: 10,
+    paddingHorizontal: 20,
   },
-  hangShareHeaderTitle: {
+  userName: {
     fontWeight: 'bold',
-    fontSize: 12,
-  },
-  fancyAddButton: {
-    marginLeft: 10,
-  },
-  postFeelText: {
-    color: '#333333',
-    fontSize: 14,
-    marginTop: 10,
-  },
-  feelingContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  feelImg: {
-    width: 30,
-    height: 30,
-    marginRight: 5,
   },
 });

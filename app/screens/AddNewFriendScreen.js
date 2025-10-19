@@ -108,73 +108,73 @@ export default function AddNewFriendScreen({navigation}) {
   );
 }
 const styles = StyleSheet.create({
-  shadowBox: {
-    backgroundColor: 'coral',
-    height: 50,
-    shadowColor: 'red',
+  actions: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    flex: 1,
+    justifyContent: 'space-around',
   },
   container: {
+    backgroundColor: 'white',
     flex: 1,
     padding: 15,
-    backgroundColor: 'white',
   },
-  title: {
-    fontSize: 18,
-    fontWeight: '700',
-  },
-  subTitle: {
-    fontSize: 12,
+  dp: {
+    height: 56,
+    marginRight: 20,
+    width: 56,
   },
   friendCard: {
+    alignItems: 'center',
+    borderRadius: 12,
+    borderWidth: 0,
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginVertical: 10,
-    borderWidth: 0,
-    alignItems: 'center',
-    paddingVertical: 20,
     paddingHorizontal: 20,
-    borderRadius: 12,
+    paddingVertical: 20,
+  },
+  groupsList: {
+    paddingVertical: 20,
   },
   left: {
-    flexDirection: 'row',
     alignItems: 'center',
+    flexDirection: 'row',
     flex: 1,
+  },
+  listItem: {
+    backgroundColor: colors.white,
+    borderRadius: 10,
+    marginBottom: 15,
+    marginHorizontal: 10,
+  },
+  name: {
+    color: colors.dark,
+    fontSize: 16,
+    fontWeight: '700',
   },
   recommendation: {
     display: 'flex',
     flexDirection: 'column',
   },
-  dp: {
-    height: 56,
-    width: 56,
-    marginRight: 20,
-  },
-  name: {
-    fontSize: 16,
-    color: colors.dark,
-    fontWeight: '700',
-  },
-  actions: {
-    flexDirection: 'row',
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'space-around',
-  },
   requestBtn: {
-    paddingHorizontal: 1,
-    padding: 1,
     borderRadius: 6,
-    shadowColor: 'red',
     elevation: 0,
     height: 35,
+    paddingHorizontal: 1,
+    padding: 1,
+    shadowColor: 'red',
   },
-  listItem: {
-    marginBottom: 15,
-    marginHorizontal: 10,
-    borderRadius: 10,
-    backgroundColor: colors.white,
+  shadowBox: {
+    backgroundColor: 'coral',
+    height: 50,
+    shadowColor: 'red',
   },
-  groupsList: {
-    paddingVertical: 20,
+  subTitle: {
+    fontSize: 12,
+  },
+  title: {
+    fontSize: 18,
+    fontWeight: '700',
   },
 });

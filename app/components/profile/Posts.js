@@ -47,28 +47,27 @@ export default function Posts({ navigation }) {
 }
 
 const styles = StyleSheet.create({
+  TabContainer: {
+    flexDirection: "row",
+    justifyContent: "center",
+    marginTop: 15,
+  },
   container: {},
-  writePost: { marginTop: 30 },
   managePostsButton: {
-    marginTop: 10,
-    marginBottom: 5,
-    borderRadius: 10,
-    width: "65%",
-    height: 35,
     alignSelf: "center",
+    borderRadius: 10,
+    height: 35,
+    marginBottom: 5,
+    marginTop: 10,
+    width: "65%",
   },
   managePostsButtonTitle: {
     fontSize: 14,
   },
   separator: {
-    width: "100%",
-    height: 2,
     backgroundColor: colors.lighterGray,
-  },
-  TabContainer: {
-    flexDirection: "row",
-    justifyContent: "center",
-    marginTop: 15,
+    height: 2,
+    width: "100%",
   },
   smallButtons: {
     borderRadius: 10,
@@ -78,4 +77,5 @@ const styles = StyleSheet.create({
   smallButtonsTitle: {
     fontSize: 11,
   },
+  writePost: { marginTop: 30 },
 });

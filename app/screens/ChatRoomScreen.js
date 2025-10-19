@@ -116,46 +116,46 @@ export default function ChatRoomScreen({navigation, route}) {
 }
 
 const styles = StyleSheet.create({
-  separator: {
-    marginTop: 7,
-    backgroundColor: colors.lighterGray,
-    width: '100%',
-    height: 7,
-  },
-  messageTextFieldContainer: {
-    marginHorizontal: 20,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 20,
-    width: '91%',
-  },
-  emptyMessagesContainer: {
-    flex: 1,
-    height: Dimensions.get('window').height / 1.3,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  emptyMarginBottom: {
-    marginBottom: 10,
-  },
-  emptyText: {
-    color: colors.mediumGray,
-    width: '80%',
-    textAlign: 'center',
-  },
-  viewProfileTab: {
-    height: 30,
-    borderRadius: 5,
-    backgroundColor: colors.LightGray,
-  },
-  plusIcon: {
-    alignSelf: 'center',
-  },
   activityIndicator: {
     marginVertical: 10,
   },
   bottomPadding: {
     marginBottom: 55,
+  },
+  emptyMarginBottom: {
+    marginBottom: 10,
+  },
+  emptyMessagesContainer: {
+    alignItems: 'center',
+    flex: 1,
+    height: Dimensions.get('window').height / 1.3,
+    justifyContent: 'center',
+  },
+  emptyText: {
+    color: colors.mediumGray,
+    textAlign: 'center',
+    width: '80%',
+  },
+  messageTextFieldContainer: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 20,
+    marginHorizontal: 20,
+    width: '91%',
+  },
+  plusIcon: {
+    alignSelf: 'center',
+  },
+  separator: {
+    backgroundColor: colors.lighterGray,
+    height: 7,
+    marginTop: 7,
+    width: '100%',
+  },
+  viewProfileTab: {
+    backgroundColor: colors.LightGray,
+    borderRadius: 5,
+    height: 30,
   },
 });

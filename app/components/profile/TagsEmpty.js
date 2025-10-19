@@ -21,19 +21,19 @@ export default function TagsEmpty({ navigation }) {
 
 const styles = StyleSheet.create({
   container: {
-    paddingTop: 50,
-    justifyContent: "center",
     alignItems: "center",
+    justifyContent: "center",
+    paddingTop: 50,
   },
   text1: {
-    marginTop: 5,
     fontSize: 17,
+    marginTop: 5,
   },
   text2: {
-    marginTop: 10,
-    width: "70%",
-    textAlign: "center",
-    fontSize: 12,
     color: colors.mediumGray,
+    fontSize: 12,
+    marginTop: 10,
+    textAlign: "center",
+    width: "70%",
   },
 });

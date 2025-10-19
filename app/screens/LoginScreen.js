@@ -171,34 +171,34 @@ const styles = StyleSheet.create({
     color: colors.iondigoDye,
     fontWeight: '600',
   },
-  thirdContainer: {
-    padding: PixelRatio.get() < 2.5 ? 0 : 20,
-    alignItems: 'center',
+  formField: {
+    marginBottom: 5,
+    width: '90%',
   },
-  text: {
-    fontWeight: 'bold',
-    color: colors.dimGray,
+  iconButton: {
+    margin: 20,
   },
   linkedButton: {
     margin: 10,
   },
   secondContainer: {
+    alignContent: 'center',
     flexDirection: 'row',
     justifyContent: 'center',
-    alignContent: 'center',
-  },
-  iconButton: {
-    margin: 20,
   },
   separator: {
     paddingHorizontal: 20,
   },
-  formField: {
-    width: '90%',
-    marginBottom: 5,
-  },
   submitButton: {
-    width: '60%',
     marginTop: PixelRatio.get() < 2.5 ? 7 : 20,
+    width: '60%',
+  },
+  text: {
+    color: colors.dimGray,
+    fontWeight: 'bold',
+  },
+  thirdContainer: {
+    alignItems: 'center',
+    padding: PixelRatio.get() < 2.5 ? 0 : 20,
   },
 });

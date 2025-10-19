@@ -26,8 +26,8 @@ export default function LongCard({
         }
         style={styles.image}
       />
-      <View style={[styles.titlesContainer]}>
-        <Text style={[styles.title]}>{title}</Text>
+      <View style={styles.titlesContainer}>
+        <Text style={styles.title}>{title}</Text>
         {subTitle && (
           <View style={styles.privacyBadge}>
             <Icon
@@ -36,7 +36,7 @@ export default function LongCard({
               type={subTitle === "Public" ? "Entypo" : "Ionicons"}
               name={subTitle === "Public" ? "globe" : "lock-closed"}
             />
-            <Text style={[styles.subTitle]}>{subTitle}</Text>
+            <Text style={styles.subTitle}>{subTitle}</Text>
           </View>
         )}
       </View>
@@ -46,42 +46,42 @@ export default function LongCard({
 
 const styles = StyleSheet.create({
   container: {
-    width: width,
     backgroundColor: colors.lighterGray,
+    borderColor: colors.lighterGray,
     borderRadius: 10,
     borderWidth: 2,
-    borderColor: colors.lighterGray,
     overflow: "hidden",
+    width: width,
   },
   image: {
-    width: width - 3,
     height: height - 50,
     resizeMode: "cover",
+    width: width - 3,
   },
-  titlesContainer: {
-    zIndex: 1,
-    bottom: 1,
-    margin: 7,
+  privacyBadge: {
+    bottom: 0,
     flexDirection: "row",
-    justifyContent: "space-between",
-    height: "auto",
-  },
-  title: {
-    color: colors.dark,
-    fontWeight: "bold",
-    fontSize: 18,
-    marginTop: -3,
-    width: 110,
+    marginTop: 10,
+    position: "absolute",
+    right: 0,
   },
   subTitle: {
     color: colors.dark,
     marginTop: 5,
   },
-  privacyBadge: {
-    position: "absolute",
-    bottom: 0,
-    right: 0,
-    marginTop: 10,
+  title: {
+    color: colors.dark,
+    fontSize: 18,
+    fontWeight: "bold",
+    marginTop: -3,
+    width: 110,
+  },
+  titlesContainer: {
+    bottom: 1,
     flexDirection: "row",
+    height: "auto",
+    justifyContent: "space-between",
+    margin: 7,
+    zIndex: 1,
   },
 });

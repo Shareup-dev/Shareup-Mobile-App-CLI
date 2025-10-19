@@ -61,42 +61,42 @@ export default function ChangePassword({navigation}) {
 }
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
     alignItems: 'center',
-  },
-  submitButton: {
-    alignSelf: 'center',
-    width: '60%',
-    paddingTop: 5,
-  },
-
-  leftAndRight: {
-    marginBottom: 2,
+    flex: 1,
   },
   content: {
     flex: 1,
   },
-  textField: {
-    alignSelf: 'center',
+
+  groupsList: {paddingTop: 20},
+  leftAndRight: {
+    marginBottom: 2,
   },
   linkButtons: {
     margin: 10,
   },
-  userProfilePicture: {
-    alignSelf: 'center',
-  },
-  groupsList: {paddingTop: 20},
   listItem: {
+    backgroundColor: colors.white,
+    borderRadius: 10,
     marginBottom: 13,
     marginHorizontal: 28,
-    borderRadius: 10,
-    backgroundColor: colors.white,
   },
   noteText: {
     fontSize: 12,
     fontWeight: '600',
-    marginTop: 15,
     marginHorizontal: 15,
+    marginTop: 15,
     textAlign: 'center',
+  },
+  submitButton: {
+    alignSelf: 'center',
+    paddingTop: 5,
+    width: '60%',
+  },
+  textField: {
+    alignSelf: 'center',
+  },
+  userProfilePicture: {
+    alignSelf: 'center',
   },
 });

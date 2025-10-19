@@ -134,33 +134,33 @@ export default function MessagesScreen({navigation}) {
 }
 
 const styles = StyleSheet.create({
-  containerTop: {
-    marginHorizontal: 20,
-  },
-  userProfilePicture: {
-    marginHorizontal: 10,
-  },
-  bigFontBlack: {
-    fontSize: 25,
-    fontWeight: '500',
-  },
-  searchbar: {
-    marginTop: 10,
-  },
-  bar: {marginTop: 5},
   addGroupsContainer: {
     alignItems: 'center',
     flexDirection: 'row',
   },
-  smallerFont: {
-    marginLeft: 20,
-    fontSize: 11,
-    color: colors.mediumGray,
+  bar: {marginTop: 5},
+  bigFontBlack: {
+    fontSize: 25,
+    fontWeight: '500',
+  },
+  containerTop: {
+    marginHorizontal: 20,
+  },
+  searchbar: {
+    marginTop: 10,
   },
   separator: {
-    width: '100%',
-    height: 2,
     backgroundColor: colors.LightGray,
+    height: 2,
     marginVertical: 16,
+    width: '100%',
+  },
+  smallerFont: {
+    color: colors.mediumGray,
+    fontSize: 11,
+    marginLeft: 20,
+  },
+  userProfilePicture: {
+    marginHorizontal: 10,
   },
 });
