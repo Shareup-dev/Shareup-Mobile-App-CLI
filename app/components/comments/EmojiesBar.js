@@ -62,10 +62,10 @@ export default function EmojiesBar(props) {
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: "row",
     alignItems: "center",
-    width: "100%",
-    height: 45,
     backgroundColor: colors.lighterGray,
+    flexDirection: "row",
+    height: 45,
+    width: "100%",
   },
 });
