@@ -302,76 +302,76 @@ const StoryViewScreen = ({navigation, route}) => {
 export default StoryViewScreen;
 
 const styles = StyleSheet.create({
-  menuContainer: {},
-  menu: {
-    paddingHorizontal: 20,
-    paddingVertical: 15,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    // borderBottomWidth: 0.6,
-    // borderBottomColor: '#cacaca',
-  },
   backgroundVideo: {
     flex: 1,
     zIndex: -5,
-  },
-  menuText: {
-    fontWeight: '600',
-    fontSize: 20,
-    color: '#585858',
   },
   borderLine: {
     borderBottomWidth: 5,
     borderColor: colors.grayX11Gray,
     position: 'absolute',
     top: 50,
-    zIndex: 1,
     width: '10%',
+    zIndex: 1,
   },
-  profileImg: {
-    width: 56,
-    height: 56,
-
-    borderWidth: 2,
-    borderRadius: 40,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: colors.grayX11Gray,
-    borderColor: colors.mediumGray,
-  },
+  closeIcon: {},
   container: {
-    marginHorizontal: 8,
-    marginVertical: 15,
     flexDirection: 'row',
     justifyContent: 'space-between',
+    marginHorizontal: 8,
+    marginVertical: 15,
+  },
+  menu: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    paddingVertical: 15,
+    // borderBottomWidth: 0.6,
+    // borderBottomColor: '#cacaca',
+  },
+  menuContainer: {},
+  menuText: {
+    color: '#585858',
+    fontSize: 20,
+    fontWeight: '600',
   },
 
   profileContainer: {
-    flexDirection: 'row',
-
     alignItems: 'center',
+
+    flexDirection: 'row',
   },
-  userProfileImg: {
-    width: 32,
-    height: 32,
-  },
-  userName: {
-    maxWidth: windowWidth / 2,
-    color: '#fdfdfd',
-    textShadowColor: 'black',
-    textShadowOffset: {width: 0, height: 0},
-    textShadowRadius: 8,
-    fontWeight: '800',
-    marginLeft: 20,
-    fontSize: 18,
-    fontWeight: '600',
+  profileImg: {
+    alignItems: 'center',
+    backgroundColor: colors.grayX11Gray,
+
+    borderColor: colors.mediumGray,
+    borderRadius: 40,
+    borderWidth: 2,
+    height: 56,
+    justifyContent: 'center',
+    width: 56,
   },
   shadow: {
     shadowColor: '#fff',
     shadowOffset: {width: 0, height: 0},
     shadowRadius: 8,
   },
+  userName: {
+    color: '#fdfdfd',
+    fontSize: 18,
+    fontWeight: '800',
+    fontWeight: '600',
+    marginLeft: 20,
+    maxWidth: windowWidth / 2,
+    textShadowColor: 'black',
+    textShadowOffset: {width: 0, height: 0},
+    textShadowRadius: 8,
+  },
 
-  closeIcon: {},
+  userProfileImg: {
+    height: 32,
+    width: 32,
+  },
 });
