@@ -41,7 +41,7 @@
         <category android:name="android.intent.category.DEFAULT"/>
         <category android:name="android.intent.category.BROWSABLE"/>
         <data android:scheme="shareup"/>
-         <data android:scheme="https" android:host="shareup.qa" />
+         <data android:scheme="https" android:host="www.shareuptime.com" />
       </intent-filter>
       
     </activity>
