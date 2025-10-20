@@ -5,23 +5,20 @@
 
 const settings = {
   dev: {
-    //apiUrl: 'http://192.168.100.239:8080', //Logeeshan
-    apiUrl: 'http://192.168.100.238:8080', //This ac
-    //apiUrl: 'http://192.168.100.244:8080', //Basma
-    //apiUrl: 'http://192.168.100.88:8080', //Rouf
+    apiUrl: process.env.API_URL || 'https://www.shareuptime.com',
   },
   staging: {
-    apiUrl: 'http://192.168.100.2:8080',
+    apiUrl: process.env.API_URL || 'https://www.shareuptime.com',
   },
   prod: {
-    apiUrl: 'http://44.195.204.128',
-  },
-  secureProd: {
-    apiUrl: 'https://api.shareup.qa',
+    apiUrl: process.env.API_URL || 'https://www.shareuptime.com',
   },
 };
 
 const getCurrentSettings = () => {
+  // Environment-based selection for ShareUpTime.com infrastructure
+  if (process.env.NODE_ENV === 'production') return settings.prod;
+  if (process.env.NODE_ENV === 'staging') return settings.staging;
   return settings.dev;
 };
 
