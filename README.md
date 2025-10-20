@@ -8,7 +8,7 @@ Overview
 
 ## Modernization Summary
 
-This branch `upgrade/modernize-backend-integration` contains a focused modernization to integrate the frontend with the new ShareUpTime backend at `https://www.shareuptime.com` without changing UI/UX. See `docs/UPGRADE_MODERNIZE_BACKEND.md` for a full change log and developer instructions.
+The recent modernization work to integrate the frontend with the ShareUpTime backend at `https://www.shareuptime.com` was applied across focused branches and has been merged into the `dev` branch. See `docs/UPGRADE_MODERNIZE_BACKEND.md` for a change log and developer instructions.
 
 If you are reviewing this repository, the main changes are:
 
@@ -44,21 +44,17 @@ Docs
 - Testing: `docs/TESTING.md`
 - Architecture: `docs/ARCHITECTURE.md`
 
-How to push the prepared branch (if you receive a bundle)
+# How to get the latest integration-ready code
+
+The modernization work has been merged into the `dev` branch. To get the latest code that includes the backend integration changes, fetch and check out `dev`:
 
 ```bash
-# verify bundle (if provided)
-git bundle verify /path/to/upgrade_modernize_v2.bundle
-
-# fetch branch from bundle
-git fetch /path/to/upgrade_modernize_v2.bundle upgrade/modernize-backend-integration:upgrade/modernize-backend-integration
-
-# checkout and push
-git checkout upgrade/modernize-backend-integration
-git push -u origin upgrade/modernize-backend-integration
+git fetch origin dev
+git checkout dev
+git pull origin dev
 ```
 
-If you prefer not to share credentials, apply the bundle locally and push from a machine with repo access.
+If you have an offline bundle provided earlier, it is optional — prefer `dev` from the remote as the canonical source.
 
 Quick start (frontend)
 1. Install dependencies:
@@ -106,7 +102,7 @@ If the client connects, you'll see `CLIENT: connected <socketId>`; otherwise you
 What I changed
 - Small robustness improvements to token storage (safe changes preserving UI/UX).
 - Added `scripts/socket_test.js` for local socket testing.
-- This branch: `upgrade/modernize-backend-integration` — work in progress; contains websocket client and auth improvements.
+- Integration status: modernization work was performed on focused branches and the relevant changes are now available on `dev` (includes websocket client and auth improvements).
 
 Next steps
 - Stabilize the WebSocket connection in dev (investigate `websocket error` and adjust server/client transports if needed).
