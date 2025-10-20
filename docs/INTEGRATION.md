@@ -32,3 +32,19 @@ Security and safety
 - The script is read-only for profile fetching but will perform a login; it will not create or modify user data.
 
 This script is intentionally excluded from CI. Run it manually when you want to validate an endpoint against the configured `API_URL`.
+
+Backend reference
+-----------------
+
+This frontend is intended to work with the ShareUpTime backend documented at:
+
+https://github.com/Shareup-dev/shareuptime-social-media/blob/main/backend/README.md
+
+Verification checklist (what we checked)
+- Auth: frontend `app/services/authService.js` uses `authAxios` which posts to `/auth/login` and `/auth/verify` — backend exposes `authRoutes` with JWT-based auth.
+- Users: frontend `app/services/userService.js` calls `/users/*` endpoints; backend includes `userRoutes` and profile endpoints (e.g., `/users/me`).
+- Posts: frontend `app/services/postService.js` calls `/posts` endpoints; backend has `postRoutes` with CRUD and media upload support.
+- WebSocket: frontend `app/services/websocketClient.js` uses `settings.apiUrl` converted to ws/wss and connects to the backend default socket endpoint; backend README documents Socket.IO on the same host.
+
+If any of the above mappings are out of date, update `app/services/*` to match the backend route paths or patch the backend route aliases.
+
