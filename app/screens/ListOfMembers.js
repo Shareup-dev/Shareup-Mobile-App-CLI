@@ -258,47 +258,47 @@ export default function ListOfMembers({navigation, route}) {
 }
 
 const styles = StyleSheet.create({
-  menuContainer: {},
+  container: {
+    backgroundColor: '#fff',
+  },
+  header: {
+    fontSize: 16,
+    fontWeight: '600',
+    marginBottom: 5,
+    marginTop: 15,
+  },
+
+  img: {
+    backgroundColor: '#33333360',
+    borderRadius: 10,
+    height: 50,
+    resizeMode: 'cover',
+    width: 50,
+  },
+  item: {
+    justifyContent: 'center',
+    marginVertical: 8,
+    paddingHorizontal: 10,
+  },
+  listContainer: {
+    backgroundColor: '#fff',
+    marginBottom: 60,
+    marginTop: 10,
+    paddingHorizontal: 10,
+  },
   menu: {
     paddingHorizontal: 20,
     paddingVertical: 15,
   },
-
+  menuContainer: {},
   menuText: {
-    fontWeight: '600',
-    fontSize: 20,
     color: '#585858',
-  },
-  img: {
-    backgroundColor: '#33333360',
-    width: 50,
-    borderRadius: 10,
-    resizeMode: 'cover',
-    height: 50,
-  },
-  container: {
-    backgroundColor: '#fff',
-  },
-  listContainer: {
-    paddingHorizontal: 10,
-    backgroundColor: '#fff',
-    marginTop: 10,
-    marginBottom: 60,
+    fontSize: 20,
+    fontWeight: '600',
   },
   searchbar: {
-    width: '90%',
     marginLeft: 10,
-  },
-  item: {
-    paddingHorizontal: 10,
-    marginVertical: 8,
-    justifyContent: 'center',
-  },
-  header: {
-    marginTop: 15,
-    marginBottom: 5,
-    fontSize: 16,
-    fontWeight: '600',
+    width: '90%',
   },
   title: {
     fontSize: 18,

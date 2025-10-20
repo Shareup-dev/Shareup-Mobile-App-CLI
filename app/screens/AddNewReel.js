@@ -216,7 +216,7 @@ export default function AddReelScreen({navigation}) {
 
           <Video
             resizeMode={'cover'}
-            style={[styles.backgroundVideo]}
+            style={styles.backgroundVideo}
             source={{uri: story.uri}}
             repeat
           />
@@ -231,41 +231,41 @@ export default function AddReelScreen({navigation}) {
   );
 }
 const styles = StyleSheet.create({
-  caption: {
-    paddingHorizontal: 15,
-    backgroundColor: colors.white,
-    borderRadius: 30,
-    fontSize: 18,
-    maxHeight: 100,
-    width: '85%',
-  },
   backgroundVideo: {
     flex: 1,
     zIndex: -5,
-  },
-  container: {
-    flex: 1,
   },
   camera: {
     flex: 1,
     height: Dimensions.get('screen').height,
     width: Dimensions.get('screen').width,
   },
-  storyImgViewer: {
+  caption: {
+    backgroundColor: colors.white,
+    borderRadius: 30,
+    fontSize: 18,
+    maxHeight: 100,
+    paddingHorizontal: 15,
+    width: '85%',
+  },
+  container: {
     flex: 1,
   },
   forwardArrow: {
-    position: 'absolute',
+    bottom: 20,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    width: '100%',
-    bottom: 20,
-    paddingRight: 15,
     paddingLeft: 10,
+    paddingRight: 15,
+    position: 'absolute',
+    width: '100%',
+  },
+  storyImgViewer: {
+    flex: 1,
   },
   title: {
+    color: colors.white,
     fontSize: 32,
     fontWeight: '500',
-    color: colors.white,
   },
 });

@@ -234,7 +234,7 @@ export default function SwapScreen({navigation}) {
             onPress={() => {
               navigation.navigate(routes.REEL_PLAYER, {index,data:renderList()});
             }}>
-            <View style={[styles.container]}>
+            <View style={styles.container}>
               <Image
                 source={{uri: fileStorage.baseUrl + item.image}}
                 style={styles.image}
@@ -248,47 +248,47 @@ export default function SwapScreen({navigation}) {
 }
 
 const styles = StyleSheet.create({
-  tabBar: {
-    justifyContent: 'flex-end',
-    alignItems: 'flex-end',
-    flex: 1,
+  container: {
+    backgroundColor: colors.white,
+    borderColor: colors.white,
+    borderRadius: 10,
+    borderWidth: 2,
+    marginHorizontal: 1.5,
+  },
+  image: {
+    backgroundColor: colors.LightGray,
+    borderRadius: 10,
+    height: height,
+    resizeMode: 'cover',
+    width: width,
   },
   list: {
     paddingTop: 50,
   },
-  container: {
-    backgroundColor: colors.white,
-    borderRadius: 10,
-    borderWidth: 2,
-    borderColor: colors.white,
-    marginHorizontal: 1.5,
-  },
-  image: {
-    width: width,
-    height: height,
-    resizeMode: 'cover',
-    borderRadius: 10,
-    backgroundColor: colors.LightGray,
-  },
-  titlesContainer: {
-    zIndex: 1,
-    bottom: 1,
-    margin: 7,
+  privacyBadge: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-  },
-  title: {
-    color: colors.dark,
-    fontWeight: 'bold',
-    fontSize: 18,
-    marginTop: -3,
+    marginTop: 10,
   },
   subTitle: {
     color: colors.dark,
     marginTop: 5,
   },
-  privacyBadge: {
-    marginTop: 10,
+  tabBar: {
+    alignItems: 'flex-end',
+    flex: 1,
+    justifyContent: 'flex-end',
+  },
+  title: {
+    color: colors.dark,
+    fontSize: 18,
+    fontWeight: 'bold',
+    marginTop: -3,
+  },
+  titlesContainer: {
+    bottom: 1,
     flexDirection: 'row',
+    justifyContent: 'space-between',
+    margin: 7,
+    zIndex: 1,
   },
 });

@@ -13,7 +13,7 @@ export default function ButtonText({
     <Text
       style={[
         styles.text,
-        { fontSize: fontSize, color: fontColor ? fontColor : colors.white },
+        { fontSize, color: fontColor || colors.white },
         style,
       ]}
     >

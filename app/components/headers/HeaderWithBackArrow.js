@@ -34,20 +34,20 @@ export default function HeaderWithBackArrow({
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: 'row',
     alignItems: 'center',
-    width: '100%',
-    paddingVertical: 10,
-    paddingHorizontal: 13,
-    height: 60,
     backgroundColor: '#FFF',
-  },
-  title: {
-    fontSize: 22,
-    fontWeight: 'bold',
+    flexDirection: 'row',
+    height: 60,
+    paddingHorizontal: 13,
+    paddingVertical: 10,
+    width: '100%',
   },
   rightComponent: {
     position: 'absolute',
     right: '2%',
+  },
+  title: {
+    fontSize: 22,
+    fontWeight: 'bold',
   },
 });

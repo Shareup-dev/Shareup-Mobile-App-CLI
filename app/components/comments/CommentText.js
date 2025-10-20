@@ -34,12 +34,11 @@ export default function CommentText({ readMoreStyle, text, textStyle, style }) {
       >
         {text}
       </Text>
-
-      {showMoreButton ? (
+      {showMoreButton && (
         <Text onPress={toggleTextShown} style={readMoreStyle}>
           {textShown ? "...Read Less" : "Read More..."}
         </Text>
-      ) : null}
+      )}
     </View>
   );
 }

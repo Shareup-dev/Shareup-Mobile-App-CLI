@@ -40,6 +40,15 @@ export default function TabNavigation({
 }
 
 const styles = StyleSheet.create({
+  btn: {
+    alignItems: "center",
+    borderBottomColor: "#cacaca",
+    borderBottomWidth: 1,
+    height: 40,
+    paddingHorizontal: 5,
+    paddingVertical: 10,
+    width: "50%",
+  },
   container: {
     flex: 1,
   },
@@ -52,14 +61,5 @@ const styles = StyleSheet.create({
     // backgroundColor: "#cacaca",
     flexDirection: "row",
     justifyContent: "space-around",
-  },
-  btn: {
-    paddingHorizontal: 5,
-    paddingVertical: 10,
-    height: 40,
-    alignItems: "center",
-    width: "50%",
-    borderBottomColor: "#cacaca",
-    borderBottomWidth: 1,
   },
 });

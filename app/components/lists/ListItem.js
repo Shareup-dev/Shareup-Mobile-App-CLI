@@ -116,25 +116,25 @@ export default function ListItem({
 }
 
 const styles = StyleSheet.create({
-  listItem: {
-    flexDirection: "row",
-    alignItems: "center",
-    padding: 10,
-    paddingVertical: 17,
-  },
-  detailsContainer: { marginLeft: 5, flex: 1 },
-  image: { height: 50, width: 50, borderRadius: 35 },
-  title: defaultStyles.listItemTitle,
-  leftContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
-  tab: {
-    borderRadius: 7,
-    paddingHorizontal: 5,
-    marginRight: 6,
-  },
   buttonTitle: {
     fontSize: 11,
   },
+  detailsContainer: { flex: 1, marginLeft: 5 },
+  image: { borderRadius: 35, height: 50, width: 50 },
+  leftContainer: {
+    alignItems: "center",
+    flexDirection: "row",
+  },
+  listItem: {
+    alignItems: "center",
+    flexDirection: "row",
+    padding: 10,
+    paddingVertical: 17,
+  },
+  tab: {
+    borderRadius: 7,
+    marginRight: 6,
+    paddingHorizontal: 5,
+  },
+  title: defaultStyles.listItemTitle,
 });

@@ -1,12 +1,44 @@
 import axios from 'axios';
+import tokenStorage from '../auth/tokenStorage';
 import settings from '../config/settings';
 
-const baseURL = `${settings.apiUrl}/api/v1/`;
+// Backend exposes routes under /api/* according to backend repo
+const baseURL = `${settings.apiUrl}/api`;
 
 const AuthAxios = axios.create({
-  baseURL: baseURL,
+  baseURL,
   headers: {
     'Access-Control-Allow-Origin': '*',
   },
 });
+
+// Attach JWT token from AsyncStorage to Authorization header for each request
+AuthAxios.interceptors.request.use(
+  async (config) => {
+    try {
+      const token = await tokenStorage.getToken();
+      if (token && config.headers) {
+        config.headers.Authorization = `Bearer ${token}`;
+      }
+    } catch (e) {
+      // ignore and proceed without token
+    }
+    return config;
+  },
+  (error) => Promise.reject(error),
+);
+
+// Response interceptor: surface 401s in a consistent shape
+AuthAxios.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response && error.response.status === 401) {
+      // Optionally emit an event / handle global logout elsewhere
+      // For now, attach a flag so callers can handle it
+      error.isUnauthorized = true;
+    }
+    return Promise.reject(error);
+  },
+);
+
 export default AuthAxios;

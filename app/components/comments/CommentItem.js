@@ -120,15 +120,57 @@ export default function CommentItem({
 }
 
 const styles = StyleSheet.create({
-  container: {
+  comment: {
+    color: colors.mediumGray,
+    fontSize: 13,
+    width: Dimensions.get("window").width / 1.7,
+  },
+  commentBody: {
+    marginVertical: 6,
+  },
+
+  commentDetailsContainer: {
     flexDirection: "row",
-    width: "100%",
+    justifyContent: "space-between",
+    width: "65%",
+  },
+  commentTextContainer: {
+    marginVertical: 5,
+  },
+  container: {
+    alignSelf:"center",
+    flexDirection: "row",
+    justifyContent: "center",
+    paddingBottom: 6,
     paddingHorizontal: "10%",
     paddingTop: 25,
-    paddingBottom: 6,
-    justifyContent: "center",
-    alignSelf:"center",
+    width: "100%",
     
+  },
+  deleteBox: {
+    alignItems: 'center',
+    backgroundColor: colors.dimGray,
+    height: '100%',
+    justifyContent: 'center',
+    width: 100,
+  },
+  medialContainer: {
+    justifyContent: "space-between",
+    marginLeft: 10,
+    paddingTop: 5,
+  },
+  reactionContainer: {
+    paddingTop: 5,
+  },
+  readMore: {
+    color: colors.iondigoDye,
+    fontSize: 10,
+    fontWeight: "bold",
+  },
+  reply: {
+    color: colors.iondigoDye,
+    fontSize: 10,
+    fontWeight: "bold",
   },
   replyContainer: {
     flexDirection: "row",
@@ -138,60 +180,18 @@ const styles = StyleSheet.create({
     //justifyContent: "flex-start",
     justifyContent: "space-between",
   },
-
-  medialContainer: {
-    marginLeft: 10,
-    paddingTop: 5,
-    justifyContent: "space-between",
-  },
-  userName: {
-    fontWeight: "bold",
-  },
-  commentDetailsContainer: {
-    width: "65%",
-    flexDirection: "row",
-    justifyContent: "space-between",
-  },
-  comment: {
-    color: colors.mediumGray,
-    width: Dimensions.get("window").width / 1.7,
-    fontSize: 13,
-  },
-  commentBody: {
-    marginVertical: 6,
-  },
-  time: {
-    fontSize: 9,
-  },
-  stars: {
-    fontSize: 10,
-    color: colors.iondigoDye,
-  },
-  reply: {
-    fontSize: 10,
-    color: colors.iondigoDye,
-    fontWeight: "bold",
-  },
-  reactionContainer: {
-    paddingTop: 5,
-  },
   separator: {
     marginHorizontal: 15,
     width:"90%"
   },
-  commentTextContainer: {
-    marginVertical: 5,
-  },
-  readMore: {
-    fontSize: 10,
-    fontWeight: "bold",
+  stars: {
     color: colors.iondigoDye,
+    fontSize: 10,
   },
-  deleteBox: {
-    backgroundColor: colors.dimGray,
-    justifyContent: 'center',
-    alignItems: 'center',
-    width: 100,
-    height: '100%',
+  time: {
+    fontSize: 9,
+  },
+  userName: {
+    fontWeight: "bold",
   },
 });

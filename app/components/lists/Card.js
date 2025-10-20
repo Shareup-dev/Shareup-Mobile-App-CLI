@@ -268,6 +268,25 @@ return (
 
 const borderRadius = 10;
 const styles = StyleSheet.create({
+  actionTab: {
+    marginHorizontal: 5,
+    paddingHorizontal: 5,
+  },
+  actionsBar: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: 4,
+  },
+  actionsContainer: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    marginRight: 10,
+    width: '42%',
+  },
+  actionsText: {
+    fontSize: 12,
+    fontWeight: '600',
+  },
   card: {
     backgroundColor: colors.white,
     marginHorizontal: 15,
@@ -276,84 +295,65 @@ const styles = StyleSheet.create({
     // padding: 7,
     // paddingHorizontal: 6,
   },
-  image: {
-    width: '100%',
-    height: 250,
-    borderTopLeftRadius: borderRadius,
-    borderTopRightRadius: borderRadius,
-    resizeMode: 'cover',
-  },
-  profilePicture: {
-    borderRadius: 15,
+  comments: {
     marginRight: 10,
-    width: 50,
-    height: 50,
   },
-  userInfo: {
-    display: 'flex',
+  commentsShares: {
     flexDirection: 'row',
   },
   content: {
     justifyContent: 'center',
     padding: 10,
   },
-  postDate: {
-    fontSize: 12,
-    color: colors.dimGray,
+  image: {
+    borderTopLeftRadius: borderRadius,
+    borderTopRightRadius: borderRadius,
+    height: 250,
+    resizeMode: 'cover',
+    width: '100%',
   },
-  separator: {
-    marginVertical: 10,
+  likes: {
+    alignItems: 'center',
+    flexDirection: 'row',
+  },
+  menuButton: {
+    alignSelf: 'flex-end',
+    marginTop: -5,
+    padding: 3,
+    width: 60,
+  },
+  optionsIcon: {
+    alignSelf: 'flex-end',
+    top: 8,
+  },
+  postDate: {
+    color: colors.dimGray,
+    fontSize: 12,
   },
   postText: {
     fontSize: 11,
     marginTop: 10,
+  },
+  profilePicture: {
+    borderRadius: 15,
+    height: 50,
+    marginRight: 10,
+    width: 50,
+  },
+  separator: {
+    marginVertical: 10,
+  },
+  star: {
+    marginRight: 5,
+  },
+  userInfo: {
+    display: 'flex',
+    flexDirection: 'row',
   },
   userName: {
     fontWeight: 'bold',
   },
   userNameContainer: {
     width: '40%',
-  },
-  actionsContainer: {
-    flexDirection: 'row',
-    width: '42%',
-    justifyContent: 'flex-end',
-    marginRight: 10,
-  },
-  actionTab: {
-    paddingHorizontal: 5,
-    marginHorizontal: 5,
-  },
-  actionsBar: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginTop: 4,
-  },
-  commentsShares: {
-    flexDirection: 'row',
-  },
-  likes: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  actionsText: {
-    fontSize: 12,
-    fontWeight: '600',
-  },
-  star: {
-    marginRight: 5,
-  },
-  comments: {
-    marginRight: 10,
-  },
-  optionsIcon: {
-    alignSelf: 'flex-end',
-    top: 8,
-  },
-  menuButton: {
-    padding: 3,
-    alignSelf: 'flex-end',
-    width: 60,
-    marginTop: -5,
   },
 });

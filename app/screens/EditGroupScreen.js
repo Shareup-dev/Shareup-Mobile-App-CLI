@@ -60,7 +60,7 @@ export default function EditGroup({navigation, route}) {
             <Screen>
               <Header
                 left={<HeaderCloseIcon onPress={() => navigation.goBack()} />}
-                middle={<HeaderTitle>Edit Group</HeaderTitle>}
+                middle={<HeaderTitle><Text>Edit Group</Text></HeaderTitle>}
                 right={
                   <TouchableOpacity onPress={handleSubmit}>
                     <Text>Save</Text>
@@ -147,48 +147,37 @@ export default function EditGroup({navigation, route}) {
 
 const styles = StyleSheet.create({
   container: {
+    backgroundColor: 'white',
     flex: 1,
     padding: 10,
-    backgroundColor: 'white',
   },
-  inputField: {
-    borderWidth: 1,
-    width: '100%',
-    height: 50,
-    borderRadius: 8,
-    color: 'black',
-    paddingHorizontal: 15,
-    fontSize: 18,
-    borderColor: colors.grayX11Gray,
+  groupDescription: {
+    height: 150,
+    marginHorizontal: 30,
+    paddingTop: 10,
+    textAlignVertical: 'top',
+    width: '88%',
   },
 
   icon: {
     marginRight: 15,
   },
-  title: {
-    fontSize: 20,
-    fontWeight: '800',
-    paddingHorizontal: 30,
-  },
-  subTitle: {
-    paddingHorizontal: 30,
-    color: colors.mediumGray,
+  inputField: {
+    borderColor: colors.grayX11Gray,
+    borderRadius: 8,
+    borderWidth: 1,
+    color: 'black',
     fontSize: 18,
-    marginBottom: 15,
-  },
-  groupDescription: {
-    width: '88%',
-    marginHorizontal: 30,
-    textAlignVertical: 'top',
-    height: 150,
-    paddingTop: 10,
+    height: 50,
+    paddingHorizontal: 15,
+    width: '100%',
   },
   privacySelector: {
+    borderColor: colors.grayX11Gray,
+    borderRadius: 8,
     borderWidth: 1,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    borderRadius: 8,
-    borderColor: colors.grayX11Gray,
   },
   privacySheet: {
     // backgroundColor: colors.lighterGray,
@@ -202,5 +191,16 @@ const styles = StyleSheet.create({
     height: 120,
     justifyContent: 'space-between',
     // elevation:1
+  },
+  subTitle: {
+    color: colors.mediumGray,
+    fontSize: 18,
+    marginBottom: 15,
+    paddingHorizontal: 30,
+  },
+  title: {
+    fontSize: 20,
+    fontWeight: '800',
+    paddingHorizontal: 30,
   },
 });

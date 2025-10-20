@@ -24,8 +24,8 @@ export default function OptionsDrawer({
 const styles = StyleSheet.create({
   title: {
     fontSize: 17,
-    marginTop: 23,
     marginBottom: 10,
     marginLeft: 60,
+    marginTop: 23,
   },
 });

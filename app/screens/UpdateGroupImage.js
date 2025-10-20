@@ -79,7 +79,7 @@ const UpdateGroupPhoto = ({navigation, route}) => {
             />
           </TouchableWithoutFeedback>
         }
-        middle={<HeaderTitle>Change Group Photo</HeaderTitle>}
+  middle={<HeaderTitle><Text>Change Group Photo</Text></HeaderTitle>}
         right={
           <TouchableOpacity disabled={loading} onPress={proceedHandler}>
             <Text>{loading?'Saving':'Save'}</Text>
@@ -111,7 +111,7 @@ const UpdateGroupPhoto = ({navigation, route}) => {
         )}
       </View>
       {file[0]?.uri && (
-        <Text style={[styles.subTitle]}>
+        <Text style={styles.subTitle}>
           Touch on the image to change if needed
         </Text>
       )}
@@ -122,39 +122,39 @@ const UpdateGroupPhoto = ({navigation, route}) => {
 export default UpdateGroupPhoto;
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
     backgroundColor: 'white',
-  },
-  title: {
-    marginTop: 50,
-    fontSize: 20,
-    fontWeight: '800',
-    paddingHorizontal: 30,
-  },
-  subTitle: {
-    paddingHorizontal: 30,
-    color: colors.mediumGray,
-    fontSize: 18,
-    marginBottom: 15,
-  },
-  uploadButton: {
-    backgroundColor: colors.lighterGray,
-    padding: 10,
-    borderRadius: 7,
-  },
-  photoContainer: {
-    margin: 25,
-    borderWidth: 1,
-    borderColor: colors.grayX11Gray,
-    height: 200,
-    borderRadius: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
-    // backgroundColor:'coral'
+    flex: 1,
   },
   groupPhoto: {
     // width: 250,
     height: 200,
     width: Dimensions.get('screen').width - 40,
+  },
+  photoContainer: {
+    alignItems: 'center',
+    borderColor: colors.grayX11Gray,
+    borderRadius: 8,
+    borderWidth: 1,
+    height: 200,
+    justifyContent: 'center',
+    margin: 25,
+    // backgroundColor:'coral'
+  },
+  subTitle: {
+    color: colors.mediumGray,
+    fontSize: 18,
+    marginBottom: 15,
+    paddingHorizontal: 30,
+  },
+  title: {
+    fontSize: 20,
+    fontWeight: '800',
+    marginTop: 50,
+    paddingHorizontal: 30,
+  },
+  uploadButton: {
+    backgroundColor: colors.lighterGray,
+    borderRadius: 7,
+    padding: 10,
   },
 });

@@ -39,28 +39,28 @@ export default function CreateStoryCard({ navigation, style }) {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    width: 100,
-    height: 150,
-    borderWidth: 1.5,
-    borderColor: colors.lighterGray,
-    borderRadius: 15,
-    overflow: "hidden",
-    backgroundColor: colors.white,
-  },
-  profileImgContainer: { backgroundColor: colors.grayX11Gray, height: 100 },
-  profileImg: {
-    margin: "25%",
-    height: "50%",
-    width: "50%",
-    backgroundColor: colors.grayX11Gray,
-  },
   addIcon: {
     top: -10,
+  },
+  container: {
+    backgroundColor: colors.white,
+    borderColor: colors.lighterGray,
+    borderRadius: 15,
+    borderWidth: 1.5,
+    height: 150,
+    overflow: "hidden",
+    width: 100,
   },
   createStory: {
     fontSize: 10,
     textAlign: "center",
     top: -10,
   },
+  profileImg: {
+    backgroundColor: colors.grayX11Gray,
+    height: "50%",
+    margin: "25%",
+    width: "50%",
+  },
+  profileImgContainer: { backgroundColor: colors.grayX11Gray, height: 100 },
 });

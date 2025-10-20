@@ -1,82 +1,58 @@
-import axios from 'axios';
-import settings from '../config/settings';
-import AuthService from './old/auth.services';
-
-const baseUrl = `${settings.apiUrl}/api/v1/groups`;
-let authAxios = null;
-
-const authenticate = async () => {
-  await AuthService.getCurrentUser().then(
-    res => {
-      authAxios = axios.create({
-        baseURL: baseUrl,
-        headers: {
-          Authorization: `Bearer ${res.userToken}`,
-          'Access-Control-Allow-Origin': '*',
-        },
-      });
-    },
-    error => {
-      console.error(error);
-    },
-  );
-};
-authenticate();
+import authAxios from './authAxios';
 
 class GroupService {
   createGroup = async (uid, formdata) => {
     try {
-      const result = await authAxios.post(`/${uid}/create`, formdata);
+      const result = await authAxios.post(`/v1/groups/${uid}/create`, formdata);
       return result;
     } catch (error) {
       console.error('An error occured while creating group: ', error);
+      return null;
     }
   };
 
   createGroupPost = async (uid, groupDetails) => {
     try {
-      const result = await authAxios.post(`/ ${uid} / create`, groupDetails);
+      const result = await authAxios.post(`/v1/groups/${uid}/create`, groupDetails);
       return result;
     } catch (error) {
-
-      return false;
+      console.error(error);
+      return null;
     }
   };
 
   getAllGroups = async () => {
-    authenticate();
-    const result = await authAxios.get('');
+    const result = await authAxios.get('/v1/groups');
     return result;
   };
 
-  getGroupById = async id => {
-    const result = await authAxios.get(`/ id / ${id}`);
+  getGroupById = async (id) => {
+    const result = await authAxios.get(`/v1/groups/${id}`);
     return result;
   };
 
-  getGroupByCurrentUser = async email => {
-    const result = await authAxios.get(`/ email / ${email}`);
+  getGroupByCurrentUser = async (email) => {
+    const result = await authAxios.get(`/v1/${email}/groups`);
     return result;
   };
 
-  getGroupsPostsById = async id => {
-    const result = await authAxios.get(`/posts/${id}`);
+  getGroupsPostsById = async (id) => {
+    const result = await authAxios.get(`/v1/groups/posts/${id}`);
     return result;
   };
-  getUserGroups = async email => {
- 
-    const result = await authAxios.get(
-      `${settings.apiUrl}/api/v1/${email}/groups`,
-    );
+
+  getUserGroups = async (email) => {
+    const result = await authAxios.get(`/v1/${email}/groups`);
     return result;
   };
+
   joinGroup = async (uid, gid) => {
-    const result = await authAxios.post(`/${uid}/join/${gid}`);
+    const result = await authAxios.post(`/v1/groups/${uid}/join/${gid}`);
     return result;
   };
 
   leaveGroup = async (uid, gid) => {
-    const result = await authAxios.delete(`/ ${uid} / leave / ${gid}`);
+    const result = await authAxios.delete(`/v1/groups/${uid}/leave/${gid}`);
     return result;
   };
 }

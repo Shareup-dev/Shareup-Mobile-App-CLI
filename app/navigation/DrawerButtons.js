@@ -15,18 +15,18 @@ export default function DrawerButtons({ iconImage, title }) {
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: "row",
-    backgroundColor: colors.white,
-    width: 120,
     alignItems: "center",
-    paddingVertical: 10,
+    backgroundColor: colors.white,
     borderRadius: 5,
+    flexDirection: "row",
     margin: 5,
     marginBottom: 10,
     paddingLeft: 5,
+    paddingVertical: 10,
+    width: 120,
   },
   title: {
-    marginLeft: 5,
     fontSize: 12,
+    marginLeft: 5,
   },
 });

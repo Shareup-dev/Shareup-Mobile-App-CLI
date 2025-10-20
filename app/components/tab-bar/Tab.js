@@ -13,7 +13,7 @@ export default function Tab({
   underLineHight = 4,
 }) {
   return (
-    <TouchableOpacity style={[styles.container]} onPress={onPress}>
+    <TouchableOpacity style={styles.container} onPress={onPress}>
       <View>
         <Text
           style={[
@@ -44,11 +44,11 @@ export default function Tab({
 }
 
 const styles = StyleSheet.create({
-  container: {
-    margin: 5,
-  },
   active: {
     color: colors.dark,
+  },
+  container: {
+    margin: 5,
   },
   inactive: {
     color: colors.mediumGray,

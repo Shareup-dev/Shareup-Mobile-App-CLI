@@ -11,7 +11,7 @@ export default function IconButton({
 }) {
   return (
     <TouchableOpacity style={style} onPress={onPress}>
-      {image && <Image source={image} style={{ width: size, height: size }} />}
+      {image ? <Image source={image} style={{ width: size, height: size }} /> : null}
       {IconComponent}
     </TouchableOpacity>
   );

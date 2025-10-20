@@ -235,7 +235,7 @@ const GroupFeedScreen = ({navigation, route}) => {
                           : 'Left Group'
                       }
                       fontColor={colors.dark}
-                      style={[styles.inviteButton]}
+                      style={styles.inviteButton}
                       disabled={loading}
                       onPress={() => {
                         !isMember ? handleJoinGroup() : handleExitGroup();
@@ -313,67 +313,67 @@ const GroupFeedScreen = ({navigation, route}) => {
 };
 
 const styles = StyleSheet.create({
-  menuContainer: {},
-  menu: {
-    paddingHorizontal: 20,
-    paddingVertical: 15,
+  container: {
+    backgroundColor: colors.white,
+    // flex: 1,
+  },
+  detailContainer: {
+    paddingHorizontal: 10,
+    paddingVertical: 10,
+    // backgroundColor: "crimson",
   },
 
-  menuText: {
-    fontWeight: '600',
-    fontSize: 20,
-    color: '#585858',
-  },
-  icon: {
-    marginRight: 15,
-  },
   feedContainer: {
     display: 'flex',
     flex: 1,
     justifyContent: 'center',
   },
-  container: {
-    backgroundColor: colors.white,
-    // flex: 1,
-  },
   groupCoverImage: {
-    width: '100%',
     height: 300,
     resizeMode: 'cover',
+    width: '100%',
   },
-  detailContainer: {
-    paddingVertical: 10,
-    paddingHorizontal: 10,
-    // backgroundColor: "crimson",
+  icon: {
+    marginRight: 15,
+  },
+  inviteButton: {
+    backgroundColor: colors.lighterGray,
+    borderRadius: 10,
+    color: colors.dark,
+    elevation: 0,
+    flexDirection: 'row',
+    height: 40,
+    justifyContent: 'center',
+    marginVertical: 10,
+  },
+  inviteIcon: {
+    backgroundColor: colors.lighterGray,
+    fontSize: 30,
+    marginHorizontal: 10,
+  },
+  menu: {
+    paddingHorizontal: 20,
+    paddingVertical: 15,
+  },
+  menuContainer: {},
+  menuText: {
+    color: '#585858',
+    fontSize: 20,
+    fontWeight: '600',
+  },
+  noPostsLabel: {
+    color: colors.LightGray,
+    fontSize: 24,
+    marginTop: 80,
+    textAlign: 'center',
+  },
+  subTitle: {
+    color: colors.mediumGray,
+    fontSize: 14,
   },
   title: {
     fontSize: 24,
     fontWeight: 'bold',
-  },
-  subTitle: {
-    fontSize: 14,
-    color: colors.mediumGray,
-  },
-  inviteIcon: {
-    fontSize: 30,
-    marginHorizontal: 10,
-    backgroundColor: colors.lighterGray,
-  },
-  inviteButton: {
-    backgroundColor: colors.lighterGray,
-    color: colors.dark,
-    elevation: 0,
-    height: 40,
-    borderRadius: 10,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    marginVertical: 10,
-  },
-  noPostsLabel: {
-    fontSize: 24,
-    color: colors.LightGray,
-    textAlign: 'center',
-    marginTop: 80,
   },
 });
 

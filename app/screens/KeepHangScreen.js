@@ -137,33 +137,51 @@ export default function KeepHangScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
+  button: {
+    marginVertical: 10,
+    width: "70%",
+  },
+  cameraIcon: {
+    alignItems: "flex-end",
+    marginRight: 20,
+    marginTop: 20,
+  },
   container: {},
-  header: {
-    flexDirection: "row",
+  content: {
     alignItems: "center",
+  },
+  endWrapper: {
+    alignItems: "center",
+    marginTop: "15%",
+    // backgroundColor: "red",
+  },
+  extraSpace: {
+    marginVertical: 15,
+  },
+  header: {
+    alignItems: "center",
+    flexDirection: "row",
   },
   headerTitle: {
     fontSize: 20,
   },
+  icon: {
+    marginRight: 15,
+  },
   line: {
+    backgroundColor: colors.lighterGray,
     height: 1.5,
     width: "100%",
-    backgroundColor: colors.lighterGray,
   },
   listContainer: {
     padding: 10,
   },
-  cameraIcon: {
-    alignItems: "flex-end",
-    marginTop: 20,
-    marginRight: 20,
-  },
-  content: {
+  sectionWrapper: {
     alignItems: "center",
+    flexDirection: "row",
   },
-  title: {
-    fontWeight: "bold",
-    fontSize: 17,
+  separator: {
+    marginVertical: 20,
   },
   subTitle: {
     fontSize: 16,
@@ -174,26 +192,8 @@ const styles = StyleSheet.create({
     fontSize: 13,
     marginTop: 5,
   },
-  sectionWrapper: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
-  separator: {
-    marginVertical: 20,
-  },
-  endWrapper: {
-    marginTop: "15%",
-    alignItems: "center",
-    // backgroundColor: "red",
-  },
-  button: {
-    width: "70%",
-    marginVertical: 10,
-  },
-  extraSpace: {
-    marginVertical: 15,
-  },
-  icon: {
-    marginRight: 15,
+  title: {
+    fontSize: 17,
+    fontWeight: "bold",
   },
 });

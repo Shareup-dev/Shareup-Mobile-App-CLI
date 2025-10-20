@@ -1,12 +1,13 @@
-import React from 'react';
-import {StatusBar} from 'react-native';
+import React, { useEffect, useContext } from 'react';
+import { StatusBar, SafeAreaView } from 'react-native';
 import {NavigationContainer} from '@react-navigation/native';
-import {SafeAreaView} from 'react-native';
 
 import OfflineNotice from './app/components/OfflineNotice';
 import Toast from 'react-native-toast-message';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import ShareupAuthentication from './app/util/ShareupAuthentication';
+import { NotificationsProvider } from './app/contexts/NotificationsContext';
+import { MessagesProvider } from './app/contexts/MessagesContext';
 
 export default function App() {
   return (
@@ -15,9 +16,13 @@ export default function App() {
       <SafeAreaView></SafeAreaView>
       <OfflineNotice />
       <GestureHandlerRootView style={{flex: 1}}>
-        <NavigationContainer>
-          <ShareupAuthentication />
-        </NavigationContainer>
+        <NotificationsProvider>
+          <MessagesProvider>
+            <NavigationContainer>
+              <ShareupAuthentication />
+            </NavigationContainer>
+          </MessagesProvider>
+        </NotificationsProvider>
       </GestureHandlerRootView>
       <Toast />
     </>

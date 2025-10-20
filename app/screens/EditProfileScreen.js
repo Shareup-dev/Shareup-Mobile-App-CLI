@@ -1,3 +1,4 @@
+/* eslint-disable react-native/split-platform-components */
 import {StyleSheet, Text, Platform, View, TextInput} from 'react-native';
 
 import Screen from '../components/Screen';
@@ -122,7 +123,7 @@ export default function EditProfileScreen({navigation}) {
         }
         middle={
           <HeaderTitle titleStyle={styles.headerTitle}>
-            Edit Profile
+            <Text>Edit Profile</Text>
           </HeaderTitle>
         }
         right={
@@ -251,6 +252,9 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
+  content: {
+    flex: 1,
+  },
   header: {
     alignItems: 'flex-end',
   },
@@ -261,14 +265,11 @@ const styles = StyleSheet.create({
   leftAndRight: {
     marginBottom: 2,
   },
-  content: {
-    flex: 1,
+  linkButtons: {
+    margin: 10,
   },
   textField: {
     alignSelf: 'center',
-  },
-  linkButtons: {
-    margin: 10,
   },
   userProfilePicture: {
     alignSelf: 'center',
