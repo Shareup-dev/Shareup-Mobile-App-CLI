@@ -17,6 +17,16 @@ If you are reviewing this repository, the main changes are:
 - Small service layer improvements and resilience fixes
 - Smoke test script for local WebSocket handshake
 
+Where to find things (quick):
+- `app/` — mobile app source (screens, components, hooks, services).
+- `app/services/` — centralized HTTP clients and service wrappers (`authAxios.js`, service modules).
+- `app/api/` — lightweight API client helpers used by some modules.
+- `app/config/` — runtime settings and environment wiring (`settings.js`).
+- `__tests__/` — jest unit and snapshot tests.
+- `.github/workflows/ci.yml` — CI pipeline (lint + test).
+- `docs/` — onboarding, setup and architecture notes.
+
+
 CI Status: ![CI](https://github.com/Shareup-dev/Shareup-Mobile-App-CLI/actions/workflows/ci.yml/badge.svg)
 
 Docs
