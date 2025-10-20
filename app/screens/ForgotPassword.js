@@ -7,7 +7,7 @@ import routes from '../navigation/routes';
 
 import defaultStyles from '../config/styles';
 import RegistrationContainer from '../components/forms/RegistrationContainer';
-import authService from '../services/auth.service';
+import { authService as authService } from '../services';
 
 const validationSchema = Yup.object().shape({
   email: Yup.string().required().email().label('Email'),
@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
   },
   submitButton: {
     alignSelf: 'center',
-    width: '60%',
     paddingTop: '10%',
+    width: '60%',
   },
 });

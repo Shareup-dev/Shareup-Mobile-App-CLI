@@ -35,18 +35,18 @@ export default function OptionBox({currentOption, onPress}) {
 
 const styles = StyleSheet.create({
   container: {
+    alignItems: 'center',
+    borderColor: colors.dimGray,
+    borderRadius: 5,
+    borderWidth: 1,
     display: 'flex',
     flexDirection: 'row',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: colors.dimGray,
     margin: 5,
-    borderRadius: 5,
     padding: 2,
   },
   text: {
-    fontSize: 14,
     color: colors.dimGray,
+    fontSize: 14,
     marginHorizontal: 5,
   },
 });

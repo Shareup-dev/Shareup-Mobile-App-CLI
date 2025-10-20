@@ -95,13 +95,13 @@ export default SwapDisplay;
 const styles = StyleSheet.create({
   container: {
     backgroundColor: colors.LightGray,
-    width: Dimensions.get('screen').width,
     flex: 1,
     paddingTop: '12%',
+    width: Dimensions.get('screen').width,
   },
   title: {
+    color: colors.white,
     fontSize: 32,
     fontWeight: '700',
-    color: colors.white,
   },
 });

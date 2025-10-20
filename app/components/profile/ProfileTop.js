@@ -77,58 +77,58 @@ export default function ProfileTop({
 }
 
 const styles = StyleSheet.create({
+  addProfilePictureIcon: {
+    bottom: 0,
+    position: 'absolute',
+    right: 0,
+  },
   container: {
     marginBottom: 20,
   },
-  padding: {
-    paddingHorizontal: 30,
-  },
-  row1: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-  },
-  profilePicture: {
-    width: profilePictureSize,
-    height: profilePictureSize,
-    marginRight: 20,
-  },
-  addProfilePictureIcon: {
-    position: 'absolute',
-    bottom: 0,
-    right: 0,
-  },
   counterWrapper: {
-    justifyContent: 'center',
     alignItems: 'center',
+    justifyContent: 'center',
     marginHorizontal: 10,
   },
-  row2: {
-    marginTop: 30,
-  },
-  username: {
-    fontSize: 16,
-    fontWeight: 'bold',
+  createStoryCard: {
+    marginRight: 5,
+    marginVertical: 10,
   },
   editProfileButton: {
-    marginTop: 20,
     borderRadius: 10,
+    marginTop: 20,
   },
   editProfileButtonTitle: {
     fontSize: 14,
     fontWeight: '500',
   },
-  storyCard: {
-    marginVertical: 10,
-    marginRight: 10,
+  padding: {
+    paddingHorizontal: 30,
+  },
+  profilePicture: {
+    height: profilePictureSize,
+    marginRight: 20,
+    width: profilePictureSize,
+  },
+  row1: {
+    alignItems: 'flex-end',
+    flexDirection: 'row',
+  },
+  row2: {
+    marginTop: 30,
   },
   storiesContainer: {
     marginBottom: 10,
   },
-  createStoryCard: {
-    marginVertical: 10,
-    marginRight: 5,
-  },
   storiesList: {
     marginTop: 10,
+  },
+  storyCard: {
+    marginRight: 10,
+    marginVertical: 10,
+  },
+  username: {
+    fontSize: 16,
+    fontWeight: 'bold',
   },
 });

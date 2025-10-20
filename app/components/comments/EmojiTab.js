@@ -15,13 +15,13 @@ export default function EmojiTab({ emoji }) {
 
 const styles = StyleSheet.create({
   container: {
-    width: 65,
-    height: 30,
-    backgroundColor: colors.mediumGray,
-    justifyContent: "center",
     alignItems: "center",
+    backgroundColor: colors.mediumGray,
     borderRadius: 50,
+    height: 30,
+    justifyContent: "center",
     marginHorizontal: 5,
+    width: 65,
   },
   emoji: {
     fontSize: 25,

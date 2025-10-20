@@ -60,7 +60,7 @@ export default function HomeNavigator(props) {
 const styles = StyleSheet.create({
   container: {},
   header: {
-    paddingTop: 0,
     height: 10,
+    paddingTop: 0,
   },
 });

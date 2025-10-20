@@ -26,21 +26,21 @@ export default function RadioItem({ item }) {
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: "row",
     alignItems: "center",
-  },
-  radioLabel: {
-    width: "90%",
+    flexDirection: "row",
   },
   radioButton: {
     flexDirection: "row",
     width: "100%",
   },
   radioDescription: {
+    color: colors.mediumGray,
+    left: "10%",
     position: "absolute",
     top: "65%",
-    left: "10%",
-    color: colors.mediumGray,
+  },
+  radioLabel: {
+    width: "90%",
   },
   separator: {
     marginVertical: 5,

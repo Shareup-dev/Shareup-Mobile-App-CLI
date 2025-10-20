@@ -21,19 +21,19 @@ export default function DownModal({ isVisible, setIsVisible, children }) {
 }
 
 const styles = StyleSheet.create({
-  modal: {
-    flex: 1,
-    padding: 0,
-    margin: 0,
-  },
   container: {
-    position: "absolute",
-    bottom: 0,
+    backgroundColor: colors.white,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
+    bottom: 0,
     overflow: "hidden",
     padding: 10,
-    backgroundColor: colors.white,
+    position: "absolute",
     width: "100%",
+  },
+  modal: {
+    flex: 1,
+    margin: 0,
+    padding: 0,
   },
 });

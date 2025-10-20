@@ -1,13 +1,17 @@
 import React, {useEffect, useReducer, useMemo} from 'react';
 import {View, StyleSheet, Dimensions, ActivityIndicator} from 'react-native';
 import colors from '../config/colors';
-import EncryptedStorage from 'react-native-encrypted-storage';
+import tokenStorage from '../auth/tokenStorage';
 import {removeAxiosToken, setTokenForAxios} from '../services/authHeader';
+import {onUnauthorized} from '../auth/unauthorized';
+import websocketClient from '../services/websocketClient';
 import store from '../redux/store';
 import {Provider} from 'react-redux';
 import AuthContext from '../authContext';
+import { NotificationsProvider } from '../contexts/NotificationsContext';
 import {AuthNavigator} from '../navigation';
 import userService from '../services/user.service';
+import { authService } from '../services';
 import HomeNavigator from '../navigation/HomeNavigator';
 
 export default function ShareupAuthentication() {
@@ -74,43 +78,42 @@ export default function ShareupAuthentication() {
     () => ({
       //   retrieving Token from the secure
       retrieveToken: async () => {
-        const session = await EncryptedStorage.getItem('auth_session');
-        if (session) {
-          const {username, userToken} = JSON.parse(session);
-          setTokenForAxios(userToken);
-          await gettingUserInfo(username, userToken);
+        const token = await tokenStorage.getToken();
+        if (token) {
+          // In earlier flow username was kept in auth_session; attempt to retrieve user via verify endpoint
+          setTokenForAxios(token);
+          // verify token with backend and get user
+          try {
+            const verifyRes = await authService.verify();
+            const user = verifyRes.data?.user || verifyRes.user;
+            if (user) {
+              await gettingUserInfo(user.email || user.username, token);
+            } else {
+              dispatch({type: actions.CLEAR_STATE});
+            }
+          } catch (err) {
+            dispatch({type: actions.CLEAR_STATE});
+          }
         } else {
           dispatch({type: actions.CLEAR_STATE});
         }
       },
       // Login
       login: async (username, userToken) => {
-        await EncryptedStorage.setItem(
-          'auth_session',
-          JSON.stringify({
-            userToken,
-            username,
-          }),
-        );
+        await tokenStorage.saveToken(userToken);
         setTokenForAxios(userToken);
         // getting user information
         await gettingUserInfo(username, userToken);
       },
       // logout
       logout: async () => {
-        await EncryptedStorage.removeItem('auth_session');
-        removeAxiosToken();
-        dispatch({type: actions.CLEAR_STATE});
+    await tokenStorage.clearToken();
+    removeAxiosToken();
+    dispatch({type: actions.CLEAR_STATE});
       },
       // signup
       signup: async (username, userToken) => {
-        await EncryptedStorage.setItem(
-          'auth_session',
-          JSON.stringify({
-            userToken,
-            username,
-          }),
-        );
+        await tokenStorage.saveToken(userToken);
         setTokenForAxios(userToken);
         // getting user information
         await gettingUserInfo(username, userToken);
@@ -123,6 +126,50 @@ export default function ShareupAuthentication() {
   useEffect(() => {
     authActions.retrieveToken();
   }, []);
+
+  // subscribe to global unauthorized (401) events and logout when triggered
+  useEffect(() => {
+    const unsub = onUnauthorized(() => {
+      // perform logout using authActions to ensure proper state clearing
+      authActions.logout();
+    });
+    return () => unsub();
+  }, []);
+
+  // connect websocket when a userToken is available, disconnect on logout
+  useEffect(() => {
+    let unsubNotif;
+    let unsubMessage;
+    (async () => {
+      const token = await tokenStorage.getToken();
+      if (token) {
+        websocketClient.connect(token);
+        unsubNotif = websocketClient.on('notification', (data) => {
+          try {
+            // notify central notifications context (if mounted)
+            if (typeof window !== 'undefined' && window.__shareup_notify__) {
+              window.__shareup_notify__(data);
+            }
+          } catch (e) {}
+        });
+        unsubMessage = websocketClient.on('new_message', (data) => {
+          try {
+            if (typeof window !== 'undefined' && window.__shareup_new_message__) {
+              window.__shareup_new_message__(data);
+            }
+          } catch (e) {}
+        });
+      }
+    })();
+
+    return () => {
+      try {
+        if (unsubNotif) unsubNotif();
+        if (unsubMessage) unsubMessage();
+      } catch (e) {}
+      websocketClient.disconnect();
+    };
+  }, [userState.userToken]);
 
   if (userState.isLoading) {
     return (
@@ -146,28 +193,28 @@ export default function ShareupAuthentication() {
 }
 
 const styles = StyleSheet.create({
-  loadingOverlay: {
-    flex: 1,
-    position: 'absolute',
-    zIndex: 1,
-    elevation: 1,
-    opacity: 1,
-    height: Dimensions.get('screen').height,
-    width: Dimensions.get('screen').width,
-    alignContent: 'center',
-    justifyContent: 'center',
-  },
   listItem: {
-    borderRadius: 10,
     backgroundColor: colors.white,
+    borderRadius: 10,
+    elevation: 6,
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
       height: 2,
     },
     shadowOpacity: 0.25,
-    shadowRadius: 3.84,
 
-    elevation: 6,
+    shadowRadius: 3.84,
+  },
+  loadingOverlay: {
+    alignContent: 'center',
+    elevation: 1,
+    flex: 1,
+    height: Dimensions.get('screen').height,
+    justifyContent: 'center',
+    opacity: 1,
+    position: 'absolute',
+    width: Dimensions.get('screen').width,
+    zIndex: 1,
   },
 });

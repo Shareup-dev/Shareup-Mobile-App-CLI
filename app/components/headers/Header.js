@@ -28,14 +28,14 @@ export default function Header({
 
 const styles = StyleSheet.create({
   container: {
-    display: "flex",
-    flexDirection: "row",
-    paddingHorizontal: 13,
-    justifyContent: "space-between",
     alignItems: "center",
-    height: 60,
-    width: "100%",
     borderBottomWidth: 1,
     borderColor: colors.LightGray,
+    display: "flex",
+    flexDirection: "row",
+    height: 60,
+    justifyContent: "space-between",
+    paddingHorizontal: 13,
+    width: "100%",
   },
 });

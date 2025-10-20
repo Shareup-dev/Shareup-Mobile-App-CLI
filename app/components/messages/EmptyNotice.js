@@ -27,30 +27,30 @@ export default function EmptyNotice({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    marginTop: 50,
-  },
-  bold: {
-    fontSize: 16,
-    fontWeight: "bold",
-    alignSelf: "center",
-  },
-  smallGray: {
-    marginTop: 10,
-    width: "60%",
-    fontSize: 12,
-    color: colors.mediumGray,
-    alignSelf: "center",
-    textAlign: "center",
-  },
   addFriendsButton: {
+    alignSelf: "center",
     backgroundColor: colors.lighterGray,
     borderRadius: 10,
-    alignSelf: "center",
     marginTop: 25,
+  },
+  bold: {
+    alignSelf: "center",
+    fontSize: 16,
+    fontWeight: "bold",
   },
   buttonTitle: {
     fontSize: 14,
     fontWeight: "500",
+  },
+  container: {
+    marginTop: 50,
+  },
+  smallGray: {
+    alignSelf: "center",
+    color: colors.mediumGray,
+    fontSize: 12,
+    marginTop: 10,
+    textAlign: "center",
+    width: "60%",
   },
 });

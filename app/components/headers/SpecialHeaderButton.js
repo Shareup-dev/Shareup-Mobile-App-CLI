@@ -21,15 +21,15 @@ export default function SpecialHeaderButton({
 }
 
 const styles = StyleSheet.create({
-  button: {
-    paddingHorizontal: 20,
-    height: 32,
-    borderRadius: 5,
-    justifyContent: "center",
-    alignItems: "center",
-  },
   active: {
     backgroundColor: colors.iondigoDye,
+  },
+  button: {
+    alignItems: "center",
+    borderRadius: 5,
+    height: 32,
+    justifyContent: "center",
+    paddingHorizontal: 20,
   },
   inactive: {
     backgroundColor: colors.LightGray,

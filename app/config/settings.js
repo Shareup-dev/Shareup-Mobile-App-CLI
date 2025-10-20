@@ -5,24 +5,20 @@
 
 const settings = {
   dev: {
-    apiUrl: 'http://192.168.100.239:8080', //Logeeshan
-    //apiUrl: 'http://192.168.100.238:8080', //This Mac
+    apiUrl: process.env.API_URL || 'https://www.shareuptime.com',
   },
   staging: {
-    apiUrl: 'http://192.168.100.2:8080',
+    apiUrl: process.env.API_URL || 'https://www.shareuptime.com',
   },
   prod: {
-    apiUrl: 'https://shareup.digital/backend',
+    apiUrl: process.env.API_URL || 'https://www.shareuptime.com',
   },
 };
 
 const getCurrentSettings = () => {
-  // If app running lally __DEV_ returns true.
-
-  // if (__DEV__) return settings.dev;
-  // if (__DEV__) return settings.prod;
-
-  // if (Constants.manifest.releaseChannel === 'staging') return settings.staging;
+  // Ortam ayarını otomatik seçmek için güncel fonksiyon
+  if (process.env.NODE_ENV === 'production') return settings.prod;
+  if (process.env.NODE_ENV === 'staging') return settings.staging;
   return settings.dev;
 };
 

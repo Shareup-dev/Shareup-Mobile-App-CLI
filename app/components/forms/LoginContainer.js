@@ -32,8 +32,8 @@ const styles = StyleSheet.create({
   },
   logo: {
     alignSelf: 'center',
+    height: LOGO_Hight,
     marginBottom: 20,
     width: '100%',
-    height: LOGO_Hight,
   },
 });

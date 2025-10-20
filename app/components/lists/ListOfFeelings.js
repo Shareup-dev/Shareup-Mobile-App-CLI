@@ -40,15 +40,15 @@ export default function ListOfFeelings(props) {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
+  card: { alignItems: "center", flexDirection: "row" },
   cardText: {
     marginLeft: 15,
   },
-  card: { flexDirection: "row", alignItems: "center" },
+  container: {
+    flex: 1,
+  },
   img: {
-    width: 50,
     height: 50,
+    width: 50,
   },
 });

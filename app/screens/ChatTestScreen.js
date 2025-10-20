@@ -145,15 +145,9 @@ export default function ChatTestScreen({ navigation, route }) {
 }
 
 const styles = StyleSheet.create({
-  separator: {
-    marginTop: 7,
-    backgroundColor: colors.lighterGray,
-    width: "100%",
-    height: 7,
-  },
   icon: {
-    marginBottom: 10,
     alignSelf: "center",
+    marginBottom: 10,
     marginRight: 5,
   },
   inputToolbar: {
@@ -174,5 +168,11 @@ const styles = StyleSheet.create({
     // marginBottom: 20,
     width: "90%",
     // marginBottom: 10,
+  },
+  separator: {
+    backgroundColor: colors.lighterGray,
+    height: 7,
+    marginTop: 7,
+    width: "100%",
   },
 });

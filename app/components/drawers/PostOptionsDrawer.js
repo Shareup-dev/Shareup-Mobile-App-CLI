@@ -47,27 +47,27 @@ export default function PostOptionDrawer({
 }
 
 const styles = StyleSheet.create({
-  tip: {
-    height: 3,
-    width: 40,
-    borderRadius: 25,
-    backgroundColor: colors.LightGray,
-    alignSelf: "center",
-  },
-  title: {
-    fontSize: 17,
-    marginTop: 23,
-    marginBottom: 10,
-    marginLeft: 60,
+  lastItemTitle: {
+    color: colors.red,
   },
   listItem: {
     paddingVertical: 5,
   },
   listItemTitle: {
-    fontWeight: "normal",
     color: colors.mediumGray,
+    fontWeight: "normal",
   },
-  lastItemTitle: {
-    color: colors.red,
+  tip: {
+    alignSelf: "center",
+    backgroundColor: colors.LightGray,
+    borderRadius: 25,
+    height: 3,
+    width: 40,
+  },
+  title: {
+    fontSize: 17,
+    marginBottom: 10,
+    marginLeft: 60,
+    marginTop: 23,
   },
 });

@@ -14,7 +14,7 @@ import colors from '../config/colors';
 import SwapCard from '../components/lists/SwapCard';
 
 import TrendingComponent from '../components/trending/TrendingComponent';
-import postService from '../services/post.service';
+import postService from '../services/postService';
 import { useFocusEffect } from '@react-navigation/native';
 
 export default function NewsFeedScreen({navigation, route}) {
@@ -30,12 +30,13 @@ export default function NewsFeedScreen({navigation, route}) {
   }, [])
 )
   const loadNews = async () => {
-    postService.getNewsFeed(userState?.userData?.email)
-    .then(res =>{ 
-      const postArray = res.data.reverse();
-      setPosts(postArray)
-    })
-    .catch(e => console.error(e))
+    try {
+      const res = await postService.getPosts({ page: 1, limit: 20 });
+      const postArray = res.data?.data || res.data || [];
+      setPosts(postArray.reverse());
+    } catch (e) {
+      console.error('Error loading posts', e);
+    }
   };
 
   const renderItem = ({item}) => {
@@ -99,8 +100,7 @@ return (
     <Screen style={styles.container} statusPadding={false}>
       <FlatList
         initialNumToRender={10}
-        // data={posts}
-        data={[]}
+        data={posts}
         ListHeaderComponent={ListHeader}
         ListFooterComponent={ActivityIndicatorComponent}
         keyExtractor={post => post.id.toString()}
@@ -116,56 +116,24 @@ return (
 }
 
 const styles = StyleSheet.create({
-  container: {
-    display: 'flex',
-    flex: 1,
-    justifyContent: 'center',
+  actionTab: {
+    marginHorizontal: 5,
+    paddingHorizontal: 5,
   },
-  profilePicture: {
-    borderRadius: 15,
-    marginRight: 10,
-    width: 50,
-    height: 50,
-  },
-  username: {
-    fontWeight: 'bold',
-    marginHorizontal: 10,
-  },
-  postedBy: {
+  actionsBar: {
     flexDirection: 'row',
-    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginTop: 4,
   },
-  postedDate: {
-    marginHorizontal: 10,
-    color: colors.grayX11Gray,
+  actionsContainer: {
+    flexDirection: 'row',
+    // width: "42%",
+    justifyContent: 'flex-end',
+    marginRight: 10,
   },
-  swapDescription: {
-    marginHorizontal: 50,
-    marginVertical: 15,
-  },
-  swapButton: {
-    backgroundColor: colors.primaryGreen,
-    marginHorizontal: '10%',
-    borderRadius: 10,
-  },
-  swapContainer: {
-    borderWidth: 1,
-    borderColor: colors.lighterGray,
-    marginVertical: 10,
-    paddingVertical: 10,
-    width: Dimensions.get('screen').width - 30,
-    marginHorizontal: 15,
-    borderRadius: 5,
-  },
-  menuButton: {
-    padding: 3,
-    alignSelf: 'flex-end',
-    width: 60,
-    marginTop: -5,
-  },
-  optionsIcon: {
-    alignSelf: 'flex-end',
-    top: 8,
+  actionsText: {
+    fontSize: 12,
+    fontWeight: '600',
   },
   card: {
     backgroundColor: colors.white,
@@ -175,36 +143,109 @@ const styles = StyleSheet.create({
     padding: 7,
     paddingHorizontal: 6,
   },
-  image: {
-    width: '100%',
-    height: 250,
-    borderTopLeftRadius: 10,
-    borderTopRightRadius: 10,
-  },
-  profilePicture: {
-    borderRadius: 15,
+  comments: {
     marginRight: 10,
-    width: 50,
-    height: 50,
   },
-  userInfo: {
-    display: 'flex',
+  commentsShares: {
     flexDirection: 'row',
+  },
+  container: {
+    display: 'flex',
+    flex: 1,
+    justifyContent: 'center',
   },
   content: {
     justifyContent: 'center',
     padding: 10,
   },
-  postDate: {
-    fontSize: 12,
-    color: colors.dimGray,
+  image: {
+    borderTopLeftRadius: 10,
+    borderTopRightRadius: 10,
+    height: 250,
+    width: '100%',
   },
-  separator: {
-    marginVertical: 10,
+  likes: {
+    alignItems: 'center',
+    flexDirection: 'row',
+  },
+  listFooter: {
+    height: 60,
+  },
+  menuButton: {
+    alignSelf: 'flex-end',
+    marginTop: -5,
+    padding: 3,
+    width: 60,
+  },
+  menuButton: {
+    alignSelf: 'flex-end',
+    marginTop: -5,
+    padding: 3,
+    width: 60,
+  },
+  optionsIcon: {
+    alignSelf: 'flex-end',
+    top: 8,
+  },
+  optionsIcon: {
+    alignSelf: 'flex-end',
+    top: 8,
+  },
+  postDate: {
+    color: colors.dimGray,
+    fontSize: 12,
   },
   postText: {
     fontSize: 11,
     marginTop: 10,
+  },
+  postedBy: {
+    alignItems: 'center',
+    flexDirection: 'row',
+  },
+  postedDate: {
+    color: colors.grayX11Gray,
+    marginHorizontal: 10,
+  },
+  profilePicture: {
+    borderRadius: 15,
+    height: 50,
+    marginRight: 10,
+    width: 50,
+  },
+  profilePicture: {
+    borderRadius: 15,
+    height: 50,
+    marginRight: 10,
+    width: 50,
+  },
+  separator: {
+    marginVertical: 10,
+  },
+  star: {
+    marginRight: 5,
+  },
+  swapButton: {
+    backgroundColor: colors.primaryGreen,
+    borderRadius: 10,
+    marginHorizontal: '10%',
+  },
+  swapContainer: {
+    borderColor: colors.lighterGray,
+    borderRadius: 5,
+    borderWidth: 1,
+    marginHorizontal: 15,
+    marginVertical: 10,
+    paddingVertical: 10,
+    width: Dimensions.get('screen').width - 30,
+  },
+  swapDescription: {
+    marginHorizontal: 50,
+    marginVertical: 15,
+  },
+  userInfo: {
+    display: 'flex',
+    flexDirection: 'row',
   },
   userName: {
     fontWeight: 'bold',
@@ -212,49 +253,8 @@ const styles = StyleSheet.create({
   userNameContainer: {
     width: '40%',
   },
-  actionsContainer: {
-    flexDirection: 'row',
-    // width: "42%",
-    justifyContent: 'flex-end',
-    marginRight: 10,
-  },
-  actionTab: {
-    paddingHorizontal: 5,
-    marginHorizontal: 5,
-  },
-  actionsBar: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginTop: 4,
-  },
-  commentsShares: {
-    flexDirection: 'row',
-  },
-  likes: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  actionsText: {
-    fontSize: 12,
-    fontWeight: '600',
-  },
-  star: {
-    marginRight: 5,
-  },
-  comments: {
-    marginRight: 10,
-  },
-  optionsIcon: {
-    alignSelf: 'flex-end',
-    top: 8,
-  },
-  menuButton: {
-    padding: 3,
-    alignSelf: 'flex-end',
-    width: 60,
-    marginTop: -5,
-  },
-  listFooter: {
-    height: 60,
+  username: {
+    fontWeight: 'bold',
+    marginHorizontal: 10,
   },
 });

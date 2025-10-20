@@ -146,7 +146,7 @@ export default function ReceivedRequests({navigation}) {
             />
           </TouchableWithoutFeedback>
         }
-        middle={<HeaderTitle>Pending Requests</HeaderTitle>}
+  middle={<HeaderTitle><Text>Pending Requests</Text></HeaderTitle>}
       />
       {renderRequestsList()}
     </Screen>
@@ -154,66 +154,66 @@ export default function ReceivedRequests({navigation}) {
 }
 
 const styles = StyleSheet.create({
-  emptyText: {
-    textAlign: 'center',
-    marginTop: 150,
-    fontSize: 18,
+  actions: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    flex: 1,
+    justifyContent: 'space-evenly',
   },
   container: {
+    backgroundColor: 'white',
     flex: 1,
     paddingTop: 30,
-    backgroundColor: 'white',
   },
-  title: {
+  dp: {
+    height: 56,
+    marginRight: 20,
+    width: 56,
+  },
+  emptyText: {
     fontSize: 18,
+    marginTop: 150,
+    textAlign: 'center',
+  },
+  friendCard: {
+    alignItems: 'center',
+    borderRadius: 12,
+    borderWidth: 0,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginVertical: 10,
+    paddingHorizontal: 20,
+    paddingVertical: 20,
+  },
+  info: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    flex: 1,
+  },
+  listItem: {
+    backgroundColor: colors.white,
+    borderRadius: 10,
+    marginBottom: 15,
+    marginHorizontal: 10,
+  },
+  name: {
+    color: colors.dark,
+    fontSize: 16,
     fontWeight: '700',
+  },
+  requestBtn: {
+    borderRadius: 6,
+    elevation: 0,
+    height: 35,
+    paddingHorizontal: 1,
+    padding: 1,
+    shadowColor: 'red',
   },
   subTitle: {
     fontSize: 12,
   },
-  friendCard: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginVertical: 10,
-    borderWidth: 0,
-    alignItems: 'center',
-    paddingVertical: 20,
-    paddingHorizontal: 20,
-    borderRadius: 12,
-  },
-  info: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flex: 1,
-  },
-  actions: {
-    flexDirection: 'row',
-    justifyContent: 'space-evenly',
-    alignItems: 'center',
-    flex: 1,
-  },
-  dp: {
-    height: 56,
-    width: 56,
-    marginRight: 20,
-  },
-  name: {
-    fontSize: 16,
-    color: colors.dark,
+  title: {
+    fontSize: 18,
     fontWeight: '700',
-  },
-  requestBtn: {
-    paddingHorizontal: 1,
-    padding: 1,
-    borderRadius: 6,
-    shadowColor: 'red',
-    elevation: 0,
-    height: 35,
-  },
-  listItem: {
-    marginBottom: 15,
-    marginHorizontal: 10,
-    borderRadius: 10,
-    backgroundColor: colors.white,
   },
 });

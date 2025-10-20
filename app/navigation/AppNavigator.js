@@ -181,9 +181,9 @@ const styles = StyleSheet.create({
     margin: 5,
   },
   menu: {
-    width: '100%',
+    alignItems: 'center',
     height: '100%',
     justifyContent: 'center',
-    alignItems: 'center',
+    width: '100%',
   },
 });

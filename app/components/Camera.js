@@ -29,17 +29,17 @@ export default function AppCamera({
 }
 
 const styles = StyleSheet.create({
+  camera: {
+    flex: 1,
+    height: Dimensions.get('screen').height,
+    padding: 0,
+    width: Dimensions.get('screen').width,
+  },
   screen: {
     padding: 0,
     // paddingTop: StatusBar.currentHeight,
     // to add a top padding same as the hight of the statusbar hight of any device
     // and it will not add extra padding with SafeAreaView in ios
     flex: 1,
-  },
-  camera: {
-    padding: 0,
-    flex: 1,
-    height: Dimensions.get('screen').height,
-    width: Dimensions.get('screen').width,
   },
 });

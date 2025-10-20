@@ -221,39 +221,52 @@ const ReelPlayer = ({navigation, route}) => {
 };
 
 const styles = StyleSheet.create({
-  reelsInfo: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  forwardArrow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    width: '100%',
-    marginBottom: 5,
-    paddingRight: 15,
-    paddingLeft: 10,
-  },
-  card: {
+  Header: {
+    backgroundColor: '#33333325',
+    borderBottomColor: '#cacaca',
+    borderBottomWidth: 1,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'flex-end',
-    paddingHorizontal: 10,
-    marginBottom: 15,
+    paddingHorizontal: 15,
+    paddingVertical: 10,
+  },
+  HeaderText: {
+    color: '#fff',
+    fontSize: 25,
+    fontWeight: '600',
   },
   caption: {
-    paddingHorizontal: 15,
     backgroundColor: '#fff',
     borderRadius: 30,
     fontSize: 18,
     maxHeight: 100,
+    paddingHorizontal: 15,
     width: '85%',
   },
+  card: {
+    alignItems: 'flex-end',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 15,
+    paddingHorizontal: 10,
+  },
+  forwardArrow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 5,
+    paddingLeft: 10,
+    paddingRight: 15,
+    width: '100%',
+  },
+  iconContainer: {
+    flexDirection: 'row',
+  },
   reelAction: {
-    paddingHorizontal: 5,
     alignItems: 'center',
-    justifyContent: 'space-evenly',
-    paddingVertical: 10,
     borderRadius: 35,
+    justifyContent: 'space-evenly',
+    paddingHorizontal: 5,
+    paddingVertical: 10,
     width: '20%',
     // backgroundColor: '#33333335',
   },
@@ -261,26 +274,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
     width: '80%',
   },
-  Header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingHorizontal: 15,
-    borderBottomColor: '#cacaca',
-    borderBottomWidth: 1,
-    paddingVertical: 10,
-    backgroundColor: '#33333325',
-  },
-  HeaderText: {
-    color: '#fff',
-    fontSize: 25,
-    fontWeight: '600',
-  },
-  iconContainer: {
+  reelsInfo: {
+    alignItems: 'center',
     flexDirection: 'row',
   },
   video: {
-    position: 'absolute',
     flex: 1,
+    position: 'absolute',
     zIndex: -10,
   },
 });

@@ -66,13 +66,13 @@ const styles = StyleSheet.create({
   container: {
     padding: 10,
   },
-  title: {
-    fontSize: 18,
+  headerButton: {
+    alignSelf: "flex-end",
   },
   subTitle: {
     color: colors.mediumGray,
   },
-  headerButton: {
-    alignSelf: "flex-end",
+  title: {
+    fontSize: 18,
   },
 });
