@@ -66,7 +66,7 @@ export default function StoriesList({navigation, style}) {
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
-    marginLeft: 10,
     marginBottom: 15,
+    marginLeft: 10,
   },
 });

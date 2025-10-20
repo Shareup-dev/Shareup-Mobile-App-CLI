@@ -1,5 +1,5 @@
 import React from "react";
-import { StyleSheet, Text, View, FlatList, Image } from "react-native";
+import { StyleSheet, Text, View, FlatList, Image, Platform } from "react-native";
 import Screen from "../components/Screen";
 import ListItem from "../components/lists/ListItem";
 import defaultStyles from "../config/styles";
@@ -47,7 +47,7 @@ export default function SettingPrivacy({ navigation }) {
         left={<HeaderCloseIcon onPress={() => navigation.goBack()} />}
         middle={
           <HeaderTitle titleStyle={styles.headerTitle}>
-            Setting & Privacy
+            <Text>Setting & Privacy</Text>
           </HeaderTitle>
         }
        
@@ -89,6 +89,10 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
+  content: {
+    flex: 1,
+  },
+  groupsList: { paddingTop: 20 },
   header: {
     alignItems: "center",
   },
@@ -99,23 +103,19 @@ const styles = StyleSheet.create({
   leftAndRight: {
     marginBottom: 2,
   },
-  content: {
-    flex: 1,
+  linkButtons: {
+    margin: 10,
+  },
+  listItem: {
+    backgroundColor: colors.white,
+    borderRadius: 10,
+    marginBottom: 13,
+    marginHorizontal: 28,
   },
   textField: {
     alignSelf: "center",
   },
-  linkButtons: {
-    margin: 10,
-  },
   userProfilePicture: {
     alignSelf: "center",
-  },
-  groupsList: { paddingTop: 20 },
-  listItem: {
-    marginBottom: 13,
-    marginHorizontal: 28,
-    borderRadius: 10,
-    backgroundColor: colors.white,
   },
 });

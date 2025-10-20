@@ -62,6 +62,10 @@ export default function ImageInputList({
 }
 
 const styles = StyleSheet.create({
+  Image: {
+    height: '100%',
+    width: '100%',
+  },
   container: {
     flexDirection: 'row',
     flex: 1,
@@ -71,9 +75,5 @@ const styles = StyleSheet.create({
   },
   swapIcon: {
     alignSelf: 'center',
-  },
-  Image: {
-    width: '100%',
-    height: '100%',
   },
 });

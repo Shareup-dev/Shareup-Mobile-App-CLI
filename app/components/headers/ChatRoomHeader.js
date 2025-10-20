@@ -50,31 +50,31 @@ export default function ChatRoomHeader({ profilePicture, title, navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: {
+  actions: {
     flexDirection: "row",
-    alignItems: "flex-end",
-    paddingLeft: 10,
-  },
-  rightWrapper: {
-    flexDirection: "row",
-    backgroundColor: colors.lighterGray,
-    height: 40,
-    width: "100%",
-    borderTopLeftRadius: 50,
-    borderBottomLeftRadius: 50,
-    marginLeft: 20,
-    alignItems: "center",
-    paddingLeft: 30,
-    justifyContent: "space-between",
-  },
-  userName: {
-    fontWeight: "bold",
+    right: 180,
   },
   callButton: {
     marginRight: 10,
   },
-  actions: {
+  container: {
+    alignItems: "flex-end",
     flexDirection: "row",
-    right: 180,
+    paddingLeft: 10,
+  },
+  rightWrapper: {
+    alignItems: "center",
+    backgroundColor: colors.lighterGray,
+    borderBottomLeftRadius: 50,
+    borderTopLeftRadius: 50,
+    flexDirection: "row",
+    height: 40,
+    justifyContent: "space-between",
+    marginLeft: 20,
+    paddingLeft: 30,
+    width: "100%",
+  },
+  userName: {
+    fontWeight: "bold",
   },
 });

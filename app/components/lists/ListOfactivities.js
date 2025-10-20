@@ -46,13 +46,13 @@ export default function ListOfActivities(props) {
 }
 
 const styles = StyleSheet.create({
+  card: { alignItems: "center", flexDirection: "row", padding: 5 },
+  cardText: {},
   container: {
     flex: 1,
   },
-  cardText: {},
-  card: { flexDirection: "row", alignItems: "center", padding: 5 },
   img: {
-    width: 50,
     height: 50,
+    width: 50,
   },
 });

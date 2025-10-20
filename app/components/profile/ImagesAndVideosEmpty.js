@@ -23,21 +23,21 @@ export default function ImagesAndVideosEmpty({ navigation }) {
 
 const styles = StyleSheet.create({
   container: {
-    justifyContent: "center",
     alignItems: "center",
+    justifyContent: "center",
     paddingTop: 50,
+  },
+  linkButton: {
+    marginTop: 30,
   },
   text1: {
     fontSize: 17,
   },
   text2: {
-    marginTop: 20,
-    fontSize: 13,
     color: colors.mediumGray,
-    width: "70%",
+    fontSize: 13,
+    marginTop: 20,
     textAlign: "center",
-  },
-  linkButton: {
-    marginTop: 30,
+    width: "70%",
   },
 });

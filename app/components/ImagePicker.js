@@ -58,6 +58,14 @@ export default function ImageInput({imageUri, onChangeImage}) {
 }
 
 const styles = StyleSheet.create({
+  CameraIcon: {
+    color: colors.medium,
+    fontSize: 40,
+  },
+  Image: {
+    height: '100%',
+    width: '100%',
+  },
   container: {
     alignItems: 'center',
     backgroundColor: colors.light,
@@ -66,13 +74,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     overflow: 'hidden',
     width: 100,
-  },
-  CameraIcon: {
-    fontSize: 40,
-    color: colors.medium,
-  },
-  Image: {
-    width: '100%',
-    height: '100%',
   },
 });

@@ -68,41 +68,41 @@ export default function TagPeople({ navigation }) {
 }
 
 const styles = StyleSheet.create({
+  card: {
+    alignItems: "center",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginHorizontal: 10,
+    marginVertical: 5,
+  },
   container: {
     flex: 1,
   },
-  card: {
-    marginHorizontal: 10,
-    marginVertical: 5,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-  },
-  usersInfo: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
   img: {
+    borderRadius: 50,
     height: 40,
     width: 40,
-    borderRadius: 50,
+  },
+  searchbar: {
+    marginLeft: 10,
+    width: "90%",
+  },
+  separator: {
+    backgroundColor: colors.LightGray,
+    height: 10,
+    marginTop: 15,
+    width: "100%",
+  },
+  title: {
+    fontSize: 16,
+    fontWeight: "700",
   },
   titleContainer: {
     alignItems: "center",
   },
-  title: {
-    fontWeight: "700",
-    fontSize: 16,
-  },
-  searchbar: {
-    width: "90%",
-    marginLeft: 10,
-  },
 
-  separator: {
-    backgroundColor: colors.LightGray,
-    width: "100%",
-    height: 10,
-    marginTop: 15,
+  usersInfo: {
+    alignItems: "center",
+    flexDirection: "row",
   },
 });

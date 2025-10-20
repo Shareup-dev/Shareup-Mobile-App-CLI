@@ -66,8 +66,8 @@ const styles = StyleSheet.create({
     shadowRadius: 2.22,
   },
   headerRight: {
-    flexDirection: 'row',
     alignItems: 'center',
+    flexDirection: 'row',
   },
   iconButton: {
     marginLeft: 10,

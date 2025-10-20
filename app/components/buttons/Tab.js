@@ -48,6 +48,7 @@ export default function AppButton({
           backgroundSizeRatio={0.9}
         />
       );
+    return null;
   };
 
   return (
@@ -96,10 +97,10 @@ export default function AppButton({
 
 const styles = StyleSheet.create({
   button: {
-    flexDirection: 'row',
-    borderRadius: 25,
-    justifyContent: 'center',
     alignItems: 'center',
+    borderRadius: 25,
+    flexDirection: 'row',
+    justifyContent: 'center',
     // paddingHorizontal: 20 / sizeRatio,
   },
   title: {

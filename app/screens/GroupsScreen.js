@@ -102,7 +102,7 @@ export default function GroupsScreen({navigation}) {
               style={styles.img}
             />
             <View style={styles.item}>
-              <Text style={[styles.title]}>{item.name}</Text>
+              <Text style={styles.title}>{item.name}</Text>
               <Text style={{fontSize: 13}}>{item.description}</Text>
             </View>
           </View>
@@ -280,112 +280,112 @@ export default function GroupsScreen({navigation}) {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#cacaca35',
-  },
-  searchCardImg: {
-    backgroundColor: '#33333360',
-    width: 50,
-    borderRadius: 10,
-    resizeMode: 'cover',
-    height: 50,
-  },
   actionContainer: {
-    borderTopWidth: 1,
+    alignItems: 'center',
 
-    paddingHorizontal: 15,
-    marginTop: 5,
     borderTopColor: '#cacaca60',
+    borderTopWidth: 1,
     flexDirection: 'row',
-    alignItems: 'center',
     justifyContent: 'space-between',
-  },
-  listContainer: {
-    paddingHorizontal: 10,
-    marginBottom: 10,
-    paddingVertical: 10,
-  },
-  item: {
-    paddingHorizontal: 10,
-    marginVertical: 8,
-    justifyContent: 'center',
-  },
-  header: {
-    marginTop: 15,
-    marginBottom: 5,
-    fontSize: 20,
-    fontWeight: '600',
-  },
-  title: {
-    fontSize: 16,
-    fontWeight: '700',
-    color: '#333',
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  searchbar: {
-    width: '90%',
-    marginLeft: 10,
-  },
-  searchText: {
-    width: '75%',
-  },
-  optionsBar: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#fff',
-    paddingBottom: 10,
-  },
-  tab: {
-    width: '31%',
-    height: 30,
-    marginHorizontal: 2.5,
     marginTop: 5,
-  },
-  tabTitle: {
-    fontSize: 12,
+    paddingHorizontal: 15,
   },
   addGroupsContainer: {
-    flexDirection: 'row',
     alignItems: 'flex-end',
+    flexDirection: 'row',
+  },
+  container: {
+    backgroundColor: '#cacaca35',
+    flex: 1,
   },
   fancyAddButton: {
     margin: 5,
   },
-  smallerFont: {
-    marginLeft: 20,
-    fontSize: 15,
+  groupsContainer: {
+    justifyContent: 'center',
+    paddingTop: 30,
+  },
+  header: {
+    fontSize: 20,
+    fontWeight: '600',
+    marginBottom: 5,
+    marginTop: 15,
+  },
+  header: {
+    alignItems: 'center',
+    flexDirection: 'row',
+  },
+  img: {
+    backgroundColor: '#33333360',
+    borderRadius: 10,
+    height: 70,
+    resizeMode: 'cover',
+    width: 70,
+  },
+  item: {
+    justifyContent: 'center',
+    marginVertical: 8,
+    paddingHorizontal: 10,
+  },
+  joinGroupThumbnail: {
+    borderColor: colors.lighterGray,
+    borderRadius: 10,
+    borderWidth: 1,
+    height: 65,
+    marginRight: 10,
+    width: 65,
+  },
+  listContainer: {
+    marginBottom: 10,
+    paddingHorizontal: 10,
+    paddingVertical: 10,
+  },
+  optionsBar: {
+    alignItems: 'center',
+    backgroundColor: '#fff',
+    flexDirection: 'row',
+    justifyContent: 'center',
+    paddingBottom: 10,
+  },
+  searchCardImg: {
+    backgroundColor: '#33333360',
+    borderRadius: 10,
+    height: 50,
+    resizeMode: 'cover',
+    width: 50,
+  },
+  searchText: {
+    width: '75%',
+  },
+  searchbar: {
+    marginLeft: 10,
+    width: '90%',
   },
   separator: {
     backgroundColor: colors.LightGray,
-    width: '100%',
     height: 10,
+    width: '100%',
   },
-  groupsContainer: {
-    paddingTop: 30,
-    justifyContent: 'center',
+  smallerFont: {
+    fontSize: 15,
+    marginLeft: 20,
+  },
+  tab: {
+    height: 30,
+    marginHorizontal: 2.5,
+    marginTop: 5,
+    width: '31%',
+  },
+  tabTitle: {
+    fontSize: 12,
+  },
+  title: {
+    color: '#333',
+    fontSize: 16,
+    fontWeight: '700',
   },
   yourGroupsTitle: {
     fontSize: 20,
     marginBottom: 10,
-  },
-  joinGroupThumbnail: {
-    width: 65,
-    height: 65,
-    marginRight: 10,
-    borderWidth: 1,
-    borderRadius: 10,
-    borderColor: colors.lighterGray,
-  },
-  img: {
-    backgroundColor: '#33333360',
-    width: 70,
-    borderRadius: 10,
-    resizeMode: 'cover',
-    height: 70,
   },
 });

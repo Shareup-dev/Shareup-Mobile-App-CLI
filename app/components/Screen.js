@@ -21,8 +21,8 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   view: {
-    padding: 0,
-    flex: 1,
     backgroundColor: colors.white,
+    flex: 1,
+    padding: 0,
   },
 });

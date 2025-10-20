@@ -33,10 +33,10 @@ export default function IconBar({ tabs, onTab, currentTab }) {
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: "row",
-    justifyContent: "space-between",
     alignItems: "center",
     backgroundColor: colors.lighterGray,
+    flexDirection: "row",
+    justifyContent: "space-between",
     paddingHorizontal: 20,
     paddingVertical: 5,
   },

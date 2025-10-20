@@ -170,77 +170,77 @@ const PostActions = ({
 
 const borderRadius = 10;
 const styles = StyleSheet.create({
-  profilePicture: {
-    borderRadius: 15,
-    marginRight: 10,
-    width: 50,
-    height: 50,
-  },
-  userInfo: {
-    display: "flex",
-    flexDirection: "row",
-  },
-  content: {
-    justifyContent: "center",
-    padding: 10,
-  },
-  postDate: {
-    fontSize: 12,
-    color: colors.dimGray,
-  },
-  separator: {
-    marginVertical: 10,
-  },
-  postText: {
-    fontSize: 11,
-    marginTop: 10,
-  },
-  userName: {
-    fontWeight: "bold",
-  },
-  userNameContainer: {
-    width: "40%",
-  },
-  actionsContainer: {
-    flexDirection: "row",
-    width: "42%",
-    justifyContent: "flex-end",
-  },
   actionTab: {
-    paddingHorizontal: 5,
     marginHorizontal: 5,
+    paddingHorizontal: 5,
   },
   actionsBar: {
     flexDirection: "row",
     justifyContent: "space-between",
     marginTop: 4,
   },
-  commentsShares: {
+  actionsContainer: {
     flexDirection: "row",
-  },
-  likes: {
-    flexDirection: "row",
-    alignItems: "center",
+    justifyContent: "flex-end",
+    width: "42%",
   },
   actionsText: {
     fontSize: 12,
     fontWeight: "600",
   },
-  star: {
-    marginRight: 5,
-  },
   comments: {
     marginRight: 10,
+  },
+  commentsShares: {
+    flexDirection: "row",
+  },
+  content: {
+    justifyContent: "center",
+    padding: 10,
+  },
+  likes: {
+    alignItems: "center",
+    flexDirection: "row",
+  },
+  menuButton: {
+    alignSelf: "flex-end",
+    marginTop: -5,
+    padding: 3,
+    width: 60,
   },
   optionsIcon: {
     alignSelf: "flex-end",
     top: 8,
   },
-  menuButton: {
-    padding: 3,
-    alignSelf: "flex-end",
-    width: 60,
-    marginTop: -5,
+  postDate: {
+    color: colors.dimGray,
+    fontSize: 12,
+  },
+  postText: {
+    fontSize: 11,
+    marginTop: 10,
+  },
+  profilePicture: {
+    borderRadius: 15,
+    height: 50,
+    marginRight: 10,
+    width: 50,
+  },
+  separator: {
+    marginVertical: 10,
+  },
+  star: {
+    marginRight: 5,
+  },
+  userInfo: {
+    display: "flex",
+    flexDirection: "row",
+  },
+  userName: {
+    fontWeight: "bold",
+  },
+  userNameContainer: {
+    width: "40%",
   },
 });
 

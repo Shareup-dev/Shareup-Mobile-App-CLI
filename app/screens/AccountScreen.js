@@ -27,11 +27,11 @@ export default function AccountScreen(props) {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
   button: {
     marginTop: 20,
+  },
+  container: {
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });

@@ -251,7 +251,7 @@ const loadComments = async () => {
     <Screen style={styles.container}>
        <Header
         left={<HeaderCloseIcon onPress={handleCancel} />}
-        middle={<HeaderTitle>Comments</HeaderTitle>}
+  middle={<HeaderTitle><Text>Comments</Text></HeaderTitle>}
       />
 
       <FlatList
@@ -332,16 +332,16 @@ const loadComments = async () => {
 }
 
 const styles = StyleSheet.create({
-  textFieldContainer: {
-    marginHorizontal: 15,
-    marginBottom: 25,
-    marginTop: 15,
-  },
   container: {},
   replayContainer:{
     marginTop: 15,
     marginStart:"20%",
    // width: "50%",
     alignItems:"flex-start"
+  },
+  textFieldContainer: {
+    marginBottom: 25,
+    marginHorizontal: 15,
+    marginTop: 15,
   }
 });

@@ -96,38 +96,38 @@ export default function GroupJoinCard({item, navigation}) {
 
 const styles = StyleSheet.create({
   container: {
-    width: Dimensions.get('window').width / 3.4,
     height: 190,
-    overflow: 'hidden',
     marginRight: 7,
     marginTop: 10,
+    overflow: 'hidden',
+    width: Dimensions.get('window').width / 3.4,
+  },
+  description: {
+    color: colors.mediumGray,
+    fontSize: 10,
+    marginHorizontal: 5,
+    overflow: 'hidden',
   },
   image: {
-    width: '100%',
     height: '55%',
+    width: '100%',
     // borderRadius: 10,
-  },
-  tabsContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    top: 15,
-  },
-  tab: {
-    borderRadius: 4,
-    margin: 3,
-    height: 17,
-  },
-  tabTitleStyle: {
-    fontSize: 13,
   },
   name: {
     fontSize: 11,
     margin: 5,
   },
-  description: {
-    fontSize: 10,
-    color: colors.mediumGray,
-    marginHorizontal: 5,
-    overflow: 'hidden',
+  tab: {
+    borderRadius: 4,
+    height: 17,
+    margin: 3,
+  },
+  tabTitleStyle: {
+    fontSize: 13,
+  },
+  tabsContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    top: 15,
   },
 });

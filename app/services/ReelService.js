@@ -1,31 +1,9 @@
-import axios from 'axios';
-import settings from '../config/settings';
-import AuthService from './old/auth.services';
+import authAxios from './authAxios';
 
-const baseURL = `${settings.apiUrl}`;
-let authAxios = null;
-
-const authenticate = async () => {
-  await AuthService.getCurrentUser().then(
-    res => {
-      authAxios = axios.create({
-        baseURL: `${baseURL}/api/v1/`,
-        headers: {
-          Authorization: `Bearer ${res.userToken}`,
-          'Access-Control-Allow-Origin': '*',
-        },
-      });
-    },
-    error => {
-      console.error(error);
-    },
-  );
-};
-authenticate();
 class ReelService {
   addReel = async (userId, reelData) => {
     try {
-      const result = await authAxios.post(`/reelslocal/${userId}`, reelData);
+      const result = await authAxios.post(`/v1/reelslocal/${userId}`, reelData);
       return result;
     } catch (error) {
       console.error('An error occurred while posting reel: ', error);
@@ -34,7 +12,7 @@ class ReelService {
   };
   getReels = async () => {
     try {
-      const result = await authAxios.get(`/reels`);
+      const result = await authAxios.get(`/v1/reels`);
       return result;
     } catch (error) {
       console.error('An error occurred while getting reel: ', error);

@@ -216,55 +216,55 @@ const deletePost = async () => {
 const borderRadius = 10;
 export default SwapCard;
 const styles = StyleSheet.create({
-  swapImage: {
-    margin: 10,
-    borderRadius: 10,
-    marginTop: 15,
-  },
-  swapButton: {
-    backgroundColor: colors.iondigoDye,
-    alignSelf: 'center',
-    borderRadius: 10,
-    marginVertical: 10,
-  },
   card: {
     backgroundColor: colors.white,
     marginHorizontal: 15,
     marginTop: 10,
     overflow: 'hidden',
   },
-  menuButton: {
-    padding: 3,
-    alignSelf: 'flex-end',
-    width: 60,
-    marginTop: -5,
-  },
-  imagesWrapper: {
-    marginHorizontal: 15,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  image: {
-    width: '100%',
-    height: 250,
-    borderTopLeftRadius: borderRadius,
-    borderTopRightRadius: borderRadius,
-    resizeMode: 'cover',
-    backgroundColor: colors.lighterGray,
+  categoryDescription: {
+    color: colors.dimGray,
+    fontSize: 12,
   },
   extraActionsContainer: {
     backgroundColor: colors.lighterGray,
   },
+  image: {
+    backgroundColor: colors.lighterGray,
+    borderTopLeftRadius: borderRadius,
+    borderTopRightRadius: borderRadius,
+    height: 250,
+    resizeMode: 'cover',
+    width: '100%',
+  },
   imageContainer: {
     width: '100%',
   },
-  categoryDescription: {
-    fontSize: 12,
-    color: colors.dimGray,
+  imagesWrapper: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'center',
+    marginHorizontal: 15,
   },
+  menuButton: {
+    alignSelf: 'flex-end',
+    marginTop: -5,
+    padding: 3,
+    width: 60,
+  },
+  sliderDot: {},
   sliderDotBox: {
     height: 30,
   },
-  sliderDot: {},
+  swapButton: {
+    alignSelf: 'center',
+    backgroundColor: colors.iondigoDye,
+    borderRadius: 10,
+    marginVertical: 10,
+  },
+  swapImage: {
+    borderRadius: 10,
+    margin: 10,
+    marginTop: 15,
+  },
 });

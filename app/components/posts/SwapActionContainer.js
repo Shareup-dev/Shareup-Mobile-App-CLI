@@ -29,18 +29,18 @@ export default function SwapActionContainer(props) {
 const styles = StyleSheet.create({
   container: {
     backgroundColor: colors.lighterGray,
-    padding: 10,
     flexDirection: "row",
     justifyContent: "space-between",
+    padding: 10,
   },
   description: {
-    fontSize: 12,
     color: colors.dimGray,
-  },
-  title: {
-    fontSize: 16,
+    fontSize: 12,
   },
   swapTab: {
     borderRadius: 8,
+  },
+  title: {
+    fontSize: 16,
   },
 });

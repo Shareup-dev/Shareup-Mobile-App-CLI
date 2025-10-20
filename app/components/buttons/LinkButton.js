@@ -6,7 +6,7 @@ import colors from "../../config/colors";
 export default function LinkButton({ title, fontSize = 20, style, onPress }) {
   return (
     <TouchableWithoutFeedback onPress={onPress}>
-      <Text style={[styles.text, { fontSize: fontSize }, style]}>{title}</Text>
+      <Text style={[styles.text, { fontSize }, style]}>{title}</Text>
     </TouchableWithoutFeedback>
   );
 }

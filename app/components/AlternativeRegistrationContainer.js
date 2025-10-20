@@ -26,9 +26,9 @@ export default function AlternativeRegistrationContainer() {
 
 const styles = StyleSheet.create({
   container: {
+    alignContent: 'center',
     flexDirection: 'row',
     justifyContent: 'center',
-    alignContent: 'center',
     marginBottom: 20,
   },
   iconButton: {

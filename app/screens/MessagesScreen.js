@@ -10,7 +10,8 @@ import TextField from '../components/TextField';
 import Bar from '../components/tab-bar/Bar';
 import FancyAddButton from '../components/buttons/FancyAddButton';
 import colors from '../config/colors';
-import UserService from '../services/user.service';
+import UserService from '../services/userService';
+import messageService from '../services/messageService';
 import ChatsList from '../components/messages/ChatsList';
 import conversation from '../backendless/conversation';
 import FriendsList from '../components/messages/FriendsList';
@@ -58,13 +59,23 @@ export default function MessagesScreen({navigation}) {
   };
 
   const getFriends = async () => {
-    await UserService.getFriends(user.email).then(res => {
-      setFriends(res.data);
-    });
+    try {
+      const res = await UserService.getFriends(user.email);
+      setFriends(res.data || res);
+    } catch (e) {
+      console.error('Error loading friends', e);
+    }
   };
 
   const getChats = async () => {
-    const result = await conversation.getConversations(user.id);
+    try {
+      const res = await messageService.getUserConversations();
+      // map to redux or local state as needed; for now ensure ChatsList receives data via redux
+      // if needed, set local state: setChats(res.data || res);
+      return res;
+    } catch (e) {
+      console.error('Error loading conversations', e);
+    }
   };
 
   const handleTabbed = name => {
@@ -123,33 +134,33 @@ export default function MessagesScreen({navigation}) {
 }
 
 const styles = StyleSheet.create({
-  containerTop: {
-    marginHorizontal: 20,
-  },
-  userProfilePicture: {
-    marginHorizontal: 10,
-  },
-  bigFontBlack: {
-    fontSize: 25,
-    fontWeight: '500',
-  },
-  searchbar: {
-    marginTop: 10,
-  },
-  bar: {marginTop: 5},
   addGroupsContainer: {
     alignItems: 'center',
     flexDirection: 'row',
   },
-  smallerFont: {
-    marginLeft: 20,
-    fontSize: 11,
-    color: colors.mediumGray,
+  bar: {marginTop: 5},
+  bigFontBlack: {
+    fontSize: 25,
+    fontWeight: '500',
+  },
+  containerTop: {
+    marginHorizontal: 20,
+  },
+  searchbar: {
+    marginTop: 10,
   },
   separator: {
-    width: '100%',
-    height: 2,
     backgroundColor: colors.LightGray,
+    height: 2,
     marginVertical: 16,
+    width: '100%',
+  },
+  smallerFont: {
+    color: colors.mediumGray,
+    fontSize: 11,
+    marginLeft: 20,
+  },
+  userProfilePicture: {
+    marginHorizontal: 10,
   },
 });

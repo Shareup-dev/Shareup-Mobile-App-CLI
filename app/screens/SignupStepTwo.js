@@ -5,7 +5,7 @@ import Toast from 'react-native-toast-message';
 
 import {StyleSheet, TouchableOpacity, View} from 'react-native';
 import Text from '../components/Text';
-import AuthService from '../services/auth.service';
+import { authService as AuthService } from '../services';
 import Icon from '../components/Icon';
 import FormRadio from '../components/forms/FormRadio';
 
@@ -149,28 +149,28 @@ const SignupStepTwo = ({navigation, route}) => {
 };
 
 const styles = StyleSheet.create({
-  submitButton: {
-    alignSelf: 'center',
-    width: '60%',
-    justifyContent: 'center',
-    marginVertical: 20,
-  },
   agree: {
-    flexDirection: 'row',
     alignItems: 'center',
+    flexDirection: 'row',
     justifyContent: 'space-between',
     marginTop: 10,
   },
+  formField: {
+    marginBottom: 5,
+    width: '90%',
+  },
 
+  formRadio: {
+    marginBottom: 20,
+  },
   registerError: {
     alignItems: 'center',
   },
-  formField: {
-    width: '90%',
-    marginBottom: 5,
-  },
-  formRadio: {
-    marginBottom: 20,
+  submitButton: {
+    alignSelf: 'center',
+    justifyContent: 'center',
+    marginVertical: 20,
+    width: '60%',
   },
 });
 export default SignupStepTwo;

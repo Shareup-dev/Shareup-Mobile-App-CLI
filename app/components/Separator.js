@@ -24,18 +24,18 @@ export default function Separator({ text, style, color = colors.lighterGray }) {
 }
 
 const styles = StyleSheet.create({
-  text: {
-    width: 50,
-    textAlign: "center",
-    color: colors.dimGray,
-  },
-  outer: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
   inner: {
+    backgroundColor: colors.grayX11Gray,
     flex: 1,
     height: 1,
-    backgroundColor: colors.grayX11Gray,
+  },
+  outer: {
+    alignItems: "center",
+    flexDirection: "row",
+  },
+  text: {
+    color: colors.dimGray,
+    textAlign: "center",
+    width: 50,
   },
 });

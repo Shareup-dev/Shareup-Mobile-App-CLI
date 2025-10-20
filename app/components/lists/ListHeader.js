@@ -20,19 +20,19 @@ export default function ListHeader({ title, subtitle, align = 'center', containe
 }
 
 const styles = StyleSheet.create({
-  title: {
-    fontWeight: "bold",
-    fontSize: 25,
-    marginBottom: 5,
-  },
-  subtitle: {
-    fontSize: 15,
-    color: colors.mediumGray,
-  },
   container: {
-    justifyContent: "center",
     alignItems: "center",
+    justifyContent: "center",
 
     marginVertical: 20,
+  },
+  subtitle: {
+    color: colors.mediumGray,
+    fontSize: 15,
+  },
+  title: {
+    fontSize: 25,
+    fontWeight: "bold",
+    marginBottom: 5,
   },
 });

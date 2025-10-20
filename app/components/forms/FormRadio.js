@@ -42,22 +42,22 @@ export default function FormRadio({ name, style }) {
 }
 
 const styles = StyleSheet.create({
+  RadioTitle: {
+    fontSize: 22,
+    marginBottom: 10,
+  },
   container: {
     width: "100%",
   },
-  RadioTitle: {
-    marginBottom: 10,
-    fontSize: 22,
+  label: {
+    fontSize: 19,
   },
   radioItem: {
     flexDirection: "row",
-    width: "100%",
-    padding: 0,
-    margin: 0,
     height: 50,
-  },
-  label: {
-    fontSize: 19,
+    margin: 0,
+    padding: 0,
+    width: "100%",
   },
   title: { color: colors.dark, fontSize: 20 },
 });
