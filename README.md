@@ -17,6 +17,16 @@ If you are reviewing this repository, the main changes are:
 - Small service layer improvements and resilience fixes
 - Smoke test script for local WebSocket handshake
 
+Backend integration
+-------------------
+
+This frontend has been wired to the ShareUpTime backend. The canonical backend README is available here:
+
+https://github.com/Shareup-dev/shareuptime-social-media/blob/main/backend/README.md
+
+The integration artifacts (smoke tests and verification notes) are in `docs/INTEGRATION.md` and `scripts/integration/`.
+
+
 Where to find things (quick):
 - `app/` — mobile app source (screens, components, hooks, services).
 - `app/services/` — centralized HTTP clients and service wrappers (`authAxios.js`, service modules).
