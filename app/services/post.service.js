@@ -6,7 +6,9 @@ class PostService {
   newsFeedWithPagination = (email, pageNo, pageSize = 5) =>
     AuthAxios.get(`newsFeed_pagination/${email}/${pageNo}/${pageSize}`);
 
-  createPost = (uid, data, onUploadProgress, onDownloadProgress) =>
+  // _onUploadProgress and _onDownloadProgress are intentionally unused here
+  // eslint-disable-next-line no-unused-vars
+  createPost = (uid, data, _onUploadProgress, _onDownloadProgress) =>
     AuthAxios({
       method: 'post',
       url: `new_post/${uid}`,
@@ -78,15 +80,6 @@ class PostService {
   getAlbums = uid => AuthAxios.get(`album/all/${uid}`);
   getAlbumContents = aid => AuthAxios.get(`album/${aid}`);
 }
-const config = {
-  onUploadProgress: progressEvent => {
-    let progress = (progressEvent.loaded / progressEvent.total) * 50;
-    // progress değişkeni burada kullanılabilir veya dışarı aktarılabilir
-  },
-  onDownloadProgress: progressEvent => {
-    let progress = 50 + (progressEvent.loaded / progressEvent.total) * 50;
-    // progress değişkeni burada kullanılabilir veya dışarı aktarılabilir
-  },
-};
+// Note: upload/download progress handlers are intentionally omitted here.
 
 export default new PostService();
