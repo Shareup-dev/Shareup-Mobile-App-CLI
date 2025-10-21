@@ -20,7 +20,7 @@ const validationSchema = Yup.object().shape({
 
 export default function ResetPassword({ navigation, route }) {
   const [, setLoading] = useState(false);
-  const { username } = route?.params;
+  const username = route && route.params ? route.params.username : undefined;
   const { authActions } = useContext(AuthContext);
 
   React.useEffect(
@@ -66,7 +66,7 @@ export default function ResetPassword({ navigation, route }) {
     setLoading(true);
     const { setFieldError } = props;
     authService
-      .resetPassword(username, values?.password)
+      .resetPassword(username, values && values.password ? values.password : undefined)
       .then((res) => {
         if (res.status === 200) {
           authenticate(username, values?.password);

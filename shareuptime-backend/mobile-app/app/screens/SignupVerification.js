@@ -12,8 +12,6 @@ import colors from '../config/colors';
 import { authService as authService } from '../../app/services';
 import authContext from '../authContext';
 import Loading from '../components/Loading';
-import defaultStyles from '../config/styles';
-import colors from '../config/colors';
 
 const validationSchema = Yup.object().shape({
   otp: Yup.string('Invalid Code').required().label('Verification code').length(6),
