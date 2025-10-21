@@ -80,10 +80,12 @@ class PostService {
 }
 const config = {
   onUploadProgress: progressEvent => {
-    progress = (progressEvent.loaded / progressEvent.total) * 50;
+    let progress = (progressEvent.loaded / progressEvent.total) * 50;
+    // progress değişkeni burada kullanılabilir veya dışarı aktarılabilir
   },
   onDownloadProgress: progressEvent => {
-    progress = 50 + (progressEvent.loaded / progressEvent.total) * 50;
+    let progress = 50 + (progressEvent.loaded / progressEvent.total) * 50;
+    // progress değişkeni burada kullanılabilir veya dışarı aktarılabilir
   },
 };
 
