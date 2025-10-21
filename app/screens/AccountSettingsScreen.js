@@ -186,7 +186,7 @@ const styles = StyleSheet.create({
     item: {
         marginVertical: 5
     },
-    header: {
+    sectionHeader: {
         fontSize: 32,
         backgroundColor: "#fff"
     },

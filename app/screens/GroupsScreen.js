@@ -318,7 +318,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: '#333',
   },
-  header: {
+  headerRow: {
     flexDirection: 'row',
     alignItems: 'center',
   },

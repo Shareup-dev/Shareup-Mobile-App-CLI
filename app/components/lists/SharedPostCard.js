@@ -464,7 +464,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
   },
-  actionsBar: {
+  actionsBarSecondary: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginTop: 4,
