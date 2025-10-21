@@ -1,7 +1,10 @@
 module.exports = {
   preset: 'react-native',
+  testEnvironment: 'node',
   transformIgnorePatterns: [
-    'node_modules/(?!(react-native|@react-native|react-native-.*|@react-navigation)/)'
+    'node_modules/(?!(@react-native|react-native-.*|@react-navigation)/)',
   ],
-  testPathIgnorePatterns: ['/node_modules/'],
+  transform: {
+    '^.+\\.jsx?$': 'babel-jest',
+  },
 };

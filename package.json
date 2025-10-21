@@ -92,14 +92,5 @@
     "prettier": "^2.8.8",
     "react-test-renderer": "^18.2.0",
     "typescript": "^5.7.2"
-  },
-  "jest": {
-    "preset": "react-native",
-    "transformIgnorePatterns": [
-      "node_modules/(?!(react-native|@react-native|react-native-.*|@react-navigation)/)"
-    ],
-    "modulePathIgnorePatterns": [
-      "node_modules/react-native/jest/"
-    ]
   }
 }
