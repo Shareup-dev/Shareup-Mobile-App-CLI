@@ -6,26 +6,7 @@ import Icon from '../Icon';
 import {TouchableOpacity} from 'react-native';
 import routes from '../../navigation/routes';
 
-interface Props {
-  style?: ViewStyle;
-  emojiSize?: number;
-  topReactionsCount?: number;
-  overlayColor: ColorValue;
-  allowNagativeVal?: boolean;
-  navigation: any;
-  reactionsList: {
-    angry: number;
-    cry: number;
-    laugh: number;
-    love: number;
-    star: number;
-    wow: number;
-  };
-  contentId: number;
-  contentType: string;
-}
-
-const TopThreeReactions: React.FC<Props> = props => {
+const TopThreeReactions = props => {
   const {
     reactionsList,
     topReactionsCount = 3,
@@ -51,7 +32,7 @@ const TopThreeReactions: React.FC<Props> = props => {
     sortTopReactions();
   }, [reactionsList]);
 
-  const getTotalCount = (): number =>
+  const getTotalCount = () =>
     Object.values(reactionsList).reduce((prev, crnt) => prev + crnt, 0);
 
   return (
