@@ -1,9 +1,8 @@
-global.fetch = require('node-fetch');
 /* eslint-env jest,node */
 // Provide fetch for node test environment (node-fetch) if available
 try {
   global.fetch = require('node-fetch');
-} catch (err) {
+} catch (_err) {
   global.fetch = undefined;
 }
 // jest.setup.js - Jest initialization and React Native mocks
@@ -32,7 +31,7 @@ jest.mock('react-native/Libraries/EventEmitter/NativeEventEmitter', () => jest.f
 try {
   // node-fetch may be available in CI or local dev envs
   global.fetch = require('node-fetch');
-} catch (err) {
+} catch (_err) {
   // ignore if node-fetch isn't present
   global.fetch = undefined;
 }

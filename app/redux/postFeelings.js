@@ -18,6 +18,9 @@ const postFeelingsSlice = createSlice({
     setDefault: (currentValue) => {
       return (currentValue = initialState);
     },
+    clearFeelings: (state, _action) => {
+      state.feelings = _action.payload;
+    },
     getPosts: (state) => {
       return state.value;
     },
