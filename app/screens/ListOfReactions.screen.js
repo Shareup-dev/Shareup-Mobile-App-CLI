@@ -7,25 +7,14 @@ import postService from '../services/post.service';
 import {useFetch} from '../hooks';
 import {Texts} from '../Materials/Text';
 
-enum contentTypeEnum {
-  post = 'post',
-  comment = 'comment',
-  reply = 'reply',
-}
+const contentTypeEnum = {
+  post: 'post',
+  comment: 'comment',
+  reply: 'reply',
+};
 
-interface Props {
-  navigation: NativeStackNavigationProp<any>;
-  route: any;
-  contentType: contentTypeEnum;
-}
-
-const ListOfReactions: React.FC<Props> = props => {
-  const {
-    navigation,
-    route: {
-      params: {id, contentType = 'post'},
-    },
-  } = props;
+const ListOfReactions = ({navigation, route}) => {
+  const {id, contentType = 'post'} = route.params;
 
   const findContentType = () => {
     switch (contentType) {
@@ -45,11 +34,11 @@ const ListOfReactions: React.FC<Props> = props => {
 
   const [data, loading] = useFetch(() => findContentType());
 
-  const [reactions, setReactions] = useState<unknown[]>([]);
+  const [reactions, setReactions] = useState([]);
 
   useEffect(() => {
     setReactions(
-      Object.entries(data).filter(([key, value]: any) => value.length > 0),
+      Object.entries(data).filter(([key, value]) => value.length > 0),
     );
   }, [data]);
 
