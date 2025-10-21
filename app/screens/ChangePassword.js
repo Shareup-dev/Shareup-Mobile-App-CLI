@@ -3,10 +3,9 @@ import {Form, FormField, SubmitButton} from '../components/forms';
 import {StyleSheet, View, Text} from 'react-native';
 import Screen from '../components/Screen';
 import defaultStyles from '../config/GlobalStyles';
-import {Header, HeaderTitle, HeaderCloseIcon} from '../components/headers';
 import * as Yup from 'yup';
 import colors from '../config/colors';
-import routes from '../navigation/routes';
+// routes not used in this screen
 import ForgotPasswordHeader from '../components/ForgotPassword/Header';
 
 export default function ChangePassword({navigation}) {
