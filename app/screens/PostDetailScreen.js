@@ -387,7 +387,6 @@ const styles = StyleSheet.create({
   },
   actionsContainer: {
     flexDirection: 'row',
-    marginTop: 10,
     backgroundColor: colors.white,
     marginHorizontal: 15,
     marginTop: 15,
@@ -401,7 +400,7 @@ const styles = StyleSheet.create({
     resizeMode: 'cover',
     marginTop: 20,
   },
-  separator: {
+  separatorAlt: {
     marginTop: 10,
     width: '100%',
   },

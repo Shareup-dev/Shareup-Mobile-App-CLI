@@ -233,7 +233,7 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
   },
-  profilePicture: {
+  profilePictureLarge: {
     borderRadius: 15,
     marginRight: 10,
     width: 50,
@@ -296,11 +296,11 @@ const styles = StyleSheet.create({
   comments: {
     marginRight: 10,
   },
-  optionsIcon: {
+  optionsIconAlt: {
     alignSelf: 'flex-end',
     top: 8,
   },
-  menuButton: {
+  menuButtonAlt: {
     padding: 3,
     alignSelf: 'flex-end',
     width: 60,

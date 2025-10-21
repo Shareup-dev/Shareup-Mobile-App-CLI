@@ -209,7 +209,7 @@ const styles = StyleSheet.create({
     height: 50,
     shadowColor: 'red',
   },
-  container: {
+  containerSecondary: {
     flex: 1,
     padding: 15,
     backgroundColor: 'white',
@@ -264,7 +264,7 @@ const styles = StyleSheet.create({
     elevation: 0,
     height: 35,
   },
-  listItem: {
+  listItemSecondary: {
     marginBottom: 13,
     marginHorizontal: 28,
     borderRadius: 10,
