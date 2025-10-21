@@ -81,7 +81,9 @@ const connect = async (token, opts = {}) => {
       try {
         socket?.close?.();
         socket = null;
-      } catch (e) {}
+      } catch (e) {
+        if (process.env.NODE_ENV === 'development') console.warn('websocket close error', e);
+      }
       attempt += 1;
       const backoff = Math.min(1000 * 2 ** attempt, 8000);
       if (process.env.NODE_ENV === 'development') console.log(`[ws] retry attempt ${attempt}, backoff ${backoff}ms`);
@@ -103,7 +105,7 @@ const disconnect = () => {
   try {
     socket?.disconnect();
   } catch (e) {
-    // ignore
+    if (process.env.NODE_ENV === 'development') console.warn('websocket disconnect error', e);
   }
   socket = null;
   currentToken = null;
