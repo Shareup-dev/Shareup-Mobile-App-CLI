@@ -67,7 +67,7 @@ export default function PostDetailScreen({ navigation, route }) {
         firstName: 'Steve',
         id: 1649759197093,
         lastName: 'Jobs',
-        profilePicture: 'profile-image-lokeesan@shareup.qa-1650259496598.jpg',
+        profilePicture: 'profile-image-steve-jobs-shareuptime.jpg',
         profilePicturePath: '/src/main/default.png',
       },
       views: 0,
