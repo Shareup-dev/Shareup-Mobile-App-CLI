@@ -64,15 +64,6 @@ export default function PostById({navigation, route}) {
               userId={item.userdata.id}
             />
           );
-        case constants.postTypes.SWAP:
-          return (
-            <SwapCard
-              navigation={navigation}
-              route={route}
-              item={item}
-              userId={item.userdata.id}
-            />
-          );
         case 'share':
           return (
             <SharedPostCard
