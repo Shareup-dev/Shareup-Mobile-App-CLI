@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {StyleSheet, TouchableOpacity, Text} from 'react-native';
+import {StyleSheet, Text} from 'react-native';
 import * as Yup from 'yup';
 
 import {Form, FormField, SubmitButton} from '../components/forms';
@@ -9,6 +9,8 @@ import routes from '../navigation/routes';
 import defaultStyles from '../config/GlobalStyles';
 import RegistrationContainer from '../components/forms/RegistrationContainer';
 import LinkButton from '../components/buttons/LinkButton';
+// authService kept for future use in signup flow - intentionally unused
+// eslint-disable-next-line no-unused-vars
 import { authService } from '../services';
 import userService from '../services/userService';
 import colors from '../config/colors';
