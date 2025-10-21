@@ -14,7 +14,7 @@ import {feelings} from '../Data/activitiesAndFeelings';
 export default function ListOfFeelings(props) {
   const dispatch = useDispatch();
 
-  const FeelingCard = ({name, img, type}) => {
+  const FeelingCard = ({name, img}) => {
     return (
       <TouchableOpacity
         activeOpacity={0.6}
