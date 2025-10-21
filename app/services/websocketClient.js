@@ -26,9 +26,8 @@ const emitLocal = (event, data) => {
 };
 
 let socket = null;
-// currentToken may be useful for future reconnection logic; silence unused var warning for now
-// eslint-disable-next-line no-unused-vars
-let currentToken = null;
+// currentToken may be useful for future reconnection logic; keep as underscore-prefixed to avoid linter
+let _currentToken = null;
 
 const getWsUrl = () => {
   const api = settings.apiUrl || '';
@@ -41,7 +40,7 @@ const getWsUrl = () => {
 const wait = (ms) => new Promise((res) => setTimeout(res, ms));
 
 const connect = async (token, opts = {}) => {
-  currentToken = token;
+  _currentToken = token;
   if (socket && socket.connected) return socket;
 
   const base = getWsUrl();
@@ -110,7 +109,7 @@ const disconnect = () => {
     if (process.env.NODE_ENV === 'development') console.warn('websocket disconnect error', e);
   }
   socket = null;
-  currentToken = null;
+  _currentToken = null;
 };
 
 export default {

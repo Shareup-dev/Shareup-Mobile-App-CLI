@@ -1,6 +1,4 @@
-import AlbumListScreen from '../screens/AlbumListScreen';
-import LostOfFriendsAndFollowers from '../screens/ListOfFriendsAndFollowers';
-
+// Top imports removed; routes file only exports constants
 export default Object.freeze({
   LOGIN: 'Login',
   SIGNUP: 'SignUp',

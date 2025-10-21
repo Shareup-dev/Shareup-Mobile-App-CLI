@@ -1,33 +1,16 @@
-import React, { useState, useEffect, useCallback, useRef } from "react";
-import {
-  View,
-  StyleSheet,
-  ScrollView,
-  Dimensions,
-  Platform,
-} from "react-native";
-import {
-  GiftedChat,
-  Bubble,
-  Send,
-  InputToolbar,
-  Composer,
-} from "react-native-gifted-chat";
+import React, { useState, useEffect, useCallback } from "react";
+import { View, StyleSheet, Dimensions, Platform } from "react-native";
+import { GiftedChat, Bubble, Send } from "react-native-gifted-chat";
 import useKeyboardHeight from "react-native-use-keyboard-height";
 
 import { ChatRoomHeader } from "../components/headers";
-import MessageItem from "../components/messages/MessageItem";
 import Screen from "../components/Screen";
 import colors from "../config/colors";
 import Icon from "../components/Icon";
-import MessageTextField from "../components/messages/MessageTextField";
-
 export default function ChatTestScreen({ navigation, route }) {
   const [messages, setMessages] = useState([]);
 
   const keyboardHight = useKeyboardHeight();
-
-  const messagesListRef = useRef();
 
   const contact = route.params;
 
@@ -99,14 +82,7 @@ export default function ChatTestScreen({ navigation, route }) {
     </Send>
   );
 
-  const renderInputToolBar = (props) => (
-    <MessageTextField
-      style={styles.messageTextFieldContainer}
-      forwardRef={messagesListRef}
-    />
-  );
-
-  const renderComposer = (props) => <Composer />;
+  // renderInputToolBar and renderComposer are currently unused; keep helpers commented out for future use
 
   return (
     <Screen>
