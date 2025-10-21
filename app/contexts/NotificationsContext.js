@@ -28,13 +28,15 @@ export const NotificationsProvider = ({ children }) => {
       const g = typeof global !== 'undefined' ? global : typeof window !== 'undefined' ? window : null;
       if (g) g.__shareup_notify__ = addNotification;
     } catch (e) {
-      // ignore
+      if (process.env.NODE_ENV === 'development') console.warn('NotificationsContext global bridge registration failed', e);
     }
     return () => {
       try {
         const g = typeof global !== 'undefined' ? global : typeof window !== 'undefined' ? window : null;
         if (g && g.__shareup_notify__) delete g.__shareup_notify__;
-      } catch (e) {}
+      } catch (e) {
+        if (process.env.NODE_ENV === 'development') console.warn('NotificationsContext global bridge cleanup failed', e);
+      }
     };
   }, [addNotification]);
 
