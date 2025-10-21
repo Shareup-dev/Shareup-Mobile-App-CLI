@@ -10,9 +10,7 @@ import {
   StatusBar,
   Alert,
   Keyboard,
-  KeyboardAvoidingView,
-  TouchableWithoutFeedback,
-  Text,
+  // KeyboardAvoidingView, TouchableWithoutFeedback, Text not used in this screen
   Platform,
 } from 'react-native';
 
@@ -31,7 +29,7 @@ import {storiesAction} from '../redux/stories';
 import Screen from '../components/Screen';
 import store from '../redux/store';
 
-const {width, height} = Dimensions.get('window');
+const {width} = Dimensions.get('window');
 
 export default function AddStoryScreen({navigation}) {
   let cameraRef;
@@ -48,7 +46,7 @@ export default function AddStoryScreen({navigation}) {
   const [story, setStory] = useState({});
   const scale = useRef(new Animated.Value(0)).current;
 
-  const [duration, setDuration] = useState(10000);
+  const [duration] = useState(10000);
   const [caption, setCaption] = useState('');
 
   // const options = {
@@ -60,7 +58,7 @@ export default function AddStoryScreen({navigation}) {
   //   },
   // };
 
-  let startTime;
+  // startTime timing variable was unused and removed
   // let pauseTime;
 
   async function StopRecording() {
@@ -70,7 +68,6 @@ export default function AddStoryScreen({navigation}) {
   }
 
   const startProgress = () => {
-    startTime = new Date().valueOf();
     Animated.timing(scale, {
       toValue: windowWidth,
       useNativeDriver: true,
@@ -166,7 +163,7 @@ export default function AddStoryScreen({navigation}) {
         await store.dispatch(storiesAction.addNewStory(data));
       })
       .catch(e => console.error(e.message))
-      .finally(_ => {
+      .finally(() => {
         setIsUploading(false);
         navigation.goBack();
       });
@@ -210,7 +207,7 @@ export default function AddStoryScreen({navigation}) {
           />
         </RNCamera>
       ) : (
-        <TouchableOpacity activeOpacity={1} onPress={_ => Keyboard.dismiss()}>
+  <TouchableOpacity activeOpacity={1} onPress={() => Keyboard.dismiss()}>
           <View>
             <ProgressBar
               indeterminate={isUploading}
