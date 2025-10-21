@@ -49,6 +49,7 @@ export default function AddPostScreen({ navigation, route }) {
   const { groupId, postType } = route.params;
   const { userData: user } = useContext(authContext)?.userState || {};
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const [placeholder, setPlaceHolder] = useState('We Share, Do you?');
   const dispatch = useDispatch();
@@ -621,6 +622,9 @@ export default function AddPostScreen({ navigation, route }) {
         style={{ height: 1.5 }}
         color={colors.iondigoDye}
       />
+      {error ? (
+        <Text style={{ color: 'red', fontWeight: 'bold', margin: 10 }}>{error}</Text>
+      ) : null}
       <View style={[styles.topContainer]}>
         <View style={styles.row}>
           <UserProfilePicture style={styles.userProfile} />
