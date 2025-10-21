@@ -78,14 +78,6 @@ const styles = StyleSheet.create({
         fontSize: 25,
         marginBottom: 25
     },
-    noFriendsContainer: {
-        marginTop: 125,
-        alignItems: 'center',
-    },
-    noFriendsText: {
-        fontSize: 25,
-        marginBottom: 25
-    },
     addFriendsButton: {
         backgroundColor: colors.LightGray,
         padding: 12,
