@@ -16,8 +16,7 @@ const getUserProfile = async (userId) => {
 };
 
 // convenience helper: attempt to find a user by email using search endpoint
-// helper kept for convenience but currently unused
-// eslint-disable-next-line no-unused-vars
+// helper kept for convenience but currently unused (prefixed with underscore)
 const _getUserByEmail = async (email) => {
   const res = await AuthAxios.get('/users/search', { params: { q: email } });
   // backend search may return array; return first match
