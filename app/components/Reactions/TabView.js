@@ -48,10 +48,10 @@ const TabView: React.FC<Props> = props => {
               ]}>
               <Texts
                 size={15}
-                style={[
-                  index === activeIndex && {fontWeight: '700'},
-                  {textTransform: 'capitalize'},
-                ]}
+                style={{
+                  ...(index === activeIndex && {fontWeight: '700'}),
+                  textTransform: 'capitalize',
+                }}
                 color={index === activeIndex ? colors.iondigoDye : '#333'}>
                 {tabName !== 'all'
                   ? `${findEmoji(tabName)} ${tabName}`
@@ -63,7 +63,7 @@ const TabView: React.FC<Props> = props => {
       </View>
       <View style={styles.bodyContainer}>
         <FlatList
-          data={tabs.length && tabs[activeIndex][1]}
+          data={tabs.length > 0 ? tabs[activeIndex]?.[1] || [] : []}
           keyExtractor={(item, index) => index.toString()}
           renderItem={renderReactions}
         />

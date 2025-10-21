@@ -15,21 +15,12 @@ const { height: SCREEN_HEIGHT } = Dimensions.get('window');
 
 const MAX_TRANSLATE_Y = -SCREEN_HEIGHT + 50;
 
-type BottomSheetProps = {
-  children?: React.ReactNode;
-};
-
-export type BottomSheetRefProps = {
-  scrollTo: (destination: number) => void;
-  isActive: () => boolean;
-};
-
-const BottomSheet = React.forwardRef<BottomSheetRefProps, BottomSheetProps>(
+const BottomSheet = React.forwardRef(
   function BottomSheet({ children }, ref) {
     const translateY = useSharedValue(0);
     const active = useSharedValue(false);
 
-    const scrollTo = useCallback((destination: number) => {
+    const scrollTo = useCallback((destination) => {
       'worklet';
       active.value = destination !== 0;
 

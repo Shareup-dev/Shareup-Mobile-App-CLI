@@ -12,6 +12,7 @@ import {
   Dimensions,
   ActivityIndicator,
   View,
+  Text,
 } from 'react-native';
 import authContext from '../Contexts/authContext';
 import Screen from '../components/Screen';
