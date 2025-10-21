@@ -13,15 +13,11 @@ import colors from '../../config/colors';
 import BetterImage from '../betterImage/BetterImage';
 import {findEmoji} from '../../Constants/reactions';
 
-interface Props {
-  tabs: Array<[]>;
-}
-
 const {width} = Dimensions.get('window');
 
-const TabView: React.FC<Props> = props => {
+const TabView = props => {
   const {tabs} = props;
-  const [activeIndex, setactiveIndex] = useState<number>(0);
+  const [activeIndex, setactiveIndex] = useState(0);
 
   const renderReactions = ({item}) => {
     return (
@@ -38,7 +34,7 @@ const TabView: React.FC<Props> = props => {
     <View>
       <View style={styles.container}>
         <ScrollView horizontal style={styles.tabs}>
-          {tabs.map(([tabName]: any, index) => (
+          {tabs.map(([tabName], index) => (
             <TouchableOpacity
               onPress={() => setactiveIndex(index)}
               key={index}

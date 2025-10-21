@@ -1,14 +1,7 @@
 import React from 'react';
 import {ColorValue, Text, TextStyle} from 'react-native';
 
-type Props = {
-  children: string;
-  style?: TextStyle;
-  size?: number;
-  color?: ColorValue;
-};
-
-const Title: React.FC<Props> = ({
+const Title = ({
   children,
   style,
   size = 16,

@@ -8,18 +8,7 @@ import {
   View,
 } from 'react-native';
 
-type Props = {
-  children: string;
-  style?: TextStyle;
-  size?: number;
-  color?: ColorValue;
-  light?: boolean;
-  truncate?: boolean;
-  lines?: number;
-  opacity?: number;
-};
-
-const Texts: React.FC<Props> = ({
+const Texts = ({
   children,
   style,
   size = 12,
