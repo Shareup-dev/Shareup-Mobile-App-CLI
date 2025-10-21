@@ -92,6 +92,10 @@ const postDataSlice = createSlice({
       previousState.Album = {}
       return previousState;
     },
+      clearPostData: (previousState, _action) => {
+        previousState.postDetail = [];
+        return previousState;
+      },
   },
 });
 export default postDataSlice;

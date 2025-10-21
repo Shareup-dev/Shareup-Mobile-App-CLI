@@ -2,6 +2,8 @@
 // to avoid Flow syntax issues in React Native 0.82.1
 
 // Mock React Native modules with basic implementations
+/* eslint-env jest,node */
+/* global Buffer */
 global.__DEV__ = true;
 
 // Mock @react-native-async-storage/async-storage

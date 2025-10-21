@@ -1,3 +1,4 @@
+/* eslint-env node */
 /*
   Simple socket.io client test script.
   Usage: node scripts/socket_test.js

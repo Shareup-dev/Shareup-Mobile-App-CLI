@@ -1,3 +1,4 @@
+/* eslint-env node */
 const crypto = require('crypto');
 const path = require('path');
 try {
