@@ -80,7 +80,7 @@ export default function SwapScreen({navigation, route}) {
       {/** Header */}
       <Header
         left={<HeaderCloseIcon onPress={() => navigation.goBack()} />}
-        middle={<HeaderTitle>Let's Swap</HeaderTitle>}
+        middle={<HeaderTitle>Let&apos;s Swap</HeaderTitle>}
       />
       {/** Contact */}
       <View style={styles.content}>

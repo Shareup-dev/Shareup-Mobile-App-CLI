@@ -3,12 +3,12 @@ import {useEffect, useState} from 'react';
 const usePagination = (
   pageSize: number,
   initPageNumber: number,
-  paginationService: Function,
+  paginationService: (pageNo: number, pageSize: number) => Promise<{ data: unknown[] }>,
 ) => {
   const [loading, setLoading] = useState<boolean>(true);
   const [pageNo, setPageNo] = useState<number>(initPageNumber);
   const [endReached, setEndReached] = useState<boolean>(false);
-  const [data, setData] = useState<Array<{}>>([]);
+  const [data, setData] = useState<unknown[]>([]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -45,10 +45,10 @@ const usePagination = (
 };
 
 export type paginationType = {
-  data: Array<{}>;
+  data: unknown[];
   endReached: boolean;
   loading: boolean;
-  onBeforeReachEnd: Function;
+  onBeforeReachEnd: () => void;
   pageNo: number;
 };
 

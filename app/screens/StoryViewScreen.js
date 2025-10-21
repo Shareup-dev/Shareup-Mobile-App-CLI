@@ -2,6 +2,7 @@ import React, {
   memo,
   useContext,
   useEffect,
+  useMemo,
   useReducer,
   useRef,
   useState,
@@ -44,9 +45,12 @@ function StoryViewScreen({navigation, route}) {
   const {
     data: {stories_List: data, firstName, lastName, id: userID},
   } = route.params;
-  const width = [];
-
-  data.map(_ => width.push(useRef(new Animated.Value(0)).current));
+  
+  // Create refs array using useMemo to avoid recreating on every render
+  const width = useMemo(
+    () => data.map(() => new Animated.Value(0)),
+    [data.length]
+  );
 
   const {
     userState: {userData},

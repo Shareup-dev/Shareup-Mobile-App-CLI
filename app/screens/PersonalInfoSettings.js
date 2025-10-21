@@ -24,7 +24,7 @@ export default function PersonalInfoSettings({navigation}) {
       <View style={styles.bodyContainer}>
         <Text>
           Provide your personal information, even if the account is used for a
-          business, This won't be part of your public profile.
+          business, This won&apos;t be part of your public profile.
         </Text>
         <View style={styles.card}>
           <TouchableOpacity style={styles.formGroup} onPress={_=> navigation.navigate(routes.UPDATE_NAME)} >

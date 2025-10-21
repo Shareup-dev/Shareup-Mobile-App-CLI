@@ -23,6 +23,7 @@ import constants from '../config/constants';
 import Card from '../components/lists/Card';
 import JoinGroupList from '../components/lists/JoinGroupList';
 import EmptyPostCard from '../components/EmptyCards/EmptyPostCard';
+import SwapCard from '../components/lists/SwapCard';
 
 export default function GroupsScreen({navigation}) {
   const {userData} = useContext(authContext).userState;

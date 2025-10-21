@@ -8,7 +8,7 @@ export default function ImagesAndVideosEmpty({ navigation }) {
     <View style={styles.container}>
       <Text style={styles.text1}>Start Sharing your Photo and Videos!</Text>
       <Text style={styles.text2}>
-        When you share your photos and videos, they'll appear in you profile
+        When you share your photos and videos, they&apos;ll appear in you profile
       </Text>
       {/* <Text style={styles.text3}>Share your first photo or video</Text> */}
 

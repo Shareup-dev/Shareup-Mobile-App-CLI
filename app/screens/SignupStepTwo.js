@@ -25,7 +25,7 @@ const SignupStepTwo = ({navigation, route}) => {
   const [loading, setLoading] = useState(false);
 
   const {isReachable, checkIfReachable} = useIsReachable();
-  const strongRegex = new RegExp("^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#\$%\^&\*])(?=.{8,})");
+  const strongRegex = new RegExp("^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*])(?=.{8,})");
   const validationSchema = Yup.object().shape({
     
     gender: Yup.string().required(),

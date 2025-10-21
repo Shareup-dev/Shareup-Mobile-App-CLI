@@ -25,7 +25,7 @@ export type BottomSheetRefProps = {
 };
 
 const BottomSheet = React.forwardRef<BottomSheetRefProps, BottomSheetProps>(
-  ({ children }, ref) => {
+  function BottomSheet({ children }, ref) {
     const translateY = useSharedValue(0);
     const active = useSharedValue(false);
 
