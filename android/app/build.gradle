@@ -89,8 +89,21 @@ project.ext.vectoricons = [
 
 
 
-apply from: "../../node_modules/react-native/react.gradle"
-apply from: "../../node_modules/react-native-vector-icons/fonts.gradle"
+// Apply React Native gradle helpers if available (older RN used react.gradle at project root).
+def reactGradle = file("../../node_modules/react-native/react.gradle")
+if (reactGradle.exists()) {
+    apply from: reactGradle
+} else {
+    println "[info] react.gradle not found at: ${reactGradle}. Skipping apply. If you need JS bundling tasks, ensure react.gradle is available."
+}
+
+// Vector icons fonts script (guarded similarly)
+def vectorIconsGradle = file("../../node_modules/react-native-vector-icons/fonts.gradle")
+if (vectorIconsGradle.exists()) {
+    apply from: vectorIconsGradle
+} else {
+    println "[info] react-native-vector-icons/fonts.gradle not found at: ${vectorIconsGradle}. Skipping font copy."
+}
 
 /**
  * Set this to true to create two separate APKs instead of one:
@@ -242,6 +255,14 @@ task copyDownloadableDepsToLibs(type: Copy) {
     from configurations.implementation
     into 'libs'
 }
-
-apply from: file("../../node_modules/@react-native-community/cli-platform-android/native_modules.gradle"); applyNativeModulesAppBuildGradle(project)
+// Guard native_modules.gradle apply (some CLI package versions do not provide this file at this path)
+def nativeModulesAppGradle = file("../../node_modules/@react-native-community/cli-platform-android/native_modules.gradle")
+if (nativeModulesAppGradle.exists()) {
+    apply from: nativeModulesAppGradle
+    if (this.respondsTo('applyNativeModulesAppBuildGradle')) {
+        applyNativeModulesAppBuildGradle(project)
+    }
+} else {
+    println "[info] native_modules.gradle not found at: ${nativeModulesAppGradle}. Skipping native modules app build script."
+}
 apply plugin: 'com.google.android.gms.strict-version-matcher-plugin'

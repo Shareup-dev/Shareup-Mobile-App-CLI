@@ -3,7 +3,18 @@ include ':react-native-maps'
 project(':react-native-maps').projectDir = new File(rootProject.projectDir, '../node_modules/react-native-maps/android')
 include ':react-native-video'
 project(':react-native-video').projectDir = new File(rootProject.projectDir, '../node_modules/react-native-video/android-exoplayer')
-apply from: file("../node_modules/@react-native-community/cli-platform-android/native_modules.gradle"); applyNativeModulesSettingsGradle(settings)
+// The React Native community CLI used to provide 'native_modules.gradle' at this path.
+// Recent CLI versions may not include it; guard the apply so Gradle evaluation doesn't fail
+def nativeModulesGradle = file('../node_modules/@react-native-community/cli-platform-android/native_modules.gradle')
+if (nativeModulesGradle.exists()) {
+	apply from: nativeModulesGradle
+	// call into the script if it defines the helper
+	if (this.respondsTo('applyNativeModulesSettingsGradle')) {
+		applyNativeModulesSettingsGradle(settings)
+	}
+} else {
+	println "[info] native_modules.gradle not found at: ${nativeModulesGradle}. Skipping apply."
+}
 include ':app'
 
 
