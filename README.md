@@ -93,7 +93,7 @@ If you prefer not to share credentials, apply the bundle locally and push from a
 npm install
 ```
 
-2. Start Metro and launch the app (Android/iOS) using the standard React Native commands:
+Start Metro and launch the app (Android/iOS) using the standard React Native commands:
 
 ```bash
 npm run start
@@ -103,14 +103,14 @@ npm run ios
 
 ## Backend (Local Testing)
 
-1. Change to the backend folder and install dependencies:
+Change to the backend folder and install dependencies:
 
 ```bash
 cd shareuptime-backend/backend
 npm install --legacy-peer-deps
 ```
 
-2. Start the backend in development mode (ts-node-dev):
+Start the backend in development mode (ts-node-dev):
 
 ```bash
 npm run dev

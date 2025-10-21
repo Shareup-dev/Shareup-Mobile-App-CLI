@@ -325,7 +325,7 @@ ShareUp Mobile App, kapsamlı inceleme sonucunda:
 
 **GOOGLE PLAY STORE SUBMISSION APPROVED**
 
-Uygulama tüm teknik gereksinimleri karşılıyor ve mağaza yayınlanmaya hazır durumda. 
+Uygulama tüm teknik gereksinimleri karşılıyor ve mağaza yayınlanmaya hazır durumda.
 
 ### 📋 Next Steps
 
@@ -360,7 +360,7 @@ Uygulama tüm teknik gereksinimleri karşılıyor ve mağaza yayınlanmaya hazı
 
 ---
 
-## 🎉 Tebrikler!
+## 🎉 Tebrikler
 
 **ShareUp Mobile App 4 yıllık geliştirme sürecinden sonra production'a hazır!**
 

@@ -3,12 +3,14 @@
 ## 📋 Pre-Release Checklist
 
 ### ✅ Requirements
+
 - [ ] macOS computer with Xcode installed
 - [ ] Apple Developer Account ($99/year)
 - [ ] iOS device or simulator for testing
 - [ ] App Store Connect access
 
 ### 📱 App Information
+
 - **Bundle ID**: com.shareup (must match Xcode project)
 - **Version**: 1.0
 - **Build Number**: 1
@@ -20,12 +22,14 @@
 ## 🛠️ Step 1: Xcode Setup
 
 ### A. Open Project
+
 ```bash
 cd ios
 open shareup.xcworkspace  # Use .xcworkspace, NOT .xcodeproj
 ```
 
 ### B. Configure Signing
+
 1. Select **shareup** project in navigator
 2. Select **shareup** target
 3. Go to **Signing & Capabilities** tab
@@ -34,10 +38,12 @@ open shareup.xcworkspace  # Use .xcworkspace, NOT .xcodeproj
 6. Xcode will auto-create provisioning profile
 
 ### C. Update Version
+
 1. In **General** tab:
    - **Version**: 1.0
    - **Build**: 1
 2. Or edit `ios/shareup/Info.plist`:
+
    ```xml
    <key>CFBundleShortVersionString</key>
    <string>1.0</string>
@@ -56,6 +62,7 @@ cd ..
 ```
 
 **If CocoaPods not installed:**
+
 ```bash
 sudo gem install cocoapods
 ```
@@ -65,18 +72,23 @@ sudo gem install cocoapods
 ## 🏗️ Step 3: Build and Archive
 
 ### A. Clean Build Folder
+
 In Xcode: **Product → Clean Build Folder** (⇧⌘K)
 
 ### B. Select Device
+
 Top toolbar: Select **Any iOS Device (arm64)**
 
 ### C. Create Archive
+
 1. **Product → Archive** (⌘B then wait)
 2. Wait for build to complete (5-15 minutes)
 3. Organizer window opens automatically
 
 ### D. Validate Archive
+
 In Organizer:
+
 1. Select your archive
 2. Click **Validate App**
 3. Choose distribution method: **App Store Connect**
@@ -85,6 +97,7 @@ In Organizer:
 6. Review warnings/errors
 
 ### E. Distribute Archive
+
 1. Click **Distribute App**
 2. Choose **App Store Connect**
 3. Select **Upload**
@@ -97,6 +110,7 @@ In Organizer:
 ## 🎮 Step 4: App Store Connect Setup
 
 ### A. Create App
+
 1. Go to https://appstoreconnect.apple.com
 2. Click **My Apps** → **+** → **New App**
 3. Fill details:
@@ -108,24 +122,28 @@ In Organizer:
    - **User Access**: Full Access
 
 ### B. App Information
+
 Navigate to **App Information** section:
 
 - **Name**: ShareUp
 - **Subtitle** (30 chars): Connect and share with friends
 - **Privacy Policy URL**: https://www.shareuptime.com/privacy-policy
-- **Category**: 
+- **Category**:
   - Primary: Social Networking
   - Secondary: Photo & Video
 - **Content Rights**: Check if contains third-party content
 - **Age Rating**: Complete questionnaire → Expected: 12+ (social media)
 
 ### C. Pricing and Availability
+
 - **Price**: Free
 - **Availability**: All territories (or select specific countries)
 - **Pre-Order**: No (for initial release)
 
 ### D. App Privacy
+
 Complete **App Privacy** questionnaire:
+
 1. **Data Collection**: Yes
 2. **Data Types**:
    - Contact Info (email, name)
@@ -133,7 +151,7 @@ Complete **App Privacy** questionnaire:
    - Identifiers (user ID)
    - Usage Data (product interactions)
    - Diagnostics (crash data)
-3. **Data Use**: 
+3. **Data Use**:
    - App functionality
    - Analytics
    - Product personalization
@@ -145,31 +163,38 @@ Complete **App Privacy** questionnaire:
 ## 📱 Step 5: Prepare Store Listing
 
 ### A. Screenshots (Required)
+
 Create screenshots for ALL required device sizes:
 
 **iPhone 6.7" Display** (1290 x 2796 pixels):
+
 - iPhone 14 Pro Max, 15 Pro Max
 - Min 1, max 10 screenshots
 
 **iPhone 6.5" Display** (1242 x 2688 pixels):
+
 - iPhone 11 Pro Max, XS Max
 - Min 1, max 10 screenshots
 
 **iPhone 5.5" Display** (1242 x 2208 pixels):
+
 - iPhone 8 Plus, 7 Plus, 6s Plus
 - Min 1, max 10 screenshots
 
 **iPad Pro 12.9" Display** (2048 x 2732 pixels):
+
 - iPad Pro 12.9-inch
 - Min 1, max 10 screenshots
 
 **Screenshot Tips:**
+
 - Use Simulator: Xcode → Open Developer Tool → Simulator
 - Capture: ⌘S in Simulator
 - Localize to simulator size needed
 - Show actual app screens (no mockups)
 
 **Recommended Screens:**
+
 1. Login/Welcome screen
 2. News Feed with posts
 3. Post with reactions
@@ -180,18 +205,22 @@ Create screenshots for ALL required device sizes:
 8. Create Post screen
 
 ### B. App Preview (Optional)
+
 - Video preview: 15-30 seconds
 - Same sizes as screenshots
 - .mov or .mp4 format
 - Shows app in action
 
 ### C. Description
+
 **Promotional Text** (170 chars, can be updated anytime):
+
 ```
 Connect with friends through posts, reels, stories, and messages. Express yourself with reactions, albums, and more. Join ShareUp today!
 ```
 
 **Description** (4000 chars max):
+
 ```
 ShareUp - Your Social Connection Hub
 
@@ -235,6 +264,7 @@ Download ShareUp today and start connecting!
 ```
 
 **Keywords** (100 chars max, comma-separated):
+
 ```
 social,network,friends,chat,messages,posts,reels,stories,photos,groups,reactions
 ```
@@ -243,7 +273,9 @@ social,network,friends,chat,messages,posts,reels,stories,photos,groups,reactions
 **Marketing URL**: https://www.shareuptime.com (optional)
 
 ### D. What's New (Release Notes)
+
 For version 1.0:
+
 ```
 🎉 Welcome to ShareUp!
 
@@ -266,6 +298,7 @@ Thank you for joining ShareUp! Report issues to support@shareuptime.com
 ## 🧪 Step 6: TestFlight (Beta Testing)
 
 ### A. Internal Testing
+
 1. After upload, build appears in **TestFlight** tab (may take 10-60 minutes)
 2. Add internal testers (up to 100, must be App Store Connect users)
 3. Testers receive email with TestFlight link
@@ -273,6 +306,7 @@ Thank you for joining ShareUp! Report issues to support@shareuptime.com
 5. Open link to install beta
 
 ### B. External Testing
+
 1. Create external testing group
 2. Add beta testers (up to 10,000, any email)
 3. First build requires App Review (1-2 days)
@@ -280,6 +314,7 @@ Thank you for joining ShareUp! Report issues to support@shareuptime.com
 5. Provide beta app description and test instructions
 
 ### C. Testing Checklist
+
 - [ ] App launches without crashes
 - [ ] All features work as expected
 - [ ] Network calls successful
@@ -294,6 +329,7 @@ Thank you for joining ShareUp! Report issues to support@shareuptime.com
 ## 🚀 Step 7: Submit for Review
 
 ### A. Build Selection
+
 1. Go to **App Store** tab
 2. Click **+ Version or Platform** → **iOS**
 3. Enter version number: **1.0**
@@ -301,11 +337,13 @@ Thank you for joining ShareUp! Report issues to support@shareuptime.com
 5. Choose uploaded build
 
 ### B. Version Information
+
 - **What's New**: Add release notes (from step 5D)
 - **Promotional Text**: Optional marketing text
 
 ### C. App Review Information
-- **Sign-In Required**: 
+
+- **Sign-In Required**:
   - If yes, provide demo account credentials
   - Email: demo@shareuptime.com
   - Password: DemoPass123!
@@ -313,7 +351,8 @@ Thank you for joining ShareUp! Report issues to support@shareuptime.com
   - First Name, Last Name
   - Phone Number
   - Email Address
-- **Notes**: 
+- **Notes**:
+
   ```
   This is a social media app for connecting with friends.
   
@@ -331,13 +370,16 @@ Thank you for joining ShareUp! Report issues to support@shareuptime.com
   ```
 
 ### D. App Review Attachments
+
 - Optional: Add demo video or screenshots showing app flow
 
 ### E. Content Rights
+
 - [ ] Declare if app uses third-party content
 - [ ] Declare if app has advertising identifier
 
 ### F. Submit
+
 1. Review all information
 2. Click **Add for Review**
 3. Click **Submit to App Review**
@@ -347,6 +389,7 @@ Thank you for joining ShareUp! Report issues to support@shareuptime.com
 ## ⏱️ Step 8: Review Process
 
 ### Timeline
+
 - **In Review**: 24-48 hours typically
 - **Status Changes**:
   - Waiting for Review
@@ -356,6 +399,7 @@ Thank you for joining ShareUp! Report issues to support@shareuptime.com
   - Rejected (with reason)
 
 ### If Rejected
+
 1. Read rejection reason carefully
 2. Fix issues in code/metadata
 3. Increment build number: 1 → 2
@@ -363,6 +407,7 @@ Thank you for joining ShareUp! Report issues to support@shareuptime.com
 5. Resubmit for review
 
 ### If Approved
+
 1. **Pending Developer Release**: You control when to publish
    - Click **Release this version** when ready
 2. **Automatic Release**: App goes live immediately after approval
@@ -373,13 +418,16 @@ Thank you for joining ShareUp! Report issues to support@shareuptime.com
 ## 📈 Step 9: Post-Release
 
 ### Monitor Performance
+
 - **App Analytics**: Sales, downloads, retention
 - **Crashes**: Xcode Organizer → Crashes
 - **Reviews**: Respond to user reviews
 - **Ratings**: Monitor ratings by region
 
 ### Update App
+
 For version 1.1, 2.0, etc.:
+
 1. Update version in Xcode:
    - **Version**: 1.1
    - **Build**: 2 (or auto-increment)
@@ -393,25 +441,30 @@ For version 1.1, 2.0, etc.:
 ## ⚠️ Common Issues & Solutions
 
 ### 1. Archive Not Appearing
+
 - Ensure **Any iOS Device** selected (not simulator)
 - Check code signing is configured
 - Clean build folder and retry
 
 ### 2. Upload Fails
+
 - Check bundle ID matches App Store Connect
 - Verify app version is higher than previous
 - Check for binary rejection email
 
 ### 3. Missing Compliance
+
 - Export Compliance: If app uses encryption
 - Most apps: "No" (uses standard iOS encryption)
 
 ### 4. Missing Icon
+
 - Ensure icon set in `ios/shareup/Images.xcassets/AppIcon.appiconset`
 - All required sizes must be present
 - PNG format, no transparency
 
 ### 5. Build Takes Too Long
+
 - Close unnecessary apps
 - Check Xcode console for errors
 - Ensure adequate disk space (20GB+)
