@@ -38,7 +38,7 @@ export default function AddStoryScreen({navigation}) {
 
   const windowWidth = Dimensions.get('screen').width;
 
-  const {userData} = useContext(AuthContext)?.userState;
+  const {userData} = useContext(AuthContext)?.userState || {};
 
   const [isUploading, setIsUploading] = useState(false);
   const [screen, setScreen] = useState('capture');

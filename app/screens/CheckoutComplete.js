@@ -11,7 +11,7 @@ import authContext from "../Contexts/authContext";
 const CheckoutComplete = ({ navigation, route }) => {
   const  {postType,swapedPostId,item } = route.params;
   const {postTypes} = constants
-  const { userData: user } = useContext(authContext)?.userState;
+  const { userData: user } = useContext(authContext)?.userState || {};
 
   const createPostFormData = content => {
     const formData = new FormData();

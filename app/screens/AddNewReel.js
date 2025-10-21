@@ -24,7 +24,7 @@ import {createThumbnail} from 'react-native-create-thumbnail';
 
 export default function AddReelScreen({navigation}) {
   let cameraRef;
-  const {userData} = useContext(AuthContext)?.userState;
+  const {userData} = useContext(AuthContext)?.userState || {};
 
   const [isUploading, setIsUploading] = useState(false);
   const [screen, setScreen] = useState('capture');

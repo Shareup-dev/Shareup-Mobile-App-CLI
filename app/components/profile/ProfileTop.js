@@ -135,7 +135,6 @@ export default function ProfileTop({
             titleStyle={styles.editProfileButtonTitle}
           />
         );
-        break;
     }
   };
 

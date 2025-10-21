@@ -68,7 +68,7 @@ const SwapCard = ({
     checkIfLiked();
   }, []);
 
-  const {userData: user} = useContext(AuthContext)?.userState;
+  const {userData: user} = useContext(AuthContext)?.userState || {};
   const loadImages = () => {
     if (item.media.length !== 0) {
       setImages(item.media.map(image => image.mediaPath));

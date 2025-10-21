@@ -23,7 +23,7 @@ interface Props {
   contentId: number;
   emojiSize?: number;
   isLiked: string;
-  setListOfReaction: Function;
+  setListOfReaction: (reactions: unknown) => void;
   style?: ViewStyle;
 }
 
@@ -41,10 +41,18 @@ const Reactions: React.FC<Props> = props => {
     userState: {userData},
   } = useContext(AuthContext); //getting login user data
 
+  // Create refs for reactions (max 5) at component level
+  const reactionRef1 = useRef(new Animated.Value(1));
+  const reactionRef2 = useRef(new Animated.Value(1));
+  const reactionRef3 = useRef(new Animated.Value(1));
+  const reactionRef4 = useRef(new Animated.Value(1));
+  const reactionRef5 = useRef(new Animated.Value(1));
+  const reactionRefs = [reactionRef1, reactionRef2, reactionRef3, reactionRef4, reactionRef5];
+  
   // adding animated object into reaction array  - for scale animation while hover
-  const filterdReactions = reactions.slice(0, 5).map(item => ({
+  const filterdReactions = reactions.slice(0, 5).map((item, index) => ({
     ...item,
-    scale: useRef(new Animated.Value(1)).current,
+    scale: reactionRefs[index].current,
   }));
 
   let hoverIndex: number | null = null;
@@ -159,8 +167,9 @@ const Reactions: React.FC<Props> = props => {
   const mapReactionsIcons = () => {
     return (
       <>
-        {filterdReactions.map(item => (
+        {filterdReactions.map((item, index) => (
           <Animated.Image
+            key={index}
             source={item.img}
             style={[styles.img, {transform: [{scale: item.scale}]}]}
           />

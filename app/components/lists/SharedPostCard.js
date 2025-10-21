@@ -28,6 +28,7 @@ import SwapCard from './SwapCard';
 import {Texts, Title} from '../../Materials/Text';
 import Tab from '../buttons/Tab';
 import {ReactionBar, TopReactions} from '../Reactions';
+import BetterImage from '../betterImage/BetterImage';
 
 export default function SharedPostCard(props) {
   const {postData, navigation, user, ...rest} = props;

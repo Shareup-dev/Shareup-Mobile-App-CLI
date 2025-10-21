@@ -35,7 +35,7 @@ export default function ShareupCameraScreen({navigation, route}) {
   const postType = route.params;
   const windowWidth = Dimensions.get('screen').width;
 
-  const {userData} = useContext(AuthContext)?.userState;
+  const {userData} = useContext(AuthContext)?.userState || {};
   const dispatch = useDispatch();
   const [isUploading, setIsUploading] = useState(false);
   const [screen, setScreen] = useState('capture');

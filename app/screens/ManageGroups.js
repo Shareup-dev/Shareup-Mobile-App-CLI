@@ -123,7 +123,7 @@ export default function ManageGroups({navigation}) {
       <View style={[styles.container, {paddingTop: 15}]}>
         {!groups.length ? (
           <Text style={{textAlign: 'center', fontSize: 12}}>
-            You don't have any groups to manage
+            You don&apos;t have any groups to manage
           </Text>
         ) : (
           <React.Fragment>

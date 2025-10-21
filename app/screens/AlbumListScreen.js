@@ -17,7 +17,7 @@ import {useFocusEffect} from '@react-navigation/native';
 
 export default function AlbumListScreen({ navigation, route }) {
 
-    const { userData: user } = useContext(authContext)?.userState;
+    const { userData: user } = useContext(authContext)?.userState || {};
     const [albums, setAlbums] = useState([])
     const dispatch = useDispatch();
     const postData = useSelector(state => state.postDataSlice);

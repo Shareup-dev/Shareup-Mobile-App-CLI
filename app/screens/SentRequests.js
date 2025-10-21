@@ -68,7 +68,7 @@ export default function SentRequests({navigation}) {
       return (
         <View style={styles.container}>
           <Texts style={styles.emptyText} size={15}>
-            You dont't have any sent requests  !!
+            You don&apos;t have any sent requests  !!
           </Texts>
         </View>
       );

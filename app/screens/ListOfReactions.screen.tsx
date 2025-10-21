@@ -45,7 +45,7 @@ const ListOfReactions: React.FC<Props> = props => {
 
   const [data, loading] = useFetch(() => findContentType());
 
-  const [reactions, setReactions] = useState<Array<{}>>([]);
+  const [reactions, setReactions] = useState<unknown[]>([]);
 
   useEffect(() => {
     setReactions(

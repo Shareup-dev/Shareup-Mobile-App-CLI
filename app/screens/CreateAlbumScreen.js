@@ -18,7 +18,7 @@ import { useDispatch, useSelector } from "react-redux";
 
 export default function CreateAlbumScreen({ navigation, route }) {
 
-    const { userData: user } = useContext(authContext)?.userState;
+    const { userData: user } = useContext(authContext)?.userState || {};
     const privacyOptions = useMemo(() => common.privacyOptions, []);
     const [postPrivacyOption, setPostPrivacyOption] = useState(privacyOptions[0]); // object to present the current privacy option
     const [isPrivacyOptionsVisible, setIsPrivacyOptionsVisible] = useState(false);

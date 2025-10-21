@@ -36,7 +36,7 @@ const stories = createSlice({
           ...newStory.payload.user,
           stories_List: [
             newStory.payload,
-            ...previousStories?.myStories?.stories_List,
+            ...(previousStories?.myStories?.stories_List || []),
           ],
         },
       };
