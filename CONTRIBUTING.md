@@ -10,13 +10,13 @@ Local checks
 npm ci
 ```
 
-2. Run lint
+1. Run lint
 
 ```bash
 npx eslint . --ext .js,.jsx,.ts,.tsx
 ```
 
-3. Run tests
+1. Run tests
 
 ```bash
 npm test -- --runInBand
@@ -35,6 +35,7 @@ Code style
 - We intentionally avoid UI/UX changes in infra PRs; if you must change UI, explain why in the PR body and include screenshots.
 
 Thanks — the maintainers
+
 ```markdown
 # Contributing to ShareUp Mobile
 
