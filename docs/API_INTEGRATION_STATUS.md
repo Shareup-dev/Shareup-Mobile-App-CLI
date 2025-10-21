@@ -178,18 +178,21 @@
 ## 🌐 API Configuration
 
 ### Development
+
 ```javascript
 API_URL=http://localhost:4000
 WS_URL=http://localhost:4000
 ```
 
 ### Staging
+
 ```javascript
 API_URL=https://staging.shareuptime.com
 WS_URL=wss://staging.shareuptime.com
 ```
 
 ### Production (Aktif)
+
 ```javascript
 API_URL=https://www.shareuptime.com
 WS_URL=wss://www.shareuptime.com
@@ -263,6 +266,7 @@ WS_URL=wss://www.shareuptime.com
 ## 🔄 Next Steps
 
 ### Immediate Actions
+
 1. ✅ Backend integration complete
 2. ✅ Security fixes applied
 3. ✅ Documentation updated
@@ -273,6 +277,7 @@ WS_URL=wss://www.shareuptime.com
 8. 🔲 Submit to Apple App Store
 
 ### Post-Launch
+
 - Monitor backend API performance
 - Collect user feedback
 - Analytics integration

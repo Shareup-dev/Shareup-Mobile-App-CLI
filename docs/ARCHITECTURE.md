@@ -437,17 +437,21 @@ socket.on('message', (data) => {
 ### 1. News Feed System
 
 **Components:**
+
 - `NewsFeedScreen.js` - Main feed
 - `WritePost.js` - Post creation prompt
 - `Card.js` - Post card component
 
 **Services:**
+
 - `post.service.js` - Post CRUD operations
 
 **Redux:**
+
 - `postsSlice.js` - Posts state management
 
 **Key Features:**
+
 - Infinite scroll pagination
 - Like/Unlike with emoji reactions
 - Comment & Reply
@@ -457,19 +461,23 @@ socket.on('message', (data) => {
 ### 2. Messaging System
 
 **Components:**
+
 - `MessagesScreen.js` - Conversations list
 - `ChatRoomScreen.js` - Active chat
 - `ChatsList.js` - Message threads
 - `MessageItem.js` - Individual message
 
 **Services:**
+
 - `messageService.js` - Message API
 - `websocketClient.js` - Real-time messages
 
 **Context:**
+
 - `MessagesContext.js` - Live message updates
 
 **Key Features:**
+
 - Real-time messaging
 - Read receipts
 - Message deletion
@@ -478,20 +486,24 @@ socket.on('message', (data) => {
 ### 3. Group Management
 
 **Components:**
+
 - `CreateGroupScreen.js` - Group creation
 - `EditGroupScreen.js` - Group editing
 - `GroupFeedScreen.js` - Group posts
 - `GroupMembersScreen.js` - Member list
 
 **Services:**
+
 - `GroupService.js` - Group API
 - `group.service.js` - Group helpers
 
 **Redux:**
+
 - `groupsSlice.js` - Groups state
 - `userGroupsSlice.js` - User's groups
 
 **Key Features:**
+
 - Create/Edit/Delete groups
 - Join/Leave groups
 - Member management
@@ -500,17 +512,20 @@ socket.on('message', (data) => {
 ### 4. User Profile & Social
 
 **Components:**
+
 - `UserProfileScreen.js` - Profile view
 - `EditProfileScreen.js` - Profile editing
 - `AllFriendsScreen.js` - Friends list
 - `FriendRequestsScreen.js` - Pending requests
 
 **Services:**
+
 - `user.service.js` - User API
 - `FriendService.js` - Friends API
 - `profile.service.js` - Profile helpers
 
 **Key Features:**
+
 - Profile customization
 - Follow/Unfollow system
 - Friend requests
@@ -520,15 +535,18 @@ socket.on('message', (data) => {
 ### 5. Stories & Reels
 
 **Components:**
+
 - `StoryScreen.js` - Story viewer
 - `ReelScreen.js` - Reel viewer
 - `AddStoryScreen.js` - Story creation
 
 **Services:**
+
 - `story.service.js` - Stories API
 - `Reels.service.js` - Reels API
 
 **Key Features:**
+
 - 24h story expiration
 - Viewers list
 - Story replies
@@ -537,15 +555,18 @@ socket.on('message', (data) => {
 ### 6. Swap/Trade System
 
 **Components:**
+
 - `SwapScreen.js` - Swap listings
 - `SwapDisplayScreen.js` - Item details
 - `SwapCategorySelector.js` - Category picker
 - `CheckoutScreen.js` - Checkout flow
 
 **Services:**
+
 - `swap.service.js` - Swap API
 
 **Key Features:**
+
 - Item listing
 - Category browsing
 - Trade requests
@@ -737,6 +758,7 @@ NODE_ENV=production
 ### ShareUp.qa → ShareUpTime.com (Oct 2025)
 
 **Major Changes:**
+
 1. Removed Backendless SDK → Direct REST API
 2. Added WebSocket support (Socket.IO v4)
 3. Secure token storage (EncryptedStorage)
