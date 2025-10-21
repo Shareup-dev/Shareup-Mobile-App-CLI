@@ -21,7 +21,8 @@ AuthAxios.interceptors.request.use(
         config.headers.Authorization = `Bearer ${token}`;
       }
     } catch (e) {
-      // ignore and proceed without token
+      // ignore and proceed without token - log in development
+      if (process.env.NODE_ENV === 'development') console.warn('authAxios: failed to read token', e);
     }
     return config;
   },
