@@ -15,9 +15,19 @@ import SetPostAudience from '../screens/SetPostAudience';
 import SettingPrivacyScreen from '../screens/SettingPrivacyScreen';
 import SwapDisplay from '../screens/SwapDisplay';
 import ShippingAddress from '../screens/ShippingAddress';
-import SwapCheckout from '../screens/SwapCheckout';
-import SwapCheckoutComplete from '../screens/SwapCheckoutComplete';
-import AddCommentsOnReels from '../screens/addCommentsOnReels';
+import Checkout from '../screens/Checkout';
+import CheckoutComplete from '../screens/CheckoutComplete';
+
+import SearchScreen from '../screens/SearchScreen';
+import PersonalInfoSettings from '../screens/PersonalInfoSettings';
+import UpdateName from '../components/PersonalInformation/UpdateName';
+import UpdateGender from '../components/PersonalInformation/updateGender';
+import UpdateDOB from '../components/PersonalInformation/updateDOB';
+import UpdateEmail from '../components/PersonalInformation/updateEmail';
+import ManageEmail from '../components/PersonalInformation/manageEmail';
+import UpdatePassword from '../components/PersonalInformation/updatePassword';
+import FriendsProfileScreen from '../screens/FriendsProfileScreen';
+import ShareupCameraScreen from '../screens/ShareupCameraScreen';
 
 export default function NewsFeedNavigator() {
   const Stack = createNativeStackNavigator();
@@ -38,6 +48,64 @@ export default function NewsFeedNavigator() {
       <Stack.Screen
         name={routes.USER_PROFILE}
         component={UserProfileScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+
+      <Stack.Screen
+        name={routes.FRIEND_PROFILE}
+        component={FriendsProfileScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+
+      <Stack.Screen
+        name={routes.PERSONAL_INFORMATION}
+        component={PersonalInfoSettings}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name={routes.UPDATE_NAME}
+        component={UpdateName}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name={routes.UPDATE_PASSWORD}
+        component={UpdatePassword}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name={routes.UPDATE_GENDER}
+        component={UpdateGender}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name={routes.UPDATE_DOB}
+        component={UpdateDOB}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name={routes.UPDATE_EMAIL}
+        component={UpdateEmail}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name={routes.MANAGE_EMAIL}
+        component={ManageEmail}
         options={{
           headerShown: false,
         }}
@@ -72,7 +140,6 @@ export default function NewsFeedNavigator() {
           headerShown: false,
         }}
       />
-    
 
       <Stack.Screen
         name={routes.GROUP_FEED}
@@ -115,16 +182,16 @@ export default function NewsFeedNavigator() {
         }}
       />
       <Stack.Screen
-        name={routes.SWAP_CHECKOUT}
-        component={SwapCheckout}
+        name={routes.CHECKOUT}
+        component={Checkout}
         options={{
           headerShown: false,
           headerTitle: '',
         }}
       />
       <Stack.Screen
-        name={routes.SWAP_CHECKOUT_COMPLETE}
-        component={SwapCheckoutComplete}
+        name={routes.CHECKOUT_COMPLETE}
+        component={CheckoutComplete}
         options={{
           headerShown: false,
           headerTitle: '',
@@ -136,6 +203,20 @@ export default function NewsFeedNavigator() {
         options={{
           headerShown: false,
           gestureEnabled: false,
+        }}
+      />
+      <Stack.Screen
+        name={routes.SEARCH_SCREEN}
+        component={SearchScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name={routes.SHAREUP_CAMERA}
+        component={ShareupCameraScreen}
+        options={{
+          headerShown: false,
         }}
       />
     </Stack.Navigator>

@@ -9,15 +9,14 @@ import {
 } from 'react-native';
 import Tab from '../buttons/Tab';
 import colors from '../../config/colors';
-import defaultStyle from '../../config/styles';
+import defaultStyle from '../../config/GlobalStyles';
 import routes from '../../navigation/routes';
-import fileStorage from '../../config/fileStorage';
-import GroupService from '../../services/GroupService';
-import AuthContext from '../../authContext';
+import GroupService from '../../services/group.service';
+import AuthContext from '../../Contexts/authContext';
 
 const resizeRatio = 0.7;
 export default function GroupJoinCard({item, navigation}) {
-  const {image, name, description, privacySetting, id} = item;
+  const {groupImagePath, name, description, privacySetting, id} = item;
 
   const [joinBackGroundColor, setJoinBackGroundColor] = useState(
     colors.iondigoDye,
@@ -28,11 +27,11 @@ export default function GroupJoinCard({item, navigation}) {
   const [joinTitleColor, setJoinTitleColor] = useState(colors.white);
 
   const handleJoin = () => {
-    GroupService.joinGroup(loggedInUser.id, id).then(resp => resp.data);
+    GroupService.joinRequest(loggedInUser.id, item.id).then(resp => resp.data);
     if (joinTitle == 'Join') {
-      setJoinBackGroundColor(colors.lighterGray);
-      setJoinTitle('Leave');
-      setJoinTitleColor('#DD482E');
+      setJoinBackGroundColor(colors.iondigoDye);
+      setJoinTitle('cancel');
+      setJoinTitleColor(colors.white);
     }
     if (joinTitle == 'Leave') {
       setJoinBackGroundColor(colors.iondigoDye);
@@ -43,9 +42,9 @@ export default function GroupJoinCard({item, navigation}) {
 
   return (
     <View style={[styles.container, defaultStyle.cardBorder]}>
-      {image ? (
+      {groupImagePath ? (
         <Image
-          source={{uri: fileStorage.baseUrl + image}}
+          source={{uri: groupImagePath}}
           style={styles.image}
         />
       ) : (
@@ -96,38 +95,39 @@ export default function GroupJoinCard({item, navigation}) {
 
 const styles = StyleSheet.create({
   container: {
+    width: Dimensions.get('window').width / 3,
     height: 190,
+    overflow: 'hidden',
     marginRight: 7,
     marginTop: 10,
-    overflow: 'hidden',
-    width: Dimensions.get('window').width / 3.4,
-  },
-  description: {
-    color: colors.mediumGray,
-    fontSize: 10,
-    marginHorizontal: 5,
-    overflow: 'hidden',
   },
   image: {
-    height: '55%',
     width: '100%',
+    height: '55%',
     // borderRadius: 10,
+  },
+  tabsContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-evenly',
+    top: 15,
+    marginHorizontal:5,
+  },
+  tab: {
+    borderRadius: 4,
+    margin: 3,
+    height: 17,
+  },
+  tabTitleStyle: {
+    fontSize: 13,
   },
   name: {
     fontSize: 11,
     margin: 5,
   },
-  tab: {
-    borderRadius: 4,
-    height: 17,
-    margin: 3,
-  },
-  tabTitleStyle: {
-    fontSize: 13,
-  },
-  tabsContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    top: 15,
+  description: {
+    fontSize: 10,
+    color: colors.mediumGray,
+    marginHorizontal: 5,
+    overflow: 'hidden',
   },
 });

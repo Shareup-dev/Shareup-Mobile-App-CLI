@@ -1,67 +1,92 @@
-import React, {useContext, useEffect, useState} from 'react';
-import {View, StyleSheet, SectionList, Text} from 'react-native';
-import AuthContext from '../../authContext';
+import {useFocusEffect} from '@react-navigation/native';
+import React, {useCallback, useContext, useEffect, useState} from 'react';
+import {FlatList, View, StyleSheet} from 'react-native';
+import {useDispatch, useSelector} from 'react-redux';
+import AuthContext from '../../Contexts/authContext';
+import {storiesAction} from '../../redux/stories';
 import storiesService from '../../services/story.service';
 import CreateStoryCard from './CreateStoryCard';
 import StoryCard from './StoryCard';
+import EmptyStoryCard from '../EmptyCards/EmptyStoryCard';
 
-export default function StoriesList({navigation, style}) {
+function StoriesList({navigation, style, refreshing}) {
   const {
     userState: {userData, username},
   } = useContext(AuthContext);
-  const [stories, setStories] = useState([]);
+
+  const [Loading, setLoading] = useState(0);
+
+  const dispatch = useDispatch();
+  const stories = useSelector(state => state.stories);
+  const fetchStories = () => {
+    setLoading(1);
+    Promise.all([
+      storiesService.getStoriesByEmail(username).then(({data}) => data),
+      storiesService.getStoriesOfFriends(userData.id).then(({data}) => data),
+    ])
+      .then(([myStories, friendsStories]) => {
+        if (myStories.length)
+          dispatch(
+            storiesAction.setMyStories({
+              ...myStories[0].user,
+              stories_List: myStories,
+            }),
+          );
+        else {
+          dispatch(
+            storiesAction.setMyStories({
+              stories_List: [],
+            }),
+          );
+        }
+        dispatch(storiesAction.setFriendsStories(friendsStories));
+      })
+      .catch(e => console.error(e.message))
+      .finally(_ => {
+        setLoading(2);
+      });
+  };
 
   useEffect(() => {
-    const fetchStories = () => {
-      Promise.all([
-        storiesService.getStoriesByEmail(username),
-        storiesService.getStoriesOfFriends(userData.id),
-      ])
-        .then(res =>
-         { 
-          setStories([
-            {
-              title: 'my stories',
-              data: res[0].data.length ? [{
-                ...res[0].data[0].user,
-                stories_List: res[0].data,
-              }] : [],
-            },
-            {
-              title: 'friends stories',
-              data: res[1].data,
-            },
-          ]);
-        }
-        )
-        .catch(e => console.error(e.message));
-    };
+    if (refreshing) fetchStories();
+  }, [refreshing]);
+
+  useEffect(() => {
     fetchStories();
   }, []);
 
-
+  const IsUserHasStories = () =>
+    stories.myStories?.stories_List?.length > 0 ? true : false;
 
   return (
     <View style={[styles.container, style]}>
       <CreateStoryCard navigation={navigation} />
-      <SectionList
-        sections={stories}
-        horizontal={true}
+
+      {/* this flatList for friends stories */}
+      <FlatList
+        ListHeaderComponent={
+          // this  will display only login user stories
+          IsUserHasStories() && (
+            <StoryCard data={stories.myStories} navigation={navigation} />
+          )
+        }
+        data={stories.friendsStories}
+        horizontal
         showsHorizontalScrollIndicator={false}
-        keyExtractor={(item, i) => i.toString()}
         style={styles.list}
+        ListEmptyComponent={() =>
+          IsUserHasStories() ? null : <EmptyStoryCard />
+        }
+        keyExtractor={(item, i) => i.toString()}
         renderItem={({item}) => {
-          return (
-            <StoryCard
-              data={item}
-              navigation={navigation}
-            />
-          );
+          return <StoryCard data={item} navigation={navigation} />;
         }}
       />
     </View>
   );
 }
+
+export default StoriesList;
 
 const styles = StyleSheet.create({
   container: {

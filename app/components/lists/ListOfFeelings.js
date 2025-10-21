@@ -1,24 +1,29 @@
-import React, { useContext, useMemo } from "react";
-import { View, StyleSheet, Text, Image } from "react-native";
-import { ScrollView, TouchableOpacity } from "react-native-gesture-handler";
-import { useDispatch } from "react-redux";
-import { postFeelingsActions } from "../../redux/postFeelings";
-import { data as Feelings } from "../Data/activitiesAndFeelings";
+import React from 'react';
+import {
+  View,
+  StyleSheet,
+  Text,
+  ScrollView,
+  TouchableOpacity,
+} from 'react-native';
+import {useDispatch} from 'react-redux';
+import {postFeelingsActions} from '../../redux/postFeelings';
+import BetterImage from '../betterImage/BetterImage';
+import {feelings} from '../Data/activitiesAndFeelings';
 
 export default function ListOfFeelings(props) {
   const dispatch = useDispatch();
 
-  const FeelingCard = ({ name, img, type }) => {
+  const FeelingCard = ({name, img, type}) => {
     return (
       <TouchableOpacity
         activeOpacity={0.6}
         onPress={() => {
-          dispatch(postFeelingsActions.setFeel({ feeling: name, img, type }));
+          dispatch(postFeelingsActions.setFeel({feeling: name, img, type:'Feeling'}));
           props.navigation.goBack();
-        }}
-      >
+        }}>
         <View style={styles.card}>
-          <Image source={img} style={styles.img} />
+          <BetterImage noBackground source={img} style={styles.img} />
           <Text style={styles.cardText}>{name}</Text>
         </View>
       </TouchableOpacity>
@@ -28,27 +33,24 @@ export default function ListOfFeelings(props) {
   return (
     <View style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false}>
-        {Feelings.map(
-          (feeling, index) =>
-            feeling.type === "Feeling" && (
-              <FeelingCard key={index} name={feeling.name} img={feeling.img} />
-            )
-        )}
+        {feelings.map((feeling, index) => (
+          <FeelingCard key={index} name={feeling.name} img={feeling.img} />
+        ))}
       </ScrollView>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { alignItems: "center", flexDirection: "row" },
-  cardText: {
-    marginLeft: 15,
-  },
   container: {
     flex: 1,
   },
+  cardText: {
+    marginLeft: 15,
+  },
+  card: {flexDirection: 'row', alignItems: 'center'},
   img: {
-    height: 50,
     width: 50,
+    height: 50,
   },
 });

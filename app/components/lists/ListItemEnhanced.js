@@ -9,10 +9,11 @@ import {
 import colors from "../../config/colors";
 import AppText from "../Text";
 import Icon from "../Icon";
-import defaultStyle from "../../config/styles";
+import defaultStyle from "../../config/GlobalStyles";
 import IconButton from "../buttons/IconButton";
 
 export default function ListItemEnhanced({
+  item,
   title,
   subTitle,
   subSubTitle,
@@ -20,10 +21,12 @@ export default function ListItemEnhanced({
   IconComponent,
   onPress,
   style,
-}) {
+}) 
+{
+ 
   return (
     <>
-      <TouchableWithoutFeedback onPress={onPress}>
+      <TouchableWithoutFeedback onPress={()=>{}}>
         <View style={[styles.listItem, defaultStyle.lightShadow, style]}>
           {IconComponent}
           {image && <Image source={image} style={styles.image} />}
@@ -45,7 +48,7 @@ export default function ListItemEnhanced({
 
           <View style={styles.leftContainer}>
             <IconButton
-              onPress={() => alert("Item Added")}
+              onPress={()=> onPress(item)}
               IconComponent={
                 <Icon
                   name="plussquare"

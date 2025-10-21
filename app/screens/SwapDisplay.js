@@ -10,12 +10,20 @@ import {
 } from 'react-native';
 import Icon from '../components/Icon';
 import colors from '../config/colors';
-import defaultStyles from '../config/styles';
+import defaultStyles from '../config/GlobalStyles';
 import {StackActions} from '@react-navigation/native';
 import routes from '../navigation/routes';
 import store from '../redux/store';
 import {swapedImagesAction} from '../redux/swapedImages';
+import constants from '../config/constants';
+
+import { postDataSliceAction } from '../redux/postDataSlice';
+import {useDispatch, useSelector} from 'react-redux';
+
+const {postTypes} = constants;
+
 const SwapDisplay = ({navigation, route}) => {
+  const dispatch = useDispatch();
   return (
     <ImageBackground
       style={{
@@ -73,9 +81,12 @@ const SwapDisplay = ({navigation, route}) => {
               );
               navigation.navigate(routes.FEED, {...route.params});
             } else {
+              
+              dispatch(postDataSliceAction.setImages([route.params.setImages]))
+              
+              
               navigation.navigate(routes.ADD_POST, {
-                postType: 'swapPost',
-                swapImage: route.params.swapImage,
+                 postType: postTypes.SWAP
               });
             }
           }}>

@@ -1,43 +1,41 @@
-import React, { useCallback, useState, useEffect } from "react";
-import { View, StyleSheet, Text } from "react-native";
+import React, {useRef, useState} from 'react';
+import {
+  View,
+  StyleSheet,
+  Text,
+  Dimensions,
+  TouchableOpacity,
+} from 'react-native';
+import colors from '../../config/colors';
 
-export default function CommentText({ readMoreStyle, text, textStyle, style }) {
-  const [showMoreButton, setShowMoreButton] = useState(false);
-  const [textShown, setTextShown] = useState(false);
-  const [numLines, setNumLines] = useState(undefined);
-
-  const toggleTextShown = () => {
-    setTextShown(!textShown);
-  };
-
-  useEffect(() => {
-    setNumLines(textShown ? undefined : 3);
-  }, [textShown]);
-
-  const onTextLayout = useCallback(
-    (e) => {
-      if (e.nativeEvent.lines.length > 3 && !textShown) {
-        setShowMoreButton(true);
-        setNumLines(3);
-      }
-    },
-    [textShown]
-  );
+const {width} = Dimensions.get('window');
+export default function CommentText({children}) {
+  const [textCollapse, setTextCollapse] = useState(false);
+  const [numberOfLines, setNumberOfLines] = useState(2);
+  const [isTruncatedText, setIsTruncatedText] = useState(false);
 
   return (
     <View style={styles.container}>
       <Text
-        onTextLayout={onTextLayout}
-        numberOfLines={numLines}
-        style={textStyle}
         ellipsizeMode="tail"
-      >
-        {text}
+        onTextLayout={event => {
+          const {lines} = event.nativeEvent;
+          setIsTruncatedText(lines?.length > numberOfLines);
+        }}
+        numberOfLines={numberOfLines}>
+        {children}
       </Text>
-      {showMoreButton && (
-        <Text onPress={toggleTextShown} style={readMoreStyle}>
-          {textShown ? "...Read Less" : "Read More..."}
-        </Text>
+      {isTruncatedText && (
+        <TouchableOpacity
+          style={{marginVertical: 5}}
+          onPress={_ => {
+            setTextCollapse(prev => !prev);
+            setNumberOfLines(prev => (prev ? null : 2));
+          }}>
+          <Text style={{color: colors.iondigoDye, fontSize: 12}}>
+            {textCollapse ? `Read Less..` : `Read more..`}{' '}
+          </Text>
+        </TouchableOpacity>
       )}
     </View>
   );
@@ -45,6 +43,6 @@ export default function CommentText({ readMoreStyle, text, textStyle, style }) {
 
 const styles = StyleSheet.create({
   container: {
-    width: "80%",
+    width: width / 1.5,
   },
 });

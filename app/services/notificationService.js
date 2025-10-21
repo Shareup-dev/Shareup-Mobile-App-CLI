@@ -1,28 +1,55 @@
 import AuthAxios from './authAxios';
 
-const getUserNotifications = async () => {
-  const res = await AuthAxios.get('/notifications');
-  return res.data;
-};
+class NotificationService {
+  async getNotifications(userId, page = 1, limit = 20) {
+    try {
+      const response = await AuthAxios.get(`/notifications/${userId}?page=${page}&limit=${limit}`);
+      return response.data;
+    } catch (error) {
+      console.error('Error fetching notifications:', error);
+      throw error;
+    }
+  }
 
-const getUnreadCount = async () => {
-  const res = await AuthAxios.get('/notifications/unread-count');
-  return res.data;
-};
+  async markAsRead(notificationId) {
+    try {
+      const response = await AuthAxios.put(`/notifications/${notificationId}/read`);
+      return response.data;
+    } catch (error) {
+      console.error('Error marking notification as read:', error);
+      throw error;
+    }
+  }
 
-const markAsRead = async (notificationId) => {
-  const res = await AuthAxios.put(`/notifications/${notificationId}/read`);
-  return res.data;
-};
+  async markAllAsRead(userId) {
+    try {
+      const response = await AuthAxios.put(`/notifications/${userId}/read-all`);
+      return response.data;
+    } catch (error) {
+      console.error('Error marking all notifications as read:', error);
+      throw error;
+    }
+  }
 
-const markAllAsRead = async () => {
-  const res = await AuthAxios.put('/notifications/mark-all-read');
-  return res.data;
-};
+  async deleteNotification(notificationId) {
+    try {
+      const response = await AuthAxios.delete(`/notifications/${notificationId}`);
+      return response.data;
+    } catch (error) {
+      console.error('Error deleting notification:', error);
+      throw error;
+    }
+  }
 
-export default {
-  getUserNotifications,
-  getUnreadCount,
-  markAsRead,
-  markAllAsRead,
-};
+  async updatePushToken(userId, token) {
+    try {
+      const response = await AuthAxios.put(`/notifications/push-token/${userId}`, { token });
+      return response.data;
+    } catch (error) {
+      console.error('Error updating push token:', error);
+      throw error;
+    }
+  }
+}
+
+export default new NotificationService();

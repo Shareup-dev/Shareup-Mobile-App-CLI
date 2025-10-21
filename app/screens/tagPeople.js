@@ -1,46 +1,81 @@
-import React, { useState } from "react";
-import { View, StyleSheet, Text, Image } from "react-native";
+import React, {useState, useEffect, useContext} from 'react';
+import {TouchableOpacity, View, StyleSheet, Text, Image} from 'react-native';
 
-import Screen from "../components/Screen";
-import TextField from "../components/TextField";
-import colors from "../config/colors";
-import { HeaderWithBackArrow } from "../components/headers";
-import { Checkbox } from "react-native-paper";
-import { TouchableOpacity } from "react-native-gesture-handler";
+import Screen from '../components/Screen';
+import TextField from '../components/TextField';
+import colors from '../config/colors';
+import {HeaderButton, HeaderWithBackArrow} from '../components/headers';
+import {Checkbox} from 'react-native-paper';
+import UserService from '../services/user.service';
+import authContext from '../Contexts/authContext';
+import {postDataSliceAction} from '../redux/postDataSlice';
+import {useDispatch, useSelector} from 'react-redux';
 
-const usersData = [
-  { name: "john Mac", img: "../assets/images/reel2.png" },
-  { name: "Kaneshamoorthi Lokeesan", img: "../assets/images/reel2.png" },
-];
-
-export default function TagPeople({ navigation }) {
+export default function TagPeople({navigation, TagedUserEmail}) {
   const [tagPeople, setTagPeople] = useState([]);
+  const [friends, setFriends] = useState([]);
+  const {userData: loggedInUser} = useContext(authContext).userState;
+  const [isButtonActive, setIsButtonActive] = useState(false);
+  const [searchResult, setSearchResult] = useState([]);
+  const [isSearch, setIsSearch] = useState(false);
+  const dispatch = useDispatch();
+  const postData = useSelector(state => state.postDataSlice);
+  const tags = postData.tagedList.ids;
 
-  const TagUserCard = (props) => {
-    const { name, img } = props.data;
+  useEffect(() => {
+    UserService.getFriends(loggedInUser.email).then(resp => {
+      setFriends(resp.data);
+      const tagedPeoples = [];
+      tags.forEach(tag => {
+        resp.data.forEach(friend => {
+          if (tag === friend.id) tagedPeoples.push(friend);
+        });
+      });
+      setTagPeople(tagedPeoples);
+    });
+  }, []);
 
-    const CheckIfChecked = (name) => {
-      return tagPeople.find((item) => item === name);
+  const onSearchFriend = searchKey => {
+    if (searchKey == '') {
+      setIsSearch(false);
+    } else {
+      UserService.searchFriends(loggedInUser.id, searchKey).then(resp => {
+        let filteredResult = resp.data;
+        setSearchResult(filteredResult);
+        setIsSearch(true);
+      });
+    }
+    return;
+  };
+  const removeTag = () => {};
+  const addTag = () => {};
+  const TagUserCard = props => {
+    const fullname = `${props.data.firstName} ${props.data?.lastName}`;
+    const img = props.data?.profilePicturePath;
+    const id = props.data.id;
+
+    const CheckIfChecked = id => {
+      return tagPeople.find(item => item.id === id);
     };
 
     return (
       <TouchableOpacity
         activeOpacity={0.8}
         style={styles.card}
-        onPress={(e) => {
-          CheckIfChecked(name)
-            ? setTagPeople((prev) => prev.filter((item) => item !== name))
-            : setTagPeople((prev) => [...prev, name]);
-        }}
-      >
+        onPress={e => {
+          CheckIfChecked(id)
+            ? setTagPeople(prev => prev.filter(item => item.id !== id))
+            : setTagPeople(prev => [...prev, props.data]);
+        }}>
         <View style={styles.usersInfo}>
-          <Image
-            style={styles.img}
-            source={require("../assets/images/reel2.png")}
-          />
-          <Text style={{ marginLeft: 15 }}>{name}</Text>
+          <Image style={styles.img} source={{uri: img}} />
+          <Text style={{marginLeft: 15}}>{fullname}</Text>
         </View>
-        <Checkbox status={CheckIfChecked(name) ? "checked" : "unchecked"} />
+        <Checkbox
+          color={colors.iondigoDye}
+          status={CheckIfChecked(id) ? 'checked' : 'unchecked'}
+        />
+        {tagPeople.length ? setIsButtonActive(true) : setIsButtonActive(false)}
       </TouchableOpacity>
     );
   };
@@ -48,61 +83,82 @@ export default function TagPeople({ navigation }) {
     <Screen style={styles.container}>
       <HeaderWithBackArrow
         onBackButton={() => navigation.goBack()}
-        component={
-          <TextField
-            placeholder="Search Friends"
-            iconName="search1"
-            iconType="AntDesign"
-            style={styles.searchbar}
+        component={<Text style={styles.title}>Tag Friends</Text>}
+        rightComponent={
+          <HeaderButton
+            title="Done"
+            isActive={isButtonActive}
+            onPress={() => {
+              
+              const ids = tagPeople.map(item => item.id);
+              const names = tagPeople.map(
+                item => item.firstName + item.lastName,
+              );
+              dispatch(postDataSliceAction.setTagList({ids, names}));
+              navigation.goBack();
+            }}
           />
         }
       />
       <View style={styles.titleContainer}>
-        <Text style={styles.title}>Tag Friends</Text>
+        <TextField
+          placeholder="Search Friends"
+          iconName="search1"
+          iconType="AntDesign"
+          style={styles.searchbar}
+          onChangeText={text => {
+            onSearchFriend(text);
+          }}
+        />
       </View>
-      {usersData.map((data, i) => (
-        <TagUserCard data={data} key={i} />
-      ))}
+
+      {!isSearch
+        ? friends.map((data, i) => <TagUserCard data={data} key={i} />)
+        : searchResult.map((data, i) => <TagUserCard data={data} key={i} />)}
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  card: {
-    alignItems: "center",
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginHorizontal: 10,
-    marginVertical: 5,
-  },
   container: {
     flex: 1,
   },
+  card: {
+    // backgroundColor:colors.red,
+    // width:'90%',
+    marginLeft: 25,
+    marginTop: 15,
+    marginRight: 25,
+    // marginVertical: 5,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  usersInfo: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
   img: {
-    borderRadius: 50,
     height: 40,
     width: 40,
-  },
-  searchbar: {
-    marginLeft: 10,
-    width: "90%",
-  },
-  separator: {
-    backgroundColor: colors.LightGray,
-    height: 10,
-    marginTop: 15,
-    width: "100%",
-  },
-  title: {
-    fontSize: 16,
-    fontWeight: "700",
+    borderRadius: 50,
   },
   titleContainer: {
-    alignItems: "center",
+    alignItems: 'center',
+  },
+  title: {
+    fontWeight: '700',
+    fontSize: 16,
+  },
+  searchbar: {
+    width: '90%',
+    marginLeft: 10,
   },
 
-  usersInfo: {
-    alignItems: "center",
-    flexDirection: "row",
+  separator: {
+    backgroundColor: colors.LightGray,
+    width: '100%',
+    height: 10,
+    marginTop: 15,
   },
 });

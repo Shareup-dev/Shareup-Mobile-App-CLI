@@ -1,45 +1,78 @@
-import authAxios from './authAxios';
+import AuthAxios from './authAxios';
 
 class FriendService {
-  getFriends = async (email) => {
+  async getFriends(userId) {
     try {
-      const result = await authAxios.get(`/v1/friends/${email}`);
-      return result;
+      const response = await AuthAxios.get(`/friends/${userId}`);
+      return response.data;
     } catch (error) {
-      console.error(error);
-      return null;
+      console.error('Error fetching friends:', error);
+      throw error;
     }
-  };
+  }
 
-  addFriends = async (uid, fid) => {
-    const result = await authAxios.post(`/v1/friends/${uid}/${fid}`);
-    return result;
-  };
+  async sendFriendRequest(fromUserId, toUserId) {
+    try {
+      const response = await AuthAxios.post('/friends/request', {
+        fromUserId,
+        toUserId
+      });
+      return response.data;
+    } catch (error) {
+      console.error('Error sending friend request:', error);
+      throw error;
+    }
+  }
 
-  removeFriends = async (uid, fid) => {
-    const result = await authAxios.delete(`/v1/friends/${uid}/${fid}`);
-    return result;
-  };
+  async acceptFriendRequest(requestId) {
+    try {
+      const response = await AuthAxios.put(`/friends/request/${requestId}/accept`);
+      return response.data;
+    } catch (error) {
+      console.error('Error accepting friend request:', error);
+      throw error;
+    }
+  }
 
-  sendRequest = async (uid, fid) => {
-    const result = await authAxios.post(`/v1/${uid}/friend_request/${fid}`);
-    return result;
-  };
+  async rejectFriendRequest(requestId) {
+    try {
+      const response = await AuthAxios.put(`/friends/request/${requestId}/reject`);
+      return response.data;
+    } catch (error) {
+      console.error('Error rejecting friend request:', error);
+      throw error;
+    }
+  }
 
-  acceptRequest = async (uid, fid) => {
-    const result = await authAxios.post(`/v1/${uid}/accept_friend_request/${fid}`);
-    return result;
-  };
+  async removeFriend(userId, friendId) {
+    try {
+      const response = await AuthAxios.delete(`/friends/${userId}/${friendId}`);
+      return response.data;
+    } catch (error) {
+      console.error('Error removing friend:', error);
+      throw error;
+    }
+  }
 
-  declineRequest = async (uid, fid) => {
-    const result = await authAxios.post(`/v1/${uid}/decline_friend_request/${fid}`);
-    return result;
-  };
+  async getPendingRequests(userId) {
+    try {
+      const response = await AuthAxios.get(`/friends/requests/${userId}/pending`);
+      return response.data;
+    } catch (error) {
+      console.error('Error fetching pending requests:', error);
+      throw error;
+    }
+  }
 
-  unsendRequest = async (uid, fid) => {
-    const result = await authAxios.post(`/v1/${uid}/decline_friend_request/${fid}`);
-    return result;
-  };
+  async searchUsers(query) {
+    try {
+      const response = await AuthAxios.get(`/users/search?q=${query}`);
+      return response.data;
+    } catch (error) {
+      console.error('Error searching users:', error);
+      throw error;
+    }
+  }
 }
 
 export default new FriendService();

@@ -1,12 +1,11 @@
 import React, {useState} from 'react';
-import {View, Text, StyleSheet, TextInput, Touchable} from 'react-native';
-import {ScrollView, TouchableOpacity} from 'react-native-gesture-handler';
+import {View, Text, StyleSheet, TextInput, ScrollView, TouchableOpacity} from 'react-native';
 
 import Screen from '../components/Screen';
 import Icon from '../components/Icon';
 import AppTextInput from '../components/TextInput';
 import colors from '../config/colors';
-import defaultStyles from '../config/styles';
+import defaultStyles from '../config/GlobalStyles';
 import ChoosePrivacyDrawer from '../components/drawers/ChoosePrivacyDrawer';
 import {Header, HeaderCloseIcon, HeaderTitle} from '../components/headers';
 

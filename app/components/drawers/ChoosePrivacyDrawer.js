@@ -81,7 +81,7 @@ export default function ChoosePrivacyDrawer({
               labelStyle={styles.RadioLabelStyle}
             />
             <Text style={styles.radioButtonDescription}>
-              Only members can see who's in the group
+              Only members can see who&apos;s in the group
             </Text>
           </View>
         </View>

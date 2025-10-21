@@ -12,7 +12,7 @@ export default function AppButton({
   width,
   height = 40 * sizeRatio,
   style,
-  iconName,
+  iconName = '',
   user,
   iconType,
   iconImage,
@@ -23,6 +23,7 @@ export default function AppButton({
   fontWeight = 'normal',
   titleStyle,
   disabled = false,
+  ...rest
 }) {
   const renderIcon = () => {
     if (iconName)
@@ -34,6 +35,7 @@ export default function AppButton({
           color={fontColor}
           backgroundColor={color}
           style={styles.icon}
+          noBackground
           backgroundSizeRatio={0.9}
         />
       );
@@ -48,33 +50,24 @@ export default function AppButton({
           backgroundSizeRatio={0.9}
         />
       );
-    return null;
   };
 
   return (
     <TouchableOpacity
+      {...rest}
       style={[
         styles.button,
         {
           backgroundColor: color,
           width,
           height,
-          // paddingHorizontal: 20 * sizeRatio,
           paddingHorizontal: 10,
         },
         style,
         {opacity: disabled ? 0.6 : 1},
       ]} //wrap the button inside a container to modify the width: ;
       onPress={user ? () => onPress(user) : onPress}
-      disabled={disabled}
-      // onPress={() => {
-      //   if (user) {
-      //     onPress(user);
-      //   } else {
-      //     onPress();
-      //   }
-      // }}
-    >
+      disabled={disabled}>
       {(iconName || iconImage) && renderIcon()}
       {title && (
         <Text
@@ -97,14 +90,15 @@ export default function AppButton({
 
 const styles = StyleSheet.create({
   button: {
-    alignItems: 'center',
-    borderRadius: 25,
     flexDirection: 'row',
+    borderRadius: 25,
     justifyContent: 'center',
+    alignItems: 'center',
+    marginLeft: 5,
+    marginRight: 5,
     // paddingHorizontal: 20 / sizeRatio,
   },
   title: {
-    // fontSize: 13 / sizeRatio,
     // marginLeft: 5 / sizeRatio,
   },
 });

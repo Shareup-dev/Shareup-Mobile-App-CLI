@@ -1,61 +1,85 @@
-import authAxios from './authAxios';
+import AuthAxios from './authAxios';
 
 class GroupService {
-  createGroup = async (uid, formdata) => {
+  async getGroups(userId) {
     try {
-      const result = await authAxios.post(`/v1/groups/${uid}/create`, formdata);
-      return result;
+      const response = await AuthAxios.get(`/groups/user/${userId}`);
+      return response.data;
     } catch (error) {
-      console.error('An error occured while creating group: ', error);
-      return null;
+      console.error('Error fetching groups:', error);
+      throw error;
     }
-  };
+  }
 
-  createGroupPost = async (uid, groupDetails) => {
+  async getGroup(groupId) {
     try {
-      const result = await authAxios.post(`/v1/groups/${uid}/create`, groupDetails);
-      return result;
+      const response = await AuthAxios.get(`/groups/${groupId}`);
+      return response.data;
     } catch (error) {
-      console.error(error);
-      return null;
+      console.error('Error fetching group:', error);
+      throw error;
     }
-  };
+  }
 
-  getAllGroups = async () => {
-    const result = await authAxios.get('/v1/groups');
-    return result;
-  };
+  async createGroup(groupData) {
+    try {
+      const response = await AuthAxios.post('/groups', groupData);
+      return response.data;
+    } catch (error) {
+      console.error('Error creating group:', error);
+      throw error;
+    }
+  }
 
-  getGroupById = async (id) => {
-    const result = await authAxios.get(`/v1/groups/${id}`);
-    return result;
-  };
+  async updateGroup(groupId, groupData) {
+    try {
+      const response = await AuthAxios.put(`/groups/${groupId}`, groupData);
+      return response.data;
+    } catch (error) {
+      console.error('Error updating group:', error);
+      throw error;
+    }
+  }
 
-  getGroupByCurrentUser = async (email) => {
-    const result = await authAxios.get(`/v1/${email}/groups`);
-    return result;
-  };
+  async deleteGroup(groupId) {
+    try {
+      const response = await AuthAxios.delete(`/groups/${groupId}`);
+      return response.data;
+    } catch (error) {
+      console.error('Error deleting group:', error);
+      throw error;
+    }
+  }
 
-  getGroupsPostsById = async (id) => {
-    const result = await authAxios.get(`/v1/groups/posts/${id}`);
-    return result;
-  };
+  async addMember(groupId, userId) {
+    try {
+      const response = await AuthAxios.post(`/groups/${groupId}/members`, { userId });
+      return response.data;
+    } catch (error) {
+      console.error('Error adding group member:', error);
+      throw error;
+    }
+  }
 
-  getUserGroups = async (email) => {
-    const result = await authAxios.get(`/v1/${email}/groups`);
-    return result;
-  };
+  async removeMember(groupId, userId) {
+    try {
+      const response = await AuthAxios.delete(`/groups/${groupId}/members/${userId}`);
+      return response.data;
+    } catch (error) {
+      console.error('Error removing group member:', error);
+      throw error;
+    }
+  }
 
-  joinGroup = async (uid, gid) => {
-    const result = await authAxios.post(`/v1/groups/${uid}/join/${gid}`);
-    return result;
-  };
-
-  leaveGroup = async (uid, gid) => {
-    const result = await authAxios.delete(`/v1/groups/${uid}/leave/${gid}`);
-    return result;
-  };
+  async getGroupMembers(groupId) {
+    try {
+      const response = await AuthAxios.get(`/groups/${groupId}/members`);
+      return response.data;
+    } catch (error) {
+      console.error('Error fetching group members:', error);
+      throw error;
+    }
+  }
 }
 
 export default new GroupService();
-

@@ -5,7 +5,7 @@ import * as Yup from 'yup';
 import {Form, FormField, SubmitButton} from '../components/forms';
 import routes from '../navigation/routes';
 
-import defaultStyles from '../config/styles';
+import defaultStyles from '../config/GlobalStyles';
 import RegistrationContainer from '../components/forms/RegistrationContainer';
 import colors from '../config/colors';
 import { authService as authService } from '../services';
@@ -18,7 +18,7 @@ const validationSchema = Yup.object().shape({
 });
 
 export default function PasswordResetOTP({navigation, route}) {
-  const {email: username} = route?.params;
+  const {email: username} = route?.params || {};
 
   const [message, setMessage] = useState({
     text: 'Shareup has sent you a verification code to the email',

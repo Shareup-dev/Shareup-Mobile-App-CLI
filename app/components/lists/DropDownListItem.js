@@ -10,7 +10,7 @@ import {
 import colors from "../../config/colors";
 import AppText from "../Text";
 import Icon from "../Icon";
-import defaultStyle from "../../config/styles";
+import defaultStyle from "../../config/GlobalStyles";
 import IconButton from "../buttons/IconButton";
 import ListItemEnhanced from "./ListItemEnhanced";
 
@@ -28,7 +28,7 @@ export default function DropDownListItem({
 
   return (
     <>
-      <TouchableWithoutFeedback onPress={onPress}>
+      <TouchableWithoutFeedback onPress={()=>{}}>
         <View style={[styles.listItem, defaultStyle.lightShadow, style]}>
           {IconComponent}
           {image && <Image source={image} style={styles.image} />}
@@ -83,10 +83,12 @@ export default function DropDownListItem({
           keyExtractor={(item) => item.id.toString()}
           renderItem={({ item }) => (
             <ListItemEnhanced
+              item={item}
               title={item.title}
               subTitle={item.state}
               subSubTitle={item.price}
               image={item.image}
+              onPress={onPress}
             />
           )}
         />

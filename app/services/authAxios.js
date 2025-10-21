@@ -2,7 +2,7 @@ import axios from 'axios';
 import tokenStorage from '../auth/tokenStorage';
 import settings from '../config/settings';
 
-// Backend exposes routes under /api/* according to backend repo
+// Backend exposes routes under /api/* according to ShareUpTime backend repo
 const baseURL = `${settings.apiUrl}/api`;
 
 const AuthAxios = axios.create({
@@ -41,4 +41,12 @@ AuthAxios.interceptors.response.use(
   },
 );
 
+const UnAuthAxios = axios.create({
+  baseURL,
+  headers: {
+    'Access-Control-Allow-Origin': '*',
+  },
+});
+
+export {UnAuthAxios};
 export default AuthAxios;

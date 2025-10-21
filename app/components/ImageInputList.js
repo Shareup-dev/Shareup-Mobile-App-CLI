@@ -18,32 +18,23 @@ export default function ImageInputList({
   isSwap,
 }) {
   const scrollView = useRef();
-  //const imageUrisSet = imageUris.map((imageUris) => imageUris.replace('file:', ''));
-  const {width, height} = Dimensions.get('screen');
   return (
-    <View style={styles.container}>
-      <FlatList
-        //ref={scrollView}
-        // onContentSizeChange={() => scrollView.current.scrollToEnd()}
-        horizontal={true}
-        showsHorizontalScrollIndicator={false}
-        data={imageUris}
-        keyExtractor={(item, i) => i.toString()}
-        renderItem={({item, index}) => {
-          return (
-        
-              <Image source={{uri:item}} style={{width: width, height: height / 2,  }} />
-         
-          );
-        }}>
-        {imageUris.map(uri => (
-          <View key={uri} style={isSwap ? null : styles.imagePadding}>
+      <View style={styles.container}>
+      <ScrollView
+      // horizontal
+        ref={scrollView}
+        showsVerticalScrollIndicator = {false}
+        onContentSizeChange={() => scrollView.current.scrollToEnd()}
+      >
+        {imageUris.map((image) => (
+
+          <View key={image} style={isSwap ? null : styles.imagePadding}>
             <ImageInput
-              imageUri={uri}
-              onChangeImage={() => onRemoveImage(uri)}
+              imageUri={image}
+              onChangeImage={() => onRemoveImage(image)}
             />
             {isSwap &&
-              imageUris.indexOf(uri) == 0 &&
+              imageUris.indexOf(image) == 0 &&
               imageUris.length === 2 && (
                 <Icon
                 image={require('../assets/icons/swap-icon.png')}
@@ -54,18 +45,20 @@ export default function ImageInputList({
         ))}
 
         {isSwap && imageUris.length < 2 && (
-          <ImageInput onChangeImage={uri => onAddImage(uri)} isSwap={isSwap} />
-          )}
-          </FlatList>
+         
+          <ImageInput
+            onChangeImage={(uri) => onAddImage(uri)}
+            isSwap={isSwap}
+          />
+          
+        )
+        }
+      </ScrollView>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  Image: {
-    height: '100%',
-    width: '100%',
-  },
   container: {
     flexDirection: 'row',
     flex: 1,
@@ -75,5 +68,9 @@ const styles = StyleSheet.create({
   },
   swapIcon: {
     alignSelf: 'center',
+  },
+  Image: {
+    width: '100%',
+    height: '100%',
   },
 });

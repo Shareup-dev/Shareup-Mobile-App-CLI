@@ -1,15 +1,12 @@
-import React, {useContext, useEffect, useRef, useState} from 'react';
+import React, {useContext, useState} from 'react';
 import {
   StyleSheet,
   View,
   Dimensions,
-  Image,
-  Animated,
   TouchableOpacity,
   TextInput,
   StatusBar,
   Alert,
-  Text,
 } from 'react-native';
 
 import colors from '../config/colors';
@@ -19,24 +16,21 @@ import CameraBottomActions from '../components/CameraBottomActions';
 import CameraHeader from '../components/headers/CameraHeader';
 import Icon from '../components/Icon';
 import {launchImageLibrary} from 'react-native-image-picker';
-import AuthContext from '../authContext';
+import AuthContext from '../Contexts/authContext';
 import Video from 'react-native-video';
 import ReelService from '../services/Reels.service';
 import {ProgressBar} from 'react-native-paper';
+import {createThumbnail} from 'react-native-create-thumbnail';
 
 export default function AddReelScreen({navigation}) {
   let cameraRef;
-  let playerRef = useRef();
-
-  const windowWidth = Dimensions.get('screen').width;
-
-  const {userData} = useContext(AuthContext)?.userState;
+  const {userData} = useContext(AuthContext)?.userState || {};
 
   const [isUploading, setIsUploading] = useState(false);
   const [screen, setScreen] = useState('capture');
   const [cameraType, setCameraType] = useState('back');
   const [capturing, setCapturing] = useState(false);
-  const [story, setReel] = useState({});
+  const [reel, setReel] = useState({});
 
   // const [timer, setTimer] = useState(0);
   // const [duration, setDuration] = useState(20000);
@@ -45,7 +39,6 @@ export default function AddReelScreen({navigation}) {
   async function StopRecording() {
     // stopInterval();
     await cameraRef.stopRecording();
-    setCapturing(false);
   }
 
   // const startInterval = _ =>
@@ -65,13 +58,17 @@ export default function AddReelScreen({navigation}) {
     setCapturing(true);
 
     // startInterval();
-    cameraRef.recordAsync({
-      maxDuration: 10,
-      quality: RNCamera.Constants.VideoQuality['288p'],
-    }).then(res => console.log(res))
+    cameraRef
+      .recordAsync({
+        maxDuration: 10,
+        quality: RNCamera.Constants.VideoQuality['288p'],
+      })
+      .then(res => {
+        setReel(res);
+        setCapturing(false);
 
-    // setReel(video);
-    setScreen('view');
+        setScreen('view');
+      });
   }
 
   // useEffect(() => {
@@ -80,19 +77,19 @@ export default function AddReelScreen({navigation}) {
   //   };
   // }, []);
 
-  const imagePickHandler = () => {
+  const videoPickHandler = () => {
     launchImageLibrary({
-      quality: 0.5,
+      quality: 0.8,
       mediaType: 'video',
       durationLimit: 1,
       selectionLimit: 1,
       maxHeight: 500,
       maxWidth: 320,
-      videoQuality: 'medium',
+      videoQuality: 'low',
     })
       .then(res => {
         if (res.didCancel) return;
-        else if (res.assets[0].duration > 30) {
+        else if (res.assets[0].duration > 20) {
           Alert.alert('Ops..', "Sorry you can't upload this video", [null], {
             cancelable: true,
           });
@@ -114,16 +111,34 @@ export default function AddReelScreen({navigation}) {
     setIsUploading(true);
 
     let reelData = new FormData();
+    const uniId = new Date().valueOf(); // create unique id
 
-    const uniId = new Date().valueOf();
-    reelData.append('caption', caption);
-    reelData.append('stryfiles', {
-      name: `story-video-${uniId}.mp4`,
+    // create video thumbnail -
+
+    await createThumbnail({
+      url: reel.uri,
+      timeStamp: 2000,
+      format: 'jpeg',
+    })
+      .then(res => {
+        reelData.append('thumbnail', {
+          name: `reel-thumbnail-${uniId}.jpeg`,
+          type: res.mime,
+          uri: res.path,
+        });
+      })
+      .catch(e => {
+        return console.error('thumbnail error', e.message);
+      });
+
+    reelData.append('content', caption);
+    reelData.append('reelfiles', {
+      name: `reel-video-${uniId}.mp4`,
       type: 'video/mp4',
-      uri: story.uri,
+      uri: reel.uri,
     });
 
-    ReelService.addStory(userData.id, reelData)
+    ReelService.addReel(userData.id, reelData)
       .then(res => res)
       .catch(e => console.error(e.message))
       .finally(_ => {
@@ -153,7 +168,7 @@ export default function AddReelScreen({navigation}) {
           <CameraBottomActions
             onlyVideo={true}
             title="Reels"
-            onPickFile={imagePickHandler}
+            onPickFile={videoPickHandler}
             navigation={navigation}
             onCapture={onCapture}
             onRevertCamera={handelRevertCamera}
@@ -185,19 +200,20 @@ export default function AddReelScreen({navigation}) {
           </View> */}
         </RNCamera>
       ) : (
-        <View style={styles.storyImgViewer}>
+        <View style={styles.reelImgViewer}>
           <CameraHeader
-            title="Story"
+            title="Reels"
             onClosePress={() => setScreen('capture')}
           />
           <View style={styles.forwardArrow}>
-            <TextInput
-              placeholder="Caption"
-              value={caption}
-              onChangeText={e => setCaption(e)}
-              multiline
-              style={styles.caption}
-            />
+            <View style={styles.caption}>
+              <TextInput
+                placeholder="Caption"
+                value={caption}
+                onChangeText={e => setCaption(e)}
+                multiline
+              />
+            </View>
             <TouchableOpacity
               activeOpacity={0.6}
               disabled={isUploading}
@@ -216,8 +232,8 @@ export default function AddReelScreen({navigation}) {
 
           <Video
             resizeMode={'cover'}
-            style={styles.backgroundVideo}
-            source={{uri: story.uri}}
+            style={[styles.backgroundVideo]}
+            source={{uri: reel.uri}}
             repeat
           />
         </View>
@@ -225,47 +241,49 @@ export default function AddReelScreen({navigation}) {
       <ProgressBar
         indeterminate={isUploading}
         visible={isUploading}
-        color={'crimson'}
+        color={colors.iondigoDye}
       />
     </View>
   );
 }
 const styles = StyleSheet.create({
+  caption: {
+    paddingHorizontal: 15,
+    backgroundColor: colors.white,
+    borderRadius: 30,
+    justifyContent:'center',
+    fontSize: 18,
+    maxHeight: 100,
+    height:'100%',
+    width: '85%',
+  },
   backgroundVideo: {
     flex: 1,
     zIndex: -5,
+  },
+  container: {
+    flex: 1,
   },
   camera: {
     flex: 1,
     height: Dimensions.get('screen').height,
     width: Dimensions.get('screen').width,
   },
-  caption: {
-    backgroundColor: colors.white,
-    borderRadius: 30,
-    fontSize: 18,
-    maxHeight: 100,
-    paddingHorizontal: 15,
-    width: '85%',
-  },
-  container: {
+  reelImgViewer: {
     flex: 1,
   },
   forwardArrow: {
-    bottom: 20,
+    position: 'absolute',
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingLeft: 10,
-    paddingRight: 15,
-    position: 'absolute',
     width: '100%',
-  },
-  storyImgViewer: {
-    flex: 1,
+    bottom: 20,
+    paddingRight: 15,
+    paddingLeft: 10,
   },
   title: {
-    color: colors.white,
     fontSize: 32,
     fontWeight: '500',
+    color: colors.white,
   },
 });

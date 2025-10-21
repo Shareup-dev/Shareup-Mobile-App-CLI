@@ -1,6 +1,7 @@
 import React from 'react';
 import {View, StyleSheet, TouchableWithoutFeedback, Text} from 'react-native';
 import colors from '../../config/colors';
+import {Header, Texts, Title} from '../../Materials/Text';
 
 import Icon from '../Icon';
 
@@ -18,12 +19,12 @@ export default function HeaderWithBackArrow({
         <Icon
           name="chevron-back"
           type="Ionicons"
-          size={35}
-          backgroundSizeRatio={0.8}
+          size={25}
+          backgroundSizeRatio={1}
         />
       </TouchableWithoutFeedback>
       {leftComponent}
-      {title && <Text style={[styles.title, titleStyle]}>{title}</Text>}
+      {title && <Title style={[styles.title, titleStyle]}>{title}</Title>}
       {component}
       {rightComponent && (
         <View style={styles.rightComponent}>{rightComponent}</View>
@@ -34,20 +35,20 @@ export default function HeaderWithBackArrow({
 
 const styles = StyleSheet.create({
   container: {
-    alignItems: 'center',
-    backgroundColor: '#FFF',
     flexDirection: 'row',
-    height: 60,
-    paddingHorizontal: 13,
-    paddingVertical: 10,
+    alignItems: 'center',
     width: '100%',
+    //paddingVertical: 10,
+    paddingHorizontal: 10,
+    height: 60,
+    backgroundColor: '#FFF',
+    zIndex: 100,
+  },
+  title: {
+    paddingLeft: 10,
   },
   rightComponent: {
     position: 'absolute',
     right: '2%',
-  },
-  title: {
-    fontSize: 22,
-    fontWeight: 'bold',
   },
 });
