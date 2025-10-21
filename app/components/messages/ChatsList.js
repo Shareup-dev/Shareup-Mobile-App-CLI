@@ -1,57 +1,45 @@
-import React, { useState } from "react";
-import { FlatList } from "react-native";
-import routes from "../../navigation/routes";
+import React from 'react';
+import {FlatList, Text, TouchableOpacity} from 'react-native';
+import routes from '../../navigation/routes';
 
-import ChatListItem from "./ChatListItem";
-import EmptyNotice from "./EmptyNotice";
-import ListWrapper from "./ListWrapper";
+import ChatListItem from './ChatListItem';
+import EmptyNotice from './EmptyNotice';
+import ListWrapper from './ListWrapper';
 
-export default function ChatsList({
-  navigation,
-  chats,
-  loading,
-  refreshChats,
-}) {
-  const [refreshing, setRefreshing] = useState(false);
-
-  const handelRefresh = () => {
-    setRefreshing(true);
-    refreshChats();
-    setRefreshing(false);
-  };
-
-  // const chats = [
-  //   {
-  //     id: 1,
-  //     title: "Chat Title",
-  //     profilePicture: user.profilePicturePath,
-  //     lastMessage: "this is the last message",
-  //     lastMessageTime: "1:00 AM",
-  //     numberOfUnreadMessages: "",
-  //     lastMessageStatus: "",
-  //     isActive: "",
-  //   },
-  // ];
+export default function ChatsList({navigation, loading, chats}) {
+  const ArchivedChatComponent = () => (
+    <TouchableOpacity
+      onPress={() => navigation.navigate(routes.ARCHIVED_CHAT)}
+      style={{
+        alignItems: 'center',
+      }}>
+      <Text style={{fontWeight: '600', fontSize: 15, marginVertical: 10}}>
+        Archived chats
+      </Text>
+    </TouchableOpacity>
+  );
 
   return (
     <ListWrapper loading={loading}>
       <FlatList
         data={chats}
-        keyExtractor={(item) => item.id.toString()}
-        refreshing={refreshing}
-        onRefresh={handelRefresh}
+        keyExtractor={item => item.id.toString()}
+        refreshing={loading}
         ListEmptyComponent={<EmptyNotice navigation={navigation} />}
-        renderItem={({ item }) => (
+        ListFooterComponent={<ArchivedChatComponent />}
+        renderItem={({item}) => (
           <ChatListItem
-            title={item.title}
-            profilePicture={item.profilePicture}
-            lastMessage={item.lastMessage}
-            lastMessageTime={item.lastMessageTime}
+            item={item}
+
+            profilePicture={item.user2ProfilePicture}
             navigation={navigation}
             onPress={() => {
-              navigation.navigate(routes.CHAT_ROOM, {
-                contact: item.contact,
-                conversationId: item.id,
+              navigation.navigate(routes.CHAT_SCREEN, {
+                user: {
+                  email: item.user2,
+                  firstName: item.user2FullName,
+                  lastName: '',
+                },
               });
             }}
           />

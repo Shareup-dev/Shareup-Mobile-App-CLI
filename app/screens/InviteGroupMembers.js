@@ -9,11 +9,11 @@ import {
 
 import Screen from '../components/Screen';
 import ListItem from '../components/lists/ListItem';
-import defaultStyles from '../config/styles';
+import defaultStyles from '../config/GlobalStyles';
 import ListHeader from '../components/lists/ListHeader';
 import colors from '../config/colors';
 import routes from '../navigation/routes';
-import authContext from '../authContext';
+import authContext from '../Contexts/authContext';
 import UserService from '../services/user.service';
 import GroupService from '../services/group.service';
 import Icon from '../components/Icon';
@@ -68,10 +68,15 @@ const InviteGroupMembers = ({navigation, route}) => {
             />
           </TouchableWithoutFeedback>
         }
-  middle={<HeaderTitle><Text>Invite People</Text></HeaderTitle>}
+        middle={<HeaderTitle>Invite People</HeaderTitle>}
         right={
           <TouchableOpacity
-            onPress={() => navigation.navigate(routes.GROUP_FEED, groupData)}>
+            onPress={() =>
+              navigation.navigate(routes.GROUP_FEED, {
+                ...groupData.data,
+                ...groupData,
+              })
+            }>
             <Text>Done</Text>
           </TouchableOpacity>
         }
@@ -149,121 +154,121 @@ const InviteGroupMembers = ({navigation, route}) => {
   );
 };
 const styles = StyleSheet.create({
-  actions: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    flex: 1,
-    justifyContent: 'space-around',
-  },
-  addFriendsButton: {
-    backgroundColor: colors.LightGray,
-    borderRadius: 7,
-    padding: 12,
-    paddingHorizontal: 40,
-  },
   container: {
     backgroundColor: colors.white,
   },
-  container: {
-    backgroundColor: 'white',
-    flex: 1,
-    padding: 15,
+  searchContainer: {
+    paddingHorizontal: 30,
   },
-  dp: {
-    height: 56,
-    marginRight: 20,
-    width: 56,
-  },
-  emptyText: {
-    fontSize: 18,
-    marginTop: 150,
-    textAlign: 'center',
-  },
-  friendCard: {
-    alignItems: 'center',
-    borderRadius: 12,
-    borderWidth: 0,
+  tabs: {
+    marginVertical: 5,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginVertical: 10,
-    paddingHorizontal: 20,
-    paddingVertical: 20,
+  },
+  searchbar: {
+    marginBottom: 10,
+  },
+  tab: {
+    marginRight: 10,
+    width: '30%',
+    height: 30,
+  },
+  separator: {
+    backgroundColor: colors.LightGray,
+    marginTop: 20,
   },
   groupsList: {paddingTop: 20},
-  left: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    flex: 1,
-  },
   listItem: {
-    backgroundColor: colors.white,
-    borderRadius: 10,
     marginBottom: 13,
     marginHorizontal: 28,
-  },
-  listItem: {
-    backgroundColor: colors.white,
     borderRadius: 10,
-    marginBottom: 13,
-    marginHorizontal: 28,
-  },
-
-  name: {
-    color: colors.dark,
-    fontSize: 16,
-    fontWeight: '700',
+    backgroundColor: colors.white,
   },
   noFriendsContainer: {
-    alignItems: 'center',
     marginTop: 125,
+    alignItems: 'center',
   },
   noFriendsText: {
     fontSize: 25,
     marginBottom: 25,
   },
-  recommendation: {
-    display: 'flex',
-    flexDirection: 'column',
-  },
-  requestBtn: {
-    borderRadius: 6,
-    elevation: 0,
-    height: 35,
-    paddingHorizontal: 1,
-    padding: 1,
-    shadowColor: 'red',
-  },
-  searchContainer: {
-    paddingHorizontal: 30,
-  },
-  searchbar: {
-    marginBottom: 10,
-  },
-  separator: {
+  addFriendsButton: {
     backgroundColor: colors.LightGray,
-    marginTop: 20,
+    padding: 12,
+    paddingHorizontal: 40,
+    borderRadius: 7,
+  },
+
+  emptyText: {
+    textAlign: 'center',
+    marginTop: 150,
+    fontSize: 18,
   },
   shadowBox: {
     backgroundColor: 'coral',
     height: 50,
     shadowColor: 'red',
   },
-  subTitle: {
-    fontSize: 12,
-  },
-  tab: {
-    height: 30,
-    marginRight: 10,
-    width: '30%',
-  },
-  tabs: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginVertical: 5,
+  containerSecondary: {
+    flex: 1,
+    padding: 15,
+    backgroundColor: 'white',
   },
   title: {
     fontSize: 18,
     fontWeight: '700',
+  },
+  subTitle: {
+    fontSize: 12,
+  },
+  friendCard: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginVertical: 10,
+    borderWidth: 0,
+    alignItems: 'center',
+    paddingVertical: 20,
+    paddingHorizontal: 20,
+    borderRadius: 12,
+  },
+  left: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1,
+  },
+  recommendation: {
+    display: 'flex',
+    flexDirection: 'column',
+  },
+  dp: {
+    height: 56,
+    width: 56,
+    marginRight: 20,
+  },
+  name: {
+    fontSize: 16,
+    color: colors.dark,
+    fontWeight: '700',
+  },
+  actions: {
+    flexDirection: 'row',
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'space-around',
+  },
+  requestBtn: {
+    paddingHorizontal: 1,
+    padding: 1,
+    borderRadius: 6,
+    shadowColor: 'red',
+    elevation: 0,
+    height: 35,
+  },
+  listItemSecondary: {
+    marginBottom: 13,
+    marginHorizontal: 28,
+    borderRadius: 10,
+    backgroundColor: colors.white,
   },
 });
 export default InviteGroupMembers;

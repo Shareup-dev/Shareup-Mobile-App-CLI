@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   StyleSheet,
   View,
@@ -6,27 +6,27 @@ import {
   TouchableWithoutFeedback,
   Alert,
 } from 'react-native';
-
+import Video from 'react-native-video';
 import {MaterialCommunityIcons} from 'react-native-vector-icons';
 
 import colors from '../config/colors';
 import Icon from './Icon';
 
 export default function ImageInput({imageUri, onChangeImage, isSwap}) {
-  useEffect(() => {
-    requestPermission();
-  }, []);
+  // useEffect(() => {
+  //   requestPermission();
+  // }, []);
 
-  const requestPermission = async () => {
-    const {granted} = await ImagePicker.requestCameraPermissionsAsync();
-    if (!granted) alert('You need to enable permission to access the library');
-  };
-
+  // const requestPermission = async () => {
+  //   const {granted} = await ImagePicker.requestCameraPermissionsAsync();
+  //   if (!granted) alert('You need to enable permission to access the library');
+  // };
+  
   const onPress = () => {
     if (!imageUri) selectImage();
     else
       Alert.alert('Delete', 'Are you sure you want to delete this image?', [
-        {text: 'Yes', onPress: () => onChangeImage(null)},
+        {text: 'Yes', onPress: () => onChangeImage(imageUri)},
         {text: 'No'},
       ]);
   };
@@ -44,7 +44,10 @@ export default function ImageInput({imageUri, onChangeImage, isSwap}) {
       console.error('Error reading an image', error);
     }
   };
-
+  
+  const type = imageUri?.split('.').pop();
+  
+  
   return (
     <View style={styles.container}>
       {imageUri ? (
@@ -53,13 +56,24 @@ export default function ImageInput({imageUri, onChangeImage, isSwap}) {
             name="close"
             type="AntDesign"
             style={styles.closeIcon}
-            backgroundColor={colors.lighterGray}
+            backgroundColor={colors.LightGray}
             color={colors.white}
             backgroundSizeRatio={0.8}
             size={25}
             onPress={onPress}
           />
-          <Image source={{uri: imageUri}} style={styles.Image} />
+          { type === "image" || type === "jpg"
+          ?<Image source={{uri: imageUri}} style={styles.Image} />
+          :<Video
+          resizeMode={'contain'}
+          style={[styles.Image]}
+          source={{
+            uri: imageUri,
+          }}
+          repeat={true}
+        />
+
+          }
         </>
       ) : (
         isSwap && (
@@ -76,25 +90,31 @@ export default function ImageInput({imageUri, onChangeImage, isSwap}) {
 }
 
 const styles = StyleSheet.create({
-  Image: {
-    height: '100%',
-    width: '100%',
-  },
-  closeIcon: {
-    opacity: 0.8,
-    position: 'absolute',
-    right: 5,
-    top: 5,
-    zIndex: 1,
-  },
   container: {
     alignItems: 'center',
     height: 250,
     justifyContent: 'center',
     width: '100%',
   },
+  Image: {
+    width: '100%',
+    height: '100%',
+  },
   swapIcon: {
-    height: 100,
     width: 100,
+    height: 100,
+  },
+  closeIcon: {
+    position: 'absolute',
+    top: 5,
+    right: 5,
+    zIndex: 1,
+    opacity: 0.8,
+  },
+  backgroundMedia: {
+    zIndex: -10,
+    width: '100%',
+    height: '100%',
+    backgroundColor:'#333'
   },
 });

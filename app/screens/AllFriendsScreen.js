@@ -10,20 +10,25 @@ import {
 } from 'react-native';
 
 import {Header, HeaderTitle} from '../components/headers';
-import authContext from '../authContext';
+import authContext from '../Contexts/authContext';
 import UserService from '../services/user.service';
-import defaultStyles from '../config/styles';
+import defaultStyles from '../config/GlobalStyles';
 //import FriendService from '../services/FriendService';
 import ListItem from '../components/lists/ListItem';
 import Icon from '../components/Icon';
 import Screen from '../components/Screen';
 import colors from '../../app/config/colors';
 import routes from '../navigation/routes';
+import FriendCard from '../components/lists/FriendCard';
+import { Texts } from '../Materials/Text';
+import { postRefreshAction } from '../redux/postRefreshSlice';
+import { useDispatch } from 'react-redux';
 
 export default function AllFriendsScreen({navigation}) {
   const [friends, setFriends] = useState([]);
   const [removed, setremoved] = useState([]);
-  const {userData: loggedInUser} = useContext(authContext).userState;
+  const {userState:{userData: loggedInUser},authActions} = useContext(authContext);
+  const dispatch = useDispatch();
 
   useEffect(() => {
     UserService.getFriends(loggedInUser.email).then(resp => {
@@ -45,7 +50,7 @@ export default function AllFriendsScreen({navigation}) {
             // })
             UserService.deleteFriend(loggedInUser.id, friend.id).then(
               removeResp => {
-               
+                authActions.updateUserInfo({...loggedInUser,numberOfFriends: loggedInUser.numberOfFriends - 1})
                 setFriends(previousFriends => {
                   return previousFriends.filter(
                     dost => dost.email !== friend.email,
@@ -67,14 +72,14 @@ export default function AllFriendsScreen({navigation}) {
     if (friends.length === 0) {
       return (
         <View style={styles.noFriendsContainer}>
-          <Text style={styles.noFriendsText}>No Friends Found</Text>
+          <Texts style={styles.noFriendsText} size={15}>No Friends Found</Texts>
           <TouchableOpacity
             style={styles.addFriendsButton}
             color={colors.LightGray}
             onPress={() => {
               navigation.navigate(routes.Add_NEW_FRIEND);
             }}>
-            <Text>Add Friends</Text>
+            <Texts size={15}>Add Friends</Texts>
           </TouchableOpacity>
         </View>
       );
@@ -97,6 +102,9 @@ export default function AllFriendsScreen({navigation}) {
               showCloseButton={false}
               fullWidth={true}
               onPress={UnfriendConfirmationDialog}
+              onPressProfile={_ =>
+                navigation.navigate(routes.FRIEND_PROFILE, {user: item})
+              }
               style={[defaultStyles.listItemStyle, defaultStyles.lightShadow]}
               displayLeft={true}
             />

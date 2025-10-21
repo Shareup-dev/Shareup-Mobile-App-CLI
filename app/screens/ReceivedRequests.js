@@ -5,25 +5,31 @@ import {
   FlatList,
   StyleSheet,
   TouchableWithoutFeedback,
+  ListViewBase,
+  TouchableOpacity
 } from 'react-native';
 
 import Screen from '../components/Screen';
-import {Header, HeaderTitle} from '../components/headers';
+import {Header, HeaderTitle,HeaderWithBackArrow} from '../components/headers';
 import Icon from '../components/Icon';
 import UserService from '../services/user.service';
 import routes from '../navigation/routes';
-import authContext from '../authContext';
-import defaultStyles from '../config/styles';
+import authContext from '../Contexts/authContext';
+import defaultStyles from '../config/GlobalStyles';
 //import FriendService from '../services/FriendService';
 import ListHeader from '../components/lists/ListHeader';
-import ListItem from '../components/lists/ListItem';
 import colors from '../config/colors';
+import FriendCard from '../components/lists/FriendCard';
+import { Texts } from '../Materials/Text';
+import { postRefreshAction } from '../redux/postRefreshSlice';
+import { useDispatch } from 'react-redux';
 
 export default function ReceivedRequests({navigation}) {
-  const {userData: user} = useContext(authContext).userState;
+  const {userState:{userData: user},authActions} = useContext(authContext);
   const [requests, setRequests] = useState([]);
   const [acceptedFrom, setAcceptedFrom] = useState([]);
   const [rejectedFrom, setRejectedFrom] = useState([]);
+  const dispatch = useDispatch();
 
   useEffect(() => {
     let mounted = true
@@ -41,6 +47,8 @@ export default function ReceivedRequests({navigation}) {
   const acceptFriendRequest = friend => {
  
     UserService.acceptFriendRequest(user.id, friend.id).then(resp => {
+
+authActions.updateUserInfo({...user,numberOfFriends: user.numberOfFriends + 1})
      
     });
 
@@ -59,6 +67,13 @@ export default function ReceivedRequests({navigation}) {
       return [...previousState, friend];
     });
   };
+  const redirectToProfile = (item) => {
+    navigation?.getState()?.routes[1]?.name === 'UserProfile'
+      ? null
+      : navigation.navigate(routes.USER_PROFILE, {
+          user: item,
+        })  
+}
 
   const getTabTitle = friend => {
     if (acceptedFrom.filter(user => friend.email === user.email)[0]) {
@@ -75,9 +90,9 @@ export default function ReceivedRequests({navigation}) {
     if (requests.length === 0) {
       return (
         <View style={styles.container}>
-          <Text style={styles.emptyText}>
-            You dont't have any received requests
-          </Text>
+          <Texts style={styles.emptyText} size={15}>
+            You don&apos;t have any received requests  !!
+          </Texts>
         </View>
       );
     } else {
@@ -91,7 +106,7 @@ export default function ReceivedRequests({navigation}) {
             data={requests}
             keyExtractor={item => item.id.toString()}
             renderItem={({item}) => (
-              <ListItem
+              <FriendCard
                 user={item}
                 image={item.profilePicturePath}
                 title={item.firstName}
@@ -124,6 +139,7 @@ export default function ReceivedRequests({navigation}) {
                 }
                 displayLeft={true}
                 showCloseButton={false}
+                onPressProfile={()=>  navigation.navigate(routes.FRIEND_PROFILE, {user: item})}
               />
             )}
           />
@@ -134,6 +150,7 @@ export default function ReceivedRequests({navigation}) {
 
   return (
     <Screen>
+      
       <Header
         backgroundColor={colors.white}
         left={
@@ -146,7 +163,7 @@ export default function ReceivedRequests({navigation}) {
             />
           </TouchableWithoutFeedback>
         }
-  middle={<HeaderTitle><Text>Pending Requests</Text></HeaderTitle>}
+        middle={<HeaderTitle>Received Requests</HeaderTitle>}
       />
       {renderRequestsList()}
     </Screen>
@@ -154,66 +171,66 @@ export default function ReceivedRequests({navigation}) {
 }
 
 const styles = StyleSheet.create({
-  actions: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    flex: 1,
-    justifyContent: 'space-evenly',
+  emptyText: {
+    textAlign: 'center',
+    marginTop: 150,
+    fontSize: 18,
   },
   container: {
-    backgroundColor: 'white',
     flex: 1,
     paddingTop: 30,
-  },
-  dp: {
-    height: 56,
-    marginRight: 20,
-    width: 56,
-  },
-  emptyText: {
-    fontSize: 18,
-    marginTop: 150,
-    textAlign: 'center',
-  },
-  friendCard: {
-    alignItems: 'center',
-    borderRadius: 12,
-    borderWidth: 0,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginVertical: 10,
-    paddingHorizontal: 20,
-    paddingVertical: 20,
-  },
-  info: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    flex: 1,
-  },
-  listItem: {
-    backgroundColor: colors.white,
-    borderRadius: 10,
-    marginBottom: 15,
-    marginHorizontal: 10,
-  },
-  name: {
-    color: colors.dark,
-    fontSize: 16,
-    fontWeight: '700',
-  },
-  requestBtn: {
-    borderRadius: 6,
-    elevation: 0,
-    height: 35,
-    paddingHorizontal: 1,
-    padding: 1,
-    shadowColor: 'red',
-  },
-  subTitle: {
-    fontSize: 12,
+    backgroundColor: 'white',
   },
   title: {
     fontSize: 18,
     fontWeight: '700',
+  },
+  subTitle: {
+    fontSize: 12,
+  },
+  friendCard: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginVertical: 10,
+    borderWidth: 0,
+    alignItems: 'center',
+    paddingVertical: 20,
+    paddingHorizontal: 20,
+    borderRadius: 12,
+  },
+  info: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1,
+  },
+  actions: {
+    flexDirection: 'row',
+    justifyContent: 'space-evenly',
+    alignItems: 'center',
+    flex: 1,
+  },
+  dp: {
+    height: 56,
+    width: 56,
+    marginRight: 20,
+  },
+  name: {
+    fontSize: 16,
+    color: colors.dark,
+    fontWeight: '700',
+  },
+  requestBtn: {
+    paddingHorizontal: 1,
+    padding: 1,
+    borderRadius: 6,
+    shadowColor: 'red',
+    elevation: 0,
+    height: 35,
+  },
+  listItem: {
+    marginBottom: 15,
+    marginHorizontal: 10,
+    borderRadius: 10,
+    backgroundColor: colors.white,
   },
 });

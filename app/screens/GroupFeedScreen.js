@@ -9,7 +9,6 @@ import {
   Dimensions,
   TouchableOpacity,
 } from 'react-native';
-import {useSelector} from 'react-redux';
 
 import Icon from '../components/Icon';
 import Card from '../components/lists/Card';
@@ -18,25 +17,32 @@ import WritePost from '../components/WritePost';
 import colors from '../config/colors';
 import GroupService from '../services/group.service';
 import routes from '../navigation/routes';
-
+import store from '../redux/store';
 import {HeaderWithBackArrow} from '../components/headers';
 import Tab from '../components/buttons/Tab';
-import fileStorage from '../config/fileStorage';
 
-import AuthContext from '../authContext';
+import AuthContext from '../Contexts/authContext';
 import DownModal from '../components/drawers/DownModal';
+import groupScreenDetector from '../redux/groupScreenDetector';
+import {postTypeSliceAction} from '../redux/groupIdSlice';
+import {useDispatch} from 'react-redux';
+import constants from '../config/constants';
+import {Texts} from '../Materials/Text';
 
 const windowWidth = Dimensions.get('screen').width;
 const GroupFeedScreen = ({navigation, route}) => {
-  const posts = useSelector(state => state.groupPosts);
+  // const posts = useSelector(state => state.groupPosts);
   const {userData} = useContext(AuthContext).userState;
   const {params: groupData} = route;
-
   const [group, setGroup] = useState(groupData);
   const [isMember, setIsMember] = useState(false);
   const [requested, setRequested] = useState(false);
   const [loading, setLoading] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [posts, setPosts] = useState([]);
+
+  const isAdmin = () =>
+    !!groupData.admins.filter(admin => admin.id === userData.id).length;
 
   useEffect(() => {
     const getGroupInfo = async () => {
@@ -44,10 +50,14 @@ const GroupFeedScreen = ({navigation, route}) => {
       await Promise.all([
         GroupService.getGroupById(groupData.id),
         GroupService.checkIsMember(groupData.id, userData.id),
+        GroupService.getGroupPost(groupData.id),
+        GroupService.didRequested(userData.id, groupData.id),
       ])
         .then(res => {
           setGroup(res[0].data);
           setIsMember(res[1].data);
+          setPosts(res[2].data);
+          setRequested(res[3].data);
         })
         .catch(e => console.error(e))
         .finally(_ => setLoading(false));
@@ -55,6 +65,15 @@ const GroupFeedScreen = ({navigation, route}) => {
     getGroupInfo();
   }, [route.params]);
 
+  useEffect(() => {
+    store.dispatch(groupScreenDetector.actions.setGroupScreen());
+
+    return () => {
+      navigation.addListener('blur', () => {
+        store.dispatch(groupScreenDetector.actions.unSetGroupScreen());
+      });
+    };
+  }, []);
   const deleteGroup = _ => {
     Alert.alert('Delete group?', 'Are you sure to this group?', [
       {text: 'Cancel', style: 'cancel', onPress: () => {}},
@@ -74,12 +93,12 @@ const GroupFeedScreen = ({navigation, route}) => {
 
   const handleJoinGroup = () => {
     GroupService.joinRequest(userData.id, groupData.id)
-      .then(res => setRequested(true))
+      .then(({status}) => status === 200 && setRequested(true))
       .catch(e => e);
   };
   const handleExitGroup = () => {
     GroupService.leavegroup(userData.id, groupData.id)
-      .then(res => setIsMember(false))
+      .then(({status}) => status === 200 && setIsMember(false))
       .catch(e => e);
   };
 
@@ -87,10 +106,7 @@ const GroupFeedScreen = ({navigation, route}) => {
     setMenuOpen(false);
   };
 
-  const checkOwner = () => {
-    if (userData.id === groupData.owner?.id) return true;
-    else return false;
-  };
+  const checkOwner = () => userData.id === groupData?.owner?.id;
   const DropDownMenu = () => {
     return (
       <View style={styles.menuContainer}>
@@ -135,7 +151,6 @@ const GroupFeedScreen = ({navigation, route}) => {
       </View>
     );
   };
-
   return (
     <Screen style={styles.feedContainer}>
       <HeaderWithBackArrow
@@ -146,11 +161,18 @@ const GroupFeedScreen = ({navigation, route}) => {
         rightComponent={
           <>
             {checkOwner() && (
+              <View style={{flexDirection:"row"}}>
+                {/* <TouchableOpacity
+                activeOpacity={0.6}
+                onPress={_ => setMenuOpen(prev => !prev)}>
+                <Icon type="MaterialIcons" name="group-add" />
+              </TouchableOpacity> */}
               <TouchableOpacity
                 activeOpacity={0.6}
                 onPress={_ => setMenuOpen(prev => !prev)}>
                 <Icon type="SimpleLineIcons" name="options" />
               </TouchableOpacity>
+              </View>
             )}
           </>
         }
@@ -168,17 +190,21 @@ const GroupFeedScreen = ({navigation, route}) => {
                 // resizeMode={route.params.image ? 'contain' : 'cover'}
                 // resizeMode={'cover'}
                 source={
-                  group.image
+                  group.groupImagePath
                     ? {
-                        uri: fileStorage.baseUrl + group.image,
+                        uri: group.groupImagePath,
                       }
                     : require('../assets/images/group-texture.png')
                 }
               />
               <View style={styles.detailContainer}>
-                <View style={{marginHorizontal: 20}}>
-                  <Text style={styles.title}>{group.name}</Text>
-                  <Text style={styles.subTitle}>{group.description}</Text>
+                <View style={{marginHorizontal: 10}}>
+                  <Texts size={25} style={styles.title}>
+                    {group.name}
+                  </Texts>
+                  <Texts size={15} style={styles.subTitle}>
+                    {group.description}
+                  </Texts>
                   <View
                     style={{
                       flexDirection: 'row',
@@ -191,9 +217,9 @@ const GroupFeedScreen = ({navigation, route}) => {
                         alignItems: 'center',
                       }}>
                       <Icon name={group.privacySetting ? 'lock' : 'earth'} />
-                      <Text style={styles.subTitle}>
+                      <Texts size={12} style={styles.subTitle}>
                         {group.privacySetting ? 'Private' : 'Public'} Group
-                      </Text>
+                      </Texts>
                     </View>
                     <TouchableOpacity
                       activeOpacity={0.6}
@@ -201,13 +227,15 @@ const GroupFeedScreen = ({navigation, route}) => {
                       onPress={() => {
                         navigation.navigate(routes.LIST_OF_MEMBERS, groupData);
                       }}>
-                      <Text style={{fontWeight: '600', fontSize: 15}}>
+                      <Texts
+                        size={14}
+                        style={{fontWeight: '600', fontSize: 15}}>
                         Members
-                      </Text>
+                      </Texts>
                     </TouchableOpacity>
                   </View>
 
-                  {checkOwner() ? (
+                  {isAdmin() ? (
                     <Tab
                       iconName="add-circle"
                       iconType="Ionicons"
@@ -218,6 +246,7 @@ const GroupFeedScreen = ({navigation, route}) => {
                         navigation.navigate(routes.INVITE_GROUP_MEMBERS, {
                           id: group.id,
                           newGroup: false,
+                          data: groupData,
                         });
                       }}
                     />
@@ -230,12 +259,12 @@ const GroupFeedScreen = ({navigation, route}) => {
                           ? 'Loading'
                           : !isMember
                           ? requested
-                            ? 'Request sent'
+                            ? 'Requested'
                             : 'Ask to Join'
-                          : 'Left Group'
+                          : 'Leave Group'
                       }
                       fontColor={colors.dark}
-                      style={styles.inviteButton}
+                      style={[styles.inviteButton]}
                       disabled={loading}
                       onPress={() => {
                         !isMember ? handleJoinGroup() : handleExitGroup();
@@ -293,11 +322,13 @@ const GroupFeedScreen = ({navigation, route}) => {
         showsVerticalScrollIndicator={false}
         renderItem={({item}) => (
           <Card
+            user={item.userdata}
+            postData={item}
             postId={item.id}
-            userId={item.user.id}
-            firstName={item.user.firstName}
-            lastName={item.user.lastName}
-            profileImage={item.user.profilePicturePath}
+            userId={item.userdata.id}
+            firstName={item.userdata.firstName}
+            lastName={item.userdata.lastName}
+            profileImage={item.userdata.profilePicturePath}
             date={item.lastEdited}
             postText={item.content}
             imageURL={item.imagePath}
@@ -305,6 +336,7 @@ const GroupFeedScreen = ({navigation, route}) => {
             comments={item.comments}
             navigation={navigation}
             postImages={item.media}
+            insideGroup={true}
           />
         )}
       />
@@ -313,67 +345,67 @@ const GroupFeedScreen = ({navigation, route}) => {
 };
 
 const styles = StyleSheet.create({
-  container: {
-    backgroundColor: colors.white,
-    // flex: 1,
-  },
-  detailContainer: {
-    paddingHorizontal: 10,
-    paddingVertical: 10,
-    // backgroundColor: "crimson",
+  menuContainer: {},
+  menu: {
+    paddingHorizontal: 20,
+    paddingVertical: 15,
   },
 
+  menuText: {
+    fontWeight: '600',
+    fontSize: 20,
+    color: '#585858',
+  },
+  icon: {
+    marginRight: 15,
+  },
   feedContainer: {
     display: 'flex',
     flex: 1,
     justifyContent: 'center',
   },
+  container: {
+    backgroundColor: colors.white,
+    // flex: 1,
+  },
   groupCoverImage: {
+    width: '100%',
     height: 300,
     resizeMode: 'cover',
-    width: '100%',
   },
-  icon: {
-    marginRight: 15,
-  },
-  inviteButton: {
-    backgroundColor: colors.lighterGray,
-    borderRadius: 10,
-    color: colors.dark,
-    elevation: 0,
-    flexDirection: 'row',
-    height: 40,
-    justifyContent: 'center',
-    marginVertical: 10,
-  },
-  inviteIcon: {
-    backgroundColor: colors.lighterGray,
-    fontSize: 30,
-    marginHorizontal: 10,
-  },
-  menu: {
-    paddingHorizontal: 20,
-    paddingVertical: 15,
-  },
-  menuContainer: {},
-  menuText: {
-    color: '#585858',
-    fontSize: 20,
-    fontWeight: '600',
-  },
-  noPostsLabel: {
-    color: colors.LightGray,
-    fontSize: 24,
-    marginTop: 80,
-    textAlign: 'center',
-  },
-  subTitle: {
-    color: colors.mediumGray,
-    fontSize: 14,
+  detailContainer: {
+    paddingVertical: 10,
+    paddingHorizontal: 10,
+    // backgroundColor: "crimson",
   },
   title: {
     fontSize: 24,
     fontWeight: 'bold',
+  },
+  subTitle: {
+    fontSize: 14,
+    color: colors.mediumGray,
+  },
+  inviteIcon: {
+    fontSize: 30,
+    marginHorizontal: 10,
+    backgroundColor: colors.lighterGray,
+  },
+  inviteButton: {
+    backgroundColor: colors.lighterGray,
+    color: colors.dark,
+    elevation: 0,
+    height: 40,
+    borderRadius: 10,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    marginVertical: 10,
+  },
+  noPostsLabel: {
+    fontSize: 24,
+    color: colors.LightGray,
+    textAlign: 'center',
+    marginTop: 80,
   },
 });
 

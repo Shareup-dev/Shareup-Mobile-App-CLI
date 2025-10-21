@@ -1,32 +1,36 @@
-import React from "react";
-import { View, StyleSheet, Text } from "react-native";
-import Icon from "../components/Icon";
-import colors from "../config/colors";
-import defaultStyles from "../config/styles";
+import React from 'react';
+import {View, StyleSheet, Text, TouchableWithoutFeedback} from 'react-native';
+import Icon from '../components/Icon';
+import colors from '../config/colors';
+import defaultStyles from '../config/GlobalStyles';
+import {Texts} from '../Materials/Text';
 
-export default function DrawerButtons({ iconImage, title }) {
+export default function DrawerButtons({iconImage, title, onPress}) {
   return (
-    <View style={[styles.container, defaultStyles.lightShadow]}>
-      <Icon image={iconImage} backgroundSizeRatio={1} size={23} />
-      <Text style={styles.title}>{title}</Text>
-    </View>
+    <TouchableWithoutFeedback onPress={onPress}>
+      <View style={[styles.container, defaultStyles.lightShadow]}>
+        <Icon image={iconImage} backgroundSizeRatio={1} size={23} />
+        <Texts style={styles.title}>{title}</Texts>
+      </View>
+    </TouchableWithoutFeedback>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    alignItems: "center",
+    flexDirection: 'row',
     backgroundColor: colors.white,
+    width: 120,
+    alignItems: 'center',
+    paddingVertical: 10,
     borderRadius: 5,
-    flexDirection: "row",
     margin: 5,
     marginBottom: 10,
     paddingLeft: 5,
-    paddingVertical: 10,
-    width: 120,
   },
   title: {
-    fontSize: 12,
     marginLeft: 5,
+    fontSize: 12,
+    fontWeight: '500',
   },
 });

@@ -1,14 +1,22 @@
 import React, {useContext, useState, useEffect} from 'react';
-import {View, StyleSheet, Text, FlatList} from 'react-native';
+import {
+  View,
+  StyleSheet,
+  Text,
+  FlatList,
+  Image,
+  Dimensions,
+  TouchableOpacity,
+} from 'react-native';
 
 import HeaderWithBackArrow from '../components/headers/HeaderWithBackArrow';
 import Icon from '../components/Icon';
 import Screen from '../components/Screen';
 import colors from '../config/colors';
-import authContext from '../authContext';
-import UserService from '../services/userService';
-import postService from '../services/postService';
+import authContext from '../Contexts/authContext';
 import Card from '../components/lists/Card';
+import ImageView from 'react-native-image-viewing';
+import ListOfFriendsAndFollowers from './ListOfFriendsAndFollowers';
 
 import {
   ImagesAndVideosEmpty,
@@ -16,6 +24,12 @@ import {
   ProfileTop,
 } from '../components/profile';
 import SwapCard from '../components/lists/SwapCard';
+import postService from '../services/post.service';
+import profileService from '../services/profile.service';
+import EmptyPostCard from '../components/EmptyCards/EmptyPostCard';
+import {useDispatch, useSelector} from 'react-redux';
+import {usersPostActions} from '../redux/usersPostsSlice';
+import userService from '../services/user.service';
 
 const POSTS = 'posts';
 const IMAGE_VIDEOS = 'images&videos';
@@ -27,44 +41,56 @@ const tabs = [
   {name: TAGS, icon: {image: require('../assets/icons/tag-icon.png')}},
 ];
 
-export default function UserProfileScreen({navigation, route}) {
-  const [currentTab, setCurrentTab] = useState(POSTS);
-  const {userState} = useContext(authContext);
-  const [posts, setPosts] = useState([]);
-  const [userData,setUserData] = useState([]);
-  const [imagesAndVideos, setImagesAndVideos] = useState([]);
-  const [tags, setTags] = useState([]);
 
-  const userEmail = route.params;
+export default function UserProfileScreen({navigation, route}) {
+  const dispatch = useDispatch();
+  const posts = useSelector(state => state.usersPost);
+  const tabes = [
+    { name: 'Friends' },
+    { name: 'Followers' },
+    { name: "Following" },
+    // {name: FAVORITES},
+  ];
+  const {
+    userState: {userData: user},
+  } = useContext(authContext);
+  const routeObj = {params:{SelectedTab:"Friends","user":user,"tabes":tabes}}
+  
+
+  const [currentTab, setCurrentTab] = useState(POSTS);
+  const [media, setMedia] = useState([]);
+  const [loading, setLoading] = useState(0);
+  const [imageSlider, setImageSlider] = useState({
+    state: false,
+    index: 0,
+  });
+  
+  const [tags, setTags] = useState([]);
 
   const handleTapped = name => {
     setCurrentTab(name);
   };
 
-  const getUserPosts = () => {
-    postService
-      .getUserPosts(userEmail)
-      .then(res => {
-        const postArray = res.data?.data || res.data || [];
-        setPosts(postArray);
-      })
-      .catch(err => console.error(err));
-  };
-  const getUserData = () => {
-    UserService.getUserProfile(userEmail)
-      .then(res => {
-        setUserData(res.data || res);
-      })
-      .catch(err => console.error(err));
-  };
-
   useEffect(() => {
-    getUserData();
-    getUserPosts();
+    setLoading(1);
+    Promise.all([
+      postService.getPostByUserID(user.id),
+      profileService.getAllMedia(user.id),
+    ])
+      .then(res => {
+        dispatch(usersPostActions.getPosts(res[0].data));
+        setMedia(res[1].data);
+
+      })
+      .catch(e => console.error(e.message))
+      .finally(_ => {
+        setLoading(2);
+      });
   }, []);
 
   const ListHeader = () => (
     <ProfileTop
+      user={user}
       currentTab={currentTab}
       numberOfPosts={posts.length}
       navigation={navigation}
@@ -73,81 +99,104 @@ export default function UserProfileScreen({navigation, route}) {
     />
   );
 
-  const PostsItem = ({item}) =>
-    item.hasOwnProperty('swaped') ? (
+  const postsItem = ({item}) =>
+    Object.prototype.hasOwnProperty.call(item, 'swaped') ? (
       /**
        * The Swap Should from backend as instance of post
        */
       // ToDO: Refactor to use one component for posts and swap.
-      <SwapCard
-        navigation={navigation}
-        // route={route}
-        item={item}
-        userId={item.user.id}
-      />
+      <SwapCard navigation={navigation} item={item} userId={item.userdata.id} />
     ) : (
-      <Card
-        user={item.user}
-        postId={item.id}
-        userId={item.user.id}
-        firstName={item.user.firstName}
-        lastName={item.user.lastName}
-        profileImage={item.user.profilePicturePath}
-        date={item.lastEdited}
-        postText={item.content}
-        postImages={item.media}
-        reactions={item.reactions}
-        comments={item.comments}
-        navigation={navigation}
-      />
+      <Card user={item.userdata} postData={item} navigation={navigation} />
     );
 
-  const ImagesAndVideosItem = ({item}) => <View></View>;
+  const {width} = Dimensions.get('window');
+  const ImagesAndVideosItem = ({item, index}) => (
+    <TouchableOpacity
+      onPress={_ => setImageSlider({state: true, index: index})}>
+      <Image
+        source={{uri: item.mediaPath}}
+        style={{
+          width: (width - 22) / 3,
+          borderRadius: 3,
+          height: 150,
+          margin: 2,
+          backgroundColor: '#eee',
+        }}
+      />
+    </TouchableOpacity>
+  );
   const TagsItems = ({item}) => <View></View>;
 
   return (
     <Screen style={styles.container}>
       <HeaderWithBackArrow
-        title={userData.firstName}
+        title={`${user.firstName} ${user.lastName}`}
         onBackButton={() => navigation.goBack()}
         leftComponent={
           <Icon
             name="lock"
             type="Feather"
             backgroundSizeRatio={0.8}
-            size={30}
+            size={25}
             style={styles.headerLockIcon}
           />
         }
       />
 
+      <ImageView
+        visible={imageSlider.state}
+        images={media.map(media => ({uri: media.mediaPath}))}
+        keyExtractor={(item, index) => index.toString()}
+        imageIndex={imageSlider.index}
+        onRequestClose={() => {
+          setImageSlider(prev => ({...prev, state: false}));
+        }}
+      />
+
       {currentTab == POSTS && (
         <FlatList
           data={posts}
-          renderItem={PostsItem}
-          keyExtractor={post => post.id.toString()}
+          ve={true}
+          renderItem={postsItem}
+          keyExtractor={(post, index) => index.toString()}
           ListHeaderComponent={ListHeader}
-          ListEmptyComponent={() => (
-            <Text style={styles.listEmptyText}>Start adding your posts!</Text>
-          )}
+          showsVerticalScrollIndicator={false}
+          ListEmptyComponent={() =>
+            loading === 2 ? (
+              <Text
+                style={styles.listEmptyText}>{`Start adding your posts!`}</Text>
+            ) : (
+              <EmptyPostCard />
+            )
+          }
           ListFooterComponent={() => <View style={styles.listFooter}></View>}
         />
       )}
 
       {currentTab == IMAGE_VIDEOS && (
+        
         <FlatList
-          data={imagesAndVideos}
-          renderItem={ImagesAndVideosItem}
-          keyExtractor={item => item.id.toString()}
+          data={media}
+         numColumns={3}
+          showsVerticalScrollIndicator={false}
+          renderItem={({item, index}) => (
+        //     <ListOfFriendsAndFollowers 
+        // navigation={navigation}
+        // route={routeObj}
+        // showHeader={false}> </ListOfFriendsAndFollowers>
+            <ImagesAndVideosItem item={item} index={index} />
+          )}
+          keyExtractor={(item, index) => index.toString()}
           ListHeaderComponent={ListHeader}
           ListEmptyComponent={ImagesAndVideosEmpty}
-          ListFooterComponent={() => <View style={styles.listFooter}></View>}
         />
       )}
 
       {currentTab == TAGS && (
         <FlatList
           data={tags}
+          showsVerticalScrollIndicator={false}
           renderItem={TagsItems}
           keyExtractor={item => item.id.toString()}
           ListHeaderComponent={ListHeader}
@@ -164,13 +213,13 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   headerLockIcon: {
-    marginRight: 5,
+    margin: 5,
   },
   listEmptyText: {
-    alignSelf: 'center',
-    color: colors.LightGray,
-    fontSize: 15,
     marginVertical: 30,
+    alignSelf: 'center',
+    fontSize: 15,
+    color: colors.LightGray,
   },
   listFooter: {
     marginBottom: 50,

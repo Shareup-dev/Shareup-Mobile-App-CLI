@@ -1,13 +1,12 @@
 import React, {useContext, useState} from 'react';
-import {View, Text, StyleSheet, TextInput} from 'react-native';
-import {ScrollView} from 'react-native-gesture-handler';
+import {ScrollView,View, Text, StyleSheet, TextInput} from 'react-native';
 
 import Screen from '../components/Screen';
 import AppButton from '../components/buttons/Button';
 import Icon from '../components/Icon';
 import AppTextInput from '../components/TextInput';
 import colors from '../config/colors';
-import defaultStyles from '../config/styles';
+import defaultStyles from '../config/GlobalStyles';
 import routes from '../navigation/routes';
 import ChoosePrivacyDrawer from '../components/drawers/ChoosePrivacyDrawer';
 import {Header, HeaderCloseIcon, HeaderTitle} from '../components/headers';
@@ -15,7 +14,7 @@ import {Header, HeaderCloseIcon, HeaderTitle} from '../components/headers';
 import * as Yup from 'yup';
 import {Formik} from 'formik';
 import GroupService from '../services/group.service';
-import AuthContext from '../authContext';
+import AuthContext from '../Contexts/authContext';
 
 export default function CreateNewGroup({navigation}) {
   const [privacy, setPrivacy] = useState(false);

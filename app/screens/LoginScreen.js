@@ -11,20 +11,21 @@ import Toast from 'react-native-toast-message';
 
 import {ErrorMessage, Form, FormField, SubmitButton} from '../components/forms';
 import AlternativeRegistrationContainer from '../components/AlternativeRegistrationContainer';
-import { authService } from '../services';
+import AuthService from '../services/auth.service';
 import LinkButton from '../components/buttons/LinkButton';
 import Separator from '../components/Separator';
-import authContext from '../authContext';
+import authContext from '../Contexts/authContext';
 import colors from '../config/colors';
 import routes from '../navigation/routes';
 
 import useIsReachable from '../hooks/useIsReachable';
 import settings from '../config/settings';
-import defaultStyles from '../config/styles';
+import defaultStyles from '../config/GlobalStyles';
 import LoginContainer from '../components/forms/LoginContainer';
 import Loading from '../components/Loading';
-import tokenStorage from '../auth/tokenStorage';
-import { ScrollView } from 'react-native-gesture-handler';
+import authService from '../services/auth.service';
+import {ScrollView} from 'react-native';
+import Screen from '../components/Screen';
 
 const validationSchema = Yup.object().shape({
   email: Yup.string().required().email().label('Email'),
@@ -51,66 +52,64 @@ export default function LoginScreen({navigation}) {
       return setLoginFailed(true);
     }
 
-    try {
-      const result = await authService.login(email, password);
-      // Backend returns token and user in data (see backend README)
-      const { token, user } = result.data || result;
-      if (token) {
-        await tokenStorage.saveToken(token);
-      }
-
-      // use existing auth context actions if available
-      if (authActions && authActions.login) {
-        await authActions.login(user?.username || email, token);
-      }
-
-      Toast.show({
-        position: 'bottom',
-        visibilityTime: 5000,
-        type: 'success',
-        text1: 'Success',
-        text2: 'Logged in Successfully 👋',
-      });
-    } catch (e) {
-      let message = e?.response?.data?.message || e.message;
-
-      if (e?.response?.status === 401) {
-        // try to navigate to verification flow if backend indicates not verified
-        navigation.navigate(routes.SIGNUP_VERIFICATION, {
-          username: email,
-          password,
-          jwt: null,
-          fromLogin: true,
+    // --------- login ----------
+    AuthService.login(email, password)
+      .then(async result => {
+        await authActions.login(result.data.username, result.data.jwt);
+        Toast.show({
+          position: 'bottom',
+          visibilityTime: 5000,
+          type: 'success',
+          text1: 'Success',
+          text2: 'Logged in Successfully 👋',
         });
-        return;
-      }
+      })
+      .catch(async e => {
+        let message;
 
-      if (e?.response?.status === 500) message = 'Username or Password incorrect';
+        if (e.message === 'Request failed with status code 401') {
+          // if the user not verified
+          await authService
+            .verifyEmailOTP(email)
+            .then(res => {
+              if (res.status === 200)
+                navigation.navigate(routes.SIGNUP_VERIFICATION, {
+                  username: email,
+                  password: password,
+                  jwt: null,
+                  fromLogin: true,
+                });
+            })
+            .catch(e => (message = 'Unexpected Error!'));
+        } else {
+          if (e.message === 'Request failed with status code 500')
+            // if invalid password or username
+            message = 'Username or Password incorrect';
+          else message = e.message;
 
-      Toast.show({
-        position: 'bottom',
-        visibilityTime: 5000,
-        type: 'error',
-        text1: 'Error',
-        text2: message,
+          Toast.show({
+            position: 'bottom',
+            visibilityTime: 5000,
+            type: 'error',
+            text1: 'Error',
+            text2: message,
+          });
+        }
+      })
+      .finally(_ => {
+        setLoading(false);
+        setLoginFailed(false);
       });
-    } finally {
-      setLoading(false);
-      setLoginFailed(false);
-    }
 
     // storing the token into secure store
   };
 
   // ToDO: Fix the layout
   return (
-    <>
-      {loading ? (
-        <Loading text="Logging in..." />
-      ) : (
-          <ScrollView showsVerticalScrollIndicator={false}>
+    <Screen>
+      {loading && <Loading modal text="Logging in..." />}
+      <ScrollView showsVerticalScrollIndicator={false}>
         <LoginContainer>
-
           <Form
             initialValues={{email: '', password: ''}}
             onSubmit={handleSubmit}
@@ -158,11 +157,9 @@ export default function LoginScreen({navigation}) {
               />
             </View>
           </Form>
-
         </LoginContainer>
-          </ScrollView>
-      )}
-    </>
+      </ScrollView>
+    </Screen>
   );
 }
 
@@ -171,34 +168,34 @@ const styles = StyleSheet.create({
     color: colors.iondigoDye,
     fontWeight: '600',
   },
-  formField: {
-    marginBottom: 5,
-    width: '90%',
+  thirdContainer: {
+    padding: PixelRatio.get() < 2.5 ? 0 : 20,
+    alignItems: 'center',
   },
-  iconButton: {
-    margin: 20,
+  text: {
+    fontWeight: 'bold',
+    color: colors.dimGray,
   },
   linkedButton: {
     margin: 10,
   },
   secondContainer: {
-    alignContent: 'center',
     flexDirection: 'row',
     justifyContent: 'center',
+    alignContent: 'center',
+  },
+  iconButton: {
+    margin: 20,
   },
   separator: {
     paddingHorizontal: 20,
   },
+  formField: {
+    width: '90%',
+    marginBottom: 5,
+  },
   submitButton: {
-    marginTop: PixelRatio.get() < 2.5 ? 7 : 20,
     width: '60%',
-  },
-  text: {
-    color: colors.dimGray,
-    fontWeight: 'bold',
-  },
-  thirdContainer: {
-    alignItems: 'center',
-    padding: PixelRatio.get() < 2.5 ? 0 : 20,
+    marginTop: PixelRatio.get() < 2.5 ? 7 : 20,
   },
 });

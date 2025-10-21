@@ -5,12 +5,11 @@ import * as Yup from 'yup';
 import {Form, FormField, SubmitButton} from '../components/forms';
 import routes from '../navigation/routes';
 
-import defaultStyles from '../config/styles';
+import defaultStyles from '../config/GlobalStyles';
 import RegistrationContainer from '../components/forms/RegistrationContainer';
 import colors from '../config/colors';
-import { authService as authService } from '../services';
-import authContext from '../authContext';
-import Loading from '../components/Loading';
+import authService from '../services/auth.service';
+import authContext from '../Contexts/authContext';
 
 const validationSchema = Yup.object().shape({
   otp: Yup.string('Invalid Code')
@@ -58,7 +57,7 @@ export default function SignupVerification({navigation, route}) {
   const resendOTP = () => {
     setMessage({...message, isSending: true});
     authService
-      .verifyEmailOTP(params.username)
+      .verifyEmailOTP(params?.username)
       .then(res =>
         res.status === 200
           ? setMessage({
@@ -86,10 +85,10 @@ export default function SignupVerification({navigation, route}) {
         .then(async res => {
           if (res.status === 200) {
             if (params.jwt)
-              await authActions.signup(params.username, params.jwt);
+              await authActions.signup(params?.username, params.jwt);
             else {
               authService
-                .login(params.username, params.password)
+                .login(params?.username, params.password)
                 .then(async result => {
                   if (result.status === 200) {
                     await authActions.login(
@@ -204,7 +203,7 @@ const styles = StyleSheet.create({
   },
   submitButton: {
     alignSelf: 'center',
-    paddingTop: '10%',
     width: '60%',
+    paddingTop: '10%',
   },
 });

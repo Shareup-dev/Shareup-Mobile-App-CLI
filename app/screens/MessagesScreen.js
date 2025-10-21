@@ -1,81 +1,76 @@
-import React, {useContext, useEffect, useState} from 'react';
+import React, {useCallback, useContext, useEffect, useState} from 'react';
 import {StyleSheet, Text, View} from 'react-native';
-import {useSelector} from 'react-redux';
 
 import Screen from '../components/Screen';
 import {HeaderWithBackArrow} from '../components/headers';
 import UserProfilePicture from '../components/UserProfilePicture';
-import authContext from '../authContext';
+import authContext from '../Contexts/authContext';
 import TextField from '../components/TextField';
 import Bar from '../components/tab-bar/Bar';
-import FancyAddButton from '../components/buttons/FancyAddButton';
 import colors from '../config/colors';
-import UserService from '../services/userService';
-import messageService from '../services/messageService';
 import ChatsList from '../components/messages/ChatsList';
-import conversation from '../backendless/conversation';
 import FriendsList from '../components/messages/FriendsList';
-import useConversationListener from '../backendless/useConversationListener';
-
-const CHATS = 'Chats';
-const FRIENDS = 'Friends';
-const GROUPS = 'Groups';
-const FAVORITES = 'Favorites';
+import userService from '../services/user.service';
+import chatService from '../services/chat.service';
+import { useFocusEffect } from '@react-navigation/native';
+import { Texts } from '../Materials/Text';
 
 const tabes = [
-  {name: CHATS},
-  {name: FRIENDS},
-  {name: GROUPS},
-  {name: FAVORITES},
+  {name: 'Chat'},
+  {name: 'Friends'},
+  // {name: GROUPS},
+  // {name: FAVORITES},
 ];
 
 export default function MessagesScreen({navigation}) {
-  const {userData: user} = useContext(authContext).userState;
-
-  const {addConversationListener, removeConversationListener} =
-    useConversationListener();
+  const {
+    userState: {userData: user, username},
+  } = useContext(authContext);
 
   const [friends, setFriends] = useState([]);
-
   const [loading, setLoading] = useState(false);
-  const [currentTab, setCurrentTab] = useState(CHATS);
+  const [currentTab, setCurrentTab] = useState('Chat');
+  const [chats, setChats] = useState({
+    state: [],
+    loading: false,
+  });
 
-  const chats = useSelector(state => state.conversations.list);
+  const fetchChats = () => {
+    setChats(prev => ({...prev, loading: true}));
+    chatService
+      .getAllConversations(username)
+      .then(({data}) => {
+        setChats(prev => ({...prev, state: data}));
+      })
+      .catch(e => console.error(e.message))
+      .finally(_ => setChats(prev => ({...prev, loading: false})));
+  };
+
+  useFocusEffect(
+    useCallback(() => {
+      if (currentTab === 'Chat') {
+      fetchChats();
+    }
+    }, [currentTab]),
+  );
+
+  // useEffect(() => {
+  //   if (currentTab === 'Chat') {
+  //     fetchChats();
+  //   }
+  // }, [currentTab]);
 
   useEffect(() => {
-    loadData();
-    addConversationListener(user.id);
-
-    return () => {
-      // removeConversationListener();
-    };
+    getFriends();
   }, []);
 
-  const loadData = async () => {
-    setLoading(true);
-    await getFriends();
-    await getChats();
-    setLoading(false);
-  };
-
   const getFriends = async () => {
-    try {
-      const res = await UserService.getFriends(user.email);
-      setFriends(res.data || res);
-    } catch (e) {
-      console.error('Error loading friends', e);
-    }
-  };
-
-  const getChats = async () => {
-    try {
-      const res = await messageService.getUserConversations();
-      // map to redux or local state as needed; for now ensure ChatsList receives data via redux
-      // if needed, set local state: setChats(res.data || res);
-      return res;
-    } catch (e) {
-      console.error('Error loading conversations', e);
-    }
+    setLoading(true);
+    userService
+      .getFriends(user.email)
+      .then(({data}) => setFriends(data))
+      .catch(e => console.error(e.message))
+      .finally(_ => setLoading(false));
   };
 
   const handleTabbed = name => {
@@ -92,9 +87,9 @@ export default function MessagesScreen({navigation}) {
         onBackButton={() => navigation.goBack()}
       />
       <View style={styles.containerTop}>
-        <Text style={styles.bigFontBlack}>Messages</Text>
+        <Texts style={styles.bigFontBlack}>Messages</Texts>
         <TextField
-          placeholder="search Groups"
+          placeholder="Search"
           iconName="search1"
           iconType="AntDesign"
           style={styles.searchbar}
@@ -103,23 +98,22 @@ export default function MessagesScreen({navigation}) {
         <View style={styles.bar}>
           <Bar tabes={tabes} onTab={handleTabbed} currentTab={currentTab} />
         </View>
-        <View style={styles.addGroupsContainer}>
+        {/* <View style={styles.addGroupsContainer}>
           <FancyAddButton style={styles.fancyAddButton} SizeRatio={0.7} />
           <Text style={styles.smallerFont}>Add Groups...</Text>
-        </View>
+        </View> */}
       </View>
 
       <View style={styles.separator} />
 
-      {currentTab == CHATS && (
+      {currentTab === 'Chat' && (
         <ChatsList
           navigation={navigation}
-          chats={chats}
-          loading={loading}
-          refreshChats={getChats}
+          chats={chats.state}
+          loading={chats.loading}
         />
       )}
-      {currentTab == FRIENDS && (
+      {currentTab === 'Friends' && (
         <FriendsList
           navigation={navigation}
           friends={friends}
@@ -134,33 +128,33 @@ export default function MessagesScreen({navigation}) {
 }
 
 const styles = StyleSheet.create({
-  addGroupsContainer: {
-    alignItems: 'center',
-    flexDirection: 'row',
+  containerTop: {
+    marginHorizontal: 20,
   },
-  bar: {marginTop: 5},
+  userProfilePicture: {
+    marginHorizontal: 10,
+  },
   bigFontBlack: {
     fontSize: 25,
     fontWeight: '500',
   },
-  containerTop: {
-    marginHorizontal: 20,
-  },
   searchbar: {
     marginTop: 10,
   },
-  separator: {
-    backgroundColor: colors.LightGray,
-    height: 2,
-    marginVertical: 16,
-    width: '100%',
+  bar: {marginTop: 5},
+  addGroupsContainer: {
+    alignItems: 'center',
+    flexDirection: 'row',
   },
   smallerFont: {
-    color: colors.mediumGray,
-    fontSize: 11,
     marginLeft: 20,
+    fontSize: 11,
+    color: colors.mediumGray,
   },
-  userProfilePicture: {
-    marginHorizontal: 10,
+  separator: {
+    width: '100%',
+    height: 2,
+    backgroundColor: colors.LightGray,
+    marginVertical: 16,
   },
 });

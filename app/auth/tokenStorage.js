@@ -1,34 +1,47 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import EncryptedStorage from 'react-native-encrypted-storage';
 
-const TOKEN_KEY = 'auth_token';
+const TOKEN_KEY = 'shareup_jwt_token';
 
-export const saveToken = async (token) => {
-  try {
-    await AsyncStorage.setItem(TOKEN_KEY, token);
-  } catch (err) {
-    // keep app resilient if storage fails
-     
-    console.error('tokenStorage.saveToken error', err);
-  }
+const tokenStorage = {
+  async storeToken(token) {
+    try {
+      await EncryptedStorage.setItem(TOKEN_KEY, token);
+      return true;
+    } catch (error) {
+      console.error('Error storing token:', error);
+      return false;
+    }
+  },
+
+  async getToken() {
+    try {
+      const token = await EncryptedStorage.getItem(TOKEN_KEY);
+      return token;
+    } catch (error) {
+      console.error('Error retrieving token:', error);
+      return null;
+    }
+  },
+
+  async removeToken() {
+    try {
+      await EncryptedStorage.removeItem(TOKEN_KEY);
+      return true;
+    } catch (error) {
+      console.error('Error removing token:', error);
+      return false;
+    }
+  },
+
+  async hasToken() {
+    try {
+      const token = await EncryptedStorage.getItem(TOKEN_KEY);
+      return token !== null && token !== undefined;
+    } catch (error) {
+      console.error('Error checking token:', error);
+      return false;
+    }
+  },
 };
 
-export const getToken = async () => {
-  try {
-    return await AsyncStorage.getItem(TOKEN_KEY);
-  } catch (err) {
-     
-    console.error('tokenStorage.getToken error', err);
-    return null;
-  }
-};
-
-export const clearToken = async () => {
-  try {
-    await AsyncStorage.removeItem(TOKEN_KEY);
-  } catch (err) {
-     
-    console.error('tokenStorage.clearToken error', err);
-  }
-};
-
-export default { saveToken, getToken, clearToken };
+export default tokenStorage;

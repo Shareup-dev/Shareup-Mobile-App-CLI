@@ -1,42 +1,67 @@
-import React, {useState, useEffect, useCallback,useContext} from 'react';
-import {StyleSheet, View, TouchableWithoutFeedback, Alert,Text} from 'react-native';
+import React, {useState, useEffect, useCallback, useContext} from 'react';
+import {
+  StyleSheet,
+  View,
+  TouchableWithoutFeedback,
+  Alert,
+  Text,
+  Dimensions,
+} from 'react-native';
 import {useFocusEffect} from '@react-navigation/native';
-import {SliderBox} from 'react-native-image-slider-box';
 
 import colors from '../../config/colors';
-import defaultStyles from '../../config/styles';
-import authContext from '../../authContext';
-import UserService from '../../services/user.service';
+import defaultStyles from '../../config/GlobalStyles';
+import authContext from '../../Contexts/authContext';
 import PostService from '../../services/post.service';
-
 import PostOptionDrawer from '../drawers/PostOptionsDrawer';
-import fileStorage from '../../config/fileStorage';
-import ImageView from 'react-native-image-viewing';
 import PostActions from '../PostActions';
-import { color } from 'react-native-reanimated';
-export default function Card({
+import routes from '../../navigation/routes';
+import constants from '../../config/constants';
+import CustomImageSlider from '../ImageSlider/CustomImageSlider';
+import onShareHandler from '../Share';
+import {useDispatch} from 'react-redux';
+import {feedPostsAction} from '../../redux/feedPostsSlice';
+import {postDataSliceAction} from '../../redux/postDataSlice';
+import useReactions from '../Reactions/Reactions';
+
+function Card({
   user,
-  //postId,
-  //userId,
   postData,
-  //firstName,
-  //lastName,
-  //userEmail,
-  //date,
-  //postText,
-  //postImages,
-  //profileImage,
-  //reactions,
-  //comments,
-  //post,
-  reloadPosts,
   onPress,
   style,
   navigation,
   postType,
+  noActionBar,
+  noOptions,
+  insideGroup = false
 }) {
+  const {
+    userState: {userData},
+  } = useContext(authContext);
+  const [numberOfReactions, setNumberOfReactions] = useState(
+    postData.numberOfReaction,
+  );
 
-  const {userState} = useContext(authContext);
+  const [isUserLiked, setIsUserLiked] = useState(
+    postData.likedType === 'false' ? false : true,
+  );
+  const [isOptionsVisible, setIsOptionsVisible] = useState(false);
+  const [images, setImages] = useState([]);
+  const [sliderWidth, setSliderWidth] = useState();
+  const [reactionType, setReactionType] = useState(
+    postData.likedType === 'false' ? 'star' : postData.likedType,
+  );
+
+  const dispatch = useDispatch();
+
+  const navigateToShare = () => {
+    dispatch(postDataSliceAction.setPostData(postData));
+    navigation.navigate(routes.ADD_POST, {
+      postType: constants.postTypes.SHARE_POST,
+      // postData,
+    });
+  };
+
   const options = [
     {
       title: 'Save post',
@@ -44,7 +69,7 @@ export default function Card({
         image: require('../../assets/post-options-icons/save-post-icon.png'),
       },
       onPress: () => {
-        alert('Save post');
+        savePost(postData.id);
       },
     },
     {
@@ -53,14 +78,31 @@ export default function Card({
         image: require('../../assets/post-options-icons/hide-profile-icon.png'),
       },
       onPress: () => {
-        alert('Save post');
+        alert('hide my profile');
       },
     },
     {
-      title: 'Swap',
+      title: userData?.id === user?.id ? 'Edit' : '',
       icon: {image: require('../../assets/post-options-icons/swap-icon.png')},
       onPress: () => {
-        alert('Swap');
+        dispatch(postDataSliceAction.setEditPost(true));
+        dispatch(postDataSliceAction.setPostData(postData));
+        dispatch(
+          postDataSliceAction.setImages(
+            postData.media?.map(image => image.mediaPath),
+          ),
+        );
+        if (postData.group){
+          navigation.navigate(routes.ADD_POST, {
+            postType: constants.postTypes.GROUP_POST,
+          });
+        }else{
+          navigation.navigate(routes.ADD_POST, {
+            postType: constants.postTypes.CREATE_POST,
+          });
+        }
+        
+        setIsOptionsVisible(false);
       },
     },
     {
@@ -69,11 +111,21 @@ export default function Card({
         image: require('../../assets/post-options-icons/share-friends-icon.png'),
       },
       onPress: () => {
-        alert('Share friends');
+        navigateToShare();
+        setIsOptionsVisible(false);
       },
     },
     {
-      title: userState?.userData?.id !== user?.id ? 'Unfollow' : '',
+      title: 'Share via',
+      icon: {
+        image: require('../../assets/icons/share-point-icon.png'),
+      },
+      onPress: () => {
+        onShareHandler(postData);
+      },
+    },
+    {
+      title: userData?.id !== user?.id ? 'Unfollow' : '',
       icon: {
         image: require('../../assets/post-options-icons/unfollow-icon.png'),
       },
@@ -82,12 +134,20 @@ export default function Card({
       },
     },
     {
-      title: userState?.userData?.id !== user?.id ? <Text style={{color:colors.dark}}>Report</Text> : <Text style={{color:colors.red}}>Delete</Text>,
+      title:
+        userData?.id !== user?.id ? (
+          <Text style={{color: colors.dark}}>Report</Text>
+        ) : (
+          <Text style={{color: colors.red}}>Delete</Text>
+        ),
       icon: {
-        image:  userState?.userData?.id !== user?.id ? require('../../assets/post-options-icons/report-icon.png'): require('../../assets/post-options-icons/delete-red-icon.png'),
+        image:
+          userData?.id !== user?.id
+            ? require('../../assets/post-options-icons/report-icon.png')
+            : require('../../assets/post-options-icons/delete-red-icon.png'),
       },
       onPress: () => {
-        userState?.userData?.id !== user?.id ? alert('Report'): showDeleteAlert();
+        userData?.id !== user?.id ? alert('Report') : showDeleteAlert();
       },
     },
   ];
@@ -102,14 +162,18 @@ export default function Card({
     return Math.floor(Math.random() * (100000 - 0 + 1) + 0);
   }
   const formateDate = () => {
-    const arrDate = postData.lastEdited.split(' ');
+    // 01 May 2022 09:24:23
+    // var d = new Date(postData.lastEdited); /* midnight in China on April 13th */
+    // d.toLocaleString('en-US', { timeZone: 'America/New_York' });
+    const arrDate = postData?.lastEdited?.split(' ');
     const monthShort = arrDate[1].slice(0, 3);
-    setFormattedDate({
-      day: arrDate[0],
-      month: monthShort,
-      year: arrDate[2],
-      time: arrDate[3],
-    });
+
+    // setFormattedDate({
+    //   day: arrDate[0],
+    //   month: monthShort,
+    //   year: arrDate[2],
+    //   time: arrDate[3],
+    // });
   };
   const formateNumber = number => {
     if (number > 1000) {
@@ -119,60 +183,38 @@ export default function Card({
   };
 
   useEffect(() => {
-    formateDate();
+    // formateDate();
     checkIfLiked();
-    loadImages();
+    //loadImages();
   }, []);
 
   useFocusEffect(
     useCallback(() => {
-      reloadPost();
+      // reloadPost();
+      loadImages();
     }, [postData.id]),
   );
-
-
-  const [numberOfReactions, setNumberOfReactions] = useState(postData.numberOfReaction);
-  const [numberOfComments, setNumberOfComments] = useState(postData.numberOfComments);
-
-  const [comment,setComments] =useState(postData.comments)
-  const [isUserLiked, setIsUserLiked] = useState(false);
-  const [isOptionsVisible, setIsOptionsVisible] = useState(false);
-  const [images, setImages] = useState([]);
-  const [currentImage, setCurrentImage] = useState();
-  const [imageViewerVisible, setImageViewerVisible] = useState(false);
-  const [sliderWidth, setSliderWidth] = useState();
-
+  //.................... POST ACTION METHOD .............................//
+  const savePost = itemId => {
+    PostService.savePost(userData?.id, itemId).then(res => {
+      if (res.status === 200) {
+        alert('post saved...');
+      } else if (res.status === 201) {
+        alert('Removed...');
+      }
+    });
+  };
   const loadImages = () => {
-
     if (postData.media?.length !== 0) {
-      setImages(postData.media?.map(image => fileStorage.baseUrl + image.media + 'g'));
+      setImages(postData.media?.map(image => image.mediaPath));
     }
   };
-
   const checkIfLiked = () => {
-    const result = postData.liked
-      return setIsUserLiked(result);
-  };
-
-  const handleReactions = async () => {
-    PostService.likePost(user.id, postData.id)
-    .then (res => {
-      console.log("likeUnliked",res.data)
-      setIsUserLiked(!isUserLiked)
-      })//need to get likePostIds 
-    .catch(e => console.error(e))
-    reloadPost();
-  };
-
-  // rerenders the post when interaction
-  const reloadPost = async () => {
-    PostService.getPostByPostId(postData.id)
-    .then(res => {
-      //setComments(res.data.comments)
-      setNumberOfComments(res.data.numberOfComments);
-      setNumberOfReactions(res.data.numberOfReaction);})
-    .catch(e => console.error(e))
-    
+    if (postData.likedType === 'false') {
+      return setIsUserLiked(false);
+    } else {
+      return setIsUserLiked(true);
+    }
   };
 
   const showDeleteAlert = () =>
@@ -188,9 +230,17 @@ export default function Card({
       },
     ]);
 
-  const deletePost = async () => {
-    const response = await PostService.deletePost(postData.id);
-    reloadPosts();
+  const deletePost = () => {
+    PostService.deletePost(postData.id)
+      .then(res => {
+        if (res.status === 200) {
+          dispatch(feedPostsAction.removeFeedPost(postData.id));
+          navigation.navigate(routes.FEED);
+        }
+      })
+      .catch(error => alert(error));
+    // reloadPosts();
+    setIsOptionsVisible(false);
   };
 
   const actionsTabSizeRatio = 0.5;
@@ -199,161 +249,145 @@ export default function Card({
     setSliderWidth(e.nativeEvent.layout.width);
   };
 
-return (
+  const {width} = Dimensions.get('window');
+
+  return (
     <TouchableWithoutFeedback onPress={onPress}>
       <View
         style={[styles.card, defaultStyles.cardBorder, style]}
         onLayout={onLayout}>
-        {currentImage && (
-          <ImageView
-            visible={imageViewerVisible}
-            images={[{uri: currentImage}]}
-            imageIndex={0}
-            onRequestClose={() => {
-              setImageViewerVisible(false);
-            }}
-          />
-        )}
-
         {/** Post Image */}
-
         {images?.length !== 0 && (
-          <SliderBox
-            images={images}
-            ImageComponentStyle={styles.image}
-            imageLoadingColor={colors.iondigoDye}
-            // parentWidth={sliderWidth / 1.04}
-            onCurrentImagePressed={index => {
-              setCurrentImage(images[index]);
-              setImageViewerVisible(true);
-            }}
+          <CustomImageSlider
+            navigation={navigation}
+            media={postData?.media}
+            postType={postType}
+            height={250}
           />
-
-          // <Image source={{ uri: images[0] }} style={styles.image} />
         )}
 
         <PostActions
-          //comments={comment}
           postData={postData}
-          //firstName={firstName}
           navigation={navigation}
           postId={postData.id}
-          //date={formattedDate}
-          //postText={postText}
-          userId={user.id}
-          //userEmail={userEmail}
+          userId={user?.id}
           numberOfReactions={`${numberOfReactions}`}
-          numberOfComments={`${numberOfComments}`}
-          //profileImage={profileImage}
+          numberOfComments={`${postData.numberOfComments}`}
           isUserLiked={isUserLiked}
           isVisible={isOptionsVisible}
           setIsVisible={setIsOptionsVisible}
           setIsOptionsVisible={setIsOptionsVisible}
-          onInteraction={handleReactions}
-          postType = {postType}
+          postType={postType}
+          noActionBar={noActionBar}
+          noOptions={noOptions}
+          reactionType={reactionType}
+          setReactionType={setReactionType}
+          navigateToShare={navigateToShare}
+          insideGroup = {insideGroup}
         />
 
-        <PostOptionDrawer
-          source={'card'}
-          postId={postData.id}
-          postText={postData.content}
-          options={options}
-          isVisible={isOptionsVisible}
-          setIsVisible={setIsOptionsVisible}
-        />
+        {!noOptions && (
+          <PostOptionDrawer
+            source={'card'}
+            postId={postData.id}
+            postText={postData.content}
+            options={options}
+            isVisible={isOptionsVisible}
+            setIsVisible={setIsOptionsVisible}
+          />
+        )}
       </View>
     </TouchableWithoutFeedback>
   );
 }
+export default React.memo(Card);
 
 const borderRadius = 10;
 const styles = StyleSheet.create({
-  actionTab: {
-    marginHorizontal: 5,
-    paddingHorizontal: 5,
-  },
-  actionsBar: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginTop: 4,
-  },
-  actionsContainer: {
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-    marginRight: 10,
-    width: '42%',
-  },
-  actionsText: {
-    fontSize: 12,
-    fontWeight: '600',
-  },
   card: {
     backgroundColor: colors.white,
     marginHorizontal: 15,
     marginTop: 10,
     overflow: 'hidden',
-    // padding: 7,
-    // paddingHorizontal: 6,
   },
-  comments: {
+  image: {
+    width: '100%',
+    height: 250,
+    borderTopLeftRadius: borderRadius,
+    borderTopRightRadius: borderRadius,
+    resizeMode: 'cover',
+  },
+  profilePicture: {
+    borderRadius: 10,
     marginRight: 10,
+    width: 50,
+    height: 50,
   },
-  commentsShares: {
+  userInfo: {
+    display: 'flex',
     flexDirection: 'row',
   },
   content: {
     justifyContent: 'center',
     padding: 10,
   },
-  image: {
-    borderTopLeftRadius: borderRadius,
-    borderTopRightRadius: borderRadius,
-    height: 250,
-    resizeMode: 'cover',
-    width: '100%',
-  },
-  likes: {
-    alignItems: 'center',
-    flexDirection: 'row',
-  },
-  menuButton: {
-    alignSelf: 'flex-end',
-    marginTop: -5,
-    padding: 3,
-    width: 60,
-  },
-  optionsIcon: {
-    alignSelf: 'flex-end',
-    top: 8,
-  },
   postDate: {
-    color: colors.dimGray,
     fontSize: 12,
-  },
-  postText: {
-    fontSize: 11,
-    marginTop: 10,
-  },
-  profilePicture: {
-    borderRadius: 15,
-    height: 50,
-    marginRight: 10,
-    width: 50,
+    color: colors.dimGray,
   },
   separator: {
     marginVertical: 10,
   },
-  star: {
-    marginRight: 5,
-  },
-  userInfo: {
-    display: 'flex',
-    flexDirection: 'row',
+  postText: {
+    fontSize: 11,
+    marginTop: 10,
   },
   userName: {
     fontWeight: 'bold',
   },
   userNameContainer: {
     width: '40%',
+  },
+  actionsContainer: {
+    flexDirection: 'row',
+    width: '42%',
+    justifyContent: 'flex-end',
+    marginRight: 10,
+  },
+  actionTab: {
+    paddingHorizontal: 5,
+    marginHorizontal: 5,
+  },
+  actionsBar: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: 4,
+  },
+  commentsShares: {
+    flexDirection: 'row',
+  },
+  likes: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  actionsText: {
+    fontSize: 12,
+    fontWeight: '600',
+  },
+  star: {
+    marginRight: 5,
+  },
+  comments: {
+    marginRight: 10,
+  },
+  optionsIcon: {
+    alignSelf: 'flex-end',
+    top: 8,
+  },
+  menuButton: {
+    padding: 3,
+    alignSelf: 'flex-end',
+    width: 60,
+    marginTop: -5,
   },
 });

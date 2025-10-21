@@ -1,4 +1,4 @@
-import React, {useContext,useEffect, useState} from 'react';
+import React, {useContext, useEffect, useState} from 'react';
 import {
   View,
   Text,
@@ -6,66 +6,70 @@ import {
   StyleSheet,
   Alert,
   TouchableWithoutFeedback,
-  
+  TouchableOpacity,
 } from 'react-native';
 import {useSelector} from 'react-redux';
 import Screen from '../components/Screen';
 import {Header, HeaderTitle} from '../components/headers';
 import Icon from '../components/Icon';
-import authContext from '../authContext';
+import authContext from '../Contexts/authContext';
 import ListItem from '../components/lists/ListItem';
 import UserService from '../services/user.service';
 import store from '../redux/store';
 import {sentRequestsActions} from '../redux/sentRequests';
 import colors from '../config/colors';
-import defaultStyles from '../config/styles';
+import defaultStyles from '../config/GlobalStyles';
 import ActivityScreen from './ActivityScreen';
 import routes from '../navigation/routes';
-
+import FriendCard from '../components/lists/FriendCard';
+import { Texts } from '../Materials/Text';
 
 export default function SentRequests({navigation}) {
-  
   //const {user: loggedInUser} = useContext(authContext);
   const {userState} = useContext(authContext);
   const [sentto, setSentto] = useState([]);
-  const [fetch,setFetch] = useState(false)
+  const [fetch, setFetch] = useState(false);
   //let sentto = useSelector(state => state.sentRequests);
 
   useEffect(() => {
-    let mounted = true
-    if (mounted){
-    UserService.getFriendRequestSent(userState?.userData?.email).then(resp => {
-      setSentto(resp.data);
-      resp.data.forEach(request => {
-
-      });
-    });
+    let mounted = true;
+    if (mounted) {
+      UserService.getFriendRequestSent(userState?.userData?.email).then(
+        resp => {
+          setSentto(resp.data);
+          resp.data.forEach(request => {});
+        },
+      );
     }
-    return () => mounted = false
+    return () => (mounted = false);
   }, [fetch]);
- 
-  const redirectToProfile = () => {
 
-  }
+  const redirectToProfile = item => {
+    navigation?.getState()?.routes[1]?.name === 'UserProfile'
+      ? null
+      : navigation.navigate(routes.USER_PROFILE, {
+          user: item,
+        });
+  };
   const onCancelRequest = friend => {
-    sentto = sentto.filter(dost => dost.email !== friend.email);
+    setSentto(prev => prev.filter(dost => dost.email !== friend.email));
     //store.dispatch(sentRequestsActions.setList(sentto));
-    UserService.declineFriendRequest(userState?.userData?.id, friend.id).then(
+    UserService.cancelFriendRequest(userState?.userData?.id, friend.id).then(
       resp => {
-
+        sentto.filter(user => user.email !== friend.email)[0]
       },
     );
-    setFetch(true)
-   //setSentto(alreadySentTo);   
-   }
+   // setFetch(true);
+    //setSentto(alreadySentTo);
+  };
 
   const renderSentRequestsList = () => {
     if (sentto.length === 0) {
       return (
         <View style={styles.container}>
-          <Text style={styles.emptyText}>
-            You dont't have any sent requests
-          </Text>
+          <Texts style={styles.emptyText} size={15}>
+            You don&apos;t have any sent requests  !!
+          </Texts>
         </View>
       );
     } else {
@@ -98,7 +102,9 @@ export default function SentRequests({navigation}) {
                 }
                 subTitle="Sent"
                 onPress={onCancelRequest}
-                onPressProfile={redirectToProfile}
+                onPressProfile={() =>
+                  navigation.navigate(routes.FRIEND_PROFILE, {user: item})
+                }
                 style={[defaultStyles.listItemStyle, defaultStyles.lightShadow]}
                 displayLeft={true}
               />
@@ -115,7 +121,7 @@ export default function SentRequests({navigation}) {
         backgroundColor={colors.white}
         left={
           <TouchableWithoutFeedback onPress={() => navigation.goBack()}>
-             {/* reset(
+            {/* reset(
              {
                 index: 0,
                 actions: [
@@ -130,7 +136,7 @@ export default function SentRequests({navigation}) {
             />
           </TouchableWithoutFeedback>
         }
-  middle={<HeaderTitle><Text>Pending Requests</Text></HeaderTitle>}
+        middle={<HeaderTitle>Send Requests</HeaderTitle>}
       />
       {renderSentRequestsList()}
     </Screen>
@@ -138,64 +144,64 @@ export default function SentRequests({navigation}) {
 }
 
 const styles = StyleSheet.create({
-  actions: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    flex: 1,
-    justifyContent: 'space-around',
-  },
-  container: {
-    backgroundColor: 'white',
-    flex: 1,
-    paddingTop: 30,
-  },
   emptyText: {
-    fontSize: 18,
-    marginTop: 150,
     textAlign: 'center',
-  },
-  friendCard: {
-    alignItems: 'center',
-    borderRadius: 12,
-    borderWidth: 0,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginVertical: 10,
-    paddingHorizontal: 20,
-    paddingVertical: 20,
-  },
-  left: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    flex: 1,
-  },
-  name: {
-    color: colors.dark,
-    fontSize: 16,
-    fontWeight: '700',
-  },
-  recommendation: {
-    display: 'flex',
-    flexDirection: 'column',
-  },
-  requestBtn: {
-    borderRadius: 6,
-    elevation: 0,
-    height: 35,
-    paddingHorizontal: 1,
-    padding: 1,
-    shadowColor: 'red',
+    marginTop: 150,
+    fontSize: 18,
   },
   shadowBox: {
     backgroundColor: 'coral',
     height: 50,
     shadowColor: 'red',
   },
-  subTitle: {
-    fontSize: 12,
+  container: {
+    flex: 1,
+    paddingTop: 30,
+    backgroundColor: 'white',
   },
   title: {
     fontSize: 18,
     fontWeight: '700',
+  },
+  subTitle: {
+    fontSize: 12,
+  },
+  friendCard: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginVertical: 10,
+    borderWidth: 0,
+    alignItems: 'center',
+    paddingVertical: 20,
+    paddingHorizontal: 20,
+    borderRadius: 12,
+  },
+  left: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1,
+  },
+  recommendation: {
+    display: 'flex',
+    flexDirection: 'column',
+  },
+  name: {
+    fontSize: 16,
+    color: colors.dark,
+    fontWeight: '700',
+  },
+  actions: {
+    flexDirection: 'row',
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'space-around',
+  },
+  requestBtn: {
+    paddingHorizontal: 1,
+    padding: 1,
+    borderRadius: 6,
+    shadowColor: 'red',
+    elevation: 0,
+    height: 35,
   },
 });

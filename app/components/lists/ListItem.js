@@ -1,26 +1,20 @@
-import React from 'react';
+import React from "react";
 import {
   StyleSheet,
   View,
   Image,
   TouchableWithoutFeedback,
   Text,
-  Touchable,
+} from "react-native";
 
-} from 'react-native';
-
-import colors from '../../config/colors';
-import Tab from '../buttons/Tab';
-import Icon from '../Icon';
-import defaultStyles from '../../config/styles';
-import fileStorage from '../../config/fileStorage';
-import {TouchableOpacity} from 'react-native-gesture-handler';
-
+import colors from "../../config/colors";
+import Tab from "../buttons/Tab";
+import Icon from "../Icon";
+import defaultStyles from "../../config/GlobalStyles";
 
 export default function ListItem({
-  email,
   title,
-  tabTitle = 'Send Request',
+  tabTitle = "Send Request",
   titleStyle,
   subTitle,
   image,
@@ -29,7 +23,6 @@ export default function ListItem({
   color,
   IconComponent,
   onPress,
-  onPressProfile,
   style,
   secondBtnAction,
   secondBtnTitle,
@@ -37,12 +30,8 @@ export default function ListItem({
   secondBtn = false,
   showCloseButton = true,
   fullWidth,
-  handleClose,
   displayFirstButton = true,
-  isBottomSheet = false,
-
 }) {
-
   return (
     <TouchableWithoutFeedback onPress={onPress}>
       <View style={[styles.listItem, style]}>
@@ -50,7 +39,7 @@ export default function ListItem({
         {image && (
           <Image
             style={styles.image}
-            source={{ uri: fileStorage.baseUrl + image }}
+            source={{ uri:  image }}
           />
         )}
         <View style={styles.detailsContainer}>
@@ -99,14 +88,12 @@ export default function ListItem({
               />
             )}
             {!secondBtn && showCloseButton && (
-              <TouchableOpacity onPress={handleClose}>
               <Icon
                 name="close"
                 type="AntDesign"
                 backgroundSizeRatio={0.5}
                 size={30}
               />
-              </TouchableOpacity>
             )}
           </View>
         )}
