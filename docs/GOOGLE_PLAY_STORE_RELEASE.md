@@ -3,6 +3,7 @@
 ## 📋 Pre-Release Checklist
 
 ### ✅ Completed Items
+
 - [x] Metro bundler working (http://localhost:8081)
 - [x] All features integrated (Reactions, Reels, Albums, Comments, etc.)
 - [x] Navigation system complete (82 routes)
@@ -12,6 +13,7 @@
 - [x] Deep linking configured (shareup://, https://www.shareuptime.com)
 
 ### 📱 App Information
+
 - **Package Name**: `com.shareup`
 - **Version Code**: 1
 - **Version Name**: 1.0
@@ -24,6 +26,7 @@
 ## 🔐 Step 1: Generate Release Keystore
 
 ### Option A: Create New Keystore (Production)
+
 ```bash
 cd android/app
 
@@ -41,6 +44,7 @@ keytool -genkeypair -v \
 ```
 
 **⚠️ CRITICAL: Replace passwords in `android/gradle.properties`:**
+
 ```properties
 MYAPP_UPLOAD_STORE_FILE=shareup-key.keystore
 MYAPP_UPLOAD_KEY_ALIAS=shareup-alias
@@ -49,6 +53,7 @@ MYAPP_UPLOAD_KEY_PASSWORD=YOUR_STRONG_PASSWORD
 ```
 
 ### Option B: Use Existing Credentials (Currently Configured)
+
 ```properties
 # Current configuration in android/gradle.properties:
 MYAPP_UPLOAD_STORE_FILE=shareup-key.keystore
@@ -58,6 +63,7 @@ MYAPP_UPLOAD_KEY_PASSWORD=123456     # ⚠️ CHANGE THIS!
 ```
 
 **🔒 Security Recommendations:**
+
 1. **NEVER** commit keystore file to git
 2. Add to `.gitignore`: `*.keystore`
 3. Store keystore in secure location (1Password, AWS Secrets Manager, etc.)
@@ -69,6 +75,7 @@ MYAPP_UPLOAD_KEY_PASSWORD=123456     # ⚠️ CHANGE THIS!
 ## 🏗️ Step 2: Build Release APK/AAB
 
 ### Clean Build
+
 ```bash
 cd android
 ./gradlew clean
@@ -76,6 +83,7 @@ cd ..
 ```
 
 ### Build Release AAB (Android App Bundle - Recommended for Play Store)
+
 ```bash
 cd android
 ./gradlew bundleRelease
@@ -84,6 +92,7 @@ cd android
 **Output**: `android/app/build/outputs/bundle/release/app-release.aab`
 
 ### Build Release APK (For direct distribution)
+
 ```bash
 cd android
 ./gradlew assembleRelease
@@ -92,6 +101,7 @@ cd android
 **Output**: `android/app/build/outputs/apk/release/app-release.apk`
 
 ### Verify Signing
+
 ```bash
 # For AAB
 jarsigner -verify -verbose -certs android/app/build/outputs/bundle/release/app-release.aab
@@ -105,6 +115,7 @@ jarsigner -verify -verbose -certs android/app/build/outputs/apk/release/app-rele
 ## 📊 Step 3: Test Release Build Locally
 
 ### Install on Device/Emulator
+
 ```bash
 # Install APK
 adb install android/app/build/outputs/apk/release/app-release.apk
@@ -121,6 +132,7 @@ bundletool install-apks --apks=shareup.apks
 ```
 
 ### Test Checklist
+
 - [ ] App launches successfully
 - [ ] Login/SignUp flow works
 - [ ] NewsFeed loads posts
@@ -142,11 +154,13 @@ bundletool install-apks --apks=shareup.apks
 ## 🎮 Step 4: Google Play Console Setup
 
 ### A. Create Developer Account
+
 1. Go to https://play.google.com/console
 2. Pay one-time $25 registration fee
 3. Complete account verification (can take 1-2 days)
 
 ### B. Create New App
+
 1. Click "Create app"
 2. Fill details:
    - **App name**: ShareUp
@@ -157,16 +171,20 @@ bundletool install-apks --apks=shareup.apks
 4. Click "Create app"
 
 ### C. Store Listing
+
 Navigate to **Dashboard → Store presence → Main store listing**
 
-#### Required Information:
+#### Required Information
+
 - **App name**: ShareUp
 - **Short description** (80 chars max):
+
   ```
   Connect, share, and engage with friends through posts, reels, and stories.
   ```
 
 - **Full description** (4000 chars max):
+
   ```
   ShareUp - Your Social Connection Hub
   
@@ -210,7 +228,9 @@ Navigate to **Dashboard → Store presence → Main store listing**
   ```
 
 #### Screenshots (Required)
+
 **Phone screenshots** (min 2, max 8):
+
 - 1080x1920 pixels (9:16 aspect ratio)
 - PNG or JPEG format
 - Screenshots needed:
@@ -224,59 +244,67 @@ Navigate to **Dashboard → Store presence → Main store listing**
   8. Create Post screen
 
 **Tablet screenshots** (optional but recommended):
+
 - 2048x2732 pixels (3:4 aspect ratio)
 
 #### Feature Graphic (Required)
+
 - 1024x500 pixels
 - PNG or JPEG format
 - Shows app name/logo and key features
 
 #### App Icon (Required)
+
 - 512x512 pixels
 - PNG format, 32-bit
 - Transparent background not allowed
 
 #### Promo Video (Optional)
+
 - YouTube URL
 - 30-120 seconds
 - Shows app features
 
 ### D. App Content
+
 Navigate to **Dashboard → Policy → App content**
 
 Complete all sections:
+
 1. **Privacy Policy**: Add URL (required for apps accessing personal data)
    - Example: https://www.shareuptime.com/privacy-policy
-   
-2. **App access**: 
+
+2. **App access**:
    - If login required: "App requires account login"
    - Provide demo credentials for Google review team
-   
-3. **Ads**: 
+
+3. **Ads**:
    - Select if app contains ads
-   
-4. **Content rating**: 
+
+4. **Content rating**:
    - Complete questionnaire
    - Expected rating: PEGI 3, ESRB Everyone
-   
-5. **Target audience**: 
+
+5. **Target audience**:
    - Age group: 13+ (social media apps)
-   
-6. **Data safety**: 
+
+6. **Data safety**:
    - Data collection: Yes (user profile, posts, messages)
    - Data sharing: Specify if shared with third parties
    - Security practices: Encryption in transit
 
 ### E. Production Release
+
 Navigate to **Dashboard → Release → Production**
 
 1. Click "Create new release"
 2. **App signing by Google Play**: Recommended
    - Let Google manage app signing
    - Upload your release AAB
-   
+
 3. **Release name**: 1.0 (1)
 4. **Release notes**:
+
    ```
    🎉 Welcome to ShareUp v1.0!
    
@@ -302,6 +330,7 @@ Navigate to **Dashboard → Release → Production**
 ## 🧪 Step 5: Testing (Before Production)
 
 ### Internal Testing (Recommended First Step)
+
 1. Go to **Release → Testing → Internal testing**
 2. Create release (same process as production)
 3. Add internal testers (email list)
@@ -309,12 +338,14 @@ Navigate to **Dashboard → Release → Production**
 5. Test thoroughly before production release
 
 ### Closed Testing (Alpha/Beta)
+
 1. Go to **Release → Testing → Closed testing**
 2. Create track (alpha or beta)
 3. Add testers or create email list
 4. Can have up to 100 testers in alpha, unlimited in beta
 
 ### Open Testing (Public Beta)
+
 1. Go to **Release → Testing → Open testing**
 2. Anyone with link can join
 3. Good for wider testing before production
@@ -324,17 +355,22 @@ Navigate to **Dashboard → Release → Production**
 ## 📈 Step 6: Post-Release
 
 ### Monitor Metrics
+
 - **Dashboard → Statistics**: Downloads, installs, ratings
 - **Dashboard → Vitals**: Crash reports, ANRs, battery usage
 - **Dashboard → Ratings and reviews**: User feedback
 
 ### Update Release
+
 For version 1.1, 2.0, etc.:
+
 1. Update `versionCode` and `versionName` in `android/app/build.gradle`:
+
    ```gradle
    versionCode 2
    versionName "1.1"
    ```
+
 2. Rebuild AAB/APK
 3. Upload to Production or Testing track
 4. Add release notes
@@ -345,6 +381,7 @@ For version 1.1, 2.0, etc.:
 ## ⚠️ Common Issues & Solutions
 
 ### 1. Build Fails
+
 ```bash
 # Clean and rebuild
 cd android
@@ -353,21 +390,25 @@ cd android
 ```
 
 ### 2. Keystore Issues
+
 - Verify keystore exists: `ls android/app/*.keystore`
 - Check gradle.properties has correct paths
 - Verify passwords match
 
 ### 3. App Not Installing
+
 - Check device has enough space
 - Enable "Unknown sources" for APK installs
 - Use `adb logcat` to see error logs
 
 ### 4. Upload Rejected
+
 - Ensure AAB is properly signed
 - Check no debug signatures
 - Verify package name matches console app
 
 ### 5. Review Rejected
+
 - Provide accurate app description
 - Complete all policy forms
 - Respond to reviewer feedback promptly

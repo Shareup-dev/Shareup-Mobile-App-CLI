@@ -1,17 +1,20 @@
 # ShareUpTime Mobile App Backend
 
 ## Overview
+
 ShareUpTime Mobile App is a comprehensive React Native application integrated with ShareUpTime.com backend infrastructure. This document outlines the backend architecture, API endpoints, and integration specifications for the mobile application.
 
 ## Architecture
 
 ### Backend Infrastructure
+
 - **Base URL**: `https://shareuptime.com/api`
 - **Authentication**: JWT Token-based authentication
 - **Real-time Communication**: WebSocket integration
 - **Deep Links**: `shareuptime://` protocol support
 
 ### Mobile App Statistics (new_dev branch)
+
 - **Screens**: 70 total screens
 - **Components**: 132 reusable components
 - **Assets**: 140 media assets (images, icons, emojis)
@@ -20,12 +23,14 @@ ShareUpTime Mobile App is a comprehensive React Native application integrated wi
 ## Authentication System
 
 ### JWT Token Management
+
 - Secure token storage using EncryptedStorage
 - Automatic token refresh mechanism
 - 401 error handling with re-authentication
 - Token injection in all authenticated requests
 
 ### Auth Endpoints
+
 ```
 POST /auth/login
 POST /auth/register
@@ -38,6 +43,7 @@ PUT  /auth/profile
 ## API Services
 
 ### Core Services
+
 1. **AuthService** - User authentication and session management
 2. **UserService** - User profile and account operations
 3. **MessageService** - Chat and messaging functionality
@@ -52,6 +58,7 @@ PUT  /auth/profile
 12. **Share** - General sharing capabilities
 
 ### API Base Configuration
+
 ```javascript
 const API_CONFIG = {
   development: {
@@ -70,12 +77,14 @@ const API_CONFIG = {
 ## Real-time Features
 
 ### WebSocket Integration
+
 - Connection management with exponential backoff
 - Event-driven architecture for real-time updates
 - Automatic reconnection on connection loss
 - Message queuing during offline periods
 
 ### Supported Events
+
 - `message_received` - New chat messages
 - `friend_request` - Friend request notifications
 - `time_update` - Time tracking updates
@@ -85,6 +94,7 @@ const API_CONFIG = {
 ## Mobile App Structure
 
 ### Screen Categories
+
 1. **Authentication** (8 screens)
    - Login, Register, Password Reset, Profile Setup
 2. **Dashboard** (12 screens)
@@ -99,6 +109,7 @@ const API_CONFIG = {
    - Camera, Map, Notifications, Help
 
 ### Component Library
+
 - **UI Components**: 45 reusable UI elements
 - **Form Components**: 23 input and validation components
 - **Navigation**: 18 navigation-related components
@@ -106,6 +117,7 @@ const API_CONFIG = {
 - **Utility**: 34 helper and utility components
 
 ### Asset Management
+
 - **Images**: 85 PNG/JPG files
 - **Icons**: 32 vector icons
 - **Emojis**: 15 custom emoji sets
@@ -114,6 +126,7 @@ const API_CONFIG = {
 ## Deep Link Configuration
 
 ### Android Intent Filters
+
 ```xml
 <intent-filter android:autoVerify="true">
     <action android:name="android.intent.action.VIEW" />
@@ -124,6 +137,7 @@ const API_CONFIG = {
 ```
 
 ### Supported Deep Links
+
 - `shareuptime://login` - Direct to login screen
 - `shareuptime://profile/{userId}` - User profile view
 - `shareuptime://chat/{conversationId}` - Chat conversation
@@ -133,12 +147,14 @@ const API_CONFIG = {
 ## Security Features
 
 ### Data Protection
+
 - Encrypted storage for sensitive data
 - JWT token security with refresh mechanism
 - HTTPS-only communication
 - Input validation and sanitization
 
 ### Privacy Controls
+
 - Location sharing permissions
 - Chat message encryption
 - Friend request privacy settings
@@ -147,12 +163,14 @@ const API_CONFIG = {
 ## Development Environment
 
 ### Prerequisites
+
 - Node.js 18+
 - React Native 0.82.0
 - Android SDK 34
 - iOS 14+ support
 
 ### Environment Configuration
+
 ```javascript
 // app/config/settings.js
 export const API_SETTINGS = {
@@ -164,6 +182,7 @@ export const API_SETTINGS = {
 ```
 
 ### Key Dependencies
+
 - `@react-navigation/native` - Navigation system
 - `react-native-encrypted-storage` - Secure storage
 - `react-native-gifted-chat` - Chat interface
@@ -173,12 +192,14 @@ export const API_SETTINGS = {
 ## Testing
 
 ### Test Coverage
+
 - Unit tests for all service modules
 - Integration tests for API endpoints
 - UI component testing with Jest
 - End-to-end testing for critical flows
 
 ### Mock Services
+
 - Complete mock implementations for development
 - Offline testing capabilities
 - Automated testing pipelines
@@ -186,12 +207,14 @@ export const API_SETTINGS = {
 ## Deployment
 
 ### Build Configuration
+
 - Environment-specific builds
 - Code signing for iOS/Android
 - Automated CI/CD pipeline
 - Performance monitoring integration
 
 ### Release Process
+
 1. Code review and testing
 2. Build generation for both platforms
 3. Internal testing and QA
@@ -201,12 +224,14 @@ export const API_SETTINGS = {
 ## Support and Maintenance
 
 ### Monitoring
+
 - Crash reporting and analytics
 - Performance metrics tracking
 - User engagement analytics
 - API response time monitoring
 
 ### Updates
+
 - Over-the-air updates for minor changes
 - App store updates for major releases
 - Backward compatibility maintenance
@@ -215,6 +240,7 @@ export const API_SETTINGS = {
 ---
 
 ## Contact Information
+
 For technical support or integration questions, please contact the ShareUpTime development team.
 
 **Last Updated**: January 2025  
