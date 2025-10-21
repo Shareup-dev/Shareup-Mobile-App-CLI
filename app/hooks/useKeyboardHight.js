@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Keyboard, KeyboardEvent, Platform } from "react-native";
+import { Keyboard, Platform } from "react-native";
 
 export default function useKeyboardHight() {
   const [keyboardHeight, setKeyboardHeight] = useState(0);
