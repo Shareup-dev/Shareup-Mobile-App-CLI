@@ -49,7 +49,7 @@ import { usersPostActions } from '../redux/usersPostsSlice';
 
 export default function AddPostScreen({ navigation, route }) {
   const { groupId, postType } = route.params;
-  const { userData: user } = useContext(authContext)?.userState;
+  const { userData: user } = useContext(authContext)?.userState || {};
   const [loading, setLoading] = useState(false);
 
   const [tagedUserData, setTagedUserData] = useState([]);

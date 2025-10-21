@@ -91,7 +91,7 @@ authActions.updateUserInfo({...user,numberOfFriends: user.numberOfFriends + 1})
       return (
         <View style={styles.container}>
           <Texts style={styles.emptyText} size={15}>
-            You dont't have any received requests  !!
+            You don&apos;t have any received requests  !!
           </Texts>
         </View>
       );

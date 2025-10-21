@@ -180,7 +180,7 @@ export default function KeepHangScreen({navigation, route}) {
             <View style={styles.textWrapper}>
               <Text style={styles.subTitle}>Select photos to limit access</Text>
               <Text style={styles.text}>
-                You'll need to manually select new photos
+                You&apos;ll need to manually select new photos
               </Text>
               <Text style={styles.text}>every time you want to share</Text>
             </View>

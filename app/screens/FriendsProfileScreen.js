@@ -110,7 +110,7 @@ export default function UserProfileScreen({navigation, route}) {
   );
 
   const PostsItem = ({item}) =>
-    item.hasOwnProperty('swaped') ? (
+    Object.prototype.hasOwnProperty.call(item, 'swaped') ? (
       /**
        * The Swap Should from backend as instance of post
        */
