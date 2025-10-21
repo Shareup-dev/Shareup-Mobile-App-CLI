@@ -22,8 +22,9 @@ This file gives focused, actionable facts to help an AI coding agent be producti
 - **Development**: `npm start` (Metro), then `npm run android` or `npm run ios`
 - **Testing**: `npm test` (Jest with React Native preset)
 - **Socket testing**: `node scripts/socket_test.js` (creates JWT with `shareuptime-secret`, connects to localhost:4000)
-- **Linting**: `npm run lint` (ESLint with React Native config)
+- **Linting**: `npm run lint` (ESLint with React Native config) - now using flat config format
 - **iOS deps**: Run `pod install` in `ios/` folder after adding native modules
+- **Android clean builds**: `cd android && ./gradlew clean` for build issues
 
 ### 4) Project-specific patterns & Conventions
 - **Testing strategy**: Extensive use of `__mocks__/` for React Native modules. When adding native deps, create corresponding mock files.
@@ -39,14 +40,17 @@ This file gives focused, actionable facts to help an AI coding agent be producti
 - **Mocks**: 25+ manual mocks in `__mocks__/` covering navigation, async storage, encrypted storage, camera, etc.
 - **CI pipeline**: `.github/workflows/ci.yml` runs on Ubuntu with Node 20, executes lint and tests (both allowed to fail with `|| true`)
 - **Test patterns**: Snapshot testing for components, service layer testing with mocked responses
+- **ESLint**: Modern flat config in `eslint.config.cjs` with Prettier integration and React Native plugin
 
 ### 6) Common pitfalls & Debugging
 - **Native module test failures**: Add stub in `__mocks__/<module-name>.js` with basic export structure
 - **WebSocket connection issues**: Check JWT format and secret. Local backend uses `shareuptime-secret`. Use `scripts/socket_test.js` to debug.
 - **Metro cache problems**: Run `npx react-native start --reset-cache` after dependency changes
+- **Android Gradle builds**: Recent updates (Oct 2025) added guards for missing gradle files. If build fails, check that `native_modules.gradle` and React Native gradle files exist before applying them.
 - **Build issues**: 
   - iOS: Run `pod install` in `ios/` after native module changes
-  - Android: Clear gradle cache if needed
+  - Android: Clear gradle cache if needed (`./gradlew clean`)
+  - Missing native modules: Check `android/app/build.gradle` for guarded apply statements
 - **401 errors**: Check `app/services/authAxios.js` interceptors and `app/auth/unauthorized.js` global handler
 
 ### 7) Key files to inspect first
