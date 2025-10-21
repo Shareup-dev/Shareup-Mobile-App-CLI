@@ -1,0 +1,7 @@
+# Default owners
+* @Shareup-dev
+
+# Specific areas
+/app/services/ @Shareup-dev
+/app/config/ @Shareup-dev
+/docs/ @Shareup-dev
