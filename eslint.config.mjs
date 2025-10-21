@@ -40,6 +40,16 @@ export default [
         navigator: 'readonly',
         console: 'readonly',
         alert: 'readonly',
+        fetch: 'readonly',
+        setTimeout: 'readonly',
+        clearTimeout: 'readonly',
+        setInterval: 'readonly',
+        clearInterval: 'readonly',
+        // React Native globals
+        FormData: 'readonly',
+        Toast: 'readonly',
+        Platform: 'readonly',
+        __DEV__: 'readonly',
         // Node globals
         process: 'readonly',
         __dirname: 'readonly',
@@ -72,6 +82,7 @@ export default [
       'no-unused-vars': 'warn',
       'no-undef': 'warn',
       'no-empty': 'warn',
+      'react-hooks/exhaustive-deps': 'warn',
     },
     settings: {
       react: {
