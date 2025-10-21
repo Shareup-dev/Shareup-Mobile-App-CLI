@@ -17,7 +17,7 @@ export const MessagesProvider = ({ children }) => {
         [convId]: [msg, ...(prev[convId] || [])],
       }));
     } catch (e) {
-      if (process.env.NODE_ENV === 'development') console.warn('addMessage error', e);
+      if (process.env.NODE_ENV === 'development') console.warn('MessagesContext addMessage error', e);
     }
   }, []);
 
@@ -33,17 +33,17 @@ export const MessagesProvider = ({ children }) => {
 
   useEffect(() => {
     try {
-      const g = typeof global !== 'undefined' ? global : typeof window !== 'undefined' ? window : null;
+      const g = typeof globalThis !== 'undefined' ? globalThis : typeof window !== 'undefined' ? window : null;
       if (g) g.__shareup_new_message__ = addMessage;
     } catch (e) {
-      if (process.env.NODE_ENV === 'development') console.warn('MessagesContext global bridge registration failed', e);
+      if (process.env.NODE_ENV === 'development') console.warn('MessagesContext global bridge set error', e);
     }
     return () => {
       try {
-        const g = typeof global !== 'undefined' ? global : typeof window !== 'undefined' ? window : null;
+        const g = typeof globalThis !== 'undefined' ? globalThis : typeof window !== 'undefined' ? window : null;
         if (g && g.__shareup_new_message__) delete g.__shareup_new_message__;
       } catch (e) {
-        if (process.env.NODE_ENV === 'development') console.warn('MessagesContext global bridge cleanup failed', e);
+        if (process.env.NODE_ENV === 'development') console.warn('MessagesContext global bridge cleanup error', e);
       }
     };
   }, [addMessage]);
