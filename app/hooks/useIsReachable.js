@@ -1,5 +1,5 @@
 
-/* global setTimeout, fetch */
+// Network reachability hook
 
 const useIsReachable = () => {
   //   const [isReachable, setIsReachable] = useState(false);

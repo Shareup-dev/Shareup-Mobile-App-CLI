@@ -1,10 +1,12 @@
 /* eslint-env browser, es6, react-native */
-/* global FormData, Toast, Platform, setTimeout, console, process, __DEV__ */
+/* eslint-disable no-undef */
 
-// React Native globals
-global.FormData = global.FormData || FormData;
-global.Toast = global.Toast || (() => {});
-global.Platform = global.Platform || require('react-native').Platform;
-global.setTimeout = global.setTimeout || setTimeout;
-global.console = global.console || console;
-global.process = global.process || process;
+// React Native globals - only set if not already defined
+if (typeof global !== 'undefined') {
+  if (!global.Toast) {
+    global.Toast = () => {};
+  }
+  if (!global.Platform) {
+    global.Platform = require('react-native').Platform;
+  }
+}
