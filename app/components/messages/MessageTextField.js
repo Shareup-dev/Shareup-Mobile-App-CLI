@@ -7,7 +7,6 @@ import Icon from '../Icon';
 
 export default function MessageTextField({
   style,
-  forwardRef,
   contactId,
   onSend,
   ...otherProps

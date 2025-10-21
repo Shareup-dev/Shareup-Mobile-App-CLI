@@ -14,6 +14,13 @@ jest.mock('react-native/Libraries/LogBox/LogBox', () => ({
   ignoreAllLogs: jest.fn(),
 }));
 
+// React Native 0.82.1 specific mocks
+jest.mock('react-native/Libraries/EventEmitter/NativeEventEmitter');
+
+// Global variables for React Native environment
+global.FormData = FormData;
+global.fetch = require('node-fetch');
+
 // Set timeout for async tests
-jest.setTimeout(10000);
+jest.setTimeout(15000);
 

@@ -1,6 +1,7 @@
 
+/* global setTimeout, fetch */
 
-export default useIsReachable = () => {
+const useIsReachable = () => {
   //   const [isReachable, setIsReachable] = useState(false);
 
   const checkIfReachable = async url => {
@@ -11,7 +12,7 @@ export default useIsReachable = () => {
     const request = fetch(url);
 
     try {
-      const response = await Promise.race([timeout, request]);
+      await Promise.race([timeout, request]);
       return true;
     } catch (error) {
       return false;
@@ -20,3 +21,5 @@ export default useIsReachable = () => {
 
   return {checkIfReachable};
 };
+
+export default useIsReachable;
