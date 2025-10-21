@@ -44,30 +44,30 @@ This repository contains the complete ShareUp social media mobile frontend, full
   - 34 State Management Files (Redux + Contexts + Hooks)
   - 71 Navigation Elements (Complex routing system)
 
-## 🎯 Complete Feature Set
+## 🎯 Core Features
 
 ### Social Media Core
+
 - **Posts & Feed**: Complete posting system with comments, reactions, media sharing
-- **Stories & Reels**: Full media sharing with viewers tracking and engagement
-- **Groups**: Create, join, manage, post in groups with member management
-- **Real-time Messaging**: WebSocket-powered chat with notifications and presence
+- **Stories & Reels**: Ephemeral media content with viewer tracking
+- **Groups**: Create, join, manage group communities with dedicated feeds
 
 ### User Management
+
 - **Authentication**: Secure JWT-based auth with email verification flows
-- **User Profiles**: Complete profile system with customizable information
-- **Friend System**: Add/remove friends, friend requests, social connections
-- **Activity Feed**: Track all social interactions and notifications
+- **Profiles**: Complete user profiles with follow/unfollow social features
+- **Friends**: Social networking with friend requests and connections
 
 ### E-Commerce
+
 - **Swap/Trading**: Full marketplace for item trading between users
-- **Product Listings**: Create and browse items for trade/swap
-- **Checkout Flow**: Complete transaction and shipping management
+- **Shopping Cart**: Complete checkout flow with shipping integration
 
 ### Media & Content
+
 - **Camera Integration**: Native camera for photos and videos
-- **Image Picker**: Gallery selection with cropping and optimization
-- **Video Player**: Reels and video content playback
-- **Image Viewing**: Full-screen image gallery with zoom/pan
+- **Media Viewing**: Image and video gallery with viewing controls
+- **Rich Media**: Support for various media formats and sharing options
 
 ## 🏗️ Architecture & Documentation
 
@@ -97,11 +97,13 @@ app/
 ```
 
 **State Management Strategy:**
+
 - Redux Toolkit for app-wide state (posts, users, groups, etc.)
 - React Context for real-time features (notifications, messages)
 - Custom hooks for common patterns (API calls, image picker, etc.)
 
 **Backend Integration:**
+
 - Centralized HTTP client (`authAxios.js`) with JWT auto-injection
 - WebSocket client (`websocketClient.js`) with automatic reconnection
 - Service layer pattern for clean API abstractions
@@ -199,6 +201,7 @@ node scripts/test-backend-integration.js
 ```
 
 **Expected output:**
+
 ```
 ✅ Backend Health Check: PASSED (200 OK)
 ✅ API Endpoints Discovery: PASSED
@@ -215,6 +218,7 @@ For detailed backend documentation, see:
 ### Modernization Highlights
 
 **Dependencies Upgraded:**
+
 - React 18.2.0 → 18.3.1
 - React Navigation 6.x → 7.x (all packages)
 - React Native Reanimated 3.x → 4.1.3
@@ -224,6 +228,7 @@ For detailed backend documentation, see:
 - Prettier 2.x → 3.6.2
 
 **Key Improvements:**
+
 - ✅ Fixed eslint-plugin-react-hooks compatibility issue
 - ✅ Eliminated 46 false positive ESLint errors
 - ✅ Achieved 0 security vulnerabilities
@@ -266,18 +271,21 @@ cd ios && rm -rf build         # Clean iOS build
 ### Project Structure Patterns
 
 **Adding a new screen:**
+
 1. Create screen in `app/screens/`
 2. Add route to appropriate navigator in `app/navigation/`
 3. Create Redux slice if needed in `app/redux/`
 4. Add service integration in `app/services/`
 
 **Adding a new API service:**
+
 1. Create service file in `app/services/`
 2. Import `authAxios` for HTTP client
 3. Export service functions
 4. Use service in screen/component
 
 **Adding real-time features:**
+
 1. Use `websocketClient` from `app/services/`
 2. Subscribe to events in `useEffect`
 3. Update state via Redux or Context
