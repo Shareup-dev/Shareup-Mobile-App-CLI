@@ -2,7 +2,7 @@ module.exports = {
   preset: 'react-native',
   testEnvironment: 'node',
   transformIgnorePatterns: [
-    'node_modules/(?!(react-native|@react-native|@react-navigation|react-native-vector-icons|react-native-image-picker|react-native-safe-area-context|react-native-screens|react-native-reanimated|react-native-gesture-handler|react-native-async-storage|@react-native-async-storage)/)',
+    'node_modules/(?!(react-native|@react-native|@react-navigation|react-native-vector-icons|react-native-image-picker|react-native-safe-area-context|react-native-screens|react-native-reanimated|react-native-gesture-handler|react-native-async-storage|@react-native-async-storage|socket\\.io-client)/)',
   ],
   moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'json', 'node'],
   moduleNameMapper: {

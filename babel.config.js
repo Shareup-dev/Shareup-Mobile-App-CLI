@@ -9,10 +9,8 @@ module.exports = {
       plugins: [
         '@babel/plugin-transform-flow-strip-types',
         '@babel/plugin-transform-export-namespace-from',
-        // Reanimated plugin only if needed
-        // ['react-native-reanimated/plugin', {
-        //   globals: ['__scanCodes'],
-        // }],
+        // Reanimated plugin commented out to avoid test issues
+        // 'react-native-reanimated/plugin',
       ],
     },
     test: {
