@@ -5,10 +5,10 @@ import * as Yup from 'yup';
 import {Form, FormField, SubmitButton} from '../components/forms';
 import routes from '../navigation/routes';
 
-import defaultStyles from '../config/styles';
+import defaultStyles from '../config/GlobalStyles';
 import RegistrationContainer from '../components/forms/RegistrationContainer';
-import { authService as authService } from '../services';
-import AuthContext from '../authContext';
+import authService from '../services/auth.service';
+import AuthContext from '../Contexts/authContext';
 
 const validationSchema = Yup.object().shape({
   password: Yup.string().required().min(3).label('Password'),
@@ -23,7 +23,7 @@ const validationSchema = Yup.object().shape({
 
 export default function ResetPassword({navigation, route}) {
   const [loading, setLoading] = useState(false);
-  const {username} = route?.params;
+  const {username} = route?.params || {};
   const {authActions} = useContext(AuthContext);
 
   React.useEffect(
@@ -125,7 +125,7 @@ const styles = StyleSheet.create({
   },
   submitButton: {
     alignSelf: 'center',
-    paddingTop: '10%',
     width: '60%',
+    paddingTop: '10%',
   },
 });

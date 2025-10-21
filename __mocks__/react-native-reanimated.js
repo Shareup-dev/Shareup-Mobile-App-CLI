@@ -1,5 +1,3 @@
-const React = require('react');
-
 // Very small mock of react-native-reanimated for Jest environment.
 const Reanimated = {
   Value: function (v) { this.value = v; },

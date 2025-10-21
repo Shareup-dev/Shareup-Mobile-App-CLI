@@ -8,9 +8,8 @@ import {
   Touchable,
   TouchableOpacity,
 } from 'react-native';
-import AuthContext from '../authContext';
+import AuthContext from '../Contexts/authContext';
 import {HeaderWithBackArrow} from '../components/headers';
-import fileStorage from '../config/fileStorage';
 import routes from '../navigation/routes';
 import groupService from '../services/group.service';
 
@@ -30,8 +29,8 @@ export default function MyGroups({navigation}) {
           }}>
           <Image
             source={
-              item.image
-                ? {uri: fileStorage.baseUrl + item.image}
+              item.groupImagePath
+                ? {uri:item.groupImagePath}
                 : require('../assets/images/group-texture.png')
             }
             style={styles.img}

@@ -1,0 +1,40 @@
+npm WARN audit 503 Service Unavailable - POST https://registry.npmjs.org/-/npm/v1/security/audits/quick - Service Unavailable
+{
+  "message": "503 Service Unavailable - POST https://registry.npmjs.org/-/npm/v1/security/audits/quick - Service Unavailable",
+  "method": "POST",
+  "uri": "https://registry.npmjs.org/-/npm/v1/security/audits/quick",
+  "headers": {
+    "date": [
+      "Mon, 20 Oct 2025 10:02:24 GMT"
+    ],
+    "content-type": [
+      "application/json"
+    ],
+    "content-length": [
+      "31"
+    ],
+    "connection": [
+      "keep-alive"
+    ],
+    "cf-ray": [
+      "9917aaff9a5a442a-BOM"
+    ],
+    "vary": [
+      "Accept-Encoding"
+    ],
+    "set-cookie": [
+      "_cfuvid=pEST8_N6dg2XhEdQQsTXtuGOiYYf8Nrgp8HTmx27Pqk-1760954544316-0.0.1.1-604800000; path=/; domain=.npmjs.org; HttpOnly; Secure; SameSite=None"
+    ],
+    "server": [
+      "cloudflare"
+    ],
+    "x-fetch-attempts": [
+      "1"
+    ]
+  },
+  "statusCode": 503,
+  "body": {
+    "error": "Service Unavailable"
+  }
+}
+npm ERR! audit endpoint returned an error

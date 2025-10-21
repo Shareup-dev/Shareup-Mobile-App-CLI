@@ -1,347 +1,204 @@
-import React, {useState, useRef,useContext,useCallback} from 'react';
-import {View, StyleSheet, FlatList, Keyboard,Animated,TouchableOpacity,Dimensions,Text} from 'react-native';
+import React, {useState, useRef, useContext, useCallback} from 'react';
+import {
+  View,
+  StyleSheet,
+  Keyboard,
+  KeyboardAvoidingView,
+  Text,
+  TouchableOpacity,
+  Dimensions,
+  Platform,
+} from 'react-native';
 
 import {Header, HeaderCloseIcon, HeaderTitle} from '../components/headers';
 import Screen from '../components/Screen';
-import CommentItem from '../components/comments/CommentItem';
 import CommentTextField from '../components/comments/CommentTextField';
-import EmojiesBar from '../components/comments/EmojiesBar';
 import constants from '../config/constants';
-import { prepareDataForValidation } from 'formik';
-import colors from "../config/colors";
-import AuthContext from '../authContext';
-import { color } from 'react-native-reanimated';
+import AuthContext from '../Contexts/authContext';
 
-import { useFocusEffect } from '@react-navigation/native';
+import {useFocusEffect} from '@react-navigation/native';
 import postService from '../services/post.service';
-
-import EnhancedOptionsDrawer from '../components/drawers/EnhancedOptionsDrawer';
-
-//import UserService from '../services/UserService';
+import SwapService from '../services/swap.service';
+import {CommentsList} from '../components/comments';
+import CommentsContext from '../Contexts/commentsContext';
+import colors from '../config/colors';
+import {CommentText} from '../components/comments';
+import {feedPostsAction} from '../redux/feedPostsSlice';
+import {useDispatch} from 'react-redux';
 
 export default function CommentsScreen({navigation, route}) {
-  const {userId, postId, setNumberOfComments, postType, swapId,fromReply} =
-    route.params;
-  const commentsListRef = useRef();
+  const {postTypes} = constants;
   const commentTextFieldRef = useRef();
-  //const [isUserLiked, setIsUserLiked] = useState(false);
-  const [commentsList, setCommentsList] = useState([]);
-  const [replyList,setReplyList] = useState([]);
-  const [commentContent, setCommentContent] = useState('');
-  const [commentId,setCommentId] = useState('')
-  const [isReply,setIsReply] = useState(false)
-  // needed to setup list refreshing
-  const [refreshing, setRefreshing] = useState(false);
   const {userState} = useContext(AuthContext);
-  //const [frmReply,setFrmReply] = useState(fromReply)
+  const dispatch = useDispatch();
+  const {
+    postId,
+    postType,
+    swapId,
+    fromDetailScreen,
+    writeComment = true,
+  } = route.params;
 
- 
- 
-  useFocusEffect(
-    useCallback(() => {
-    loadComments();
-    // loadStories();
-    // return setActivityIndicator(false);
-    return;
-  }, [])
-)
-const loadComments = async () => {
-  console.log("postId",postId)
-  postService.getAllComments(postId)
-  .then(res =>{ 
-    console.log("Comment Data",res.data)
-    const commentArray = res.data//.reverse();
-    setCommentsList(commentArray)
-  })
-  .catch(e => console.error(e.message))
-};
-  const [isOptionsVisible,setIsOptionsVisible] = useState(false);
-  const options = [ {
-    title:  'Edit',
-    icon: {
-      image: require('../assets/post-options-icons/unfollow-icon.png'),
-    },
-    onPress: () => {
-      alert('Edit');
-    },
-  },
-  {
-    title:<Text style={{color:colors.red}}>Delete</Text>,
-    icon: {
-      image: require('../assets/post-options-icons/delete-red-icon.png'),
-    },
-    onPress: () => {
-       alert('Delete');
-    },
-  },
-];
-  const handleCancel = () => {
-    navigation.goBack();
-  };
-  
-
-  const hideReply = () => {
-    
-
-    //<CommentsScreen route={{params: { comments: reply, userId: comment.user.id, commendId: comment.id, postType: postType, swapId: swapId, fromReply:true }}}/>
-  }
-  const handleAddComment = async () => {
-
-    if (isReply){
-      if (postType === 'swapPost') {
-      const comment = {content: commentContent};
-      postService.addSwapComment(userState?.userData?.id, swapId, comment.content).then(resp => {
-        refreshComments();
-        setCommentContent('');
-        commentTextFieldRef.current.clear();
-        Keyboard.dismiss();
-        // scrollToListBottom();
-      });
-    } else {
-
-      const reply = {reply: commentContent};
-      console.log('Making comment: ', userId, commentId, reply);
-
-      const comment = {content: commentContent};
-      if (commentContent !== '') {
-        postService.replay(userState?.userData?.id, commentId, reply)
-        .then(res => {
-          refreshComments();
-          setCommentContent('');
-          commentTextFieldRef.current.clear();
-           Keyboard.dismiss();
-        })
-        .catch(e => console.error("1",e))
-        
-        // scrollToListBottom();
-      }
-    }
-  }else{
-    if (postType === 'swapPost') {
-      const comment = {content: commentContent};
-      postService.addSwapComment(userState?.userData?.id, swapId, comment.content).then(resp => {
-  
-        refreshComments();
-        setCommentContent('');
-        commentTextFieldRef.current.clear();
-        Keyboard.dismiss();
-        // scrollToListBottom();
-      });
-    } else {
-
-     
-
-      const comment = {content: commentContent};
-  
-      if (commentContent !== '') {
-        postService.addComment(userState?.userData?.id, postId, comment)
-        .then(res => {
-          refreshComments();
-          setCommentContent('');
-          commentTextFieldRef.current.clear();
-           Keyboard.dismiss();
-        })
-        .catch(e => console.error("3",e))
-        
-        // scrollToListBottom();
-      }
-    }
-  }
-  };
-
-  const handleEditComment = (comment) => {
-    //<CommentTextField value={comment.content}/>
-    //commentTextFieldRef.current.value = "hello" //defaultValue = comment.content
-    // commentTextFieldRef.current.focus()
-  }
-  const handleReplyComment = (commentId) => {
-    //setCommentId(commentId)
-    //setCommentsList(reply)
-   postService.getAllReply(commentId)
-    .then(res => {
-      console.log(res)
-      const replyArray = res.data//.reverse();
-      setReplyList(replyArray)})
-    .catch(e => console.error(e))
-    commentTextFieldRef.current.focus()
-    setIsReply(true)
-  };
-  
-  const handleDeleteComment= (itemId,isHide)=> {
-    if (postType === 'swapPost') {
-
-      const comment = {content: commentContent};
-      
-      postService.addSwapComment(userId, swapId, comment.content).then(resp => {
-    
-        refreshComments();
-        setCommentContent('');
-        commentTextFieldRef.current.clear();
-        Keyboard.dismiss();
-        // scrollToListBottom();
-      });
-    } else {
-      if(!isHide){
-
-        postService.deleteComment(itemId)
-        .then(res => {
-     
-          refreshComments();
-           Keyboard.dismiss();
-        })
-        .catch(e => console.error("2",e))
-      }else{
-        
-      }
-        // scrollToListBottom();
-    }
-  };
-
-  const refreshComments = async () => {
-    setRefreshing(true);
-    if (postType !== 'swapPost') {
-
-      loadComments();
-      // postService.getPostByPostId(postId)
-      // .then(res => {
-      //   console.log("response",res.data)
-      //   setCommentsList(res.data.comments);
-       
-
-        
-      //  // setCommentsList(res.data.comments);
-      // })
-      // .catch(e => console.error(e))
-      
-    } else {
-
-      const response = await postService.getSwapById(swapId);
-      setCommentsList(response.data.comments);
-    }
-    setRefreshing(false);
-  };
+  const [comments, setComments] = useState({
+    loading: false,
+    state: [],
+  });
+  const [isReplied, setIsReplied] = useState(false);
+  const [isReply, setIsReply] = useState(false);
+  const [selectedComment, setSelectedComment] = useState(null);
+  const [commentContent, setCommentContent] = useState('');
 
   const handleOnChangeText = text => {
     setCommentContent(text);
   };
 
-  const scrollToListBottom = () => {
-    commentsListRef.current.scrollToEnd({animated: true});
+  const focusTextField = () => commentTextFieldRef.current.focus();
+
+  useFocusEffect(
+    useCallback(() => {
+      loadComments();
+      if (writeComment) {
+        focusTextField();
+      }
+      return;
+    }, []),
+  );
+
+  const loadComments = () => {
+    setComments(prev => ({...prev, loading: true}));
+    if (postType === postTypes.SWAP) {
+      SwapService.getSwapComment(swapId)
+        .then(({data}) => {
+          setComments(prev => ({...prev, state: data}));
+        })
+        .catch(e => console.error(e.message))
+        .finally(_ => setComments(prev => ({...prev, loading: false})));
+    } else {
+      postService
+        .getAllComments(userState?.userData?.id, postId)
+        .then(({data}) => {
+          const newData = {commentCount: data.length, key: postId};
+          setComments(prev => ({...prev, state: data}));
+          dispatch(feedPostsAction.updateCommentCount(newData));
+        })
+        .catch(e => console.error(e.message))
+        .finally(_ => setComments(prev => ({...prev, loading: false})));
+    }
   };
 
-  const handleReactions = async (cid,isUserLiked) => {
-
-
-    const params = ({reaction:isUserLiked})
-    postService.likeUnlikeComment(userState?.userData?.id, cid,params)
-    .then (res => {
-
-      console.log("responseLike",res.data)
-      //setIsUserLiked(!isUserLiked)
-      })//need to get likePostIds 
-    .catch(e => console.log("4",e))
-
-    .catch(e => console.error(e))
-
-    //refreshComments();
+  const handleCancel = () => navigation.goBack();
+  const handleAddComment = async () => {
+    if (isReply) {
+      const comment = {content: commentContent};
+      if (commentContent !== '') {
+        await postService
+          .replay(userState?.userData?.id, selectedComment.id, comment)
+          .then(res => {
+            setCommentContent('');
+            commentTextFieldRef.current.clear();
+            Keyboard.dismiss();
+          })
+          .catch(e => console.error('1', e))
+          .finally(() => setIsReplied(true));
+      }
+      cancelReplyComment();
+    } else {
+      const comment = {content: commentContent};
+      if (commentContent !== '') {
+        await postService
+          .addComment(userState?.userData?.id, postId, comment)
+          .then(({data}) => {
+            commentTextFieldRef.current.clear();
+            Keyboard.dismiss();
+          })
+          .catch(e => console.error(e));
+      }
+    }
+    loadComments();
   };
 
+  const cancelReplyComment = () => {
+    setIsReply(false);
+    setSelectedComment(null);
+    setIsReplied(false);
+  };
 
-  return !fromReply ? (  
-    <Screen style={styles.container}>
-       <Header
-        left={<HeaderCloseIcon onPress={handleCancel} />}
-  middle={<HeaderTitle><Text>Comments</Text></HeaderTitle>}
-      />
-
-      <FlatList
-        data={commentsList}
-        keyExtractor={comment => comment.id.toString()}
-        ref={commentsListRef}
-        onContentSizeChange={scrollToListBottom}
-        refreshing={refreshing}
-        onRefresh={refreshComments}
-        renderItem={({item}) => (
-          <CommentItem
-            comment={item}
-            reactionsLength={
-              item?.reactions?.length ? item?.reactions?.length : 0
-            }
-            //isUserLiked ={isUserLiked}
-            onInteraction={handleReactions}
-            handleDelete={handleDeleteComment}
-            onReply={handleReplyComment}
-            handleEdit={handleEditComment}
-            isReply={isReply}
-            reply = {replyList}
-            postType={postType}
+  return (
+    <CommentsContext.Provider
+      value={{
+        setSelectedComment,
+        setIsReply,
+        focusTextField,
+        isReplied,
+      }}>
+      <Screen style={styles.container}>
+        {!fromDetailScreen && (
+          <Header
+            left={<HeaderCloseIcon onPress={handleCancel} />}
+            middle={<HeaderTitle>Comments</HeaderTitle>}
           />
         )}
-      />
+        <View style={styles.commentContainer}>
+          <CommentsList
+            navigation={navigation}
+            data={comments.state}
+            refreshing={comments.loading}
+            onRefreshing={loadComments}
+          />
+        </View>
 
-      <View style={styles.textFieldContainer}>
-         {/* <EmojiesBar addEmoji={addEmoji}/>  */}
         <View style={styles.textFieldContainer}>
+          {isReply && selectedComment && (
+            <View
+              style={{
+                margin: 5,
+              }}>
+              <CommentText>{selectedComment.content}</CommentText>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                }}>
+                <Text
+                  style={{
+                    color: colors.iondigoDye,
+                  }}>{`Reply to: ${selectedComment.user.firstName}`}</Text>
+                <TouchableOpacity onPress={cancelReplyComment}>
+                  <Text
+                    style={{
+                      color: colors.red,
+                      marginHorizontal: 15,
+                    }}>{`Cancel`}</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          )}
           <CommentTextField
             onForwardPress={handleAddComment}
-            onChangeText={handleOnChangeText}
             ref={commentTextFieldRef}
             isReply={isReply}
+            onChangeText={handleOnChangeText}
           />
-      </View>
-      </View> 
-    </Screen>
-  ) : ( <Screen style={styles.replayContainer}>
-    <Text style={{color:colors.iondigoDye,fontSize:12}} onPress={hideReply}>-- Hide replies</Text>
-   <FlatList
-     data={commentsList}
-     keyExtractor={comment => comment.id.toString()}
-     ref={commentsListRef}
-     onContentSizeChange={scrollToListBottom}
-     refreshing={refreshing}
-     onRefresh={refreshComments}
-     renderItem={({item}) => (
-       <CommentItem
-         comment={item}
-         reactionsLength={
-           item?.reactions?.length ? item?.reactions?.length : 0
-         }
-        // isUserLiked ={isUserLiked}
-         onInteraction={handleReactions}
-         handleDelete={handleDeleteComment}
-         onReply={handleReplyComment}
-         handleEdit={handleEditComment}
-         isReply={isReply}
-         reply = {replyList}
-         postType={postType}
-         fromReply={fromReply}
-         isOptionVisible = {isOptionsVisible}
-         setIsOptionVisible = {setIsOptionsVisible}
-       />
-     )}
-   />
-   <EnhancedOptionsDrawer
-          //source={'comment'}
-         // postId={comment.id}
-         // postText={comment.content}
-          options={options}
-          isVisible={isOptionsVisible}
-          setIsVisible={setIsOptionsVisible}
-        />
- </Screen>);
+        </View>
+      </Screen>
+    </CommentsContext.Provider>
+  );
 }
 
 const styles = StyleSheet.create({
-  container: {},
-  replayContainer:{
-    marginTop: 15,
-    marginStart:"20%",
-   // width: "50%",
-    alignItems:"flex-start"
-  },
   textFieldContainer: {
-    marginBottom: 25,
-    marginHorizontal: 15,
+    paddingHorizontal: 15,
+    marginBottom: 15,
     marginTop: 15,
-  }
+  },
+  commentContainer: {
+    justifyContent: 'space-between',
+    flex: 1,
+  },
+  container: {},
+  replayContainer: {
+    marginTop: 15,
+    marginStart: '20%',
+    alignItems: 'flex-start',
+  },
 });

@@ -1,4 +1,12 @@
-import React, {memo, useEffect, useReducer, useRef, useState} from 'react';
+import React, {
+  memo,
+  useContext,
+  useEffect,
+  useMemo,
+  useReducer,
+  useRef,
+  useState,
+} from 'react';
 import {
   View,
   Text,
@@ -8,27 +16,57 @@ import {
   Dimensions,
   Alert,
   Animated,
+  FlatList,
+  TextInput,
+  Platform,
+  ScrollView,
 } from 'react-native';
 
 import Video from 'react-native-video';
 import Icon from '../components/Icon';
 import colors from '../config/colors';
-import fileStorage from '../config/fileStorage';
 import DownModal from '../components/drawers/DownModal';
+import storyService from '../services/story.service';
+import AuthContext from '../Contexts/authContext';
+import UserProfilePicture from '../components/UserProfilePicture';
+import moment from 'moment';
+import {Texts, Title} from '../Materials/Text';
+import feelings from '../Constants/reactions';
+import Screen from '../components/Screen';
+import {storiesAction} from '../redux/stories';
+import {useDispatch} from 'react-redux';
+import {PanGestureHandler} from 'react-native-gesture-handler';
+import Reanimated, {useAnimatedGestureHandler} from 'react-native-reanimated';
 
-const windowWidth = Dimensions.get('screen').width;
+const {width: windowWidth, height: windowHeight} = Dimensions.get('screen');
 
-const StoryViewScreen = ({navigation, route}) => {
+function StoryViewScreen({navigation, route}) {
+  const reduxDispatch = useDispatch();
   const {
-    stories_List: data,
-    firstName,
-    lastName,
-    profilePicture,
+    data: {stories_List: data, firstName, lastName, id: userID},
   } = route.params;
+  
+  // Create refs array using useMemo to avoid recreating on every render
+  const width = useMemo(
+    () => data.map(() => new Animated.Value(0)),
+    [data.length]
+  );
 
-  // const [menuOpen, setMenuOpen] = useState(false);
+  const {
+    userState: {userData},
+  } = useContext(AuthContext);
+
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [viewers, setViewers] = useState({
+    loading: false,
+    state: [],
+    page: 1,
+    refreshing: false,
+  });
+  const [modelOpen, setModelOpen] = useState(false);
   const [paused, setPaused] = useState(false);
   const [Loaded, setLoaded] = useState(false);
+  const [replying, setReplying] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
 
   //  ----------------------- TIMER REDUCER ----------------------------//
@@ -66,9 +104,6 @@ const StoryViewScreen = ({navigation, route}) => {
   };
   const [timerState, dispatch] = useReducer(timerReducer, initState);
 
-  const width = [];
-  data.map(_ => width.push(useRef(new Animated.Value(0)).current));
-
   // Start progress animations
   const startProgress = () => {
     let startTime = new Date().valueOf();
@@ -79,14 +114,22 @@ const StoryViewScreen = ({navigation, route}) => {
       useNativeDriver: false,
       duration: timerState.duration,
     }).start(({finished}) => {
-      if (finished)
-        if (activeIndex !== data.length - 1) {
-          dispatch({type: actions.RESET_TIMER});
-          setLoaded(false);
-          setActiveIndex(prev => prev + 1);
-        } else navigation.popToTop();
+      if (finished) {
+        nextSlideHandler();
+      }
     });
   };
+
+  const nextSlideHandler = () => {
+    if (activeIndex !== data.length - 1) {
+      dispatch({type: actions.RESET_TIMER});
+      setLoaded(false);
+      setActiveIndex(prev => prev + 1);
+    } else {
+      navigation.popToTop();
+    }
+  };
+
   // Pause progress animations
   const pauseProgress = () => {
     let pausedTime = new Date().valueOf();
@@ -101,127 +144,190 @@ const StoryViewScreen = ({navigation, route}) => {
     Animated.timing(width[activeIndex]).stop();
   };
 
-  // const handleCloseModel = () => {
-  //   setMenuOpen(false);
-  //   startProgress();
-  // };
+  const addStoryViewer = () => {
+    if (userData.id === userID) {
+      return;
+    }
+    storyService
+      .AddViews(data[activeIndex].id, userData.id)
+      .then(res => res)
+      .catch(e => console.error(e.message));
+  };
 
-  // const handleDelete = () => {
-  //   Alert.alert('Delete this?', 'Are you sure to delete this story?', [
-  //     {text: "Don't delete", style: 'cancel', onPress: () => {}},
-  //     {
-  //       text: 'Delete',
-  //       style: 'destructive',
-  //       onPress: () => {},
-  //     },
-  //   ]);
-  // };
+  const handleCloseModel = () => {
+    setMenuOpen(false);
+    setModelOpen(false);
+    startProgress();
+  };
+
+  const deleteStory = () => {
+    storyService
+      .deleteStory(data[activeIndex].id)
+      .then(({status}) => {
+        if (status === 200) {
+          reduxDispatch(storiesAction.deleteStories(data[activeIndex].id));
+          navigation.goBack();
+        }
+      })
+      .catch(e => console.error(e.message));
+  };
+
+  const handleDelete = () => {
+    Alert.alert('Delete this?', 'Are you sure to delete this story?', [
+      {text: 'Delete', style: 'destructive', onPress: deleteStory},
+      {
+        text: 'Cancel',
+        style: 'cancel',
+        onPress: _ => {},
+      },
+    ]);
+  };
+
+  const getStoryViewers = (pageNo = 1) => {
+    if (userData.id === userID) {
+      storyService
+        .getStoryViewers(data[activeIndex].id, pageNo)
+        .then(({data: views}) => {
+          if (Array.isArray(views)) {
+            setViewers(prev => ({...prev, state: views}));
+          }
+        })
+        .catch(e => console.error(e.message));
+    }
+    return;
+  };
+
+  const handleRefresh = () => {
+    getStoryViewers();
+  };
+
+  const handleOnReachTheEnd = () => {
+    if (userData.id === userID) {
+      storyService
+        .getStoryViewers(data[activeIndex].id, viewers.page + 1)
+        .then(({data: views}) => {
+          if (Array.isArray(views)) {
+            setViewers(prev => ({
+              ...prev,
+              state: [...views, ...prev.state],
+              page: prev.page + 1,
+            }));
+          }
+        })
+        .catch(e => console.error(e.message));
+    }
+    return;
+  };
 
   useEffect(() => {
     if (Loaded) {
       startProgress();
+      addStoryViewer();
+      getStoryViewers();
     }
-    // return () => {
-    //   Animated.timing(width[activeIndex]).stop();
-    // };
   }, [Loaded]);
 
-  // const DropDownMenu = () => {
-  //   return (
-  //     <View style={styles.menuContainer}>
-  //       <View style={{alignItems: 'center'}}>
-  //         <View
-  //           style={{
-  //             backgroundColor: '#cacaca',
-  //             width: 80,
-  //             height: 6,
-  //             borderRadius: 6,
-  //           }}
-  //         />
-  //       </View>
-  //       <TouchableOpacity style={styles.menu}>
-  //         <View>
-  //           <Text style={styles.menuText}>Edit</Text>
-  //           <Text>Edit the Caption</Text>
-  //         </View>
-  //         <Icon size={45} name={'edit'} type="Entypo" />
-  //       </TouchableOpacity>
-  //       <TouchableOpacity style={styles.menu} onPress={handleDelete}>
-  //         <View>
-  //           <Text style={styles.menuText}>Delete</Text>
-  //           <Text>Delete your story</Text>
-  //         </View>
-  //         <Icon size={45} name={'delete'} color="crimson" />
-  //       </TouchableOpacity>
-  //       <TouchableOpacity style={styles.menu}>
-  //         <View>
-  //           <Text style={styles.menuText}>Hide this story</Text>
-  //           <Text
-  //             style={{
-  //               maxWidth: windowWidth / 2,
-  //             }}>{`Posted by @${route.params?.userName}`}</Text>
-  //         </View>
-  //         <Icon size={45} name={'eye-with-line'} type="Entypo" />
-  //       </TouchableOpacity>
-  //     </View>
-  //   );
-  // };
+  const checkLoginUser = () => (userData.id === userID ? true : false);
+
+  const DropDownMenu = () => {
+    return (
+      <View style={styles.menuContainer}>
+        <View style={styles.alignCenter}>
+          <View style={styles.modalSwapBtn} />
+        </View>
+
+        <TouchableOpacity style={styles.menu} onPress={handleDelete}>
+          <View>
+            <Text style={styles.menuText}>Delete</Text>
+            <Text>Delete your story</Text>
+          </View>
+          <Icon size={45} name={'delete'} color="crimson" />
+        </TouchableOpacity>
+      </View>
+    );
+  };
+
+  const ViewerCard = ({item}) => {
+    return (
+      <TouchableOpacity
+        activeOpacity={1}
+        style={[styles.viewerCard, styles.row]}>
+        <UserProfilePicture profilePicture={item.profilePicture} size={45} />
+        <Title>{`${item.firstName} ${item.lastName}`}</Title>
+      </TouchableOpacity>
+    );
+  };
 
   const StorySlides = memo(() => {
     return (
-      <View style={{position: 'absolute', zIndex: 10}}>
-        <View style={{flexDirection: 'row'}}>
+      <View style={styles.slider}>
+        <View style={styles.row}>
           {data.map((item, index) => (
             <View
               key={index}
-              style={{
-                paddingHorizontal: 1,
-                width: windowWidth / data.length,
-              }}>
-              <View
-                style={{
-                  borderRadius: 6,
-                  backgroundColor: '#CACACA',
-                }}>
+              style={[
+                {
+                  width: windowWidth / data.length,
+                },
+                styles.ph1,
+              ]}>
+              <View style={styles.animBar}>
                 <Animated.View
-                  style={{
-                    backgroundColor: '#00000099',
-                    width: width[index],
-
-                    borderRadius: 6,
-                    height: 4,
-                  }}
+                  style={[
+                    {
+                      width: width[index],
+                    },
+                    styles.animBarActive,
+                  ]}
                 />
               </View>
             </View>
           ))}
         </View>
-        <View style={styles.container}>
+        <View style={styles.headerActions}>
           <View style={styles.profileContainer}>
             <View style={styles.profileImg}>
-              <Image
-                source={require('../assets/icons/user-icon.png')}
-                resizeMode={'center'}
-                style={styles.userProfileImg}
+              <UserProfilePicture
+                profilePicture={
+                  data[activeIndex].user?.profilePicturePath
+                    ? data[activeIndex].user?.profilePicturePath
+                    : require('../assets/icons/user-icon.png')
+                }
+                size={50}
               />
             </View>
-            <Text style={styles.userName}>{`${firstName} ${lastName}`}</Text>
+            <View>
+              <Title
+                color={'#fff'}
+                style={[styles.textShadow]}>{`${firstName} ${lastName}`}</Title>
+
+              <Texts style={[styles.textShadow]} color="#fff" opacity={0.6}>
+                {moment(
+                  data[activeIndex].date,
+                  'DD MMMM YYYY hh:mm:ss',
+                ).fromNow()}
+              </Texts>
+            </View>
           </View>
-          <View style={{flexDirection: 'row'}}>
-            {/* <TouchableOpacity
-              style={styles.closeIcon}
-              onPress={() => {
-                setMenuOpen(true);
-                pauseProgress();
-              }}>
-              <Icon
-                name={'options'}
-                type={'SimpleLineIcons'}
-                size={54}
-                backgroundColor={'unset'}
-                noBackground={true}
-              />
-            </TouchableOpacity> */}
+          <View style={styles.row}>
+            {userData.id === userID && (
+              <TouchableOpacity
+                style={styles.closeIcon}
+                onPress={() => {
+                  setMenuOpen(true);
+                  pauseProgress();
+                }}>
+                <Icon
+                  name={'options'}
+                  type={'SimpleLineIcons'}
+                  color={'#fff'}
+                  size={54}
+                  backgroundColor={'#fff'}
+                  noBackground={true}
+                />
+              </TouchableOpacity>
+            )}
+
             <TouchableOpacity
               style={[styles.closeIcon, styles.shadow]}
               onPress={() => {
@@ -231,147 +337,363 @@ const StoryViewScreen = ({navigation, route}) => {
                 name={'close'}
                 type={'AntDesign'}
                 size={54}
-                backgroundColor={'unset'}
+                color={'#fff'}
+                backgroundColor={'#fff'}
+                style={styles.shadow}
                 noBackground={true}
               />
             </TouchableOpacity>
-            {/* <DownModal isVisible={menuOpen} setIsVisible={handleCloseModel}>
+            <DownModal isVisible={menuOpen} setIsVisible={handleCloseModel}>
               <DropDownMenu />
-            </DownModal> */}
+            </DownModal>
           </View>
         </View>
       </View>
     );
   }, []);
+
+  const panGestureEvent = useAnimatedGestureHandler({
+    onActive: e => {},
+    onEnd: e => {},
+  });
+
   return (
-    <>
+    <Screen>
       <TouchableOpacity
         activeOpacity={1}
-        onPressIn={() => {
-          setPaused(true);
-          pauseProgress();
-        }}
-        onPressOut={() => {
-          setPaused(false);
-          startProgress();
-        }}>
-        <StorySlides />
-        {data[activeIndex]?.video ? (
-          <Video
-            ref={ref => (this.player = ref)}
-            paused={paused}
-            onLoad={_ => setLoaded(true)}
-            resizeMode={'cover'}
-            style={{
-              width: '100%',
-              height: '100%',
-              backgroundColor: '#000',
-            }}
-            source={{
-              uri: fileStorage.baseUrl + data[activeIndex].video,
-            }}
-          />
-        ) : (
-          <Image
-            style={{
-              width: '100%',
-              height: '100%',
-              backgroundColor: '#000',
-            }}
-            onLoadEnd={_ => setLoaded(true)}
-            source={{uri: fileStorage.baseUrl + data[activeIndex].image}}
-          />
-        )}
-        <Text
-          style={{
-            zIndex: 100,
-            position: 'absolute',
-            bottom: 20,
-            left: 15,
-            fontSize: 16,
-            fontWeight: '600',
-            color: '#fff',
-          }}>
-      { data[activeIndex].caption}
-        </Text>
+        // onPress={() => nextSlideHandler()}
+        // onPressIn={() => {
+        //   setPaused(true);
+        //   pauseProgress();
+        // }}
+        // onPressOut={() => {
+        //   setPaused(false);
+        //   startProgress();
+        // }}
+        style={styles.mediaContainer}>
+        <PanGestureHandler onGestureEvent={panGestureEvent}>
+          <Reanimated.View>
+            {data[activeIndex]?.storyType === 'video' ? (
+              <Video
+                ref={ref => (this.player = ref)}
+                paused={paused}
+                onLoad={_ => setLoaded(true)}
+                resizeMode={'contain'}
+                style={styles.media}
+                source={{
+                  uri: data[activeIndex].storiesMediaPath,
+                }}
+              />
+            ) : (
+              <Image
+                style={styles.media}
+                resizeMode={'contain'}
+                onLoadEnd={_ => setLoaded(true)}
+                source={{uri: data[activeIndex].storiesMediaPath}}
+              />
+            )}
+          </Reanimated.View>
+        </PanGestureHandler>
       </TouchableOpacity>
-    </>
+      <DownModal isVisible={modelOpen} setIsVisible={handleCloseModel}>
+        <View style={[styles.menuContainer, styles.customDownModel]}>
+          <View style={styles.alignCenter}>
+            <View style={styles.modalSwapBtn} />
+          </View>
+          <View style={[styles.menu]}>
+            <Title>Viewed by</Title>
+            <Texts>{data[activeIndex].views} Views</Texts>
+          </View>
+
+          <View>
+            <FlatList
+              refreshing={viewers.refreshing}
+              onRefresh={handleRefresh}
+              data={viewers.state}
+              keyExtractor={(item, index) => index.toString()}
+              onEndReached={handleOnReachTheEnd}
+              ListEmptyComponent={_ => (
+                <View style={[styles.mv5, styles.alignCenter]}>
+                  <Texts light>No viewers</Texts>
+                </View>
+              )}
+              renderItem={({item}) => <ViewerCard item={item} />}
+            />
+          </View>
+        </View>
+      </DownModal>
+      <View style={styles.container}>
+        <View>
+          <StorySlides />
+        </View>
+        <View style={styles.content}>
+          <View style={[styles.contentGrid]}>
+            <Texts
+              color={'#fff'}
+              truncate
+              style={[styles.textShadow, styles.caption]}>
+              {data[activeIndex].caption}
+            </Texts>
+            {checkLoginUser() && (
+              <TouchableOpacity
+                style={styles.row}
+                onPress={_ => {
+                  setPaused(true);
+                  pauseProgress();
+                  setModelOpen(true);
+                }}>
+                <>
+                  <Icon
+                    name="eye-outline"
+                    type="Ionicons"
+                    size={45}
+                    color={'#fff'}
+                    backgroundSizeRatio={0.4}
+                    noBackground
+                  />
+                  <Texts style={styles.textShadow} color="#fff">
+                    {`${data[activeIndex].views} Views`}
+                  </Texts>
+                </>
+              </TouchableOpacity>
+            )}
+          </View>
+          {!checkLoginUser() && (
+            <ScrollView
+              style={styles.forwardArrow}
+              horizontal
+              showsHorizontalScrollIndicator={false}>
+              <View
+                style={[
+                  styles.row,
+                  {
+                    backgroundColor: '#fff',
+                    borderRadius: 40,
+                    marginHorizontal: 10,
+                    paddingHorizontal: 15,
+                  },
+                ]}>
+                <TextInput
+                  onFocus={() => {
+                    setPaused(true);
+                    pauseProgress();
+                    setReplying(true);
+                  }}
+                  onBlur={() => {
+                    setPaused(true);
+                    startProgress();
+                    setReplying(true);
+                  }}
+                  placeholder="Replay"
+                  multiline
+                  style={{
+                    width: 200,
+                  }}
+                />
+                <Icon
+                  noBackground
+                  name={'send'}
+                  type="FontAwesome"
+                  color={colors.iondigoDye}
+                />
+              </View>
+
+              {feelings.map((feeling, index) => (
+                <View key={index}>
+                  {/* <BetterImage
+                    noBackground
+                    source={feeling.img}
+                    style={styles.imgSize}
+                  /> */}
+                  <Texts style={styles.emojiContainer} size={35}>
+                    {feeling.emoji}
+                  </Texts>
+                </View>
+              ))}
+            </ScrollView>
+          )}
+        </View>
+      </View>
+    </Screen>
   );
-};
+}
 
 export default StoryViewScreen;
 
 const styles = StyleSheet.create({
+  emojiContainer: {
+    marginHorizontal: 2,
+  },
+  container: {
+    justifyContent: 'space-between',
+    height: windowHeight,
+    paddingBottom: 10,
+    flex: 1,
+  },
+  imgSize: {width: 50, height: 50},
+  caption: {
+    maxWidth: '80%',
+    minWidth: '60%',
+  },
+  captionInput: {
+    paddingHorizontal: 15,
+    marginHorizontal: 10,
+    backgroundColor: colors.white,
+    borderRadius: 30,
+    justifyContent: 'center',
+    fontSize: 18,
+    maxHeight: 100,
+    height: '100%',
+    width: '60%',
+  },
+
+  forwardArrow: {
+    bottom: Platform.OS === 'ios' ? 25 : 0,
+  },
+  content: {
+    zIndex: 100,
+    width: windowWidth,
+  },
+  animBarActive: {
+    backgroundColor: '#00000099',
+    borderRadius: 6,
+    height: 4,
+  },
+  animBar: {
+    borderRadius: 6,
+    backgroundColor: '#CACACA',
+  },
+  contentGrid: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: 20,
+    marginBottom: 10,
+    width: windowWidth,
+  },
+  ph1: {
+    paddingHorizontal: 1,
+  },
+  mv5: {
+    marginVertical: 5,
+  },
+  slider: {
+    position: 'absolute',
+    zIndex: 10,
+  },
+  alignCenter: {
+    alignItems: 'center',
+  },
+  modalSwapBtn: {
+    backgroundColor: '#cacaca',
+    width: 80,
+
+    height: 6,
+    borderRadius: 6,
+  },
+
+  customDownModel: {
+    paddingBottom: 60,
+    height: 300,
+    backgroundColor: '#fff',
+  },
+  viewerCardText: {
+    fontSize: 15,
+    color: '#333',
+    fontWeight: '600',
+    marginHorizontal: 5,
+  },
+  viewerCard: {
+    paddingHorizontal: 15,
+    paddingVertical: 6,
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  menuContainer: {},
+  menu: {
+    paddingHorizontal: 20,
+    paddingVertical: 15,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    // borderBottomColor: '#cacaca',
+    // borderBottomWidth: 1,
+    marginBottom: 5,
+  },
   backgroundVideo: {
     flex: 1,
     zIndex: -5,
+  },
+  menuText: {
+    fontWeight: '600',
+    fontSize: 20,
+    color: '#585858',
   },
   borderLine: {
     borderBottomWidth: 5,
     borderColor: colors.grayX11Gray,
     position: 'absolute',
     top: 50,
-    width: '10%',
     zIndex: 1,
+    width: '10%',
   },
-  closeIcon: {},
-  container: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
+  profileImg: {
+    borderRadius: 40,
+    justifyContent: 'center',
+    alignItems: 'center',
+    resizeMode: 'cover',
+    marginRight: 10,
+    backgroundColor: colors.grayX11Gray,
+  },
+  headerActions: {
     marginHorizontal: 8,
     marginVertical: 15,
-  },
-  menu: {
-    alignItems: 'center',
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingHorizontal: 20,
-    paddingVertical: 15,
-    // borderBottomWidth: 0.6,
-    // borderBottomColor: '#cacaca',
-  },
-  menuContainer: {},
-  menuText: {
-    color: '#585858',
-    fontSize: 20,
-    fontWeight: '600',
   },
 
   profileContainer: {
-    alignItems: 'center',
-
     flexDirection: 'row',
-  },
-  profileImg: {
     alignItems: 'center',
-    backgroundColor: colors.grayX11Gray,
+  },
+  userProfileImg: {
+    width: 32,
+    height: 32,
+  },
+  userName: {
+    maxWidth: windowWidth / 2,
+    color: '#fdfdfd',
 
-    borderColor: colors.mediumGray,
-    borderRadius: 40,
-    borderWidth: 2,
-    height: 56,
-    justifyContent: 'center',
-    width: 56,
+    fontWeight: '800',
+    marginLeft: 20,
+    fontSize: 18,
+  },
+  media: {
+    height: windowHeight,
+    width: windowWidth,
+    position: 'absolute',
+    backgroundColor: '#333',
+  },
+  date: {
+    maxWidth: windowWidth / 2,
+    color: '#cacaca',
+    marginLeft: 20,
+    fontSize: 13,
+  },
+  textShadow: {
+    textShadowColor: 'black',
+
+    textShadowOffset: {width: 0, height: 0},
+    textShadowRadius: 8,
   },
   shadow: {
     shadowColor: '#fff',
     shadowOffset: {width: 0, height: 0},
     shadowRadius: 8,
   },
-  userName: {
-    color: '#fdfdfd',
-    fontSize: 18,
-    fontWeight: '800',
-    fontWeight: '600',
-    marginLeft: 20,
-    maxWidth: windowWidth / 2,
-    textShadowColor: 'black',
-    textShadowOffset: {width: 0, height: 0},
-    textShadowRadius: 8,
-  },
 
-  userProfileImg: {
-    height: 32,
-    width: 32,
-  },
+  closeIcon: {},
 });

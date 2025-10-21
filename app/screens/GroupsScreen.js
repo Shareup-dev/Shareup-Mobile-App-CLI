@@ -6,7 +6,7 @@ import {
   Image,
   FlatList,
   ScrollView,
-  Alert,
+  ActivityIndicator,
 } from 'react-native';
 
 import Icon from '../components/Icon';
@@ -16,13 +16,17 @@ import Text from '../components/Text';
 import colors from '../config/colors';
 import {HeaderWithBackArrow} from '../components/headers';
 import routes from '../navigation/routes';
-import fileStorage from '../config/fileStorage';
-import authContext from '../authContext';
+import authContext from '../Contexts/authContext';
 import groupService from '../services/group.service';
+import {useFocusEffect} from '@react-navigation/native';
+import constants from '../config/constants';
+import Card from '../components/lists/Card';
+import JoinGroupList from '../components/lists/JoinGroupList';
+import EmptyPostCard from '../components/EmptyCards/EmptyPostCard';
+import SwapCard from '../components/lists/SwapCard';
 
 export default function GroupsScreen({navigation}) {
   const {userData} = useContext(authContext).userState;
-  const [groups, setGroups] = useState([]);
 
   const initSearchVal = {
     keyword: '',
@@ -30,31 +34,25 @@ export default function GroupsScreen({navigation}) {
     loading: 0,
   };
   const [search, setSearch] = useState(initSearchVal);
+  const [feed, setFeed] = useState({
+    state: [],
+    loading: false,
+  });
 
-  useEffect(() => {
-    navigation.addListener('focus', async e => {
-      // setSearch(initSearchVal);
-      await groupService
-        .getGroupsOfOwner(userData.id)
-        .then(res => setGroups(res.data))
-        .catch(e => console.error(e.message));
-    });
-  }, [navigation]);
-
-  const deleteGroup = gid => {
-    Alert.alert('Delete group?', 'Are you sure to this group?', [
-      {text: 'Cancel', style: 'cancel', onPress: () => {}},
-      {
-        text: 'Delete',
-        style: 'destructive',
-        onPress: () =>
-          groupService
-            .deleteGroup(userData.id, gid)
-            .then(_ => setGroups(prev => prev.filter(item => item.id !== gid)))
-            .catch(e => console.error(e.message)),
-      },
-    ]);
+  const fetchFeed = () => {
+    setFeed(prev => ({...prev, loading: true}));
+    groupService
+      .newsFeed(userData.id)
+      .then(({data}) => setFeed(prev => ({...prev, state: data})))
+      .catch(e => console.error(e.message))
+      .finally(_ => setFeed(prev => ({...prev, loading: false})));
   };
+  useFocusEffect(
+    React.useCallback(() => {
+      fetchFeed();
+    }, []),
+  );
+
   const searchGroups = _ => {
     if (search.keyword) {
       setSearch(prev => ({...prev, loading: 1}));
@@ -71,75 +69,6 @@ export default function GroupsScreen({navigation}) {
     setSearch(initSearchVal);
   };
 
-  const ManageGroupCard = ({item}) => {
-    return (
-      <View
-        style={{
-          paddingHorizontal: 10,
-          paddingVertical: 10,
-          backgroundColor: '#fff',
-          borderRadius: 10,
-          borderColor: '#cacaca',
-          borderWidth: 0.3,
-          marginVertical: 5,
-        }}>
-        <TouchableOpacity
-          activeOpacity={0.6}
-
-          // navigation.navigate(routes.GROUP_FEED, item)}
-        >
-          <View
-            style={{
-              flexDirection: 'row',
-              alignItems: 'center',
-            }}>
-            <Image
-              source={
-                item.image
-                  ? {uri: fileStorage.baseUrl + item.image}
-                  : require('../assets/images/group-texture.png')
-              }
-              style={styles.img}
-            />
-            <View style={styles.item}>
-              <Text style={styles.title}>{item.name}</Text>
-              <Text style={{fontSize: 13}}>{item.description}</Text>
-            </View>
-          </View>
-        </TouchableOpacity>
-        <View style={styles.actionContainer}>
-          <TouchableOpacity
-            activeOpacity={0.6}
-            style={{flexDirection: 'row', alignItems: 'center'}}
-            onPress={_ => navigation.navigate(routes.MEMBER_REQUEST, item)}>
-            <Icon
-              name={'md-people-sharp'}
-              noBackground
-              size={50}
-              type="Ionicons"
-            />
-            <Text style={{fontSize: 16}}>Member Requests</Text>
-          </TouchableOpacity>
-          <Text></Text>
-        </View>
-        <View style={styles.actionContainer}>
-          <View style={{flexDirection: 'row', alignItems: 'center'}}>
-            <Icon name={'report'} noBackground size={50} type="Octicons" />
-            <Text style={{fontSize: 16}}>Reports</Text>
-          </View>
-          <TouchableOpacity
-            activeOpacity={0.6}
-            onPress={() => deleteGroup(item.id)}
-            style={{flexDirection: 'row', alignItems: 'center'}}>
-            <Icon name={'delete'} noBackground size={50} />
-            <Text style={{fontSize: 16}}>Delete this group</Text>
-          </TouchableOpacity>
-          <Text></Text>
-        </View>
-      </View>
-    );
-  };
-
   const SearchResultCard = ({item}) => (
     <TouchableOpacity
       activeOpacity={0.6}
@@ -151,19 +80,67 @@ export default function GroupsScreen({navigation}) {
         }}>
         <Image
           source={
-            item.image
-              ? {uri: fileStorage.baseUrl + item.image}
+            item.groupImagePath
+              ? {uri: item.groupImagePath}
               : require('../assets/images/group-texture.png')
           }
           style={styles.searchCardImg}
         />
         <View style={styles.item}>
           <Text style={styles.title}>{item.name}</Text>
-          <Text>{item.description}</Text>
+          <Text style={{fontSize: 13}}>{item.description}</Text>
         </View>
       </View>
     </TouchableOpacity>
   );
+
+  const ActivityIndicatorComponent = ({style}) => (
+    <View style={[styles.listFooter, style]}>
+      <ActivityIndicator size="large" color={colors.iondigoDye} />
+    </View>
+  );
+
+  const HeaderComponent = () => {
+    return (
+      <View style={styles.suggestedGroupsWrapper}>
+        <JoinGroupList navigation={navigation} />
+      </View>
+    );
+  };
+
+  const renderItem = ({item}) => {
+    switch (item.allPostsType) {
+      case constants.postTypes.SWAP:
+        return (
+          <SwapCard
+            navigation={navigation}
+            route={route}
+            item={item}
+            userId={item.userdata.id}
+          />
+        );
+      case constants.postTypes.HANG_SHARE:
+        return (
+          <SwapCard
+            navigation={navigation}
+            route={route}
+            item={item}
+            userId={item.userdata.id}
+          />
+      
+        );
+      default:
+        return (
+          <Card
+            user={item.userdata}
+            postData={item}
+            navigation={navigation}
+            reloadPosts={fetchFeed}
+            postType={item.allPostsType}
+          />
+        );
+    }
+  };
 
   return (
     <View style={styles.container}>
@@ -181,7 +158,7 @@ export default function GroupsScreen({navigation}) {
             returnKeyType="search"
             endComponent={
               <TouchableOpacity
-                style={{marginLeft: 10}}
+                style={{marginLeft: 0}}
                 onPress={handleClearSearch}>
                 <Icon
                   name="close"
@@ -209,6 +186,18 @@ export default function GroupsScreen({navigation}) {
           }}
         />
         <Tab
+          title="Manage groups"
+          style={styles.tab}
+          iconName="miscellaneous-services"
+          iconType="MaterialIcons"
+          iconColor="black"
+          iconSize={17}
+          titleStyle={styles.tabTitle}
+          onPress={() => {
+            navigation.navigate(routes.MANAGE_GROUPS);
+          }}
+        />
+        <Tab
           title="Your groups"
           style={styles.tab}
           iconImage={require('../assets/icons/foundation_social-skillshare.png')}
@@ -227,165 +216,176 @@ export default function GroupsScreen({navigation}) {
           titleStyle={styles.tabTitle}
         /> */}
       </View>
-
-      <ScrollView
-        style={styles.listContainer}
-        showsVerticalScrollIndicator={false}>
-        {search.loading === 2 && (
-          <>
-            <Text style={[{marginVertical: 5}, styles.title]}>
-              {`Search Results`}
-            </Text>
-            <View
-              style={{
-                backgroundColor: '#fdfdfd',
-                paddingHorizontal: 15,
-                paddingVertical: 10,
-                borderRadius: 10,
-              }}>
-              {search.result.length === 0 && (
-                <Text
+      <View style={{backgroundColor: '#fff', marginTop: 5, flex: 1}}>
+        <View>
+          <ScrollView
+            style={styles.listContainer}
+            showsVerticalScrollIndicator={false}>
+            {search.loading === 2 && (
+              <>
+                <Text style={[{marginVertical: 5}, styles.title]}>
+                  {`Search Results`}
+                </Text>
+                <View
                   style={{
-                    textAlign: 'center',
-                    marginVertical: 15,
-                    fontSize: 15,
-                  }}>{`Groups not found`}</Text>
-              )}
-              {search.result.map((result, i) => (
-                <SearchResultCard item={result} key={i} />
-              ))}
-            </View>
-          </>
-        )}
-
-        {!groups.length ? (
-          <Text style={{textAlign: 'center', fontSize: 12}}>
-            You don't have any groups to manage
-          </Text>
-        ) : (
-          <React.Fragment>
-            <Text style={[{marginVertical: 5}, styles.title]}>
-              Groups you manage
-            </Text>
-            <FlatList
-              data={groups}        
-              keyExtractor={(item, i) => i.toString()}
-              renderItem={({item}) => <ManageGroupCard item={item} />}
-            />
-          </React.Fragment>
-        )}
-      </ScrollView>
+                    backgroundColor: '#fdfdfd',
+                    paddingHorizontal: 15,
+                    paddingVertical: 10,
+                    borderRadius: 10,
+                    borderColor: '#cacaca60',
+                    borderWidth: 1,
+                  }}>
+                  {search.result.length === 0 && (
+                    <Text
+                      style={{
+                        textAlign: 'center',
+                        marginVertical: 15,
+                        fontSize: 15,
+                      }}>{`Groups not found`}</Text>
+                  )}
+                  {search.result.map((result, i) => (
+                    <SearchResultCard item={result} key={i} />
+                  ))}
+                </View>
+              </>
+            )}
+          </ScrollView>
+          <FlatList
+            data={feed.state}
+            initialNumToRender={5}
+            keyExtractor={(post, i) => i.toString()}
+            showsVerticalScrollIndicator={false}
+            ListHeaderComponent={HeaderComponent}
+            renderItem={renderItem}
+            ListEmptyComponent={() => (
+              <>
+                {feed.loading ? (
+                <EmptyPostCard />
+                ) : (
+                  <Text style={{alignSelf: 'center',fontSize:14, color:'#33333380'}}>
+                    No posts Available
+                  </Text>
+                )}
+              </>
+            )}
+          />
+        </View>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  actionContainer: {
-    alignItems: 'center',
-
-    borderTopColor: '#cacaca60',
-    borderTopWidth: 1,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginTop: 5,
-    paddingHorizontal: 15,
-  },
-  addGroupsContainer: {
-    alignItems: 'flex-end',
-    flexDirection: 'row',
-  },
   container: {
-    backgroundColor: '#cacaca35',
     flex: 1,
-  },
-  fancyAddButton: {
-    margin: 5,
-  },
-  groupsContainer: {
-    justifyContent: 'center',
-    paddingTop: 30,
-  },
-  header: {
-    fontSize: 20,
-    fontWeight: '600',
-    marginBottom: 5,
-    marginTop: 15,
-  },
-  header: {
-    alignItems: 'center',
-    flexDirection: 'row',
-  },
-  img: {
-    backgroundColor: '#33333360',
-    borderRadius: 10,
-    height: 70,
-    resizeMode: 'cover',
-    width: 70,
-  },
-  item: {
-    justifyContent: 'center',
-    marginVertical: 8,
-    paddingHorizontal: 10,
-  },
-  joinGroupThumbnail: {
-    borderColor: colors.lighterGray,
-    borderRadius: 10,
-    borderWidth: 1,
-    height: 65,
-    marginRight: 10,
-    width: 65,
-  },
-  listContainer: {
-    marginBottom: 10,
-    paddingHorizontal: 10,
-    paddingVertical: 10,
-  },
-  optionsBar: {
-    alignItems: 'center',
-    backgroundColor: '#fff',
-    flexDirection: 'row',
-    justifyContent: 'center',
-    paddingBottom: 10,
+    backgroundColor: '#cacaca35',
   },
   searchCardImg: {
     backgroundColor: '#33333360',
-    borderRadius: 10,
-    height: 50,
-    resizeMode: 'cover',
     width: 50,
+    borderRadius: 10,
+    resizeMode: 'cover',
+    height: 50,
+  },
+  actionContainer: {
+    borderTopWidth: 1,
+
+    paddingHorizontal: 15,
+    marginTop: 5,
+    borderTopColor: '#cacaca60',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  listContainer: {
+    paddingHorizontal: 10,
+
+    marginBottom: 10,
+    paddingVertical: 10,
+  },
+  item: {
+    paddingHorizontal: 10,
+    marginVertical: 8,
+    justifyContent: 'center',
+  },
+  header: {
+    marginTop: 15,
+    marginBottom: 5,
+    fontSize: 20,
+    fontWeight: '600',
+  },
+  title: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#333',
+  },
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  searchbar: {
+    width: '82%',
+    margin: 5,
   },
   searchText: {
     width: '75%',
   },
-  searchbar: {
-    marginLeft: 10,
-    width: '90%',
-  },
-  separator: {
-    backgroundColor: colors.LightGray,
-    height: 10,
-    width: '100%',
-  },
-  smallerFont: {
-    fontSize: 15,
-    marginLeft: 20,
+  optionsBar: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#fff',
+    paddingBottom: 10,
   },
   tab: {
+   // width: '31%',
     height: 30,
-    marginHorizontal: 2.5,
-    marginTop: 5,
-    width: '31%',
+    alignContent:'space-between',
+    margin: 10,
   },
   tabTitle: {
     fontSize: 12,
   },
-  title: {
-    color: '#333',
-    fontSize: 16,
-    fontWeight: '700',
+  addGroupsContainer: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+  },
+  fancyAddButton: {
+    margin: 5,
+  },
+  smallerFont: {
+    marginLeft: 20,
+    fontSize: 15,
+  },
+  separator: {
+    backgroundColor: colors.LightGray,
+    width: '100%',
+    height: 10,
+  },
+  groupsContainer: {
+    paddingTop: 30,
+    justifyContent: 'center',
   },
   yourGroupsTitle: {
     fontSize: 20,
     marginBottom: 10,
   },
+  joinGroupThumbnail: {
+    width: 65,
+    height: 65,
+    marginRight: 10,
+    borderWidth: 1,
+    borderRadius: 10,
+    borderColor: colors.lighterGray,
+  },
+  img: {
+    backgroundColor: '#33333360',
+    width: 70,
+    borderRadius: 10,
+    resizeMode: 'cover',
+    height: 70,
+  },
+  suggestedGroupsWrapper:{
+    marginLeft: 10,
+  }
 });

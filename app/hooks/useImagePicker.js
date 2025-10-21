@@ -1,18 +1,31 @@
 import {useState} from 'react';
-import {launchImageLibrary} from 'react-native-image-picker';
+//import {launchImageLibrary} from 'react-native-image-picker';
 import * as ImagePicker from 'react-native-image-picker';
+//import ImagePicker from 'react-native-image-crop-picker';
 
 export default function useImagesPicker() {
   const [file, setFile] = useState([]);
 
-  const pickImage = async () => {
+  const pickImage = async() => {
     try {
       const result = await ImagePicker.launchImageLibrary({
         mediaType: 'photo',
         selectionLimit: 5,
         //allowsEditing: true,
         //allowsMultipleSelection: true,
-        //quality: 0.5,
+        quality: 0.5,
+      });
+      setFile(result.assets);
+      return result.assets;
+    } catch (error) {
+      console.error("Error reading an image", error);
+    }
+  };
+  const openCamera = async() => {
+    try {
+     
+      const result = await ImagePicker.launchCamera({
+        quality: 0.5,
       });
       setFile(result.assets);
       return result.assets;
@@ -24,5 +37,5 @@ export default function useImagesPicker() {
   const clearFile = () => {
     setFile([]);
   };
-  return {file, pickImage, clearFile};
+  return {file, pickImage,openCamera, clearFile};
 }

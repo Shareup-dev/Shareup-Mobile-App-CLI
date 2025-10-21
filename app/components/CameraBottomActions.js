@@ -27,92 +27,92 @@ export default function CameraBottomActions({
   onlyVideo = false,
 }) {
   const styles = StyleSheet.create({
+    modeContainer: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      backgroundColor: '#00000035',
+      // width: '100%',
+      // position: 'absolute',
+      // bottom: 0,
+    },
     Header: {
-      backgroundColor: '#33333325',
-      borderBottomColor: '#cacaca',
-      borderBottomWidth: 1,
       flexDirection: 'row',
       justifyContent: 'space-between',
       paddingHorizontal: 15,
+      borderBottomColor: '#cacaca',
+      borderBottomWidth: 1,
       paddingVertical: 10,
+      backgroundColor: '#33333325',
     },
     HeaderText: {
       color: '#fff',
       fontSize: 25,
       fontWeight: '600',
     },
-    bottomBtn: {
-      alignItems: 'center',
-      flex: 1,
-      flexDirection: 'row',
-      justifyContent: 'center',
-      paddingVertical: 10,
-    },
-    captureButton: {
-      backgroundColor: mode === 'video' ? 'darkred' : colors.white,
-      borderRadius: capturing && mode === 'video' ? 5 : 60,
-      height: capturing && mode === 'video' ? 50 : 76,
-      width: capturing && mode === 'video' ? 50 : 76,
-    },
-    captureButtonContainer: {
-      alignItems: 'center',
-      backgroundColor: colors.LightGray,
-      borderRadius: 60,
-      height: 86,
-      justifyContent: 'center',
-      width: 86,
-    },
-    container: {
-      alignItems:'baseline',
-      bottom: 0,
-      flexDirection: 'row',
-      height: 120,
-      justifyContent: 'space-between',
-      paddingHorizontal: 20,
-      position: 'absolute',
-      width: '100%',
-      zIndex: 1,
-    },
     iconContainer: {
       flexDirection: 'row',
     },
     modeActive: {
-      color: 'darkred',
-      fontSize: 18,
       fontWeight: '800',
-    },
-
-    modeContainer: {
-      backgroundColor: '#00000035',
-      flexDirection: 'row',
-      justifyContent: 'space-between',
-      // width: '100%',
-      // position: 'absolute',
-      // bottom: 0,
+      fontSize: 18,
+      color: 'darkred',
     },
     modeText: {
+      fontWeight: '700',
       color: '#fdfdfd',
       fontSize: 17,
-      fontWeight: '700',
       marginHorizontal: 5,
+    },
+    container: {
+      width: '100%',
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'baseline',
+      position: 'absolute',
+      bottom: 0,
+      zIndex: 1,
+      paddingHorizontal: 20,
+      height: 120,
+    },
+    bottomBtn: {
+      paddingVertical: 10,
+      flex: 1,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+
+    captureButtonContainer: {
+      height: 86,
+      width: 86,
+      borderRadius: 60,
+      backgroundColor: colors.LightGray,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    captureButton: {
+      backgroundColor: mode === 'video' ? 'darkred' : colors.white,
+      borderRadius: capturing && mode === 'video' ? 5 : 60,
+      width: capturing && mode === 'video' ? 50 : 76,
+      height: capturing && mode === 'video' ? 50 : 76,
+    },
+    recordingText: {
+      fontWeight: '500',
+      fontSize: 17,
+      color: '#fdfdfd',
+    },
+    recordingIcon: {
+      width: 15,
+      height: 15,
+      borderRadius: 10,
+      backgroundColor: 'crimson',
+      marginHorizontal: 10,
+      marginVertical: 10,
     },
     recordingContainer: {
       alignItems: 'center',
       backgroundColor: '#000',
       flexDirection: 'row',
-    },
-    recordingIcon: {
-      backgroundColor: 'crimson',
-      borderRadius: 10,
-      height: 15,
-      marginHorizontal: 10,
-      marginVertical: 10,
-      width: 15,
-    },
-    recordingText: {
-      color: '#fdfdfd',
-      fontSize: 17,
-      fontWeight: '500',
     },
   });
 
@@ -138,7 +138,6 @@ export default function CameraBottomActions({
       <View style={styles.Header}>
         <Text style={styles.HeaderText}>{title}</Text>
         <View style={styles.iconContainer}>
-         
           <TouchableOpacity onPress={_ => navigation.goBack()}>
             <Icon
               noBackground
@@ -156,47 +155,47 @@ export default function CameraBottomActions({
           {/* <View style={styles.recordingIcon} /> */}
           {/* <Text style={styles.recordingText}>{` Recording..`}</Text> */}
         </View>
-      ) : !onlyVideo && (
-
-        <View style={styles.modeContainer}>
-          <TouchableOpacity
-            style={styles.bottomBtn}
-            onPress={() => setMode('photo')}>
-            <Icon
-              style={styles.icon}
-              name={'camera'}
-              noBackground
-              color={mode === 'photo' ? 'crimson' : '#fff'}
-              type="Entypo"></Icon>
-            <Text
-              style={[
-                styles.modeText,
-                {color: mode === 'photo' ? 'crimson' : '#fff'},
-              ]}>
-              Photo
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            onPress={() => setMode('video')}
-            style={styles.bottomBtn}>
-            <Icon
-              style={styles.icon}
-              name={'video-camera'}
-              noBackground
-              color={mode === 'video' ? 'crimson' : '#fff'}
-              type="Entypo"
-            />
-            <Text
-              style={[
-                styles.modeText,
-                {color: mode === 'video' ? 'crimson' : '#fff'},
-              ]}>
-              Video
-            </Text>
-          </TouchableOpacity>
-        </View>
+      ) : (
+        !onlyVideo && (
+          <View style={styles.modeContainer}>
+            <TouchableOpacity
+              style={styles.bottomBtn}
+              onPress={() => setMode('image')}>
+              <Icon
+                style={styles.icon}
+                name={'camera'}
+                noBackground
+                color={mode === 'image' ? 'crimson' : '#fff'}
+                type="Entypo"></Icon>
+              <Text
+                style={[
+                  styles.modeText,
+                  {color: mode === 'image' ? 'crimson' : '#fff'},
+                ]}>
+                Photo
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => setMode('video')}
+              style={styles.bottomBtn}>
+              <Icon
+                style={styles.icon}
+                name={'video-camera'}
+                noBackground
+                color={mode === 'video' ? 'crimson' : '#fff'}
+                type="Entypo"
+              />
+              <Text
+                style={[
+                  styles.modeText,
+                  {color: mode === 'video' ? 'crimson' : '#fff'},
+                ]}>
+                Video
+              </Text>
+            </TouchableOpacity>
+          </View>
+        )
       )}
-
     </>
   );
 }

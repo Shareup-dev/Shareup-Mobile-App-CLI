@@ -8,10 +8,9 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import DownModal from '../components/drawers/DownModal';
-import AuthContext from '../authContext';
+import AuthContext from '../Contexts/authContext';
 import {HeaderWithBackArrow} from '../components/headers';
 import Icon from '../components/Icon';
-import fileStorage from '../config/fileStorage';
 import groupService from '../services/group.service';
 import AppTextField from '../components/TextField';
 
@@ -73,7 +72,7 @@ export default function ListOfMembers({navigation, route}) {
         setMembers(prev => ({
           ...prev,
           sections: [
-            {title: 'Admin', data: [groupData?.owner, ...res[0].data]},
+            {title: 'Admin', data: res[0].data},
             {title: 'Members', data: res[1].data},
           ],
         })),
@@ -145,15 +144,15 @@ export default function ListOfMembers({navigation, route}) {
           }}>
           <Image
             source={
-              item.image
-                ? {uri: fileStorage.baseUrl + item.image}
+              item.profilePicturePath
+                ? {uri: item.profilePicturePath}
                 : require('../assets/images/group-texture.png')
             }
             style={styles.img}
           />
           <View style={styles.item}>
             <Text style={styles.title}>{`${item.firstName}`}</Text>
-            <Text> {`@${item.lastName}-${item.id}`}</Text>
+            <Text> {`@${item.lastName}`}</Text>
           </View>
         </View>
       </TouchableOpacity>
@@ -240,7 +239,6 @@ export default function ListOfMembers({navigation, route}) {
         />
       </View>
       <View style={styles.listContainer}>
-
         <SectionList
           showsVerticalScrollIndicator={false}
           sections={members.sections}

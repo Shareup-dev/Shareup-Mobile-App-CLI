@@ -9,9 +9,13 @@ import colors from '../config/colors';
 import Screen from '../components/Screen';
 import {launchImageLibrary,launchCamera} from 'react-native-image-picker';
 import routes from '../navigation/routes';
+import constants from '../config/constants';
+import { postDataSliceAction } from '../redux/postDataSlice';
+import {useDispatch, useSelector} from 'react-redux';
 
 export default function SwapScreen({navigation, route}) {
   // const [imageUri, setImageUri] = useState('');
+  const dispatch = useDispatch();
   const [file, setFile] = useState({});
   const imagePickHandler = () => {
     launchImageLibrary({
@@ -20,13 +24,23 @@ export default function SwapScreen({navigation, route}) {
       selectionLimit: 1,
     }).then(({didCancel, assets}) => {
       if (!didCancel) {
-        setFile(assets[0]);
-        navigation.navigate(routes.SWAP_DISPLAY, {
-          swapImage: assets[0].uri,
-          returnSwap: route.params?.returnSwap
-            ? route.params.returnSwap
-            : false,
-          swapPostId: route.params?.swapPostId,
+        //setFile(assets[0]);
+        // navigation.navigate(routes.SWAP_DISPLAY, {
+        //   swapImage: assets[0].uri,
+        //   returnSwap: route.params?.returnSwap
+        //     ? route.params.returnSwap
+        //     : false,
+        //   swapPostId: route.params?.swapPostId,
+        // });
+        const uris = assets.map(item => {
+          return item.uri;
+        });
+       
+        dispatch(postDataSliceAction.setImages(uris)),
+      
+       
+        navigation.navigate(routes.ADD_POST,{
+           postType:constants.postTypes.SWAP
         });
       }
     });
@@ -40,13 +54,23 @@ export default function SwapScreen({navigation, route}) {
       
     }).then(({didCancel, assets}) => {
       if (!didCancel) {
-        setFile(assets[0]);
-        navigation.navigate(routes.SWAP_DISPLAY, {
-          swapImage: assets[0].uri,
-          returnSwap: route.params?.returnSwap
-            ? route.params.returnSwap
-            : false,
-          swapPostId: route.params?.swapPostId,
+        // setFile(assets[0]);
+        // navigation.navigate(routes.SWAP_DISPLAY, {
+        //   swapImage: assets[0].uri,
+        //   returnSwap: route.params?.returnSwap
+        //     ? route.params.returnSwap
+        //     : false,
+        //   swapPostId: route.params?.swapPostId,
+        // });
+        const uris = assets.map(item => {
+          return item.uri;
+        });
+        
+        dispatch(postDataSliceAction.setImages(uris)),
+       
+        
+        navigation.navigate(routes.ADD_POST,{
+           postType:constants.postTypes.SWAP
         });
       }
     });
@@ -56,7 +80,7 @@ export default function SwapScreen({navigation, route}) {
       {/** Header */}
       <Header
         left={<HeaderCloseIcon onPress={() => navigation.goBack()} />}
-  middle={<HeaderTitle><Text>Let's Swap</Text></HeaderTitle>}
+        middle={<HeaderTitle>Let&apos;s Swap</HeaderTitle>}
       />
       {/** Contact */}
       <View style={styles.content}>
@@ -109,38 +133,38 @@ export default function SwapScreen({navigation, route}) {
 }
 
 const styles = StyleSheet.create({
-  button: {
-    height: 40,
-  },
-  buttonTitleStyle: {
-    color: colors.white,
-    fontWeight: 'bold',
-  },
   content: {
     flex: 1,
-    justifyContent: 'space-between',
-    marginTop: 50,
     paddingHorizontal: 20,
+    marginTop: 50,
+    justifyContent: 'space-between',
+  },
+  text: {
+    fontSize: 18,
+    textAlign: 'center',
   },
   image: {
-    alignSelf: 'center',
-    height: 100,
-    marginTop: 40,
     width: 100,
-  },
-  linkButton: {
+    height: 100,
     alignSelf: 'center',
-    marginBottom: 20,
+    marginTop: 40,
   },
   lowerContainer: {
     paddingBottom: 50,
     paddingHorizontal: 20,
   },
+  button: {
+    height: 40,
+  },
+  buttonTitleStyle: {
+    fontWeight: 'bold',
+    color: colors.white,
+  },
+  linkButton: {
+    alignSelf: 'center',
+    marginBottom: 20,
+  },
   separator: {
     marginVertical: 20,
-  },
-  text: {
-    fontSize: 18,
-    textAlign: 'center',
   },
 });

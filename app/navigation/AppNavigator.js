@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
-import {StyleSheet, TouchableWithoutFeedback, View} from 'react-native';
+import {SafeAreaViewBase, SafeAreaViewComponent, StyleSheet, TouchableWithoutFeedback, View,SafeAreaView} from 'react-native';
 
 import AddPostButton from './AddPostButton';
 import AddPostScreen from '../screens/AddPostScreen';
@@ -17,6 +17,7 @@ import NewsFeedNavigator from './NewsFeedNavigator';
 import GroupNavigator from './GroupNavigator';
 import {useSelector} from 'react-redux';
 import CustomHeaderBar from './CustomHeaderBar';
+// import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 const {postTypes} = constants;
 
@@ -37,7 +38,7 @@ const Tab = createBottomTabNavigator();
 export default function AppNavigator() {
   // useNotifications();
   let isReelScreen = useSelector(state => state.reelScreenDetector);
-
+  let isGroupScreen = useSelector(state => state.groupScreenDetector);
   const [isVisible, setIsVisible] = useState(false);
 
   const handleAddPost = () => {
@@ -45,6 +46,7 @@ export default function AppNavigator() {
   };
   return (
     <>
+    <SafeAreaView></SafeAreaView>
       <Tab.Navigator
         screenOptions={{
           tabBarShowLabel: false,
@@ -95,9 +97,15 @@ export default function AppNavigator() {
                 onPress={() => {
                   if (isReelScreen) {
                     navigation.navigate(routes.ADD_NEW_REEL);
-                  } else {
+                  // } else if (isGroupScreen){
+                  //   navigation.navigate(routes.ADD_POST, {
+                  //     postType: postTypes.GROUP_POST,
+                  //   });
+                  }
+                  else {
+                    
                     navigation.navigate(routes.ADD_POST, {
-                      postType: postTypes.CREATE_POST,
+                       postType: postTypes.CREATE_POST,
                     });
                   }
                 }}
@@ -181,9 +189,9 @@ const styles = StyleSheet.create({
     margin: 5,
   },
   menu: {
-    alignItems: 'center',
+    width: '100%',
     height: '100%',
     justifyContent: 'center',
-    width: '100%',
+    alignItems: 'center',
   },
 });

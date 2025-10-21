@@ -1,107 +1,202 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, {useContext, useEffect, useState} from 'react';
 import {
   View,
   StyleSheet,
   Text,
   TouchableWithoutFeedback,
-  ScrollView,
   Dimensions,
-  TouchableOpacity,
-  Animated,
   Alert,
-  FlatList,
-} from "react-native";
-import moment from "moment";
-import colors from "../../config/colors";
-import Separator from "../Separator";
-import UserProfilePicture from "../UserProfilePicture";
-import Icon from "../Icon";
-import LinkButton from "../buttons/LinkButton";
-import CommentText from "./CommentText";
-import authContext from "../../authContext";
-import { Button } from "react-native-paper";
-import CommentsScreen from "../../screens/CommentsScreen";
-import PostOptionDrawer from "../drawers/PostOptionsDrawer";
+} from 'react-native';
+import moment from 'moment';
+import colors from '../../config/colors';
+import Separator from '../Separator';
+import UserProfilePicture from '../UserProfilePicture';
+import Icon from '../Icon';
+import LinkButton from '../buttons/LinkButton';
+import CommentText from './CommentText';
+import authContext from '../../Contexts/authContext';
+import postService from '../../services/post.service';
+import OptionsDrawer from '../drawers/OptionsDrawer';
+import ReplyList from '../lists/ReplyList';
+
 export default function CommentItem({
-  fromReply,
   comment,
   reactionsLength,
   isUserLiked,
   onInteraction,
-  handleDelete,
-  handleLongPress,
+  handleEdit,
   onReply,
   isReply,
-  reply,
   postType,
-  swapId,
-  setIsOptionsVisible,
-  isOptionsVisible,
-  setNumberOfComments
+  refresh,
+  refreshComments,
 }) {
-  //const isReply = false
-  const { userState } = useContext(authContext);
+
+  const [isOptionsVisible, setIsOptionsVisible] = useState(false);
+  const [replyList, setReplyList] = useState([]);
+  const [showReply, setshowReply] = useState(false);
+  const {userState} = useContext(authContext);
+  const [isEdit, setIsEdit] = useState(false);
   const [time, setTime] = useState(
-    moment(comment.published, "DD MMMM YYYY hh:mm:ss").fromNow()
+    moment(comment.published, 'DD MMMM YYYY hh:mm:ss').fromNow(),
   );
+
+  const options = [
+    {
+      title: 'Edit',
+      icon: {
+        name: 'edit',
+        type: 'Entypo',
+        size: 15,
+      },
+      onPress: () => {
+        //alert('Edit');
+        setIsOptionsVisible(false);
+        setIsEdit(true);
+        handleEdit(isEdit);
+      },
+    },
+    {
+      title: 'Delete',
+      icon: {
+        name: 'delete',
+        color: 'crimson',
+        size: 20,
+      },
+      onPress: () =>
+        Alert.alert('Delete', 'Are you sure you want to delete this comment?', [
+          {
+            text: 'Yes',
+            onPress: () => {
+              handleDeleteComment();
+            },
+          },
+          {text: 'No'},
+        ]),
+    },
+  ];
+
+  const handleDeleteComment = () => {
+    if (isReply) {
+      postService
+        .deleteReply(comment.id)
+        .then(res => refreshComments())
+        .catch(e => console.error(e))
+        .finally(() => setIsOptionsVisible(false));
+    } else {
+      postService
+        .deleteComment(comment.id)
+        .then(res => {
+          refreshComments();
+          Keyboard.dismiss();
+        })
+        .catch(e => console.error(e));
+    }
+    // scrollToListBottom();
+  };
+
+  const handleLongPress = commendId => {
+    setIsOptionsVisible(true);
+  };
+
+  const loadReply = () => {
+    postService
+      .getAllReply(userState.userData.id, comment.id)
+      .then(res => {
+        const replyArray = res.data; //.reverse();
+        setReplyList(replyArray);
+      })
+      .catch(e => console.error(e));
+  };
+
+  const handleReply = commentId => {
+    onReply(commentId, true);
+    setshowReply(true);
+  };
+  const hideReply = () => {
+    setshowReply(false);
+    onReply(comment.id, false);
+  };
+  const handleEditComment = status => {
+    setIsEdit(status);
+  };
+
+  const handleReactions = async cid => {
+    const params = {reaction: 'null'};
+    postService
+      .likeUnlikeReply(userState?.userData?.id, cid, params)
+      .then(res => {
+        loadReply();
+      }) 
+      .catch(e => console.error(e));
+
+  };
+
   return (
     <>
-     <TouchableWithoutFeedback onLongPress={setIsOptionsVisible(true)}>
-        <View style={!fromReply?styles.container:styles.replyContainer}>
+      <TouchableWithoutFeedback
+        onLongPress={() => {
+          handleLongPress(comment.id);
+        }}>
+        <View style={styles.commentContainer}>
           {/** Left */}
           <View>
-            <UserProfilePicture size={40} />
+            <UserProfilePicture
+              size={40}
+              profilePicture={comment.user.profilePicturePath}
+            />
           </View>
 
           {/** Medial */}
           <View style={styles.medialContainer}>
             <Text style={styles.userName}>{comment.user.firstName}</Text>
 
-            {/* <Text style={styles.comment}>{comment}</Text> */}
             <View style={styles.commentBody}>
               <CommentText
-                text={comment.content}
+                comment={comment}
                 textStyle={styles.comment}
                 readMoreStyle={styles.readMore}
+                isEdit={isEdit}
+                isReply={isReply}
+                setIsEdit={setIsEdit}
               />
             </View>
 
             <View style={styles.commentDetailsContainer}>
               <Text style={styles.time}>{time}</Text>
               <Text style={styles.stars}>
-                {reactionsLength} {reactionsLength < 2 ? "Star" : "Stars"}
+                {reactionsLength} {reactionsLength < 2 ? 'Star' : 'Stars'}
               </Text>
-              <LinkButton title="Reply" style={styles.reply} onPress={() => onReply(comment.id)} />
+              <LinkButton
+                title="Reply"
+                style={styles.reply}
+                onPress={() =>
+                  !comment.comment ? handleReply(comment.id) : {}
+                }
+              />
             </View>
           </View>
 
           {/** Right */}
           <View style={styles.reactionContainer}>
-            {/* <TouchableWithoutFeedback onPress={onInteraction}>
-            <Icon
-              name="staro"
-              type="AntDesign"
-              color={colors.iondigoDye}
-              size={20}
-              backgroundSizeRatio={1}
-            />
-          </TouchableWithoutFeedback> */}
             {isUserLiked ? (
-              <TouchableWithoutFeedback onPress={() => onInteraction(comment.id)}>
+              <TouchableWithoutFeedback
+                onPress={() => onInteraction(comment.id)}>
                 <Icon
                   name="star"
                   type="AntDesign"
-                  size={isReply?20:15}
+                  size={15}
                   color={colors.iondigoDye}
                   backgroundSizeRatio={1}
                 />
               </TouchableWithoutFeedback>
             ) : (
-              <TouchableWithoutFeedback onPress={() => onInteraction(comment.id)}>
+              <TouchableWithoutFeedback
+                onPress={() => onInteraction(comment.id)}>
                 <Icon
                   name="staro"
                   type="AntDesign"
-                  size={isReply?20:15}
+                  size={15}
                   color={colors.iondigoDye}
                   backgroundSizeRatio={1}
                 />
@@ -109,89 +204,117 @@ export default function CommentItem({
             )}
           </View>
         </View>
-        <Separator style={styles.separator} />
-        {isReply ? (
-          <CommentsScreen route={{params: { comments: reply, userId: comment.user.id, commendId: comment.id, postType: postType, swapId: swapId, fromReply:true }}}/>
-        ) : (<Text />)}
-        {/* <Separator style={styles.separator} /> */}
-        </TouchableWithoutFeedback>
+      </TouchableWithoutFeedback>
+      {showReply && (
+        <View style={styles.replayContainer}>
+          <Text
+            style={{color: colors.iondigoDye, fontSize: 12}}
+            onPress={hideReply}>
+            -- Hide replies
+          </Text>
+          <ReplyList
+            comment={comment}
+            postType={postType}
+            refresh={refresh}
+            refreshComments={refreshComments}
+          />
+        </View>
+      )}
+      <Separator style={styles.separator} />
+
+      <OptionsDrawer
+        options={options}
+        isVisible={isOptionsVisible}
+        setIsVisible={setIsOptionsVisible}
+      />
     </>
   );
 }
 
 const styles = StyleSheet.create({
+  container: {
+    flexDirection: 'row',
+    paddingHorizontal: '10%',
+    paddingTop: 25,
+    paddingBottom: 6,
+    marginStart: '20%',
+    alignItems: 'flex-start',
+  },
+  commentContainer: {
+    flexDirection: 'row',
+    width: '90%',
+    paddingHorizontal: '10%',
+    paddingTop: 25,
+    paddingBottom: 6,
+    justifyContent: 'center',
+  },
+  replyContainer: {
+    flexDirection: 'row',
+    width: '90%',
+    paddingTop: 20,
+    paddingBottom: 6,
+    justifyContent: 'space-between',
+  },
+
+  medialContainer: {
+    marginLeft: 10,
+    paddingTop: 5,
+    justifyContent: 'space-between',
+  },
+  userName: {
+    fontWeight: 'bold',
+  },
+  commentDetailsContainer: {
+    width: '65%',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
   comment: {
     color: colors.mediumGray,
+    width: Dimensions.get('window').width / 1.7,
     fontSize: 13,
-    width: Dimensions.get("window").width / 1.7,
   },
   commentBody: {
     marginVertical: 6,
   },
-
-  commentDetailsContainer: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    width: "65%",
+  time: {
+    fontSize: 9,
   },
-  commentTextContainer: {
-    marginVertical: 5,
+  stars: {
+    fontSize: 10,
+    color: colors.iondigoDye,
   },
-  container: {
-    alignSelf:"center",
-    flexDirection: "row",
-    justifyContent: "center",
-    paddingBottom: 6,
-    paddingHorizontal: "10%",
-    paddingTop: 25,
-    width: "100%",
-    
-  },
-  deleteBox: {
-    alignItems: 'center',
-    backgroundColor: colors.dimGray,
-    height: '100%',
-    justifyContent: 'center',
-    width: 100,
-  },
-  medialContainer: {
-    justifyContent: "space-between",
-    marginLeft: 10,
-    paddingTop: 5,
+  reply: {
+    fontSize: 10,
+    color: colors.iondigoDye,
+    fontWeight: 'bold',
   },
   reactionContainer: {
     paddingTop: 5,
   },
-  readMore: {
-    color: colors.iondigoDye,
-    fontSize: 10,
-    fontWeight: "bold",
-  },
-  reply: {
-    color: colors.iondigoDye,
-    fontSize: 10,
-    fontWeight: "bold",
-  },
-  replyContainer: {
-    flexDirection: "row",
-    width: "90%",
-    paddingTop: 20,
-    paddingBottom: 6,
-    //justifyContent: "flex-start",
-    justifyContent: "space-between",
-  },
   separator: {
     marginHorizontal: 15,
-    width:"90%"
+    width: '90%',
   },
-  stars: {
-    color: colors.iondigoDye,
+  commentTextContainer: {
+    marginVertical: 5,
+  },
+  readMore: {
     fontSize: 10,
+    fontWeight: 'bold',
+    color: colors.iondigoDye,
   },
-  time: {
-    fontSize: 9,
+  deleteBox: {
+    backgroundColor: colors.dimGray,
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: 100,
+    height: '100%',
   },
-  userName: {
-    fontWeight: "bold",
+  replayContainer: {
+    marginTop: 15,
+    marginStart: '20%',
+    width: '80%',
+    alignItems: 'flex-start',
   },
 });

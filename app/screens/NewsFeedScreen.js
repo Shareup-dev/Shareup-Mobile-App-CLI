@@ -1,139 +1,229 @@
-import React, {useContext, useState, useCallback, useEffect} from 'react';
+import React, {
+  useContext,
+  useState,
+  useEffect,
+  useRef,
+  useMemo,
+  useCallback,
+} from 'react';
 import {
   StyleSheet,
   FlatList,
   Dimensions,
   ActivityIndicator,
   View,
+  Text,
 } from 'react-native';
-import authContext from '../authContext';
+import authContext from '../Contexts/authContext';
 import Screen from '../components/Screen';
 import Card from '../components/lists/Card';
 import FeedTop from '../components/FeedTop';
 import colors from '../config/colors';
 import SwapCard from '../components/lists/SwapCard';
 
-import TrendingComponent from '../components/trending/TrendingComponent';
-import postService from '../services/postService';
-import { useFocusEffect } from '@react-navigation/native';
+import postService from '../services/post.service';
+import constants from '../config/constants';
+import {useDispatch, useSelector} from 'react-redux';
+import {feedPostsAction} from '../redux/feedPostsSlice';
+import SharedPostCard from '../components/lists/SharedPostCard';
+import EmptyPostCard from '../components/EmptyCards/EmptyPostCard';
+import {usePagination} from '../hooks';
 
 export default function NewsFeedScreen({navigation, route}) {
-  const {userState} = useContext(authContext);
-  const [posts, setPosts] = useState([]);
-  const [activityIndicator, setActivityIndicator] = useState(true);
-  useFocusEffect(
-    useCallback(() => {
-    loadNews();
-    // loadStories();
-    // return setActivityIndicator(false);
-    return;
-  }, [])
-)
-  const loadNews = async () => {
-    try {
-      const res = await postService.getPosts({ page: 1, limit: 20 });
-      const postArray = res.data?.data || res.data || [];
-      setPosts(postArray.reverse());
-    } catch (e) {
-      console.error('Error loading posts', e);
+  const dispatch = useDispatch();
+  const ref = useRef();
+  const pageSize = 10;
+
+  const posts = useSelector(state => state.feedPosts);
+  const refresh = useSelector(state => state.postRefresh);
+  const {
+    userState: {username},
+  } = useContext(authContext);
+
+  const [refreshing, setRefreshing] = useState(false);
+
+  const {data, endReached, loading, onBeforeReachEnd, pageNo} = usePagination(
+    pageSize,
+    0,
+    (no, size) => postService.newsFeedWithPagination(username, no, size),
+  );
+
+  useEffect(() => {
+    if (pageNo === 0) {
+      dispatch(feedPostsAction.firstFeed(data));
+    } else {
+      dispatch(feedPostsAction.setFeedPosts(data));
     }
-  };
+  }, [data, dispatch, pageNo]);
 
-  const renderItem = ({item}) => {
-    return item.hasOwnProperty('swaped') ? (
-      /**
-       * The Swap Should from backend as instance of post
-       */
-      // ToDO: Refactor to use one component for posts and swap.
-      <SwapCard
-        navigation={navigation}
-        route={route}
-        item={item}
+  const renderItem = useCallback(({item}) => {
+    switch (item.allPostsType) {
+      case constants.postTypes.SWAP:
+        return (
+          <SwapCard
+            navigation={navigation}
+            route={route}
+            item={item}
+            userId={item.userdata.id}
+            // onPress={() => {
+            //   navigation.navigate(routes.POST_DETAILS_SCREEN, {postData: item});
+            // }}
+          />
+        );
+      case 'share':
+        return (
+          <SharedPostCard
+            user={item.userdata}
+            postData={item}
+            navigation={navigation}
+            // reloadPosts={loadNews}
+            postType={item.allPostsType}
+          />
+        );
+      case constants.postTypes.HANG_SHARE:
+        return (
+          <SwapCard
+            navigation={navigation}
+            route={route}
+            item={item}
+            userId={item.userdata.id}
+            // onPress={() => {
+            //   navigation.navigate(routes.POST_DETAILS_SCREEN, {postData: item});
+            // }}
+          />
+        );
 
-        userId={item.userdata.id}
+      default:
+        return (
+          <Card
+            user={item.userdata}
+            postData={item}
+            navigation={navigation}
+            // reloadPosts={loadNews}
+            postType={item.allPostsType}
+            // onPress={() => {
+            //   navigation.navigate(routes.POST_DETAILS_SCREEN, {postData: item});
+            // }}
+          />
+        );
+    }
+  }, [navigation, route]);
 
+  // const hideActivityIndicator = () => {
+  //   setRefreshing(false);
+  //   setActivityIndicator(false);
+  // };
 
-      />
-    ) : (
-      <Card
-        user={item.userdata}
-        postData={item}
-        //postId={item.id}
-        //userId={item.user.id}
-        //userEmail={item.user.email}
-        //firstName={item.user.firstName}
-        //lastName={item.user.lastName}
-        //profileImage={item.user.profilePicturePath}
-        //date={item.lastEdited}
-        //postText={item.content}
-        //postImages={item.media}
-        //reactions={item.reactions}
-        //comments={item.comments}
-        navigation={navigation}
-        reloadPosts={loadNews}
-        postType={item.hasOwnProperty('swaped') ? 'swap' : 'regularPost'}
-      />
-    );
-  };
-
-  const hideActivityIndicator = () => {
-    setActivityIndicator(false);
-  };
-
-  const ActivityIndicatorComponent = () => (
-    <View style={styles.listFooter}>
-      {activityIndicator && (
-        <ActivityIndicator size="large" color={colors.iondigoDye} />
-      )}
+  const ActivityIndicatorComponent = ({style}) => (
+    <View style={[styles.listFooter, style]}>
+      <ActivityIndicator size="large" color={colors.iondigoDye} />
     </View>
   );
-  const ListHeader = () => {
-    return (
-      <>
-        <FeedTop navigation={navigation} />
-        <TrendingComponent />
-      </>
-    );
-  };
+  const ListHeader = React.useMemo(() => {
+    return <FeedTop navigation={navigation} refreshing={refreshing} />;
+  });
 
-return (
+  return (
     <Screen style={styles.container} statusPadding={false}>
       <FlatList
-        initialNumToRender={10}
+        initialNumToRender={pageSize}
+        ref={ref}
         data={posts}
         ListHeaderComponent={ListHeader}
-        ListFooterComponent={ActivityIndicatorComponent}
-        keyExtractor={post => post.id.toString()}
+        keyExtractor={(post, i) => post.id?.toString() || i.toString()}
         showsVerticalScrollIndicator={false}
+        extraData={posts}
+        // Performance optimizations
+        removeClippedSubviews={true}
+        maxToRenderPerBatch={5}
+        updateCellsBatchingPeriod={50}
+        windowSize={10}
+        getItemLayout={undefined} // Dynamic height
+        // onRefresh={handleRefresh}
+        // refreshing={refreshing}
         renderItem={renderItem}
-        onEndReached={hideActivityIndicator}
-        // ListEmptyComponent={() => (
-        //   <Text style={{ alignSelf: "center" }}>No posts Available</Text>
-        // )}
+        onEndReached={onBeforeReachEnd}
+        onEndReachedThreshold={0.2}
+        ListFooterComponent={() =>
+          loading ? (
+            <View style={{marginVertical: 20}}>
+              <ActivityIndicator size={18} />
+            </View>
+          ) : (
+            endReached && (
+              <Text style={{alignSelf: 'center', marginVertical: 50}}>
+                No posts Available
+              </Text>
+            )
+          )
+        }
+        ListEmptyComponent={() => (
+          <>
+            {loading ? (
+              <EmptyPostCard />
+            ) : // <Text style={{alignSelf: 'center', marginVertical: 50}}>
+            //   No posts Available
+            // </Text>
+            null}
+          </>
+        )}
       />
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  actionTab: {
-    marginHorizontal: 5,
-    paddingHorizontal: 5,
+  container: {
+    display: 'flex',
+    flex: 1,
+    justifyContent: 'center',
   },
-  actionsBar: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginTop: 4,
-  },
-  actionsContainer: {
-    flexDirection: 'row',
-    // width: "42%",
-    justifyContent: 'flex-end',
+  profilePicture: {
+    borderRadius: 15,
     marginRight: 10,
+    width: 50,
+    height: 50,
   },
-  actionsText: {
-    fontSize: 12,
-    fontWeight: '600',
+  username: {
+    fontWeight: 'bold',
+    marginHorizontal: 10,
+  },
+  postedBy: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+
+  postedDate: {
+    marginHorizontal: 10,
+    color: colors.grayX11Gray,
+  },
+  swapDescription: {
+    marginHorizontal: 50,
+    marginVertical: 15,
+  },
+  swapButton: {
+    backgroundColor: colors.primaryGreen,
+    marginHorizontal: '10%',
+    borderRadius: 10,
+  },
+  swapContainer: {
+    borderWidth: 1,
+    borderColor: colors.lighterGray,
+    marginVertical: 10,
+    paddingVertical: 10,
+    width: Dimensions.get('screen').width - 30,
+    marginHorizontal: 15,
+    borderRadius: 5,
+  },
+  menuButton: {
+    padding: 3,
+    alignSelf: 'flex-end',
+    width: 60,
+    marginTop: -5,
+  },
+  optionsIcon: {
+    alignSelf: 'flex-end',
+    top: 8,
   },
   card: {
     backgroundColor: colors.white,
@@ -143,109 +233,36 @@ const styles = StyleSheet.create({
     padding: 7,
     paddingHorizontal: 6,
   },
-  comments: {
+  image: {
+    width: '100%',
+    height: 250,
+    borderTopLeftRadius: 10,
+    borderTopRightRadius: 10,
+  },
+  profilePictureLarge: {
+    borderRadius: 15,
     marginRight: 10,
+    width: 50,
+    height: 50,
   },
-  commentsShares: {
-    flexDirection: 'row',
-  },
-  container: {
+  userInfo: {
     display: 'flex',
-    flex: 1,
-    justifyContent: 'center',
+    flexDirection: 'row',
   },
   content: {
     justifyContent: 'center',
     padding: 10,
   },
-  image: {
-    borderTopLeftRadius: 10,
-    borderTopRightRadius: 10,
-    height: 250,
-    width: '100%',
-  },
-  likes: {
-    alignItems: 'center',
-    flexDirection: 'row',
-  },
-  listFooter: {
-    height: 60,
-  },
-  menuButton: {
-    alignSelf: 'flex-end',
-    marginTop: -5,
-    padding: 3,
-    width: 60,
-  },
-  menuButton: {
-    alignSelf: 'flex-end',
-    marginTop: -5,
-    padding: 3,
-    width: 60,
-  },
-  optionsIcon: {
-    alignSelf: 'flex-end',
-    top: 8,
-  },
-  optionsIcon: {
-    alignSelf: 'flex-end',
-    top: 8,
-  },
   postDate: {
-    color: colors.dimGray,
     fontSize: 12,
-  },
-  postText: {
-    fontSize: 11,
-    marginTop: 10,
-  },
-  postedBy: {
-    alignItems: 'center',
-    flexDirection: 'row',
-  },
-  postedDate: {
-    color: colors.grayX11Gray,
-    marginHorizontal: 10,
-  },
-  profilePicture: {
-    borderRadius: 15,
-    height: 50,
-    marginRight: 10,
-    width: 50,
-  },
-  profilePicture: {
-    borderRadius: 15,
-    height: 50,
-    marginRight: 10,
-    width: 50,
+    color: colors.dimGray,
   },
   separator: {
     marginVertical: 10,
   },
-  star: {
-    marginRight: 5,
-  },
-  swapButton: {
-    backgroundColor: colors.primaryGreen,
-    borderRadius: 10,
-    marginHorizontal: '10%',
-  },
-  swapContainer: {
-    borderColor: colors.lighterGray,
-    borderRadius: 5,
-    borderWidth: 1,
-    marginHorizontal: 15,
-    marginVertical: 10,
-    paddingVertical: 10,
-    width: Dimensions.get('screen').width - 30,
-  },
-  swapDescription: {
-    marginHorizontal: 50,
-    marginVertical: 15,
-  },
-  userInfo: {
-    display: 'flex',
-    flexDirection: 'row',
+  postText: {
+    fontSize: 11,
+    marginTop: 10,
   },
   userName: {
     fontWeight: 'bold',
@@ -253,8 +270,49 @@ const styles = StyleSheet.create({
   userNameContainer: {
     width: '40%',
   },
-  username: {
-    fontWeight: 'bold',
-    marginHorizontal: 10,
+  actionsContainer: {
+    flexDirection: 'row',
+    // width: "42%",
+    justifyContent: 'flex-end',
+    marginRight: 10,
+  },
+  actionTab: {
+    paddingHorizontal: 5,
+    marginHorizontal: 5,
+  },
+  actionsBar: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: 4,
+  },
+  commentsShares: {
+    flexDirection: 'row',
+  },
+  likes: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  actionsText: {
+    fontSize: 12,
+    fontWeight: '600',
+  },
+  star: {
+    marginRight: 5,
+  },
+  comments: {
+    marginRight: 10,
+  },
+  optionsIconAlt: {
+    alignSelf: 'flex-end',
+    top: 8,
+  },
+  menuButtonAlt: {
+    padding: 3,
+    alignSelf: 'flex-end',
+    width: 60,
+    marginTop: -5,
+  },
+  listFooter: {
+    height: 60,
   },
 });

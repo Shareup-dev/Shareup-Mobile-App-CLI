@@ -1,9 +1,16 @@
+
 export default {
   postTypes: {
-    HANG_SHARE: "Hang Share",
-    CREATE_POST: "Create Post",
+    HANG_SHARE: "hangShare",
+    CREATE_POST: "Post",
     SHARE_UP: "Share Up",
-    SWAP: "swapPost",
+    SWAP: "swap",
     GROUP_POST: "Group Post",
+    SHARE_POST: "Share post",
   },
+  constant: {
+    SHOW_TAGLIST:'TagList',
+    SHOW_SHARELIST:'ShareList',
+  }
+   
 };

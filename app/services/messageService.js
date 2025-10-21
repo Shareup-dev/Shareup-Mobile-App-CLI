@@ -1,36 +1,45 @@
 import AuthAxios from './authAxios';
 
-const getOrCreateConversation = async (payload) => {
-  const res = await AuthAxios.post('/messages/conversations', payload);
-  return res.data;
-};
+class MessageService {
+  async getConversations(userId) {
+    try {
+      const response = await AuthAxios.get(`/messages/conversations/${userId}`);
+      return response.data;
+    } catch (error) {
+      console.error('Error fetching conversations:', error);
+      throw error;
+    }
+  }
 
-const getUserConversations = async () => {
-  const res = await AuthAxios.get('/messages/conversations');
-  return res.data;
-};
+  async getMessages(conversationId, page = 1, limit = 50) {
+    try {
+      const response = await AuthAxios.get(`/messages/${conversationId}?page=${page}&limit=${limit}`);
+      return response.data;
+    } catch (error) {
+      console.error('Error fetching messages:', error);
+      throw error;
+    }
+  }
 
-const sendMessage = async (conversationId, formData) => {
-  const res = await AuthAxios.post(`/messages/conversations/${conversationId}/messages`, formData, {
-    headers: { 'Content-Type': 'multipart/form-data' },
-  });
-  return res.data;
-};
+  async sendMessage(conversationId, messageData) {
+    try {
+      const response = await AuthAxios.post(`/messages/${conversationId}`, messageData);
+      return response.data;
+    } catch (error) {
+      console.error('Error sending message:', error);
+      throw error;
+    }
+  }
 
-const getConversationMessages = async (conversationId, params) => {
-  const res = await AuthAxios.get(`/messages/conversations/${conversationId}/messages`, { params });
-  return res.data;
-};
+  async markAsRead(messageId) {
+    try {
+      const response = await AuthAxios.put(`/messages/${messageId}/read`);
+      return response.data;
+    } catch (error) {
+      console.error('Error marking message as read:', error);
+      throw error;
+    }
+  }
+}
 
-const markMessageAsRead = async (messageId) => {
-  const res = await AuthAxios.put(`/messages/messages/${messageId}/read`);
-  return res.data;
-};
-
-export default {
-  getOrCreateConversation,
-  getUserConversations,
-  sendMessage,
-  getConversationMessages,
-  markMessageAsRead,
-};
+export default new MessageService();

@@ -1,14 +1,26 @@
-// Jest setup for React Native project
-// Provide mocks and setup required for react-native-reanimated and gesture handler
+// jest.setup.js - Jest initialization and React Native mocks
 
-// react-native-reanimated is mocked via __mocks__/react-native-reanimated.js
-
-// Provide a minimal mock for react-native/Libraries/Animated/NativeAnimatedHelper which some libs import
-try {
-  jest.mock('react-native/Libraries/Animated/NativeAnimatedHelper');
-} catch (e) {}
-
-// Set a noop for requestAnimationFrame in the test environment
-global.requestAnimationFrame = function (cb) {
-  return setTimeout(cb, 0);
+// Suppress console warnings/errors during tests
+global.console = {
+  ...console,
+  warn: jest.fn(),
+  error: jest.fn(),
 };
+
+// Mock LogBox
+jest.mock('react-native/Libraries/LogBox/LogBox', () => ({
+  install: jest.fn(),
+  uninstall: jest.fn(),
+  ignoreAllLogs: jest.fn(),
+}));
+
+// React Native 0.82.1 specific mocks
+jest.mock('react-native/Libraries/EventEmitter/NativeEventEmitter');
+
+// Global variables for React Native environment
+global.FormData = FormData;
+global.fetch = require('node-fetch');
+
+// Set timeout for async tests
+jest.setTimeout(15000);
+

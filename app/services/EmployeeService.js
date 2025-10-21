@@ -1,30 +1,65 @@
-import authAxios from './authAxios';
+import AuthAxios from './authAxios';
 
 class EmployeeService {
-  getEmployees = async () => {
-    const result = await authAxios.get('/v1/employees/');
-    return result;
-  };
+  async getEmployee(employeeId) {
+    try {
+      const response = await AuthAxios.get(`/employees/${employeeId}`);
+      return response.data;
+    } catch (error) {
+      console.error('Error fetching employee:', error);
+      throw error;
+    }
+  }
 
-  createEmployee = async (employee) => {
-    const result = await authAxios.post('/v1/employees/', employee);
-    return result;
-  };
+  async getEmployees(organizationId, page = 1, limit = 50) {
+    try {
+      const response = await AuthAxios.get(`/employees?organizationId=${organizationId}&page=${page}&limit=${limit}`);
+      return response.data;
+    } catch (error) {
+      console.error('Error fetching employees:', error);
+      throw error;
+    }
+  }
 
-  getEmployeeById = async (employeeId) => {
-    const result = await authAxios.get(`/v1/employees/${employeeId}`);
-    return result;
-  };
+  async updateEmployee(employeeId, employeeData) {
+    try {
+      const response = await AuthAxios.put(`/employees/${employeeId}`, employeeData);
+      return response.data;
+    } catch (error) {
+      console.error('Error updating employee:', error);
+      throw error;
+    }
+  }
 
-  updateEmployee = async (employee, employeeId) => {
-    const result = await authAxios.put(`/v1/employees/${employeeId}`, employee);
-    return result;
-  };
+  async updateEmployeeStatus(employeeId, status) {
+    try {
+      const response = await AuthAxios.put(`/employees/${employeeId}/status`, { status });
+      return response.data;
+    } catch (error) {
+      console.error('Error updating employee status:', error);
+      throw error;
+    }
+  }
 
-  deleteEmployee = async (employeeId) => {
-    const result = await authAxios.delete(`/v1/employees/${employeeId}`);
-    return result;
-  };
+  async getEmployeeTimeEntries(employeeId, startDate, endDate) {
+    try {
+      const response = await AuthAxios.get(`/employees/${employeeId}/time-entries?start=${startDate}&end=${endDate}`);
+      return response.data;
+    } catch (error) {
+      console.error('Error fetching employee time entries:', error);
+      throw error;
+    }
+  }
+
+  async searchEmployees(query, organizationId) {
+    try {
+      const response = await AuthAxios.get(`/employees/search?q=${query}&organizationId=${organizationId}`);
+      return response.data;
+    } catch (error) {
+      console.error('Error searching employees:', error);
+      throw error;
+    }
+  }
 }
 
 export default new EmployeeService();

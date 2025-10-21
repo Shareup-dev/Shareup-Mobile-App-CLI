@@ -1,33 +1,32 @@
-import React, {useEffect} from 'react';
-import {View, StyleSheet, TouchableOpacity, Text} from 'react-native';
-
-
+import React from 'react';
+import {StyleSheet, TouchableOpacity, Text} from 'react-native';
 
 import colors from '../../config/colors';
+import { Texts } from '../../Materials/Text';
 import Icon from '../Icon';
 
 export default function OptionBox({currentOption, onPress}) {
-
-
   return (
     <TouchableOpacity style={styles.container} onPress={onPress}>
       {currentOption.icon && (
         <Icon
           image={currentOption.icon}
-          type='FontAwesome5'
+          type="FontAwesome5"
           backgroundSizeRatio={1}
           size={15}
           color={colors.dimGray}
+          style={{marginLeft: 5, marginRight: 6}}
         />
       )}
 
-   
-      <Text style={styles.text}>{currentOption.value}</Text>
+      <Texts size={14} style={styles.text}>{currentOption.value}</Texts>
       <Icon
-      type='MaterialIcons'
+        type="MaterialIcons"
         name="keyboard-arrow-down"
         size={15}
+        backgroundSizeRatio={1}
         color={colors.dimGray}
+        style={{marginLeft: 5, marginRight: 5}}
       />
     </TouchableOpacity>
   );
@@ -35,18 +34,17 @@ export default function OptionBox({currentOption, onPress}) {
 
 const styles = StyleSheet.create({
   container: {
-    alignItems: 'center',
-    borderColor: colors.dimGray,
-    borderRadius: 5,
-    borderWidth: 1,
     display: 'flex',
     flexDirection: 'row',
-    margin: 5,
+    alignItems: 'center',
+    alignSelf: 'center',
+    borderWidth: 1,
+    borderColor: colors.dimGray,
+    borderRadius: 5,
     padding: 2,
   },
   text: {
-    color: colors.dimGray,
     fontSize: 14,
-    marginHorizontal: 5,
+    color: colors.dimGray,
   },
 });

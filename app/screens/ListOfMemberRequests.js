@@ -1,4 +1,4 @@
-import React, {useContext, useEffect, useState} from 'react';
+import React, { useEffect, useState} from 'react';
 import {
   View,
   StyleSheet,
@@ -9,7 +9,6 @@ import {
 } from 'react-native';
 import {HeaderWithBackArrow} from '../components/headers';
 import colors from '../config/colors';
-import fileStorage from '../config/fileStorage';
 // import routes from '../navigation/routes';
 import groupService from '../services/group.service';
 
@@ -18,12 +17,15 @@ export default function MemberRequest({navigation, route}) {
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(0);
 
+
   useEffect(() => {
     const fetchMemberRequests = async () => {
       setLoading(1);
       groupService
         .listOfRequests(groupData.id)
-        .then(res => setRequests(res.data))
+        .then(({data}) => {
+          setRequests(data)
+        })
         .catch(e => console.error(e.message))
         .finally(_ => setLoading(2));
     };
@@ -53,7 +55,6 @@ export default function MemberRequest({navigation, route}) {
   };
 
   const Item = ({item}) => {
-
     return (
       <View
         style={{
@@ -70,14 +71,14 @@ export default function MemberRequest({navigation, route}) {
           }}>
           <Image
             source={
-              item?.group?.image
-                ? {uri: fileStorage.baseUrl + item?.group?.image}
+              item?.userdata?.profilePicturePath
+                ? {uri:item?.userdata?.profilePicturePath}
                 : require('../assets/images/group-texture.png')
             }
             style={styles.img}
           />
           <View style={styles.item}>
-            <Text style={styles.title}>@{item.user.firstName}</Text>
+            <Text style={styles.title}>{item.userdata?.firstName}</Text>
             <Text>requesting to join </Text>
           </View>
         </View>

@@ -1,21 +1,16 @@
 import React from "react";
-import { View, StyleSheet, Text } from "react-native";
+import { View, StyleSheet, Text,TouchableHighlight } from "react-native";
 
 import UserProfilePicture from "../UserProfilePicture";
-import defaultStyles from "../../config/styles";
-import { TouchableHighlight } from "react-native-gesture-handler";
+import defaultStyles from "../../config/GlobalStyles";
 import colors from "../../config/colors";
-import Icon from "../Icon";
-import routes from "../../navigation/routes";
 
 export default function ChatListItem({
   title = "",
   profilePicture = "",
   lastMessage = "",
   lastMessageTime = "",
-  numberOfUnreadMessages = "",
-  lastMessageStatus = "",
-  isActive = "",
+item,
   onPress,
 }) {
   return (
@@ -40,7 +35,7 @@ export default function ChatListItem({
               defaultStyles.fontWeightMedium,
             ]}
           >
-            {title}
+            {item.user2FullName}
           </Text>
 
           <Text
@@ -50,7 +45,7 @@ export default function ChatListItem({
               defaultStyles.fontWeightMedium,
             ]}
           >
-            {lastMessage}
+            {item.user2}
           </Text>
         </View>
         {/** Right */}
@@ -65,34 +60,36 @@ export default function ChatListItem({
 
 const styles = StyleSheet.create({
   container: {
-    alignItems: "center",
     flexDirection: "row",
     marginHorizontal: 20,
-    marginVertical: 10,
-  },
-  dot: {
-    backgroundColor: colors.LightGray,
-    borderRadius: 100,
-    height: 5,
-    justifyContent: "center",
-    marginHorizontal: 5,
-    width: 5,
+    paddingVertical: 10,
+    alignItems: "center",
+    // borderBottomWidth: 1,
+    // borderBottomColor:'#cacaca60'
   },
   middle: {
     flexDirection: "column",
     width: "70%",
   },
+  right: {
+    alignSelf: "flex-start",
+    marginTop: 10,
+    alignItems: "center",
+    flexDirection: "row",
+  },
   profilePicture: {
     marginRight: 10,
   },
-  right: {
-    alignItems: "center",
-    alignSelf: "flex-start",
-    flexDirection: "row",
-    marginTop: 10,
-  },
   time: {
-    color: colors.dimGray,
     fontSize: 11,
+    color: colors.dimGray,
+  },
+  dot: {
+    width: 5,
+    height: 5,
+    backgroundColor: colors.LightGray,
+    borderRadius: 100,
+    justifyContent: "center",
+    marginHorizontal: 5,
   },
 });
