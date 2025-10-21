@@ -24,18 +24,17 @@ export const NotificationsProvider = ({ children }) => {
   useEffect(() => {
     try {
       // expose a minimal global bridge so other non-context modules can push notifications
-      // Works in RN where `global` is available; in web `window` will also receive it.
-      const g = typeof global !== 'undefined' ? global : typeof window !== 'undefined' ? window : null;
+      const g = typeof globalThis !== 'undefined' ? globalThis : typeof window !== 'undefined' ? window : null;
       if (g) g.__shareup_notify__ = addNotification;
     } catch (e) {
-      if (process.env.NODE_ENV === 'development') console.warn('NotificationsContext global bridge registration failed', e);
+      if (process.env.NODE_ENV === 'development') console.warn('NotificationsContext global bridge set error', e);
     }
     return () => {
       try {
-        const g = typeof global !== 'undefined' ? global : typeof window !== 'undefined' ? window : null;
+        const g = typeof globalThis !== 'undefined' ? globalThis : typeof window !== 'undefined' ? window : null;
         if (g && g.__shareup_notify__) delete g.__shareup_notify__;
       } catch (e) {
-        if (process.env.NODE_ENV === 'development') console.warn('NotificationsContext global bridge cleanup failed', e);
+        if (process.env.NODE_ENV === 'development') console.warn('NotificationsContext global bridge cleanup error', e);
       }
     };
   }, [addNotification]);
