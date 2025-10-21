@@ -21,7 +21,7 @@ export default function App() {
     },
   };
   const linking = {
-    prefixes: ['shareup://', 'https://shareup.qa'],
+    prefixes: ['shareup://', 'https://www.shareuptime.com'],
     config,
   };
 
