@@ -12,9 +12,7 @@ import colors from '../../config/colors';
 import Tab from '../buttons/Tab';
 import Icon from '../Icon';
 import defaultStyles from '../../config/GlobalStyles';
-
 export default function ListItemReceivedRequest({
-  email,
   title,
   tabTitle = 'Send Request',
   titleStyle,
@@ -25,7 +23,6 @@ export default function ListItemReceivedRequest({
   color,
   IconComponent,
   onPress,
-  onPressProfile,
   style,
   secondBtnAction,
   secondBtnTitle,
@@ -34,16 +31,11 @@ export default function ListItemReceivedRequest({
   showCloseButton = true,
   fullWidth,
   handleClose,
-  displayFirstButton = true,
-  isBottomSheet = false,
-
 }) {
-  
 
   return (
-    <TouchableWithoutFeedback onPress={onPress} >
+    <TouchableWithoutFeedback onPress={onPress}>
       <View style={[styles.listItem, style]}>
-      
         {IconComponent}
         {image && (
           <Image
