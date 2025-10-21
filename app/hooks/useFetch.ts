@@ -17,7 +17,7 @@ const useFetch = (serviceFunction: () => Promise<{ data: unknown[] }>) => {
     };
 
     fetchData();
-  }, []);
+  }, [serviceFunction]);
 
   return [records, loading, setRecords, error];
 };

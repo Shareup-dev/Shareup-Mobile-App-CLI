@@ -15,10 +15,11 @@ export default function useImagesPicker() {
         //allowsMultipleSelection: true,
         quality: 0.5,
       });
-      setFile(result.assets);
-      return result.assets;
+  const assets = result && result.assets ? result.assets : [];
+  setFile(assets);
+  return assets;
     } catch (error) {
-      console.error("Error reading an image", error);
+      if (process.env.NODE_ENV === 'development') console.warn('useImagesPicker pickImage error', error);
     }
   };
   const openCamera = async() => {
@@ -27,10 +28,11 @@ export default function useImagesPicker() {
       const result = await ImagePicker.launchCamera({
         quality: 0.5,
       });
-      setFile(result.assets);
-      return result.assets;
+  const assets = result && result.assets ? result.assets : [];
+  setFile(assets);
+  return assets;
     } catch (error) {
-      console.error("Error reading an image", error);
+      if (process.env.NODE_ENV === 'development') console.warn('useImagesPicker openCamera error', error);
     }
   };
 
