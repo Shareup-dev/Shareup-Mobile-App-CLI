@@ -17,11 +17,8 @@ class PostService {
   getPostByUserID = (uid, config) => AuthAxios.get(`user/posts/${uid}`, config);
   getPostByPostId = pid => AuthAxios.get(`posts/post-by-id/${pid}`);
   getSavedPost = uid => AuthAxios.get(`${uid}/getSavedPosts`);
-  deletePost = postId => AuthAxios.delete(`posts/${postId}`);
   editPost = (postId, data) => AuthAxios.put(`posts/${postId}`, data);
   getPosts = () => AuthAxios.get(`posts`);
-  likePost = (uid, pid, emoji) =>
-    AuthAxios.put(`${uid}/like-unlike/${pid}`, {emoji: emoji});
   listOfReactions = postid => AuthAxios.get(`reactions/${postid}`);
   sharePost = (uid, pid, data) => AuthAxios.post(`share/${uid}/${pid}`, data);
   getSharedPostById = id => AuthAxios.get(`share/${id}`);
