@@ -2,7 +2,7 @@ import React from 'react';
 import {ColorValue, Text, TextStyle} from 'react-native';
 
 type Props = {
-  children: String;
+  children: string;
   style?: TextStyle;
   size?: number;
   color?: ColorValue;

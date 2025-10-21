@@ -56,8 +56,8 @@ const Reactions: React.FC<Props> = props => {
   const displayReactions = useRef(new Animated.Value(0)).current;
 
   interface SelectedReactionType {
-    isReacted: Boolean;
-    selectReaction: String;
+    isReacted: boolean;
+    selectReaction: string;
   }
 
   const [selectedReaction, setSelectedReaction] =
