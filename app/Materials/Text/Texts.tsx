@@ -9,12 +9,12 @@ import {
 } from 'react-native';
 
 type Props = {
-  children: String;
+  children: string;
   style?: TextStyle;
   size?: number;
   color?: ColorValue;
-  light?: Boolean;
-  truncate?: Boolean;
+  light?: boolean;
+  truncate?: boolean;
   lines?: number;
   opacity?: number;
 };
