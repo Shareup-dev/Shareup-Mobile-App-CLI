@@ -12,22 +12,13 @@ const ICON_SIZE = 50;
 const TOUCH_DURATION = 500; //0.5 sec
 const {width} = Dimensions.get('screen');
 
-enum contentTypeEnum {
-  post = 'post',
-  comment = 'comment',
-  reply = 'reply',
-}
+const contentTypeEnum = {
+  post: 'post',
+  comment: 'comment',
+  reply: 'reply',
+};
 
-interface Props {
-  contentType: contentTypeEnum;
-  contentId: number;
-  emojiSize?: number;
-  isLiked: string;
-  setListOfReaction: (reactions: unknown) => void;
-  style?: ViewStyle;
-}
-
-const Reactions: React.FC<Props> = props => {
+const Reactions = props => {
   const {
     emojiSize = 12,
     isLiked,
@@ -55,7 +46,7 @@ const Reactions: React.FC<Props> = props => {
     scale: reactionRefs[index].current,
   }));
 
-  let hoverIndex: number | null = null;
+  let hoverIndex = null;
   let touched = false;
   let longPress = false;
   let xOffset = 0;
@@ -63,15 +54,9 @@ const Reactions: React.FC<Props> = props => {
   const translationX = useRef(new Animated.Value(0)).current;
   const displayReactions = useRef(new Animated.Value(0)).current;
 
-  interface SelectedReactionType {
-    isReacted: boolean;
-    selectReaction: string;
-  }
-
-  const [selectedReaction, setSelectedReaction] =
-    useState<SelectedReactionType>({
-      isReacted: isLiked === 'false' ? false : true,
-      selectReaction: isLiked === 'false' ? 'star' : isLiked,
+  const [selectedReaction, setSelectedReaction] = useState({
+    isReacted: isLiked === 'false' ? false : true,
+    selectReaction: isLiked === 'false' ? 'star' : isLiked,
     });
 
   const scaleHandler = (index, state = 1.7) => {
@@ -251,7 +236,7 @@ const Reactions: React.FC<Props> = props => {
             onTouchStart={onTouchStartHandler}
             onTouchEnd={onTouchEndHandler}>
             {selectedReaction.isReacted ? (
-              <Texts size={emojiSize} style={[styles.reactionBtn]}>
+              <Texts size={emojiSize} style={styles.reactionBtn}>
                 {`${findEmoji(selectedReaction.selectReaction)} ${
                   selectedReaction.selectReaction
                 }`}
@@ -264,7 +249,7 @@ const Reactions: React.FC<Props> = props => {
                   size={emojiSize * 2}
                   style={{marginRight: -7}}
                 />
-                <Texts style={[styles.reactionBtn]} size={emojiSize}>
+                <Texts style={styles.reactionBtn} size={emojiSize}>
                   Star
                 </Texts>
               </View>
