@@ -1,16 +1,7 @@
 import React from 'react';
 import {ColorValue, Text, TextStyle} from 'react-native';
 
-
-
-type Props = {
-  children: string;
-  style?: TextStyle;
-  size?: number;
-  color?: ColorValue;
-};
-
-const Header: React.FC<Props> = ({
+const Header = ({
   children,
   style,
   size = 18,
