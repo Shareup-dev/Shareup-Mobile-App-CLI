@@ -4,12 +4,8 @@ const reelScreenDetector = createSlice({
   name: "reelScreenDetector",
   initialState: false,
   reducers: {
-    setReelScreen: (state) => {
-      return (state = true);
-    },
-    unSetReelScreen: (state) => {
-      return (state = false);
-    },
+    setReelScreen: () => true,
+    unSetReelScreen: () => false,
   },
 });
 export default reelScreenDetector;

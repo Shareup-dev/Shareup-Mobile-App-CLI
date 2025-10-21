@@ -4,8 +4,8 @@ const feedPostsSlice = createSlice({
   name: 'feedPosts',
   initialState: [],
   reducers: {
-    reset: prev => {
-      return (prev = []);
+    reset: _prev => {
+      return (_prev = []);
     },
     firstFeed: (previousState, newFeedPost) => {
       return (previousState = newFeedPost.payload);
