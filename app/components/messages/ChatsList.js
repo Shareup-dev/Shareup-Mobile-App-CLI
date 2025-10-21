@@ -1,5 +1,5 @@
-import React, {useState} from 'react';
-import {FlatList, Text, TouchableOpacity, View} from 'react-native';
+import React from 'react';
+import {FlatList, Text, TouchableOpacity} from 'react-native';
 import routes from '../../navigation/routes';
 
 import ChatListItem from './ChatListItem';

@@ -1,9 +1,10 @@
 import React, {
   useContext,
   useState,
-  useCallback,
   useEffect,
   useRef,
+  useMemo,
+  useCallback,
 } from 'react';
 import {
   StyleSheet,
@@ -11,7 +12,6 @@ import {
   Dimensions,
   ActivityIndicator,
   View,
-  Text,
 } from 'react-native';
 import authContext from '../Contexts/authContext';
 import Screen from '../components/Screen';
@@ -20,7 +20,6 @@ import FeedTop from '../components/FeedTop';
 import colors from '../config/colors';
 import SwapCard from '../components/lists/SwapCard';
 
-import TrendingComponent from '../components/trending/TrendingComponent';
 import postService from '../services/post.service';
 import constants from '../config/constants';
 import {useDispatch, useSelector} from 'react-redux';
@@ -54,9 +53,9 @@ export default function NewsFeedScreen({navigation, route}) {
     } else {
       dispatch(feedPostsAction.setFeedPosts(data));
     }
-  }, [data]);
+  }, [data, dispatch, pageNo]);
 
-  const renderItem = ({item}) => {
+  const renderItem = useCallback(({item}) => {
     switch (item.allPostsType) {
       case constants.postTypes.SWAP:
         return (
@@ -107,7 +106,7 @@ export default function NewsFeedScreen({navigation, route}) {
           />
         );
     }
-  };
+  }, [navigation, route]);
 
   // const hideActivityIndicator = () => {
   //   setRefreshing(false);
@@ -130,9 +129,15 @@ export default function NewsFeedScreen({navigation, route}) {
         ref={ref}
         data={posts}
         ListHeaderComponent={ListHeader}
-        keyExtractor={(post, i) => i.toString()}
+        keyExtractor={(post, i) => post.id?.toString() || i.toString()}
         showsVerticalScrollIndicator={false}
         extraData={posts}
+        // Performance optimizations
+        removeClippedSubviews={true}
+        maxToRenderPerBatch={5}
+        updateCellsBatchingPeriod={50}
+        windowSize={10}
+        getItemLayout={undefined} // Dynamic height
         // onRefresh={handleRefresh}
         // refreshing={refreshing}
         renderItem={renderItem}

@@ -6,8 +6,6 @@ import {
   TouchableOpacity,
   Platform,
   Dimensions,
-  FlatList,
-  Keyboard,
 } from 'react-native';
 import Icon from '../components/Icon';
 import { groupPostsActions } from '../redux/groupPosts';
@@ -52,7 +50,6 @@ export default function AddPostScreen({ navigation, route }) {
   const { userData: user } = useContext(authContext)?.userState || {};
   const [loading, setLoading] = useState(false);
 
-  const [tagedUserData, setTagedUserData] = useState([]);
   const [placeholder, setPlaceHolder] = useState('We Share, Do you?');
   const dispatch = useDispatch();
   const postFeel = useSelector(state => state.postFeel);
@@ -60,16 +57,11 @@ export default function AddPostScreen({ navigation, route }) {
   const DEFAULT_TEXT = 'We Share, Do You ?';
   const SWAP_DEFAULT_TEXT = 'We Share, Do You ?';
   const HANG_SHARE_TEXT = 'We Share, Do You ?';
-  const isEdit = useSelector(state => state.updatePostMode);
-  //const postData = useSelector(state => state.updatePostData)
-  const groupid = useSelector(state => state.groupIdSlice);
   const postData = useSelector(state => state.postDataSlice);
   const textInputRef = useRef();
   const sharePostDrawerRef = useRef(null); // reference for the enhanced drawer.
   const createPostDrawerRef = useRef(null); // reference for the enhanced drawer.
   const privacyOptions = useMemo(() => common.privacyOptions, []);
-
-  const [error, setError] = useState('');
   const [text, setText] = useState('');
 
   const [imageUriArray, setImageUriArray] = useState([]);
