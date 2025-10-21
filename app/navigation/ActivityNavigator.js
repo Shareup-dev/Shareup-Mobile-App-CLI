@@ -1,5 +1,5 @@
 import React from "react";
-import { StyleSheet } from "react-native";
+// StyleSheet not used in this navigator
 import { createStackNavigator } from "@react-navigation/stack";
 
 import ActivityScreen from "../screens/ActivityScreen";
