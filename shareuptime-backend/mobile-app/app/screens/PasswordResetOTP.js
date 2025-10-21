@@ -15,7 +15,7 @@ const validationSchema = Yup.object().shape({
 });
 
 export default function PasswordResetOTP({ navigation, route }) {
-  const { email: username } = route?.params;
+  const username = route && route.params ? route.params.email : undefined;
 
   const [message, setMessage] = useState({
     text: 'Shareup has sent you a verification code to the email',
@@ -98,7 +98,11 @@ export default function PasswordResetOTP({ navigation, route }) {
       >
         <Text
           style={
-            message.type === 'success' ? { color: 'green' } : message.type === 'error' && 'crimson'
+            message.type === 'success'
+              ? { color: 'green' }
+              : message.type === 'error'
+              ? { color: 'crimson' }
+              : undefined
           }
         >
           {message.text}
