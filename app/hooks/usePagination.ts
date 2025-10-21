@@ -26,7 +26,9 @@ const usePagination = (
     };
 
     fetchData();
-  }, [pageNo]);
+  // Note: if `paginationService` is re-created frequently by a parent component,
+  // consider wrapping that function in useCallback to avoid refetch loops.
+  }, [pageNo, pageSize, endReached, paginationService]);
 
   const onBeforeReachEnd = () => {
     if (endReached) return;

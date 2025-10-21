@@ -1,5 +1,5 @@
 import React from 'react';
-import {View, StyleSheet, StatusBar} from 'react-native';
+import {View, StyleSheet, StatusBar, Text, Platform} from 'react-native';
 
 import Modal from 'react-native-modal';
 import {Ionicons, Feather} from 'react-native-vector-icons';
@@ -71,6 +71,6 @@ const styles = StyleSheet.create({
     height: '100%',
     margin: 0,
     padding: 0,
-    paddingTop: Constants.platform.ios ? StatusBar.currentHeight : 0,
+  paddingTop: Platform.OS === 'ios' ? StatusBar.currentHeight : 0,
   },
 });

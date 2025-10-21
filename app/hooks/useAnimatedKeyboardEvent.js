@@ -1,10 +1,30 @@
-import React, { useEffect } from "react";
+import { useEffect, useRef, useCallback } from "react";
 import { Animated, Keyboard, Platform, PixelRatio } from "react-native";
 
 const DURATION_TIME = 200;
 
 export default function useAnimatedKeyboardEvent(initialValue, finalValue) {
-  let currentValue = new Animated.Value(initialValue);
+  const currentValue = useRef(new Animated.Value(initialValue));
+
+  const keyboardWillShow = useCallback(() => {
+    if (PixelRatio.get() < 2.5) {
+      Animated.timing(currentValue.current, {
+        duration: DURATION_TIME,
+        toValue: finalValue,
+        useNativeDriver: false,
+      }).start();
+    }
+  }, [finalValue]);
+
+  const keyboardWillHide = useCallback(() => {
+    if (PixelRatio.get() < 2.5) {
+      Animated.timing(currentValue.current, {
+        duration: DURATION_TIME,
+        toValue: initialValue,
+        useNativeDriver: false,
+      }).start();
+    }
+  }, [initialValue]);
 
   useEffect(() => {
     const keyboardWillShowSub = Keyboard.addListener(
@@ -19,27 +39,7 @@ export default function useAnimatedKeyboardEvent(initialValue, finalValue) {
       keyboardWillShowSub.remove();
       keyboardWillHideSub.remove();
     };
-  }, [currentValue]);
+  }, [keyboardWillShow, keyboardWillHide]);
 
-  const keyboardWillShow = (event) => {
-    PixelRatio.get() < 2.5
-      ? Animated.timing(currentValue, {
-          duration: DURATION_TIME,
-          toValue: finalValue,
-          useNativeDriver: false,
-        }).start()
-      : null;
-  };
-
-  const keyboardWillHide = (event) => {
-    PixelRatio.get() < 2.5
-      ? Animated.timing(currentValue, {
-          duration: DURATION_TIME,
-          toValue: initialValue,
-          useNativeDriver: false,
-        }).start()
-      : null;
-  };
-
-  return { currentValue };
+  return { currentValue: currentValue.current };
 }

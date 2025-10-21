@@ -26,6 +26,8 @@ const emitLocal = (event, data) => {
 };
 
 let socket = null;
+// currentToken may be useful for future reconnection logic; silence unused var warning for now
+// eslint-disable-next-line no-unused-vars
 let currentToken = null;
 
 const getWsUrl = () => {
