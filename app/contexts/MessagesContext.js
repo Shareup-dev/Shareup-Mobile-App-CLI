@@ -16,7 +16,9 @@ export const MessagesProvider = ({ children }) => {
         ...prev,
         [convId]: [msg, ...(prev[convId] || [])],
       }));
-    } catch (e) {}
+    } catch (e) {
+      if (process.env.NODE_ENV === 'development') console.warn('addMessage error', e);
+    }
   }, []);
 
   const clearConversation = useCallback((convId) => {
@@ -33,12 +35,16 @@ export const MessagesProvider = ({ children }) => {
     try {
       const g = typeof global !== 'undefined' ? global : typeof window !== 'undefined' ? window : null;
       if (g) g.__shareup_new_message__ = addMessage;
-    } catch (e) {}
+    } catch (e) {
+      if (process.env.NODE_ENV === 'development') console.warn('MessagesContext global bridge registration failed', e);
+    }
     return () => {
       try {
         const g = typeof global !== 'undefined' ? global : typeof window !== 'undefined' ? window : null;
         if (g && g.__shareup_new_message__) delete g.__shareup_new_message__;
-      } catch (e) {}
+      } catch (e) {
+        if (process.env.NODE_ENV === 'development') console.warn('MessagesContext global bridge cleanup failed', e);
+      }
     };
   }, [addMessage]);
 
