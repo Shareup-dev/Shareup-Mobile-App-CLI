@@ -1,4 +1,4 @@
-import React, {useState, useContext} from 'react';
+import React, {useState} from 'react';
 import * as Yup from 'yup';
 import {ErrorMessage, Form, FormField, SubmitButton} from '../components/forms';
 import Toast from 'react-native-toast-message';
@@ -19,7 +19,9 @@ const SignupStepTwo = ({navigation, route}) => {
   const prevStepValues = route?.params;
 
   const [agreed, setagreed] = useState(false);
-  const [verified, setVerified] = useState(false);
+  // verified flag reserved for future verification flow (intentionally unused)
+  // eslint-disable-next-line no-unused-vars
+  const [verified, _setVerified] = useState(false);
   const [registerFailed, setRegisterFailed] = useState(false);
   const [registerError, setRegisterError] = useState('');
   const [loading, setLoading] = useState(false);
