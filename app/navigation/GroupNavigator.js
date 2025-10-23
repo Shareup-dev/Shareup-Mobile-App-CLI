@@ -1,5 +1,5 @@
 import React from 'react';
-import {StyleSheet} from 'react-native';
+// StyleSheet removed: not used in this navigator
 import {createStackNavigator} from '@react-navigation/stack';
 
 import GroupsScreen from '../screens/GroupsScreen';
@@ -103,6 +103,4 @@ export default function GroupNavigator() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {},
-});
+// no styles used in this navigator

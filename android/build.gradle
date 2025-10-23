@@ -7,9 +7,11 @@ ext {
     firebaseMessagingVersion = "21.1.0" // default: "21.1.0"
 
     buildToolsVersion = "30.0.2"
+    // Raise SDK versions to match modern native modules (react-native-maps, reanimated, etc.)
+    buildToolsVersion = "33.0.2"
     minSdkVersion = 21
-    compileSdkVersion = 30
-    targetSdkVersion = 30
+    compileSdkVersion = 35
+    targetSdkVersion = 35
     ndkVersion = "21.4.7075529"
     kotlinVersion = "1.9.23"  // Kotlin version for native modules that require kotlin-android plugin
 }
@@ -24,7 +26,8 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath("com.android.tools.build:gradle:4.2.2")
+        // Use a modern Android Gradle Plugin compatible with Gradle 8.x
+        classpath("com.android.tools.build:gradle:8.1.1")
         classpath 'com.google.android.gms:strict-version-matcher-plugin:1.2.1'
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:${kotlinVersion}")
     }
