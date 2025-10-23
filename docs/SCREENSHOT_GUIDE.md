@@ -165,16 +165,16 @@ Use the same content as Android but adjusted for iOS:
 
 #### Priority 2 (Highly Recommended - 3 More)
 
-1. **Reels/Video** (1284x2778px)
-2. **Messages** (1284x2778px)
-3. **Groups** (1284x2778px)
+4. **Reels/Video** (1284x2778px)
+5. **Messages** (1284x2778px)
+6. **Groups** (1284x2778px)
 
 #### Optional Additional Screens
 
-1. **Create Post** - Show content creation
-2. **Search** - Demonstrate discovery features
-3. **Notifications** - Display activity feed
-4. **Settings/Privacy** - Highlight privacy controls
+7. **Create Post** - Show content creation
+8. **Search** - Demonstrate discovery features
+9. **Notifications** - Display activity feed
+10. **Settings/Privacy** - Highlight privacy controls
 
 ### iOS Screenshot Checklist
 
