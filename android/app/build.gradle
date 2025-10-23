@@ -145,6 +145,9 @@ def enableHermes = project.ext.react.get("enableHermes", false);
 def nativeArchitectures = project.getProperties().get("reactNativeDebugArchitectures")
 
 android {
+    // Required by AGP 7.3+/8.x: specify the namespace for the module
+    // This should match your applicationId or package declared in AndroidManifest.xml
+    namespace "com.shareup"
     ndkVersion rootProject.ext.ndkVersion
 
     compileSdkVersion rootProject.ext.compileSdkVersion

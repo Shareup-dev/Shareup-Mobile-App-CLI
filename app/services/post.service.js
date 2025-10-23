@@ -7,7 +7,6 @@ class PostService {
     AuthAxios.get(`newsFeed_pagination/${email}/${pageNo}/${pageSize}`);
 
   // _onUploadProgress and _onDownloadProgress are intentionally unused here
-  // eslint-disable-next-line no-unused-vars
   createPost = (uid, data, _onUploadProgress, _onDownloadProgress) =>
     AuthAxios({
       method: 'post',

@@ -1,13 +1,13 @@
 import React from "react";
-import { StyleSheet, View, FlatList, Image, SafeAreaView, SectionList } from "react-native";
+import { StyleSheet, View, SafeAreaView, SectionList } from "react-native";
 import Screen from "../components/Screen";
 import { Text } from "react-native-paper";
 import ListItem from "../components/lists/ListItem";
-import defaultStyles from "../config/GlobalStyles";
+// defaultStyles imported but not used intentionally removed
 import Icon from "../components/Icon";
 import { Header, HeaderTitle, HeaderCloseIcon } from "../components/headers";
 import colors from "../config/colors";
-import { Title } from "react-native-paper";
+// Title not used
 import routes from "../navigation/routes";
 
 

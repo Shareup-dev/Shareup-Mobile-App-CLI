@@ -4,7 +4,6 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import routes from "./routes";
 import ChatRoomScreen from "../screens/ChatRoomScreen";
 import MessagesScreen from "../screens/MessagesScreen";
-import ChatTestScreen from "../screens/ChatTestScreen";
 import AddNewFriendScreen from "../screens/AddNewFriendScreen";
 
 export default function MessagesNavigator() {
@@ -22,7 +21,7 @@ export default function MessagesNavigator() {
         component={AddNewFriendScreen}
       />
 
-      {/* <Stack.Screen name="ChatTest" component={ChatTestScreen} /> */}
+  {/* ChatTestScreen removed from imports; route commented out intentionally */}
     </Stack.Navigator>
   );
 }

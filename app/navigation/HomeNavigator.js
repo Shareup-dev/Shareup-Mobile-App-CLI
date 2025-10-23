@@ -1,5 +1,5 @@
 import React from 'react';
-import {StyleSheet} from 'react-native';
+// StyleSheet removed - not used in this navigator
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import routes from './routes';
 
@@ -13,7 +13,7 @@ import ReelPlayer from '../screens/ReelPlayer';
 import AddPostScreen from '../screens/AddPostScreen';
 import TagPeople from '../screens/tagPeople';
 import FeelingAndActivity from '../screens/feelingAndActivity';
-import {useHeaderHeight} from '@react-navigation/stack';
+// useHeaderHeight removed — not used
 import AddCommentsOnReels from '../screens/addCommentsOnReels';
 import SavedPostsScreen from '../screens/SavedPostsScreen';
 import PostDetailScreen from '../screens/PostDetailScreen';
@@ -34,7 +34,7 @@ import ListOfReactions from '../screens/ListOfReactions.screen';
 import ListOfFriendsAndFollowers from '../screens/ListOfFriendsAndFollowers';
 
 const Stack = createNativeStackNavigator();
-const headerHeight = useHeaderHeight;
+// headerHeight not used; remove to satisfy lint
 export default function HomeNavigator() {
   return (
     <Stack.Navigator
@@ -117,10 +117,4 @@ export default function HomeNavigator() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {},
-  header: {
-    height: 10,
-    paddingTop: 0,
-  },
-});
+// No navigator-specific styles required

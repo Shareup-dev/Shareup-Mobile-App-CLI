@@ -15,7 +15,7 @@ export default function ListOfActivities(props) {
   const dispatch = useDispatch();
 
   const ActivityCard = ({activity}) => {
-    const {name, icon, color, type} = activity;
+    const {name, icon, color} = activity;
     return (
       <TouchableOpacity
         activeOpacity={0.6}
