@@ -1,5 +1,5 @@
 import React from "react";
-import { View, StyleSheet } from "react-native";
+// StyleSheet not used in this navigator
 import { createStackNavigator } from "@react-navigation/stack";
 
 import ActivityScreen from "../screens/ActivityScreen";
@@ -10,7 +10,7 @@ import SentRequests from "../screens/SentRequests";
 import routes from "./routes";
 import UserProfileScreen from "../screens/UserProfileScreen";
 
-export default function ActivityNavigation(props) {
+export default function ActivityNavigation() {
   const Stack = createStackNavigator();
 
   return (
