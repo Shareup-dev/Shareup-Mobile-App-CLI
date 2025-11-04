@@ -1,0 +1,71 @@
+{
+  "app": {
+    "name": "ShareUp",
+    "slug": "shareup",
+    "version": "0.0.1",
+    "buildNumber": "1"
+  },
+  "platforms": {
+    "android": {
+      "packageName": "com.shareup",
+      "versionCode": 1,
+      "versionName": "0.0.1",
+      "minSdkVersion": 21,
+      "targetSdkVersion": 30,
+      "compileSdkVersion": 30
+    },
+    "ios": {
+      "bundleIdentifier": "com.shareup",
+      "version": "0.0.1",
+      "buildNumber": "1",
+      "minimumOSVersion": "12.0"
+    }
+  },
+  "backend": {
+    "production": {
+      "apiUrl": "https://www.shareuptime.com",
+      "wsUrl": "wss://www.shareuptime.com"
+    },
+    "staging": {
+      "apiUrl": "https://staging.shareuptime.com",
+      "wsUrl": "wss://staging.shareuptime.com"
+    },
+    "development": {
+      "apiUrl": "http://localhost:4000",
+      "wsUrl": "ws://localhost:4000"
+    }
+  },
+  "features": {
+    "reactions": true,
+    "reels": true,
+    "stories": true,
+    "groups": true,
+    "albums": true,
+    "swap": true,
+    "mapView": true,
+    "realTimeMessaging": true,
+    "pushNotifications": true,
+    "deepLinking": true
+  },
+  "deployment": {
+    "lastBuildDate": "2025-11-04",
+    "lastDeployDate": null,
+    "buildType": "debug",
+    "releaseNotes": {
+      "0.0.1": {
+        "date": "2025-11-04",
+        "changes": [
+          "Initial release",
+          "Core features implemented",
+          "Android and iOS support"
+        ]
+      }
+    }
+  },
+  "metadata": {
+    "author": "ShareUp Development Team",
+    "repository": "https://github.com/Shareup-dev/Shareup-Mobile-App-CLI",
+    "license": "MIT",
+    "documentation": "README.md"
+  }
+}
