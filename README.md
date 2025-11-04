@@ -494,3 +494,67 @@ If the client connects, you'll see `CLIENT: connected <socketId>`; otherwise you
 - **Bundle Size**: Reduced by 1MB
 
 See `SECURITY_FIXES.md` for detailed security resolution report.
+
+---
+
+## 📦 Deployment & Production
+
+### Quick Deploy Scripts
+
+```bash
+# Deploy both platforms (automated)
+./quick-deploy.sh both
+
+# Android only
+cd android && ./deploy-android.sh
+
+# iOS only (macOS required)
+cd ios && ./deploy-ios.sh
+```
+
+### Version Management
+
+```bash
+# Bump version before release
+./version-bump.sh patch   # 0.0.1 -> 0.0.2
+./version-bump.sh minor   # 0.0.1 -> 0.1.0
+./version-bump.sh major   # 0.0.1 -> 1.0.0
+```
+
+### Store Submission Ready ✅
+
+- **Android**: APK & AAB generation automated
+- **iOS**: Archive creation automated  
+- **Keystore**: Auto-generation for Android
+- **CI/CD**: GitHub Actions workflow included
+
+### Deployment Documentation
+
+- 📖 [Deployment Guide](./DEPLOYMENT_GUIDE.md) - Comprehensive deployment instructions
+- ✅ [Release Checklist](./RELEASE_CHECKLIST.md) - Pre-release verification
+- 🔧 [CI/CD Workflow](./.github/workflows/build-deploy.yml) - Automated builds
+
+### Store Submission Links
+
+- **Google Play Console**: https://play.google.com/console
+- **App Store Connect**: https://appstoreconnect.apple.com
+
+### Build Outputs
+
+All builds are automatically copied to `build-output/` directory with timestamps:
+- Android: APK and AAB files
+- iOS: Archive files
+
+---
+
+## 🎉 Ready for Production
+
+ShareUp Mobile App is **production-ready** and fully prepared for:
+- ✅ Google Play Store submission
+- ✅ Apple App Store submission
+- ✅ Enterprise distribution
+- ✅ Beta testing (TestFlight/Play Console)
+
+**Current Version**: 0.0.1  
+**Last Updated**: November 4, 2025  
+**Status**: Ready for Store Deployment 🚀
