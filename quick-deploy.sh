@@ -1,6 +1,12 @@
 #!/bin/bash
-# ShareUp Quick Deploy - Tüm platformlar için hızlı deployment
+# ShareUp Quick Deploy - Complete deployment automation
 # Usage: ./quick-deploy.sh [android|ios|both]
+# 
+# This script automates the entire deployment process:
+# - Installs dependencies
+# - Runs tests and linting
+# - Builds for target platform(s)
+# - Creates ready-to-upload packages
 
 set -e
 
@@ -14,11 +20,14 @@ NC='\033[0m'
 PLATFORM=${1:-both}
 
 echo -e "${BLUE}"
-echo "╔════════════════════════════════════════╗"
-echo "║   ShareUp Quick Deploy Script          ║"
-echo "║   Build & Deploy için tek komut        ║"
-echo "╚════════════════════════════════════════╝"
+echo "╔═══════════════════════════════════════════╗"
+echo "║   ShareUp Quick Deploy Script              ║"
+echo "║   Complete Build & Deploy Automation       ║"
+echo "╚═══════════════════════════════════════════╝"
 echo -e "${NC}"
+
+echo -e "${YELLOW}Platform: $PLATFORM${NC}"
+echo -e "${YELLOW}Date: $(date '+%Y-%m-%d %H:%M:%S')${NC}\n"
 
 # Check if in root directory
 if [ ! -f "package.json" ]; then
@@ -84,20 +93,41 @@ case $PLATFORM in
 esac
 
 # Step 5: Summary
-echo -e "\n${GREEN}╔════════════════════════════════════════╗${NC}"
-echo -e "${GREEN}║        🎉 Build Complete! 🎉           ║${NC}"
-echo -e "${GREEN}╚════════════════════════════════════════╝${NC}\n"
+echo -e "\n${GREEN}╔═══════════════════════════════════════════╗${NC}"
+echo -e "${GREEN}║        🎉 Deployment Complete! 🎉         ║${NC}"
+echo -e "${GREEN}╚═══════════════════════════════════════════╝${NC}\n"
 
-echo -e "${YELLOW}📦 Build outputs:${NC}"
+echo -e "${YELLOW}📦 Build outputs are in:${NC} ${GREEN}build-output/${NC}\n"
 if [ -d "build-output" ]; then
-    ls -lh build-output/ | tail -n +2
+    echo -e "${YELLOW}Latest builds:${NC}"
+    ls -lhtr build-output/ | tail -n 5 | awk '{print "   " $9 " (" $5 ")"}'
 else
-    echo -e "${YELLOW}No build outputs found${NC}"
+    echo -e "${RED}⚠️  No build outputs found${NC}"
 fi
 
-echo -e "\n${BLUE}📋 Next steps:${NC}"
-echo -e "1. Test the builds on devices"
-echo -e "2. Upload to stores:"
-echo -e "   - Android: https://play.google.com/console"
-echo -e "   - iOS: https://appstoreconnect.apple.com"
-echo -e "\n${GREEN}✅ All done!${NC}\n"
+echo -e "\n${BLUE}📋 Next Steps:${NC}"
+echo -e "${GREEN}1. Test the builds on real devices${NC}"
+echo -e "${GREEN}2. Upload to app stores:${NC}"
+if [[ "$PLATFORM" == "android" || "$PLATFORM" == "both" ]]; then
+    echo -e "   ${BLUE}Android:${NC} https://play.google.com/console"
+fi
+if [[ "$PLATFORM" == "ios" || "$PLATFORM" == "both" ]]; then
+    echo -e "   ${BLUE}iOS:${NC} https://appstoreconnect.apple.com"
+fi
+echo -e "${GREEN}3. Monitor deployment status${NC}"
+echo -e "${GREEN}4. Prepare marketing materials${NC}"
+
+echo -e "\n${YELLOW}📱 Installation Commands:${NC}"
+if [[ "$PLATFORM" == "android" || "$PLATFORM" == "both" ]]; then
+    LATEST_APK=$(ls -t build-output/*.apk 2>/dev/null | head -1)
+    if [ -n "$LATEST_APK" ]; then
+        echo -e "${BLUE}Android:${NC} adb install $LATEST_APK"
+    fi
+fi
+
+echo -e "\n${YELLOW}📚 Documentation:${NC}"
+echo -e "• Deployment Guide: ./DEPLOYMENT_GUIDE.md"
+echo -e "• Release Checklist: ./RELEASE_CHECKLIST.md"
+echo -e "• Team Readiness: ./TEAM_DEPLOYMENT_READY.md"
+
+echo -e "\n${GREEN}✅ All done! Ready for app store submission! 🚀${NC}\n"
