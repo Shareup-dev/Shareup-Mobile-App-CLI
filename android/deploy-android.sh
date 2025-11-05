@@ -1,6 +1,7 @@
 #!/bin/bash
 # ShareUp Android Deployment Script
 # This script builds and prepares Android app for deployment
+# Usage: ./deploy-android.sh [release|debug]
 
 set -e  # Exit on any error
 
@@ -19,6 +20,8 @@ PACKAGE_NAME="com.shareup"
 BUILD_TYPE=${1:-release}  # Default to release, can pass 'debug' as argument
 
 echo -e "${YELLOW}📦 Build Type: $BUILD_TYPE${NC}"
+echo -e "${YELLOW}📱 App: $APP_NAME${NC}"
+echo -e "${YELLOW}📦 Package: $PACKAGE_NAME${NC}"
 
 # Check if we're in the right directory
 if [ ! -f "build.gradle" ]; then
@@ -146,19 +149,31 @@ echo -e "\n${GREEN}======================================"
 echo -e "✅ Android Deployment Complete!"
 echo -e "======================================${NC}"
 echo -e "\n${YELLOW}📋 Summary:${NC}"
-echo -e "Build Type: $BUILD_TYPE"
+echo -e "App: $APP_NAME"
 echo -e "Package: $PACKAGE_NAME"
-echo -e "Output: $OUTPUT_DIR"
+echo -e "Build Type: $BUILD_TYPE"
+echo -e "Output Directory: $OUTPUT_DIR"
 echo -e "\n${YELLOW}📱 Next Steps:${NC}"
 
 if [ "$BUILD_TYPE" = "release" ]; then
-    echo -e "1. Test the APK: adb install $APK_PATH"
-    echo -e "2. Upload AAB to Play Console: $AAB_PATH"
-    echo -e "3. Fill in store listing details"
-    echo -e "4. Submit for review"
+    echo -e "1. ${GREEN}Test APK on device:${NC}"
+    echo -e "   adb install $APK_PATH"
+    echo -e "2. ${GREEN}Upload to Google Play Console:${NC}"
+    echo -e "   → https://play.google.com/console"
+    echo -e "   → Upload the AAB file: $AAB_PATH"
+    echo -e "3. ${GREEN}Fill in store listing details${NC}"
+    echo -e "4. ${GREEN}Submit for review${NC}"
+    echo -e "\n${YELLOW}📝 Important Notes:${NC}"
+    echo -e "• Keep your keystore file safe: app/my-release-key.keystore"
+    echo -e "• Backup keystore passwords securely"
+    echo -e "• Test thoroughly before production release"
 else
-    echo -e "1. Test the APK: adb install $APK_PATH"
-    echo -e "2. Debug on device: adb logcat | grep ShareUp"
+    echo -e "1. ${GREEN}Install on device:${NC}"
+    echo -e "   adb install $APK_PATH"
+    echo -e "2. ${GREEN}Debug logs:${NC}"
+    echo -e "   adb logcat | grep ShareUp"
+    echo -e "3. ${GREEN}Check app info:${NC}"
+    echo -e "   adb shell dumpsys package $PACKAGE_NAME"
 fi
 
 echo -e "\n${GREEN}🎉 Done!${NC}\n"
