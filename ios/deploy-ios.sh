@@ -1,6 +1,7 @@
 #!/bin/bash
 # ShareUp iOS Deployment Script
 # This script prepares iOS app for deployment to TestFlight/App Store
+# Usage: ./deploy-ios.sh [Release|Debug]
 
 set -e  # Exit on any error
 
@@ -21,6 +22,8 @@ WORKSPACE="shareup.xcworkspace"
 CONFIGURATION=${1:-Release}  # Default to Release, can pass 'Debug' as argument
 
 echo -e "${YELLOW}📦 Configuration: $CONFIGURATION${NC}"
+echo -e "${YELLOW}📱 App: $APP_NAME${NC}"
+echo -e "${YELLOW}🔧 Workspace: $WORKSPACE${NC}"
 
 # Check if we're in the right directory
 if [ ! -d "$APP_NAME.xcodeproj" ]; then
@@ -151,38 +154,44 @@ echo -e "\n${GREEN}======================================"
 echo -e "✅ iOS Build Process Complete!"
 echo -e "======================================${NC}"
 echo -e "\n${YELLOW}📋 Summary:${NC}"
+echo -e "App: $APP_NAME"
 echo -e "Configuration: $CONFIGURATION"
 echo -e "Workspace: $WORKSPACE"
 echo -e "Scheme: $SCHEME"
 
 if [ "$CONFIGURATION" = "Release" ]; then
     echo -e "\n${YELLOW}📱 Next Steps for App Store Deployment:${NC}"
-    echo -e "${BLUE}1. Open Xcode:${NC}"
+    echo -e "\n${BLUE}1. Open Xcode:${NC}"
     echo -e "   open $WORKSPACE"
     echo -e "\n${BLUE}2. Configure Code Signing:${NC}"
-    echo -e "   - Select project in Navigator"
-    echo -e "   - Go to 'Signing & Capabilities'"
-    echo -e "   - Select your Team"
-    echo -e "   - Ensure 'Automatically manage signing' is checked"
+    echo -e "   • Select project in Navigator"
+    echo -e "   • Go to 'Signing & Capabilities'"
+    echo -e "   • Select your Team"
+    echo -e "   • Ensure 'Automatically manage signing' is checked"
     echo -e "\n${BLUE}3. Archive and Upload:${NC}"
-    echo -e "   - Product → Archive"
-    echo -e "   - Window → Organizer"
-    echo -e "   - Select archive and click 'Distribute App'"
-    echo -e "   - Choose 'App Store Connect'"
-    echo -e "   - Follow the wizard"
+    echo -e "   • Product → Archive"
+    echo -e "   • Window → Organizer"
+    echo -e "   • Select archive and click 'Distribute App'"
+    echo -e "   • Choose 'App Store Connect'"
+    echo -e "   • Follow the wizard"
     echo -e "\n${BLUE}4. Alternative - Command Line Upload:${NC}"
     echo -e "   xcrun altool --upload-app -t ios -f build/$APP_NAME.ipa \\"
     echo -e "       -u YOUR_APPLE_ID -p @keychain:AC_PASSWORD"
+    echo -e "\n${YELLOW}📝 Important Notes:${NC}"
+    echo -e "• Ensure you have an Apple Developer account"
+    echo -e "• App Store Connect: https://appstoreconnect.apple.com"
+    echo -e "• TestFlight for beta testing available"
 else
     echo -e "\n${YELLOW}📱 Next Steps for Testing:${NC}"
-    echo -e "1. Open in Xcode: open $WORKSPACE"
-    echo -e "2. Select a simulator or device"
-    echo -e "3. Press ⌘R to run"
+    echo -e "1. ${GREEN}Open in Xcode:${NC} open $WORKSPACE"
+    echo -e "2. ${GREEN}Select a simulator or device${NC}"
+    echo -e "3. ${GREEN}Press ⌘R to run${NC}"
 fi
 
 echo -e "\n${YELLOW}📚 Additional Resources:${NC}"
-echo -e "App Store Connect: https://appstoreconnect.apple.com"
-echo -e "TestFlight Guide: https://developer.apple.com/testflight/"
-echo -e "Code Signing Guide: https://developer.apple.com/support/code-signing/"
+echo -e "• App Store Connect: https://appstoreconnect.apple.com"
+echo -e "• TestFlight Guide: https://developer.apple.com/testflight/"
+echo -e "• Code Signing Guide: https://developer.apple.com/support/code-signing/"
+echo -e "• Xcode Help: https://developer.apple.com/xcode/"
 
 echo -e "\n${GREEN}🎉 Done!${NC}\n"
