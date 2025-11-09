@@ -2,21 +2,21 @@
   "app": {
     "name": "ShareUp",
     "slug": "shareup",
-    "version": "0.0.1",
+    "version": "1.0.0",
     "buildNumber": "1"
   },
   "platforms": {
     "android": {
       "packageName": "com.shareup",
       "versionCode": 1,
-      "versionName": "0.0.1",
+      "versionName": "1.0.0",
       "minSdkVersion": 21,
       "targetSdkVersion": 30,
       "compileSdkVersion": 30
     },
     "ios": {
       "bundleIdentifier": "com.shareup",
-      "version": "0.0.1",
+      "version": "1.0.0",
       "buildNumber": "1",
       "minimumOSVersion": "12.0"
     }
@@ -27,12 +27,12 @@
       "wsUrl": "wss://www.shareuptime.com"
     },
     "staging": {
-      "apiUrl": "https://staging.shareuptime.com",
-      "wsUrl": "wss://staging.shareuptime.com"
+      "apiUrl": "https://www.shareuptime.com",
+      "wsUrl": "wss://www.shareuptime.com"
     },
     "development": {
-      "apiUrl": "http://localhost:4000",
-      "wsUrl": "ws://localhost:4000"
+      "apiUrl": "https://www.shareuptime.com",
+      "wsUrl": "wss://www.shareuptime.com"
     }
   },
   "features": {
@@ -48,10 +48,19 @@
     "deepLinking": true
   },
   "deployment": {
-    "lastBuildDate": "2025-11-04",
+    "lastBuildDate": "2025-11-09",
     "lastDeployDate": null,
-    "buildType": "debug",
+    "buildType": "production",
     "releaseNotes": {
+      "1.0.0": {
+        "date": "2025-11-09",
+        "changes": [
+          "Production release",
+          "ShareUpTime.com backend integration complete",
+          "All features stable and tested",
+          "Android and iOS production ready"
+        ]
+      },
       "0.0.1": {
         "date": "2025-11-04",
         "changes": [
