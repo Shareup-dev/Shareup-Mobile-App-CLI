@@ -1,6 +1,6 @@
 {
   "name": "shareup",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "android": "react-native run-android",
@@ -8,7 +8,13 @@
     "start": "react-native start",
     "test": "jest",
     "lint": "eslint app/ --ext .js,.jsx,.ts,.tsx",
-    "lint:md": "markdownlint -c .markdownlint.json -i .markdownlintignore '**/*.md' || true"
+    "lint:md": "markdownlint -c .markdownlint.json -i .markdownlintignore '**/*.md' || true",
+    "android:clean": "cd android && ./gradlew clean",
+    "android:build": "cd android && ./gradlew assembleRelease",
+    "android:bundle": "cd android && ./gradlew bundleRelease",
+    "ios:pods": "cd ios && pod install",
+    "ios:clean": "cd ios && xcodebuild clean -workspace shareup.xcworkspace -scheme shareup",
+    "postinstall": "echo 'Dependencies installed. Run npm run ios:pods for iOS setup.'"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "^2.2.0",
