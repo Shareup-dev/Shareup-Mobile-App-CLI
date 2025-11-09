@@ -2,12 +2,18 @@ module.exports = {
   preset: 'react-native',
   testEnvironment: 'node',
   transformIgnorePatterns: [
-    'node_modules/(?!(react-native|@react-native|@react-navigation|react-native-vector-icons|react-native-image-picker|react-native-safe-area-context|react-native-screens|react-native-reanimated|react-native-gesture-handler|react-native-async-storage|@react-native-async-storage|socket\\.io-client)/)',
+    // Let babel-jest transform all node_modules that need it
+    'node_modules/(?!((jest-)?react-native|@react-native(-community)?|@react-navigation|react-native-vector-icons|react-native-image-picker|react-native-safe-area-context|react-native-screens|react-native-reanimated|react-native-gesture-handler|react-native-async-storage|@react-native-async-storage|@react-native-masked-view|socket\\.io-client)/)',
   ],
+  transform: {
+    '^.+\\.(js|jsx|ts|tsx)$': 'babel-jest',
+  },
   moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'json', 'node'],
   moduleNameMapper: {
     '\\.(jpg|jpeg|png|gif|svg|ttf|woff|woff2)$': '<rootDir>/__mocks__/fileMock.js',
     '^react-native/jest/mock$': '<rootDir>/__mocks__/react-native_jest_mock.js',
+    // Skip problematic Flow-typed modules in react-native
+    '^react-native/(.*)$': 'react-native/$1',
   },
   setupFilesAfterEnv: ['<rootDir>/jest.setup.js'],
   testMatch: ['**/__tests__/**/*.js', '**/?(*.)+(spec|test).js'],
