@@ -59,6 +59,11 @@ jobs:
       - name: Make Gradle executable
         run: chmod +x android/gradlew
       
+      - name: Decode and prepare Android keystore
+        run: |
+          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 --decode > android/app/shareup-key.keystore
+          echo "Keystore decoded and saved"
+      
       - name: Build Android Debug APK
         run: |
           cd android
@@ -69,7 +74,7 @@ jobs:
           cd android
           ./gradlew assembleRelease
         env:
-          MYAPP_UPLOAD_STORE_FILE: ${{ secrets.ANDROID_KEYSTORE_FILE }}
+          MYAPP_UPLOAD_STORE_FILE: shareup-key.keystore
           MYAPP_UPLOAD_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           MYAPP_UPLOAD_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
           MYAPP_UPLOAD_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
@@ -79,7 +84,7 @@ jobs:
           cd android
           ./gradlew bundleRelease
         env:
-          MYAPP_UPLOAD_STORE_FILE: ${{ secrets.ANDROID_KEYSTORE_FILE }}
+          MYAPP_UPLOAD_STORE_FILE: shareup-key.keystore
           MYAPP_UPLOAD_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           MYAPP_UPLOAD_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
           MYAPP_UPLOAD_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
