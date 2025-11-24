@@ -1,8 +1,8 @@
 import React from 'react';
-import {Text, View, StyleSheet} from 'react-native';
+import {View, StyleSheet} from 'react-native';
 import {MaterialCommunityIcons} from 'react-native-vector-icons';
 import MaskedView from '@react-native-masked-view/masked-view';
-import colors from '../config/colors';
+// import colors from '../config/colors'; // Unused
 
 const size = 40;
 
