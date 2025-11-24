@@ -43,7 +43,8 @@ export default function MapViewScreen ({navigation,route}) {
         setRegion(region);
       }
     const confirmLocation = () => {
-        location = region
+        // location = region // Fixed: location was not defined
+        dispatch(locationActions.setLocation(region));
         navigation.navigate(routes.SHIPPING_ADDRESS)
     }
       
