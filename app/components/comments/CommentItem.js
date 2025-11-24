@@ -6,6 +6,7 @@ import {
   TouchableWithoutFeedback,
   Dimensions,
   Alert,
+  Keyboard,
 } from 'react-native';
 import moment from 'moment';
 import colors from '../../config/colors';
