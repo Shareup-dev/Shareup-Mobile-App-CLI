@@ -6,7 +6,7 @@
 [![Backend](https://img.shields.io/badge/Backend-ShareUpTime.com-orange)](https://www.shareuptime.com)
 [![Version](https://img.shields.io/badge/Version-1.0.0-green)](./package.json)
 
-**Production-ready social media platform fully integrated with ShareUpTime.com backend**
+Production-ready social media platform fully integrated with ShareUpTime.com backend
 
 ## 🎯 Project Status
 
@@ -71,7 +71,7 @@ npm run ios
 
 ### Project Structure
 
-```
+```bash
 app/
 ├── screens/         # 70 feature screens
 ├── components/      # 132 reusable UI components
@@ -88,8 +88,8 @@ app/
 
 All services are configured for **ShareUpTime.com** production backend:
 
-- **API Base URL**: https://www.shareuptime.com
-- **WebSocket URL**: wss://www.shareuptime.com
+- **API Base URL**: <https://www.shareuptime.com>
+- **WebSocket URL**: <wss://www.shareuptime.com>
 - **Authentication**: JWT-based with secure token storage
 - **Services**: 20 backend services (auth, posts, groups, messages, stories, etc.)
 
