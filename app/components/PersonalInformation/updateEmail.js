@@ -3,12 +3,12 @@ import React, {useContext, useState} from 'react';
 import {
   View,
   StyleSheet,
-  KeyboardAvoidingView,
+  // KeyboardAvoidingView,
   Text,
   TextInput,
   TouchableOpacity,
-  TouchableWithoutFeedback,
-  Keyboard,
+  // TouchableWithoutFeedback,
+  // Keyboard,
 } from 'react-native';
 import AuthContext from '../../Contexts/authContext';
 import {HeaderWithBackArrow} from '../../components/headers';
