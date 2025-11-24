@@ -2,7 +2,7 @@ import React from 'react';
 import {View, StyleSheet, StatusBar, Text, Platform} from 'react-native';
 
 import Modal from 'react-native-modal';
-import {Ionicons, Feather} from 'react-native-vector-icons';
+// import {Ionicons, Feather} from 'react-native-vector-icons'; // Unused
 
 import {Header, HeaderButton, HeaderTitle} from './headers';
 import colors from '../config/colors';
