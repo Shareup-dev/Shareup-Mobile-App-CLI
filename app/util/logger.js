@@ -3,7 +3,7 @@ try {
   // optional dependency in some environments
   // require used to avoid static import errors in test envs
   Bugsnag = require('@bugsnag/expo');
-} catch (e) {
+} catch {
   Bugsnag = null;
 }
 

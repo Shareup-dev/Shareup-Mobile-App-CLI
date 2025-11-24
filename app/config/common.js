@@ -1,7 +1,4 @@
-import React,{useContext} from 'react';
-import { Text } from 'react-native-paper';
-//const {userData: loggedInUser} = useContext(AuthContext).userState;
-
+// Configuration for privacy options and other common settings
 
 const common = {
   //...............Privacy Options.................//
