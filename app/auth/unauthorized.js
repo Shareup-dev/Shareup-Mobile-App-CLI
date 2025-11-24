@@ -12,7 +12,7 @@ export const triggerUnauthorized = () => {
   for (const cb of Array.from(listeners)) {
     try {
       cb();
-    } catch (error) {
+    } catch {
       // swallow errors from listeners
       // console.debug('unauthorized listener error', error);
     }
