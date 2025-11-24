@@ -1,4 +1,4 @@
-import React, { Component,useEffect } from 'react';
+import React, { Component /* , useEffect */ } from 'react';
 import Video from 'react-native-video';
 import {
     TouchableWithoutFeedback,
@@ -800,15 +800,15 @@ export default class VideoPlayer extends Component{
      initSeekPanResponder() {
         this.player.seekPanResponder = PanResponder.create({
             // Ask to be the responder.
-            onStartShouldSetPanResponder: (evt, gestureState) => true,
-            onMoveShouldSetPanResponder: (evt, gestureState) => true,
+            onStartShouldSetPanResponder: (_, __) => true,
+            onMoveShouldSetPanResponder: (_, __) => true,
 
             /**
              * When we start the pan tell the machine that we're
              * seeking. This stops it from updating the seekbar
              * position in the onProgress listener.
              */
-            onPanResponderGrant: (evt, gestureState) => {
+            onPanResponderGrant: (evt, _) => {
                 let state = this.state;
                 this.clearControlTimeout();
                 const position = evt.nativeEvent.locationX;
@@ -850,7 +850,7 @@ export default class VideoPlayer extends Component{
              * If you seek to the end of the video we fire the
              * onEnd callback
              */
-            onPanResponderRelease: (evt, gestureState) => {
+            onPanResponderRelease: (_, __) => {
                 const time = this.calculateTimeFromSeekerPosition();
                 let state = this.state;
                 if (time >= state.duration && !state.loading) {
@@ -874,9 +874,9 @@ export default class VideoPlayer extends Component{
      */
     initVolumePanResponder() {
         this.player.volumePanResponder = PanResponder.create({
-            onStartShouldSetPanResponder: (evt, gestureState) => true,
-            onMoveShouldSetPanResponder: (evt, gestureState) => true,
-            onPanResponderGrant: (evt, gestureState) => {
+            onStartShouldSetPanResponder: (_, __) => true,
+            onMoveShouldSetPanResponder: (_, __) => true,
+            onPanResponderGrant: (_, __) => {
                 this.clearControlTimeout();
             },
 
@@ -885,7 +885,7 @@ export default class VideoPlayer extends Component{
              * If we go to 0 then turn on the mute prop
              * to avoid that weird static-y sound.
              */
-            onPanResponderMove: (evt, gestureState) => {
+            onPanResponderMove: (_, gestureState) => {
                 let state = this.state;
                 const position = this.state.volumeOffset + gestureState.dx;
 
@@ -904,7 +904,7 @@ export default class VideoPlayer extends Component{
             /**
              * Update the offset...
              */
-            onPanResponderRelease: (evt, gestureState) => {
+            onPanResponderRelease: (_, __) => {
                 let state = this.state;
                 state.volumeOffset = state.volumePosition;
                 this.setControlTimeout();
