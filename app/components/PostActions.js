@@ -51,8 +51,9 @@ const PostActions = ({
       console.log(postData.feelings,item[0]);
       setFeel(item[0])
     }else if (postData?.activity){
-      if (activities.filter(item => postData.activity === item.name)){
-        setFeel(item)
+      const activityItem = activities.filter(item => postData.activity === item.name)
+      if (activityItem && activityItem.length > 0){
+        setFeel(activityItem[0])
       }
     }
   },[])

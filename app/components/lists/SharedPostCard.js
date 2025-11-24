@@ -21,6 +21,7 @@ import constants from '../../config/constants';
 
 import onShareHandler from '../Share';
 import {postDataSliceAction} from '../../redux/postDataSlice';
+import {feedPostsAction} from '../../redux/feedPostsSlice';
 
 import {useDispatch} from 'react-redux';
 
@@ -56,6 +57,20 @@ export default function SharedPostCard(props) {
       postType: constants.postTypes.SHARE_POST,
       // postData,
     });
+  };
+
+  const savePost = async (postId) => {
+    try {
+      const res = await postService.savePost(userData.id, postId);
+      if (res.status === 200) {
+        alert('Post saved successfully!');
+      } else if (res.status === 201) {
+        alert('Post removed from saved!');
+      }
+    } catch (error) {
+      console.error('Error saving post:', error);
+      alert('Failed to save post');
+    }
   };
 
   const options = [
@@ -162,7 +177,7 @@ export default function SharedPostCard(props) {
     });
   const deletePost = async () => {
     postService
-      .deletePost(item.id)
+      .deletePost(postData.id)
       .then(res => {
         if (res.status === 200) {
           dispatch(feedPostsAction.removeFeedPost(postData.id));

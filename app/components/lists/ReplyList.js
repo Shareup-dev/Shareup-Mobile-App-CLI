@@ -10,6 +10,7 @@ import {
   Animated,
   Alert,
   FlatList,
+  Keyboard,
 } from 'react-native';
 import moment from 'moment';
 import colors from '../../config/colors';
@@ -34,6 +35,8 @@ export default function ReplyList({
   refreshComments
 }) {
   const [replyList, setReplyList] = useState([]);
+  const [isOptionsVisible, setIsOptionsVisible] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
 
   const {userState} = useContext(authContext);
   const [isEdit, setIsEdit] = useState(false);
@@ -57,7 +60,8 @@ export default function ReplyList({
         //alert('Edit');
         setIsOptionsVisible(false);
         setIsEdit(true);
-        handleEdit(isEdit);
+        // handleEdit is not implemented in parent - this functionality is incomplete
+        // handleEdit(isEdit);
       },
     },
     {
@@ -86,9 +90,10 @@ export default function ReplyList({
     // scrollToListBottom();
   };
 
-  const handleLongPress = commendId => {
-    setIsOptionsVisible(true);
-  };
+  // handleLongPress is defined but never used - commenting out
+  // const handleLongPress = commendId => {
+  //   setIsOptionsVisible(true);
+  // };
 
   const loadReply = () => {
     postService
@@ -100,15 +105,18 @@ export default function ReplyList({
       .catch(e => console.error(e));
   };
 
-  const handleReply = commentId => {
-    onReply(commentId, true);
-    setshowReply(true);
-    loadReply(commentId);
-  };
-  const hideReply = () => {
-    setshowReply(false);
-    onReply(comment.id, false);
-  };
+  // Note: handleReply, hideReply, onReply, setshowReply are not passed as props
+  // These functions are commented out as they reference undefined variables
+  // const handleReply = commentId => {
+  //   onReply(commentId, true);
+  //   setshowReply(true);
+  //   loadReply(commentId);
+  // };
+  // const hideReply = () => {
+  //   setshowReply(false);
+  //   onReply(comment.id, false);
+  // };
+  
   const handleEditComment = status => {
     setIsEdit(status);
   };
