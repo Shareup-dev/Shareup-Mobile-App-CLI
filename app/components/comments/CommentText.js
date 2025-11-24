@@ -28,7 +28,7 @@ export default function CommentText({children}) {
       {isTruncatedText && (
         <TouchableOpacity
           style={{marginVertical: 5}}
-          onPress={_ => {
+          onPress={() => {
             setTextCollapse(prev => !prev);
             setNumberOfLines(prev => (prev ? null : 2));
           }}>
