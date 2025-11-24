@@ -1,4 +1,4 @@
-import React, {useContext, useEffect, useState} from 'react';
+import React, {useContext, /* useEffect, */ useState} from 'react';
 import {
   View,
   StyleSheet,
@@ -34,13 +34,14 @@ export default function CommentItem({
 }) {
 
   const [isOptionsVisible, setIsOptionsVisible] = useState(false);
-  const [replyList, setReplyList] = useState([]);
+  // const [replyList, setReplyList] = useState([]);
   const [showReply, setshowReply] = useState(false);
   const {userState} = useContext(authContext);
   const [isEdit, setIsEdit] = useState(false);
-  const [time, setTime] = useState(
+  // const [time, setTime] = useState(
+  const time = useState(
     moment(comment.published, 'DD MMMM YYYY hh:mm:ss').fromNow(),
-  );
+  )[0];
 
   const options = [
     {
@@ -81,13 +82,13 @@ export default function CommentItem({
     if (isReply) {
       postService
         .deleteReply(comment.id)
-        .then(res => refreshComments())
+        .then(_ => refreshComments())
         .catch(e => console.error(e))
         .finally(() => setIsOptionsVisible(false));
     } else {
       postService
         .deleteComment(comment.id)
-        .then(res => {
+        .then(_ => {
           refreshComments();
           Keyboard.dismiss();
         })
@@ -96,7 +97,7 @@ export default function CommentItem({
     // scrollToListBottom();
   };
 
-  const handleLongPress = commendId => {
+  const handleLongPress = _ => {
     setIsOptionsVisible(true);
   };
 
@@ -118,17 +119,17 @@ export default function CommentItem({
     setshowReply(false);
     onReply(comment.id, false);
   };
-  const handleEditComment = status => {
-    setIsEdit(status);
-  };
+  // const handleEditComment = status => {
+  //   setIsEdit(status);
+  // };
 
-  const handleReactions = async cid => {
-    const params = {reaction: 'null'};
-    postService
-      .likeUnlikeReply(userState?.userData?.id, cid, params)
-      .then(res => {
-        loadReply();
-      }) 
+  // const handleReactions = async cid => {
+  //   const params = {reaction: 'null'};
+  //   postService
+  //     .likeUnlikeReply(userState?.userData?.id, cid, params)
+  //     .then(res => {
+  //       loadReply();
+  //     }) 
       .catch(e => console.error(e));
 
   };
