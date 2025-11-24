@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import moment from 'moment';
 import colors from '../config/colors';
+import constants from '../config/constants';
 import Tab from './buttons/Tab';
 import Icon from './Icon';
 import routes from '../navigation/routes';
