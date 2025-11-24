@@ -33,7 +33,7 @@ const PostActions = ({
   navigateToShare,
 }) => {
   const fromReply = false;
-  const actionsTabSizeRatio = 0.5;
+  // const actionsTabSizeRatio = 0.5; // Unused - removed
   const [feel,setFeel] = useState({})
   const {
     userState: {userData},
@@ -315,7 +315,7 @@ const PostActions = ({
   );
 };
 
-const borderRadius = 10;
+// const borderRadius = 10; // Unused - removed
 const styles = StyleSheet.create({
   imgSize: {
     width: 50,

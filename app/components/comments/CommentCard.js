@@ -25,7 +25,7 @@ import DownModal from '../drawers/DownModal';
 import {ReactionBar, TopReactions} from '../Reactions';
 import {Texts, Title} from '../../Materials/Text';
 
-const {width} = Dimensions.get('window');
+// const {width} = Dimensions.get('window'); // Unused - width used inline instead
 
 export default function CommentCard(props) {
   const {
@@ -43,6 +43,9 @@ export default function CommentCard(props) {
   const [listOfReaction, setlistOfReaction] = useState(
     comment.countOfEachReaction,
   );
+
+  // Get window width inline where needed (used only in TextInput styling)
+  const {width} = Dimensions.get('window');
 
   const [collapseReply, setCollapseReply] = useState(false);
   const [replies, setReplies] = useState({
