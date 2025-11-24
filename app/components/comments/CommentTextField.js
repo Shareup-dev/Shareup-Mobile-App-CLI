@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
+import React /*, { useState }*/ from 'react';
 import {View, StyleSheet, TextInput,TouchableOpacity} from 'react-native';
 import colors from '../../config/colors';
 import Icon from '../Icon';
 
 export default React.forwardRef(function CommentTextField(
-  {onForwardPress, onChangeText, isReply,comment, ...otherProps},
+  {onForwardPress, onChangeText, isReply, /* comment, */ ...otherProps},
   ref,
 ) {
  
