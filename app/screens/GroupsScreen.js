@@ -25,7 +25,7 @@ import JoinGroupList from '../components/lists/JoinGroupList';
 import EmptyPostCard from '../components/EmptyCards/EmptyPostCard';
 import SwapCard from '../components/lists/SwapCard';
 
-export default function GroupsScreen({navigation}) {
+export default function GroupsScreen({navigation, route}) {
   const {userData} = useContext(authContext).userState;
 
   const initSearchVal = {

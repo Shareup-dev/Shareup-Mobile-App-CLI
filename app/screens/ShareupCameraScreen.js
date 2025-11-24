@@ -162,7 +162,7 @@ export default function ShareupCameraScreen({navigation, route}) {
         }
       })
       .catch(e => {
-        console.error('Error reading an image', error.message);
+        console.error('Error reading an image', e.message);
       });
 
     // if (result.didCancel === true) {
