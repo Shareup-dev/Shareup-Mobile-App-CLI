@@ -23,7 +23,7 @@ import CommentsList from './CommentsList';
 import CommentsContext from '../../Contexts/commentsContext';
 import DownModal from '../drawers/DownModal';
 import {ReactionBar, TopReactions} from '../Reactions';
-import {Texts, Title} from '../../Materials/Text';
+// import {Texts, Title} from '../../Materials/Text';
 
 // const {width} = Dimensions.get('window'); // Unused - width used inline instead
 
@@ -39,7 +39,8 @@ export default function CommentCard(props) {
   const [openModal, setOpenModal] = useState(false);
   const [editable, setEditable] = useState(false);
   const [content, setContent] = useState(comment.content);
-  const [reactionCount, setReactionCount] = useState(comment.numberOfReaction);
+  // const [reactionCount, setReactionCount] = useState(comment.numberOfReaction);
+  const reactionCount = comment.numberOfReaction;
   const [listOfReaction, setlistOfReaction] = useState(
     comment.countOfEachReaction,
   );
@@ -99,12 +100,12 @@ export default function CommentCard(props) {
     if (replyComment) {
       postService
         .deleteReply(comment.id)
-        .then(res => onRefreshing())
+        .then(_ => onRefreshing())
         .catch(e => console.error(e));
     } else {
       postService
         .deleteComment(comment.id)
-        .then(res => {
+        .then(_ => {
           onRefreshing();
           Keyboard.dismiss();
         })
@@ -204,7 +205,7 @@ export default function CommentCard(props) {
                   <LinkButton
                     title={'Cancel'}
                     fontSize={14}
-                    onPress={_ => setEditable(false)}
+                    onPress={() => setEditable(false)}
                   />
                 </View>
               </>
@@ -268,7 +269,7 @@ export default function CommentCard(props) {
         </>
       ) : null}
       <Separator style={[styles.separator, {marginLeft: replyCommentMargin}]} />
-      <DownModal isVisible={openModal} setIsVisible={_ => setOpenModal(false)}>
+      <DownModal isVisible={openModal} setIsVisible={() => setOpenModal(false)}>
         <View style={styles.menuContainer}>
           <View style={{alignItems: 'center'}}>
             <View
@@ -282,7 +283,7 @@ export default function CommentCard(props) {
           </View>
           <TouchableOpacity
             style={styles.menu}
-            onPress={_ => {
+            onPress={() => {
               setEditable(true);
               setOpenModal(false);
             }}>

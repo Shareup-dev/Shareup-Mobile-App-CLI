@@ -1,17 +1,18 @@
 import React, { useCallback, useState, useEffect } from "react";
-import { View,TextInput, StyleSheet, Text,Dimensions,TouchableOpacity } from "react-native";
+import { View,TextInput, StyleSheet, Text,/* Dimensions, */TouchableOpacity } from "react-native";
 import postService from "../../services/post.service";
 import colors from "../../config/colors";
-import {useDispatch, useSelector} from 'react-redux';
+// import {useDispatch, useSelector} from 'react-redux';
 
-const {width, height} = Dimensions.get('window');
+// const {width, height} = Dimensions.get('window');
+const width = Dimensions.get('window').width;
 export default function CommentText({ readMoreStyle, comment, textStyle, style, isEdit,setIsEdit,isReply }) {
   const [showMoreButton, setShowMoreButton] = useState(false);
   const [textShown, setTextShown] = useState(false);
   const [numLines, setNumLines] = useState(undefined);
   const [newComment, setNewComment] = useState(comment.content)
-  const dispatch = useDispatch();
-  const updatedComment = useSelector(state => state.commentsSlice);
+  // const dispatch = useDispatch();
+  // const updatedComment = useSelector(state => state.commentsSlice);
 
   const toggleTextShown = () => {
     setTextShown(!textShown);
@@ -37,8 +38,8 @@ export default function CommentText({ readMoreStyle, comment, textStyle, style, 
     }else{
     postService
       .editComment(cid, newComment)
-      .then(res => {
-        if (res.status === 200) {
+      .then(_ => {
+        if (_.status === 200) {
         }
         // const cmnt = {id:cid,comment:newComment}
         // dispatch(commentsActions.setComment(cmnt)),
@@ -75,7 +76,7 @@ export default function CommentText({ readMoreStyle, comment, textStyle, style, 
       >
       </TextInput>
       <View style={{flexDirection:"row",alignSelf:"flex-end",paddingHorizontal:10}}><TouchableOpacity
-          onPress={_ => setIsEdit(false)}
+          onPress={() => setIsEdit(false)}
           style={{
             backgroundColor: colors.iondigoDye,
             alignSelf: "auto",
@@ -88,7 +89,7 @@ export default function CommentText({ readMoreStyle, comment, textStyle, style, 
           <Text style={{ color: '#fff', fontWeight: '600' }}>Cancel</Text>
         </TouchableOpacity>
         <TouchableOpacity
-          onPress={_ => editCommentHandler(comment.id)}
+          onPress={() => editCommentHandler(comment.id)}
           style={{
             backgroundColor: colors.iondigoDye,
             alignSelf: 'flex-end',
