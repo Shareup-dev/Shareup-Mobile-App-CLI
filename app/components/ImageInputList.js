@@ -1,12 +1,8 @@
-import React, {useRef, useEffect} from 'react';
+import React, {useRef} from 'react';
 import {
   View,
   StyleSheet,
   ScrollView,
-  Image,
-  FlatList,
-  ImageBackground,
-  Dimensions,
 } from 'react-native';
 import Icon from './Icon';
 import ImageInput from './ImageInput';
