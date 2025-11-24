@@ -47,7 +47,7 @@ const emojisList = [
   },
 ];
 
-export default function EmojiesBar(props) {
+export default function EmojiesBar() {
   return (
     <View style={styles.container}>
       <FlatList

@@ -1,5 +1,4 @@
 import React from "react";
-import { StyleSheet } from "react-native";
 import { useFormikContext } from "formik";
 
 import ErrorMessage from "./ErrorMessage";
@@ -29,5 +28,3 @@ export default function AppFormPicker({
     </>
   );
 }
-
-const styles = StyleSheet.create({});
