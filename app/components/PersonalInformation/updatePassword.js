@@ -18,7 +18,7 @@ import userService from '../../services/user.service';
 
 export default function UpdatePassword({navigation}) {
   const {
-    userState: {userData, username},
+    userState: {/* userData, */ username},
     authActions,
   } = useContext(AuthContext);
 

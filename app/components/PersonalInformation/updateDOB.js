@@ -1,13 +1,13 @@
-import {Formik} from 'formik';
+// import {Formik} from 'formik';
 import React, {useContext, useState} from 'react';
 import {
   View,
   StyleSheet,
   KeyboardAvoidingView,
   Text,
-  TextInput,
+  // TextInput,
   TouchableOpacity,
-  TouchableWithoutFeedback,
+  // TouchableWithoutFeedback,
   Keyboard,
 } from 'react-native';
 import AuthContext from '../../Contexts/authContext';

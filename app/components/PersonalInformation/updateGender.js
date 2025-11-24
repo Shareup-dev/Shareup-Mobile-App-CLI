@@ -1,19 +1,19 @@
-import {Formik} from 'formik';
+// import {Formik} from 'formik';
 import React, {useContext, useState} from 'react';
 import {
   View,
   StyleSheet,
   KeyboardAvoidingView,
   Text,
-  TextInput,
+  // TextInput,
   TouchableOpacity,
-  TouchableWithoutFeedback,
+  // TouchableWithoutFeedback,
   Keyboard,
 } from 'react-native';
 import AuthContext from '../../Contexts/authContext';
 import {HeaderWithBackArrow} from '../../components/headers';
 import colors from '../../config/colors';
-import * as Yup from 'yup';
+// import * as Yup from 'yup';
 import Loading from '../../components/Loading';
 import userService from '../../services/user.service';
 import {RadioButton} from 'react-native-paper';
