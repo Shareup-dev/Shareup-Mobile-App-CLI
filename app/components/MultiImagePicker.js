@@ -7,29 +7,30 @@ import {Header, HeaderButton, HeaderTitle} from './headers';
 import colors from '../config/colors';
 
 export default function MultiImagePicker({isVisible, setIsVisible}) {
-  // Removed unused state: hasCameraPermission, hasCameraRollPermission
+  // All handlers below are assigned but never used (ImageBrowser component is commented out)
+  
+  // const imagesCallback = callback => {
+  //   callback.then(photos => photos).catch(e => console.error(e));
+  // };
 
-  const imagesCallback = callback => {
-    callback.then(photos => photos).catch(e => console.error(e));
-  };
+  // const updateHandler = (count, onSubmit) => {
+  //   // this.props.navigation.setParams({
+  //   //   headerTitle: "{{count}} selected",
+  //   //   headerRight: onSubmit,
+  //   // });
+  // };
 
-  const updateHandler = (count, onSubmit) => {
-    // this.props.navigation.setParams({
-    //   headerTitle: "{{count}} selected",
-    //   headerRight: onSubmit,
-    // });
-  };
+  // const renderSelectedComponent = number => (
+  //   <View style={styles.countBadge}>
+  //     <Text style={styles.countBadgeText}>{number}</Text>
+  //   </View>
+  // );
 
-  const renderSelectedComponent = number => (
-    <View style={styles.countBadge}>
-      <Text style={styles.countBadgeText}>{number}</Text>
-    </View>
-  );
-
-  const emptyStayComponent = <Text style={styles.emptyStay}>Empty =(</Text>;
-  const noCameraPermissionComponent = (
-    <Text style={styles.emptyStay}>No access to camera</Text>
-  );
+  // const emptyStayComponent = <Text style={styles.emptyStay}>Empty =(</Text>;
+  // const noCameraPermissionComponent = (
+  //   <Text style={styles.emptyStay}>No access to camera</Text>
+  // );
+  
   return (
     <Modal
       isVisible={isVisible}
