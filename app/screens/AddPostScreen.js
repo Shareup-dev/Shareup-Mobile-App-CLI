@@ -73,6 +73,7 @@ export default function AddPostScreen({ navigation, route }) {
   const [isPrivacyOptionsVisible, setIsPrivacyOptionsVisible] = useState(false);
   const [images, setImages] = useState([]);
   const [postPrivacyOption, setPostPrivacyOption] = useState(privacyOptions[0]); // object to present the current privacy option
+  const [tagedUserData, setTagedUserData] = useState(null); // state for tagged user data
 
   const shareUpOptions = useMemo(() => {
     [
