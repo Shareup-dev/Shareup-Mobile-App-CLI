@@ -1,14 +1,13 @@
 import React from 'react';
 
-import {StyleSheet, Dimensions, StatusBar} from 'react-native';
-import CameraHeader from './headers/CameraHeader';
+import {StyleSheet, Dimensions} from 'react-native';
+// import CameraHeader from './headers/CameraHeader'; // Unused - entire component is commented out
 
 export default function AppCamera({
   children,
   style,
-  type,
-  statusPadding = true,
-  forwardRef,
+  // Unused params (entire component commented out):
+  // type, statusPadding, forwardRef
 }) {
   // return (
   //   <Camera
