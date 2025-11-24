@@ -2,18 +2,18 @@ import {
   FlatList,
   ScrollView,
   StyleSheet,
-  Text,
+  // Text,
   TouchableOpacity,
   View,
 } from 'react-native';
 import React, {useState} from 'react';
-import {Dimensions} from 'react-native';
+// import {Dimensions} from 'react-native';
 import {Texts} from '../../Materials/Text';
 import colors from '../../config/colors';
 import BetterImage from '../betterImage/BetterImage';
 import {findEmoji} from '../../Constants/reactions';
 
-const {width} = Dimensions.get('window');
+// const {width} = Dimensions.get('window');
 
 const TabView = props => {
   const {tabs} = props;

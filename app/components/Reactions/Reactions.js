@@ -1,4 +1,4 @@
-import {StyleSheet, View, Animated, Dimensions, ViewStyle} from 'react-native';
+import {StyleSheet, View, Animated, Dimensions /* , ViewStyle */} from 'react-native';
 import React, {useContext, useEffect, useRef, useState} from 'react';
 
 import {Texts} from '../../Materials/Text';
@@ -10,7 +10,7 @@ import Icon from '../Icon';
 
 const ICON_SIZE = 50;
 const TOUCH_DURATION = 500; //0.5 sec
-const {width} = Dimensions.get('screen');
+// const {width} = Dimensions.get('screen');
 
 const contentTypeEnum = {
   post: 'post',
@@ -127,11 +127,11 @@ const Reactions = props => {
     })
     .onTouchesMove(onTouchesMoveHandler)
     .onTouchesUp(onTouchDropHandler)
-    .onFinalize(e => {
+    .onFinalize(_ => {
       openReactionPopUp(0);
     });
 
-  const onTouchStartHandler = e => {
+  const onTouchStartHandler = _ => {
     touched = true;
 
     setTimeout(() => {
@@ -175,7 +175,7 @@ const Reactions = props => {
         return postService
           .likePost(userData.id, contentId, emoji)
           .then(({data}) => setListOfReaction(data.countOfEachReaction))
-          .catch(e => {
+          .catch(_ => {
             err = true;
           });
 
@@ -183,13 +183,13 @@ const Reactions = props => {
         return postService
           .likeUnlikeComment(userData.id, contentId, emoji)
           .then(({data}) => setListOfReaction(data.countOfEachReaction))
-          .catch(e => (err = true));
+          .catch(_ => (err = true));
 
       case contentTypeEnum['reply']:
         return postService
           .likeUnlikeReply(userData.id, contentId, emoji)
           .then(({data}) => setListOfReaction(data.countOfEachReaction))
-          .catch(e => (err = true));
+          .catch(_ => (err = true));
 
       default:
         break;

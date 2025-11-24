@@ -47,14 +47,14 @@ const RenderReels = ({item, index, navigation}) => {
           backgroundColor: '#000',
         }}
         activeOpacity={1}
-        onPress={_ => setMute(prev => !prev)}
-        onLongPress={_ => loaded && setPaused(prev => !prev)}>
+        onPress={() => setMute(prev => !prev)}
+        onLongPress={() => loaded && setPaused(prev => !prev)}>
         <View style={styles.Header}>
           <Text style={styles.HeaderText}>Share Reels</Text>
           <View style={styles.iconContainer}>
             <TouchableOpacity
               style={{marginHorizontal: 10}}
-              onPress={_ => setMute(prev => !prev)}>
+              onPress={() => setMute(prev => !prev)}>
               <Icon
                 noBackground
                 type="MaterialCommunityIcons"
