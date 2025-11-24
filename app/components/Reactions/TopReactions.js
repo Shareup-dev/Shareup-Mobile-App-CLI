@@ -1,4 +1,4 @@
-import {ColorValue, StyleSheet, View, ViewStyle} from 'react-native';
+import {/* ColorValue, */ StyleSheet, View /* , ViewStyle */} from 'react-native';
 import React, {useEffect, useState} from 'react';
 import {Texts} from '../../Materials/Text';
 import {findEmoji} from '../../Constants/reactions';
@@ -22,7 +22,7 @@ const TopThreeReactions = props => {
   const [topReactions, setTopReactions] = useState<[]>([]);
 
   useEffect(() => {
-    const sortTopReactions = _ => {
+    const sortTopReactions = () => {
       setTopReactions(
         Object.entries(reactionsList)
           .filter(item => item[1] > 0)

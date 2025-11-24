@@ -10,7 +10,7 @@ import UserProfilePicture from '../UserProfilePicture';
 const BottomCard = React.memo(
   ({
     rid,
-    reactions,
+    // reactions,
     user,
     content,
     publishedDate,
@@ -24,17 +24,19 @@ const BottomCard = React.memo(
     } = useContext(AuthContext);
     const {firstName, lastName, id: userID} = user;
 
-    const [date, setDate] = useState(
+    // const [date, setDate] = useState(
+    const date = useState(
       moment(publishedDate, 'DD MMMM YYYY hh:mm:ss').fromNow(),
       // null
-    );
+    )[0];
     const [like, setLike] = useState(Boolean(reelLiked));
     const [totalLikes, setTotalLikes] = useState(
       numberOfReaction ? numberOfReaction : 0,
     );
-    const [totalComments, setTotalComments] = useState(
+    // const [totalComments, setTotalComments] = useState(
+    const totalComments = useState(
       numberOfComments ? numberOfComments : 0,
-    );
+    )[0];
 
     const toggleLike = () => {
       ReelsService.likeUnLike(userData.id, rid, {})
