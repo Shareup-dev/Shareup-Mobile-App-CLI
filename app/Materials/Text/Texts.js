@@ -1,11 +1,8 @@
 import React, {useState} from 'react';
 import {
-  ColorValue,
   Text,
-  TextStyle,
   StyleSheet,
   TouchableOpacity,
-  View,
 } from 'react-native';
 
 const Texts = ({

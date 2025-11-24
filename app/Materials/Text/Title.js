@@ -1,5 +1,5 @@
 import React from 'react';
-import {ColorValue, Text, TextStyle} from 'react-native';
+import {Text} from 'react-native';
 
 const Title = ({
   children,
