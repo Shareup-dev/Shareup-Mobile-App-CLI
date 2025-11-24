@@ -16,7 +16,7 @@ export default function AppButton({
   user,
   iconType,
   iconImage,
-  iconColor = '',
+  // iconColor = '', // Unused - removed
   textFontSize = 14,
   iconSize = 22 * sizeRatio,
   fontColor = colors.dark,
