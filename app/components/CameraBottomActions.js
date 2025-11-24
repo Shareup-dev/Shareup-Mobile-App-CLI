@@ -23,7 +23,7 @@ export default function CameraBottomActions({
   setMode,
   title,
   capturing = false,
-  // navigation, // Unused prop
+  navigation, // Used in goBack()
   onlyVideo = false,
 }) {
   const styles = StyleSheet.create({

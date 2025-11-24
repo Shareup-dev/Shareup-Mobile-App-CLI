@@ -1,14 +1,13 @@
 import React from 'react';
 
 import {StyleSheet, Dimensions} from 'react-native';
-// import CameraHeader from './headers/CameraHeader'; // Unused - entire component is commented out
 
 export default function AppCamera({
   children,
   style,
-  // Unused params (entire component commented out):
-  // type, statusPadding, forwardRef
 }) {
+  // Note: Entire Camera component is commented out
+  // Removed unused params: type, statusPadding, forwardRef
   // return (
   //   <Camera
   //     ratio={'16:9'}
