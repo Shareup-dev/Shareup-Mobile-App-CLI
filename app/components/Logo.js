@@ -1,4 +1,4 @@
-import { Dimensions, Image, StyleSheet, Platform } from "react-native";
+import { Dimensions, Image, StyleSheet } from "react-native";
 
 import React from "react";
 

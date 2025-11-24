@@ -1,5 +1,5 @@
-import React, {useState} from 'react';
-import {Text, View, StyleSheet, StatusBar, Platform} from 'react-native';
+import React from 'react';
+import {Text, View, StyleSheet, StatusBar} from 'react-native';
 
 import Modal from 'react-native-modal';
 
@@ -7,8 +7,7 @@ import {Header, HeaderButton, HeaderTitle} from './headers';
 import colors from '../config/colors';
 
 export default function MultiImagePicker({isVisible, setIsVisible}) {
-  const [hasCameraPermission, setHasCameraPermission] = useState(null);
-  const [hasCameraRollPermission, setHasCameraRollPermission] = useState(null);
+  // Removed unused state: hasCameraPermission, hasCameraRollPermission
 
   const imagesCallback = callback => {
     callback.then(photos => photos).catch(e => console.error(e));

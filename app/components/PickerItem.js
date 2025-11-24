@@ -10,6 +10,7 @@ export default function PickerItem({ item, onPress }) {
     </TouchableOpacity>
   );
 }
+// Note: item prop is used (item.label) so it's kept
 
 const styles = StyleSheet.create({
   text: {
