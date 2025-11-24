@@ -8,7 +8,7 @@ export default React.memo(function Loading(props) {
     noBackground = false,
     color = colors.LightGray,
     modal,
-    visible,
+    // visible, // Unused prop
     ...rest
   } = props;
 

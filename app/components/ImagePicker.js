@@ -1,17 +1,17 @@
-import React, {useEffect} from 'react';
+import React from 'react';
 import {
   StyleSheet,
   View,
   Image,
   TouchableWithoutFeedback,
-  Alert,
+  // Alert, // Unused - all code commented out
 } from 'react-native';
 
 import {MaterialCommunityIcons} from 'react-native-vector-icons';
 
 import colors from '../config/colors';
 
-export default function ImageInput({imageUri, onChangeImage}) {
+export default function ImageInput({imageUri, onChangeImage /* unused - all handlers commented */}) {
   // useEffect(() => {
   //   requestPermission();
   // }, []);
