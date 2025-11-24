@@ -1,5 +1,5 @@
 import React from "react";
-import { TouchableOpacity,View, StyleSheet, Text, FlatList } from "react-native";
+import { TouchableOpacity,View, StyleSheet, Text /*, FlatList */ } from "react-native";
 import colors from "../../config/colors";
 
 export default function EmojiTab({ emoji }) {
