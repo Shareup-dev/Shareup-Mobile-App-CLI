@@ -26,6 +26,8 @@ export default function SavedListItem({
   const [images, setImages] = useState([]);
   const [currentImage, setCurrentImage] = useState();
   const [imageViewerVisible, setImageViewerVisible] = useState(false);
+  const [numberOfComments, setNumberOfComments] = useState(postData.numberOfComments || 0);
+  const [numberOfReactions, setNumberOfReactions] = useState(postData.numberOfReaction || 0);
 
 
   const options = [
@@ -94,7 +96,7 @@ export default function SavedListItem({
   //.................... POST ACTION METHOD .............................//
 
   const deletePost = async () => {
-    PostService.savePost(userData?.id, itemId).then(res => {
+    PostService.savePost(userState?.userData?.id, postData.id).then(res => {
       if (res.status === 200){
         alert('post saved...');
       }else if (res.status === 201){

@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import Video from 'react-native-video';
 import {MaterialCommunityIcons} from 'react-native-vector-icons';
+import * as ImagePicker from 'react-native-image-picker';
 
 import colors from '../config/colors';
 import Icon from './Icon';
