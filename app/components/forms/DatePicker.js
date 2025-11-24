@@ -6,10 +6,7 @@ import DatePicker from 'react-native-date-picker'
 export default function AppDatePicker({  name,...otherProps}) {
 
     const {
-        setFieldTouched,
         setFieldValue,
-        errors,
-        touched,
         values,
       } = useFormikContext();
     return (
