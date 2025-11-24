@@ -2,9 +2,10 @@ import React from 'react'
 import { View, Text, StyleSheet, FlatList, Image, TouchableOpacity } from 'react-native'
 import colors from '../config/colors'
 import Tab from "../components/buttons/Tab";
+import defaultStyles from '../config/styles';
 
 const FriendList = ({
-    navigation,
+    navigation, // Used indirectly if passed to action/noUsersAction
     users,
     subTitle,
     buttonTitle,
