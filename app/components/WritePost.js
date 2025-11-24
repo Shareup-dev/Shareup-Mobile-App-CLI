@@ -8,7 +8,7 @@ import Tab from './buttons/Tab';
 import routes from '../navigation/routes';
 import constants from '../config/constants';
 import colors from '../config/colors';
-import {Texts, Title} from '../Materials/Text';
+import {Texts} from '../Materials/Text';
 import { useDispatch } from 'react-redux';
 import { postDataSliceAction } from '../redux/postDataSlice';
 
