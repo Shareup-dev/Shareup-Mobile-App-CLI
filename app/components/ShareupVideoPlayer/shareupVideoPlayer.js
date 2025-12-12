@@ -286,7 +286,7 @@ export default class VideoPlayer extends Component{
      *
      * @param {object} err  Err obj returned from <Video> component
      */
-    _onError(err) {
+    _onError(_err) {
         let state = this.state;
         state.error = true;
         state.loading = false;
@@ -800,15 +800,15 @@ export default class VideoPlayer extends Component{
      initSeekPanResponder() {
         this.player.seekPanResponder = PanResponder.create({
             // Ask to be the responder.
-            onStartShouldSetPanResponder: (_, __) => true,
-            onMoveShouldSetPanResponder: (_, __) => true,
+            onStartShouldSetPanResponder: (_evt, _gestureState) => true,
+            onMoveShouldSetPanResponder: (_evt, _gestureState) => true,
 
             /**
              * When we start the pan tell the machine that we're
              * seeking. This stops it from updating the seekbar
              * position in the onProgress listener.
              */
-            onPanResponderGrant: (evt, _) => {
+            onPanResponderGrant: (evt, _gestureState) => {
                 let state = this.state;
                 this.clearControlTimeout();
                 const position = evt.nativeEvent.locationX;
@@ -850,7 +850,7 @@ export default class VideoPlayer extends Component{
              * If you seek to the end of the video we fire the
              * onEnd callback
              */
-            onPanResponderRelease: (_, __) => {
+            onPanResponderRelease: (_evt, _gestureState) => {
                 const time = this.calculateTimeFromSeekerPosition();
                 let state = this.state;
                 if (time >= state.duration && !state.loading) {
@@ -874,9 +874,9 @@ export default class VideoPlayer extends Component{
      */
     initVolumePanResponder() {
         this.player.volumePanResponder = PanResponder.create({
-            onStartShouldSetPanResponder: (_, __) => true,
-            onMoveShouldSetPanResponder: (_, __) => true,
-            onPanResponderGrant: (_, __) => {
+            onStartShouldSetPanResponder: (_evt, _gestureState) => true,
+            onMoveShouldSetPanResponder: (_evt, _gestureState) => true,
+            onPanResponderGrant: (_evt, _gestureState) => {
                 this.clearControlTimeout();
             },
 
@@ -904,7 +904,7 @@ export default class VideoPlayer extends Component{
             /**
              * Update the offset...
              */
-            onPanResponderRelease: (_, __) => {
+            onPanResponderRelease: (_evt, _gestureState) => {
                 let state = this.state;
                 state.volumeOffset = state.volumePosition;
                 this.setControlTimeout();

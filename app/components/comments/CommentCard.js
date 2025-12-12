@@ -23,7 +23,7 @@ import CommentsList from './CommentsList';
 import CommentsContext from '../../Contexts/commentsContext';
 import DownModal from '../drawers/DownModal';
 import {ReactionBar, TopReactions} from '../Reactions';
-// import {Texts, Title} from '../../Materials/Text';
+import {Title} from '../../Materials/Text';
 
 // const {width} = Dimensions.get('window'); // Unused - width used inline instead
 

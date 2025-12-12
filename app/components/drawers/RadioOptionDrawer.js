@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { View, StyleSheet, Text,/* FlatList */ } from "react-native";
+import { View, StyleSheet, Text, FlatList } from "react-native";
 import DownModal from "./DownModal";
 import { HeaderButton } from "../headers";
 import defaultStyles from "../../config/GlobalStyles";
