@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 
 import Screen from '../components/Screen';
-import {Header, HeaderTitle,HeaderWithBackArrow} from '../components/headers';
+import {Header, HeaderTitle} from '../components/headers';
 import Icon from '../components/Icon';
 import UserService from '../services/user.service';
 import routes from '../navigation/routes';
@@ -21,7 +21,6 @@ import ListHeader from '../components/lists/ListHeader';
 import colors from '../config/colors';
 import FriendCard from '../components/lists/FriendCard';
 import { Texts } from '../Materials/Text';
-import { postRefreshAction } from '../redux/postRefreshSlice';
 import { useDispatch } from 'react-redux';
 
 export default function ReceivedRequests({navigation}) {

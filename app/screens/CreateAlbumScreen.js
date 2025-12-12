@@ -1,11 +1,10 @@
-import React, { useMemo, useState, useContext, useEffect } from "react";
-import { FlatList, Image, View, StyleSheet } from "react-native";
+import React, { useMemo, useState, useContext} from "react";
+import {View, StyleSheet } from "react-native";
 import Screen from "../components/Screen";
 import { Header, HeaderTitle } from "../components/headers";
-import { TextInput, TouchableOpacity } from "react-native-gesture-handler";
+import {TouchableOpacity } from "react-native-gesture-handler";
 import Icon from "../components/Icon";
 import { Texts } from "../Materials/Text";
-import Separator from "../components/Separator";
 import colors from "../config/colors";
 import routes from '../navigation/routes';
 import TextField from '../components/TextField';

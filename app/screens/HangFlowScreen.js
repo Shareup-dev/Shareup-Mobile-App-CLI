@@ -8,9 +8,7 @@ import {
   View,
 } from 'react-native';
 import TextField from '../components/TextField';
-import Screen from '../components/Screen';
-import {Header, HeaderTitle} from '../components/headers';
-import {HeaderWithBackArrow} from '../components/headers';
+import {HeaderWithBackArrow, HeaderTitle} from '../components/headers';
 import colors from '../config/colors';
 import Tab from '../components/buttons/Tab';
 import Icon from '../components/Icon';
