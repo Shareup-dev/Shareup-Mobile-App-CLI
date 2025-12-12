@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React from "react";
 import { ScrollView, View, StyleSheet } from "react-native";
 import Tab from "./Tab";

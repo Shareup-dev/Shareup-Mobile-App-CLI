@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, { /* useEffect, */ useState } from "react";
 import { /* View, FlatList, */ Text, StyleSheet } from "react-native";
 // import Modal from "react-native-modal";

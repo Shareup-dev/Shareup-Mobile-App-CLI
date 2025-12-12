@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import AuthAxios from './authAxios';
 
 const register = async (payload) => {

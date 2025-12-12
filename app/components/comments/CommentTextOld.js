@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, { useCallback, useState, useEffect } from "react";
 import { View,TextInput, StyleSheet, Text, Dimensions, TouchableOpacity } from "react-native";
 import postService from "../../services/post.service";

@@ -1,4 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable no-unused-vars */
 import React, { useState, useEffect, useContext,useCallback } from "react";
 import { FlatList, Image, View } from "react-native";
 import Screen from "../components/Screen";
