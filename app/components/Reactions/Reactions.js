@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import {StyleSheet, View, Animated, Dimensions /* , ViewStyle */} from 'react-native';
 import React, {useContext, useEffect, useRef, useState} from 'react';
 
