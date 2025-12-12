@@ -24,7 +24,6 @@ import Tab from '../components/buttons/Tab';
 import AuthContext from '../Contexts/authContext';
 import DownModal from '../components/drawers/DownModal';
 import groupScreenDetector from '../redux/groupScreenDetector';
-import {postTypeSliceAction} from '../redux/groupIdSlice';
 import {useDispatch} from 'react-redux';
 import constants from '../config/constants';
 import {Texts} from '../Materials/Text';
