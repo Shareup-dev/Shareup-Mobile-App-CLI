@@ -67,9 +67,6 @@ function StoryViewScreen({navigation, route}) {
   const [modelOpen, setModelOpen] = useState(false);
   const [paused, setPaused] = useState(false);
   const [Loaded, setLoaded] = useState(false);
-  // replying state reserved for future reply UX (intentionally unused)
-  // eslint-disable-next-line no-unused-vars
-  const [replying, _setReplying] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
 
   //  ----------------------- TIMER REDUCER ----------------------------//
