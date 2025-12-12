@@ -61,3 +61,9 @@ buck-out/
 
 # Security - Keystore passwords and backups
 security/
+
+# Eclipse/Java IDE files
+.classpath
+.project
+.settings/
+bin/
