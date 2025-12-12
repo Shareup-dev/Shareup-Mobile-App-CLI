@@ -20,9 +20,6 @@ const SignupStepTwo = ({navigation, route}) => {
   const prevStepValues = route?.params;
 
   const [agreed, setagreed] = useState(false);
-  // verified flag reserved for future verification flow (intentionally unused)
-  // eslint-disable-next-line no-unused-vars
-  const [verified, _setVerified] = useState(false);
   const [registerFailed, setRegisterFailed] = useState(false);
   const [registerError, setRegisterError] = useState('');
   const [loading, setLoading] = useState(false);
