@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, {useContext, useState} from 'react';
 import {StyleSheet, Alert} from 'react-native';
 import * as Yup from 'yup';

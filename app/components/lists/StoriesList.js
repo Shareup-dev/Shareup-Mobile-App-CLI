@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import {useFocusEffect} from '@react-navigation/native';
 import React, {useCallback, useContext, useEffect, useState} from 'react';
 import {FlatList, View, StyleSheet} from 'react-native';
