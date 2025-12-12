@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "ShareUp",
+    "name": "ShareUpTime",
     "slug": "shareup",
     "version": "1.0.0",
     "buildNumber": "1"
@@ -72,7 +72,7 @@
     }
   },
   "metadata": {
-    "author": "ShareUp Development Team",
+    "author": "ShareUpTime Development Team",
     "repository": "https://github.com/Shareup-dev/Shareup-Mobile-App-CLI",
     "license": "MIT",
     "documentation": "README.md"

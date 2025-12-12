@@ -1,12 +1,12 @@
 #!/bin/bash
-# ShareUp Android Deployment Script
+# ShareUpTime Android Deployment Script
 # This script builds and prepares Android app for deployment
 # Usage: ./deploy-android.sh [release|debug]
 
 set -e  # Exit on any error
 
-echo "🚀 ShareUp Android Deployment Script"
-echo "======================================"
+echo "🚀 ShareUpTime Android Deployment Script"
+echo "=========================================="
 
 # Colors for output
 RED='\033[0;31m'
@@ -15,7 +15,7 @@ YELLOW='\033[1;33m'
 NC='\033[0m' # No Color
 
 # Configuration
-APP_NAME="ShareUp"
+APP_NAME="ShareUpTime"
 PACKAGE_NAME="com.shareup"
 BUILD_TYPE=${1:-release}  # Default to release, can pass 'debug' as argument
 
@@ -54,7 +54,7 @@ if [ "$BUILD_TYPE" = "release" ]; then
             -validity 10000 \
             -storepass shareup2025 \
             -keypass shareup2025 \
-            -dname "CN=ShareUp, OU=Mobile, O=ShareUp, L=Istanbul, ST=Istanbul, C=TR"
+            -dname "CN=ShareUpTime, OU=Mobile, O=ShareUpTime, L=Istanbul, ST=Istanbul, C=TR"
         
         echo -e "${GREEN}✅ Keystore created successfully${NC}"
         echo -e "${YELLOW}⚠️  IMPORTANT: Save this keystore and passwords securely!${NC}"
