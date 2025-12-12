@@ -243,9 +243,9 @@
 
 ## 🎉 **SONUÇ**
 
-#### ShareUp Mobile App dokümantasyonu %100 complete ve güncel!
+### ShareUp Mobile App dokümantasyonu %100 complete ve güncel!
 
-#### Ekip Üyeleri İçin:
+### Ekip Üyeleri İçin:
 - ✅ **41 total documentation file** hazır
 - ✅ **Tüm teknik aspectler** dokümante edildi
 - ✅ **Store submission** için her şey hazır

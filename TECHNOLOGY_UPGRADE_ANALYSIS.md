@@ -15,6 +15,7 @@
 - **npm:** 9.8.1
 
 ### Key Dependencies (Current vs Latest)
+
 ```text
 Package                          Current    Latest    Type      Risk
 ─────────────────────────────────────────────────────────────────────

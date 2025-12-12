@@ -379,10 +379,10 @@ Your continued use of the App after changes are posted constitutes your acceptan
 
 If you have questions or comments about this Privacy Policy, please contact us:
 
-#### ShareUp
+### ShareUp
 
-- **Email:** <p<rivacy@shareuptime.co>m>
-- **Support Email:** <s<upport@shareuptime.co>m>
+- **Email:** <privacy@shareuptime.com>
+- **Support Email:** <support@shareuptime.com>
 - **Website:** <https://www.shareuptime.com>
 - **Address:** [To be added - Physical address required for app store submission]
 

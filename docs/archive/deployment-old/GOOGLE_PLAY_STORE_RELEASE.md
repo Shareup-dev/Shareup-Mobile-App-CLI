@@ -4,7 +4,7 @@
 
 ### ✅ Completed Items
 
-- [x] Metro bundler working (http://localhost:8081)
+- [x] Metro bundler working (<http://localhost:8081>)
 - [x] All features integrated (Reactions, Reels, Albums, Comments, etc.)
 - [x] Navigation system complete (82 routes)
 - [x] Android build configuration validated
