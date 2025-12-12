@@ -470,14 +470,14 @@ These Terms may be translated into other languages. In case of conflict, the Eng
 
 If you have questions about these Terms, please contact us:
 
-#### ShareUp Legal Department
+### ShareUp Legal Department
 
-- **Email:** <l<egal@shareuptime.co>m>
-- **Support:** <s<upport@shareuptime.co>m>
+- **Email:** <legal@shareuptime.com>
+- **Support:** <support@shareuptime.com>
 - **Website:** <https://www.shareuptime.com>
 - **Address:** [To be added - Physical address required]
 
-#### For Legal Inquiries:
+### For Legal Inquiries:
 
 - **DMCA Notices:** <d<mca@shareuptime.co>m>
 - **Copyright Agent:** [To be designated]
@@ -491,7 +491,7 @@ If you have questions about these Terms, please contact us:
 
 ## 16. Acknowledgment
 
-#### BY USING THE APP, YOU ACKNOWLEDGE THAT YOU HAVE READ THESE TERMS, UNDERSTAND THEM, AND AGREE TO BE BOUND BY THEM.
+**BY USING THE APP, YOU ACKNOWLEDGE THAT YOU HAVE READ THESE TERMS, UNDERSTAND THEM, AND AGREE TO BE BOUND BY THEM.**
 
 If you do not agree to these Terms, you must not access or use the App.
 
@@ -524,14 +524,13 @@ For your convenience, here is a summary of key terms:
 | **Disputes** | Resolved through arbitration (opt-out available) |
 
 | **Termination** | We may terminate for violations |
-
 | **Changes** | We may update Terms with notice |
 
-#### This summary is for convenience only and does not replace the full Terms.
+**Note:** This summary is for convenience only and does not replace the full Terms.
 
 ---
 
-#### END OF TERMS OF SERVICE
+## END OF TERMS OF SERVICE
 
 **Version:** 1.0  
 **Document ID:** TOS-SHAREUP-2025-001  
