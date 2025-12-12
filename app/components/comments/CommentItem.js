@@ -34,7 +34,7 @@ export default function CommentItem({
 }) {
 
   const [isOptionsVisible, setIsOptionsVisible] = useState(false);
-  // const [replyList, setReplyList] = useState([]);
+  const [, setReplyList] = useState([]);
   const [showReply, setshowReply] = useState(false);
   const {userState} = useContext(authContext);
   const [isEdit, setIsEdit] = useState(false);
@@ -129,10 +129,9 @@ export default function CommentItem({
   //     .likeUnlikeReply(userState?.userData?.id, cid, params)
   //     .then(res => {
   //       loadReply();
-  //     }) 
-      .catch(e => console.error(e));
-
-  };
+  //     })
+  //     .catch(e => console.error(e));
+  // };
 
   return (
     <>
