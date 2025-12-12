@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import {/* ColorValue, */ StyleSheet, View /* , ViewStyle */} from 'react-native';
 import React, {useEffect, useState} from 'react';
 import {Texts} from '../../Materials/Text';

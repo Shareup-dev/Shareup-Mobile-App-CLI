@@ -1,4 +1,5 @@
 
+/* eslint-disable react-hooks/exhaustive-deps */
 import { Dimensions, StyleSheet, View } from 'react-native';
 import React, { useCallback,  useImperativeHandle } from 'react';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';

@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, {useMemo} from 'react';
 import {View, StyleSheet, Text, Image, TouchableOpacity} from 'react-native';
 

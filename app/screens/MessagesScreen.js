@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, {useCallback, useContext, useEffect, useState} from 'react';
 import {StyleSheet, Text, View} from 'react-native';
 

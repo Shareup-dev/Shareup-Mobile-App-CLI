@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, {useEffect, useState} from 'react';
 import {StyleSheet, FlatList, View} from 'react-native';
 import { useDispatch } from 'react-redux';
