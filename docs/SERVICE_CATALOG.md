@@ -30,7 +30,8 @@ import { authServiceLegacy } from '../services';
 
 // after migration
 import { authService } from '../services';
-```
+
+```text
 
 When updating a legacy file, create a small PR that replaces local imports gradually and run CI.
 - `app/services/authService.js` - modern axios-based auth wrappers
@@ -48,4 +49,4 @@ Migration guidance:
 - Prefer `import { authService } from 'app/services'` to keep imports consistent.
 - When updating a legacy file, create a small PR that replaces local imports gradually and run CI.
 
-```
+```text

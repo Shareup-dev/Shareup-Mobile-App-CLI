@@ -25,13 +25,15 @@ ShareUp mobil uygulaması **3-4 yıllık geliştirme sürecinin** ardından **Sh
 ## 🔐 1. GIT & VERSIYON KONTROL DURUMU
 
 ### Repository Sağlığı
+
 ```bash
 ✅ Working tree: CLEAN
 ✅ Uncommitted changes: 0
 ✅ Unpushed commits: 0 (dev & main senkronize)
 ✅ Açık PR'lar: 0 (32 PR'ın hepsi merged)
 ✅ Son commit: c5c4f9f (ShareUpTime.com entegrasyon)
-```
+
+```text
 
 ### Branch Yapısı
 - **dev** (c5c4f9f) - Development branch, main ile senkronize
@@ -51,19 +53,21 @@ ShareUp mobil uygulaması **3-4 yıllık geliştirme sürecinin** ardından **Sh
    - `docs/ARCHITECTURE.md` - Migrasyon kayıtları
    - `docs/archive/` - Eski raporlar
    
-2. **Eski Build Artifacts** (2 eşleşme)
+1. **Eski Build Artifacts** (2 eşleşme)
    - `android/app/src/main/assets/index.android.bundle` (line 400, 1303)
    - Eski bundle, yeniden build'de değişecek
    - Deep linking prefixes içeriyor (zararsız)
 
 #### ✅ Aktif Kod - Temiz Durum
+
 ```javascript
 // App.js - Deep linking (shareuptime.com kullanıyor)
-prefixes: ['shareup://', 'https://www.shareuptime.com']
+prefixes: ['shareup://', '<https://www.shareuptime.com']>
 
 // app/components/Share.js - Share URL (shareuptime.com kullanıyor)
-url: `https://www.shareuptime.com/post/${postData.id}/${postData.allPostsType}`
-```
+url: `<https://www.shareuptime.com/post/${postData.id}/${postData.allPostsType}`>
+
+```text
 
 **Sonuç:** ✅ Canlı kodda shareup.qa BULUNMUYOR, tüm aktif referanslar shareuptime.com
 
@@ -74,68 +78,91 @@ url: `https://www.shareuptime.com/post/${postData.id}/${postData.allPostsType}`
 ### 3.1 Ana Konfigürasyon Dosyaları
 
 #### `app/config/settings.js`
+
 ```javascript
 const settings = {
-  dev: { apiUrl: 'https://www.shareuptime.com' },
-  staging: { apiUrl: 'https://www.shareuptime.com' },
-  prod: { apiUrl: 'https://www.shareuptime.com' }
+  dev: { apiUrl: '<https://www.shareuptime.com'> },
+  staging: { apiUrl: '<https://www.shareuptime.com'> },
+  prod: { apiUrl: '<https://www.shareuptime.com'> }
 }
-```
+
+```text
 **Durum:** ✅ Tüm environmentler shareuptime.com'a işaret ediyor
 
 #### `app.config.json`
+
 ```json
 "backend": {
   "production": {
-    "apiUrl": "https://www.shareuptime.com",
+    "apiUrl": "<https://www.shareuptime.com",>
     "wsUrl": "wss://www.shareuptime.com"
   },
-  "staging": { "apiUrl": "https://www.shareuptime.com" },
-  "development": { "apiUrl": "https://www.shareuptime.com" }
+  "staging": { "apiUrl": "<https://www.shareuptime.com"> },
+  "development": { "apiUrl": "<https://www.shareuptime.com"> }
 }
-```
+
+```text
 **Durum:** ✅ Tüm backend URL'ler güncel (Kasım 9, 2025'te düzeltildi)
 
 ### 3.2 HTTP Client Katmanı
 
 #### `app/services/authAxios.js`
+
 ```javascript
 const baseURL = `${settings.apiUrl}/api`;
 // JWT token injection, 401 handling
-```
+
+```javascript
 **Durum:** ✅ settings.js'den dinamik URL alıyor, hardcode URL yok
 
 #### `app/services/chatAxios.js`
+
 ```javascript
 const baseURL = `${settings.apiUrl}`;
-```
+
+```javascript
 **Durum:** ✅ settings.js'den URL alıyor
 
 ### 3.3 WebSocket Client
 
 #### `app/services/websocketClient.js`
+
 ```javascript
 const getWsUrl = () => {
   const api = settings.apiUrl || '';
-  if (api.startsWith('https://')) return api.replace('https://', 'wss:');
+  if (api.startsWith('<https://>')) return api.replace('<https://',> 'wss:');
   // ...
 }
-```
+
+```text
 **Durum:** ✅ HTTPS → WSS dönüşümü otomatik, shareuptime.com için wss://www.shareuptime.com
 
 ### 3.4 Servis Katmanı (11 Dosya)
+
 | Servis | Bağımlılık | Endpoint Kaynağı | Durum |
+
 |--------|-----------|------------------|-------|
+
 | `auth.service.js` | UnAuthAxios | settings.js | ✅ |
+
 | `post.service.js` | AuthAxios | settings.js | ✅ |
+
 | `user.service.js` | AuthAxios | settings.js | ✅ |
+
 | `chat.service.js` | ChatAxios | settings.js | ✅ |
+
 | `group.service.js` | AuthAxios | settings.js | ✅ |
+
 | `friends.service.js` | AuthAxios | settings.js | ✅ |
+
 | `story.service.js` | AuthAxios | settings.js | ✅ |
+
 | `Reels.service.js` | AuthAxios | settings.js | ✅ |
+
 | `swap.service.js` | AuthAxios | settings.js | ✅ |
+
 | `profile.service.js` | AuthAxios | settings.js | ✅ |
+
 | `hangShare.service.js` | AuthAxios | settings.js | ✅ |
 
 **Sonuç:** ✅ 11/11 servis dosyası merkezi authAxios/chatAxios kullanıyor, hardcode URL yok
@@ -145,7 +172,8 @@ const getWsUrl = () => {
 ## 📱 4. UI/UX & ASSET ENVANTERİ
 
 ### Component Mimarisi
-```
+
+```text
 📦 app/components/
 ├── 🎨 Root Level: 28 bileşen (Screen, Text, Icon, Camera, Loading, etc.)
 ├── 📋 Lists: 16 bileşen (Card, ListItem, GroupsList, etc.)
@@ -160,10 +188,12 @@ const getWsUrl = () => {
 └── 📄 Posts/Trending/Data: 33 bileşen
 ───────────────────────────────────
 📊 TOPLAM: 132 Component ✅
-```
+
+```text
 
 ### Screen Yapısı
-```
+
+```text
 📱 app/screens/
 ├── 🔐 Authentication: 7 ekran (Login, SignUp, Verification, etc.)
 ├── 🏠 Main Features: 18 ekran (NewsFeed, Messages, UserProfile, etc.)
@@ -174,10 +204,12 @@ const getWsUrl = () => {
 └── 🧪 Test/Utility: 18+ ekran
 ───────────────────────────────────
 📊 TOPLAM: 67 Screen ✅
-```
+
+```text
 
 ### Asset Kataloğu
-```
+
+```text
 🎨 app/assets/
 ├── 🎯 Icons: 38 PNG (feature-specific icons)
 ├── 🖼️ Images: 19 PNG/JPG (general purpose)
@@ -190,7 +222,8 @@ const getWsUrl = () => {
 └── ⚙️ Config Files: 5 JS (colors, styles, settings, etc.)
 ───────────────────────────────────
 📊 TOPLAM: 114 Visual Assets + 5 Config = 119 ✅
-```
+
+```text
 
 **Durum:** ✅ Tüm bileşenler mevcut, eksik dosya yok, bağımlılık hatası yok
 
@@ -201,19 +234,23 @@ const getWsUrl = () => {
 ### 5.1 Android Konfigürasyonu
 
 #### Version & Package
+
 ```gradle
 // android/app/build.gradle
 applicationId "com.shareup"
 versionCode 1
 versionName "1.0"
-```
+
+```text
 
 #### Production Keystore
+
 ```bash
 $ ls -la android/app/shareup-key.keystore
 -rw-rw-rw- 1 codespace codespace 2758 Nov  9 09:40 shareup-key.keystore
-```
-**Detaylar:**
+
+```text
+#### Detaylar:
 - Dosya boyutu: 2.7 KB
 - Oluşturulma: Kasım 9, 2025
 - Alias: shareup-alias
@@ -222,17 +259,20 @@ $ ls -la android/app/shareup-key.keystore
 - Geçerlilik: 10,000 gün
 
 #### Gradle Properties
+
 ```properties
 MYAPP_UPLOAD_STORE_FILE=shareup-key.keystore
 MYAPP_UPLOAD_KEY_ALIAS=shareup-alias
 # Şifreler CI/CD secrets'ta (GitHub Actions)
-```
+
+```text
 
 **Durum:** ✅ Android production build hazır, keystore güvenli
 
 ### 5.2 iOS Konfigürasyonu
 
 #### Info.plist
+
 ```xml
 <key>CFBundleDisplayName</key>
 <string>shareup</string>
@@ -242,26 +282,35 @@ MYAPP_UPLOAD_KEY_ALIAS=shareup-alias
 <key>CFBundleShortVersionString</key>
 <string>$(MARKETING_VERSION)</string>
 <!-- Değer: 1.0.0 -->
-```
+
+```text
 
 #### Deep Linking
+
 ```xml
 <key>CFBundleURLSchemes</key>
 <array>
     <string>shareup</string>
 </array>
-```
+
+```text
 
 **Durum:** ✅ iOS bundle identifier (com.shareup), versiyon (1.0.0), deep linking hazır
 
 ### 5.3 Versiyon Senkronizasyonu
 
 | Platform | Version | Build Number | Package/Bundle ID | Durum |
+
 |----------|---------|--------------|-------------------|-------|
+
 | package.json | 1.0.0 | - | - | ✅ |
+
 | app.json | 1.0.0 | - | - | ✅ |
+
 | app.config.json | 1.0.0 | 1 | - | ✅ |
+
 | Android | 1.0 | 1 | com.shareup | ✅ |
+
 | iOS | 1.0.0 | 1 | com.shareup | ✅ |
 
 **Sonuç:** ✅ Tüm platformlarda versiyon senkronize
@@ -271,6 +320,7 @@ MYAPP_UPLOAD_KEY_ALIAS=shareup-alias
 ## 📦 6. DEPENDENCY & GÜVENLİK ANALİZİ
 
 ### 6.1 Core Dependencies
+
 ```json
 "react-native": "0.82.1",
 "axios": "1.12.2",
@@ -278,13 +328,16 @@ MYAPP_UPLOAD_KEY_ALIAS=shareup-alias
 "@reduxjs/toolkit": "2.9.1",
 "@react-navigation/native": "7.1.18",
 "@react-native-async-storage/async-storage": "2.2.0"
-```
+
+```text
 
 ### 6.2 Güvenlik Taraması
+
 ```bash
 $ npm audit --production
 found 0 vulnerabilities ✅
-```
+
+```bash
 
 ### 6.3 Build Tools
 - **Android:** Gradle 8.8, AGP 8.5.0, SDK 21-30
@@ -352,12 +405,12 @@ found 0 vulnerabilities ✅
    - **Neden sorun değil:** Yeniden build'de otomatik güncellenecek
    - **Aksiyon:** İlk production build'de temizlenecek
 
-2. **GitHub Remote Branch'ler (Opsiyonel)**
+1. **GitHub Remote Branch'ler (Opsiyonel)**
    - 8 eski feature branch remote'ta duruyor
    - **Neden sorun değil:** Local branch'ler temizlendi, main branch temiz
    - **Aksiyon:** Opsiyonel - GitHub web interface'den silinebilir
 
-3. **GitHub Secrets (Deployment için gerekli)**
+1. **GitHub Secrets (Deployment için gerekli)**
    - ANDROID_KEYSTORE_BASE64
    - ANDROID_STORE_PASSWORD
    - ANDROID_KEY_PASSWORD
@@ -371,7 +424,7 @@ found 0 vulnerabilities ✅
 
 ### Deployment Hazırlık Durumu: ✅ %100
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                                                             │
 │  🎉 ShareUp Mobil Uygulama                                 │
@@ -387,7 +440,8 @@ found 0 vulnerabilities ✅
 │     BULUNAMAMIŞTIR                                          │
 │                                                             │
 └─────────────────────────────────────────────────────────────┘
-```
+
+```text
 
 ### Deployment Sırası
 1. **Google Play Store (Android)** - Öncelikli
@@ -396,12 +450,13 @@ found 0 vulnerabilities ✅
    - Internal testing → Production
    - Tahmini süre: 2-4 saat hazırlık + 1-3 gün review
 
-2. **Apple App Store (iOS)** - Sonrası
+1. **Apple App Store (iOS)** - Sonrası
    - Apple Developer hesabı gerekli ($99/yıl)
    - macOS + Xcode gerekli
    - Tahmini süre: 3-5 saat hazırlık + 1-7 gün review
 
 ### Deployment İçin Gerekli Adımlar
+
 ```bash
 # 1. GitHub Secrets ekle (15 dakika)
 # 2. Google Play Console hesabı oluştur ($25)
@@ -409,7 +464,8 @@ found 0 vulnerabilities ✅
 # 4. CI/CD workflow test et
 # 5. Internal testing başlat
 # 6. Production release
-```
+
+```text
 
 **Detaylı adımlar:** DEPLOY.md (491 satır)
 

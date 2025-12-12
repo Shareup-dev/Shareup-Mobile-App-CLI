@@ -62,14 +62,15 @@ cd ios && pod install && cd ..
 # 3. Verify installation
 npm run lint          # Should show ~2 warnings
 npx tsc --noEmit     # Should show 0 errors
-```
+
+```text
 
 ### Environment Setup
 
 #### Android Environment
 
 ```bash
-# 1. Install Android Studio from https://developer.android.com/studio
+# 1. Install Android Studio from <https://developer.android.com/studio>
 
 # 2. Open Android Studio > SDK Manager
 #    - Install SDK Platform 35 (Android 15.0)
@@ -85,7 +86,8 @@ export PATH=$PATH:$ANDROID_HOME/platform-tools
 # 4. Verify setup
 ./android/gradlew --version     # Should show Gradle 8.9
 java --version                   # Should show Java 21
-```
+
+```text
 
 #### iOS Environment (macOS only)
 
@@ -104,7 +106,8 @@ sudo xcodebuild -license accept
 # 5. Verify setup
 pod --version                    # Should show 1.11+
 xcodebuild -version             # Should show Xcode 14+
-```
+
+```text
 
 ### Development
 
@@ -117,7 +120,8 @@ npm run android
 
 # Run on iOS
 npm run ios
-```
+
+```bash
 
 ### Building for Production
 
@@ -149,7 +153,8 @@ cd android && ./gradlew clean
 npm run android:clean
 npm run android:build    # assembleRelease
 npm run android:bundle   # bundleRelease
-```
+
+```text
 
 **Note**: Release builds require keystore configuration in `android/app/build.gradle`
 
@@ -177,7 +182,8 @@ npm run ios
 
 # Clean build
 npm run ios:clean
-```
+
+```text
 
 **Note**: iOS development requires macOS and Apple Developer account for device testing/deployment
 
@@ -205,13 +211,14 @@ app/
 ├── hooks/           # Custom React hooks
 ├── assets/          # 114 images, icons, styling
 └── config/          # App configuration (settings.js)
-```
+
+```javascript
 
 ### Backend Integration
 
 All services are configured for **ShareUpTime.com** production backend:
 
-- **API Base URL**: <https://www.shareuptime.com>
+- **API Base URL**: <<https://www.shareuptime.com>>
 - **WebSocket URL**: <wss://www.shareuptime.com>
 - **Authentication**: JWT-based with secure token storage
 - **Services**: 20 backend services (auth, posts, groups, messages, stories, etc.)
@@ -263,7 +270,8 @@ node scripts/functional-tests.js
 # - Navigation structure (4 files)
 # - WebSocket integration
 # - Configuration files
-```
+
+```text
 
 #### Runtime Tests (Automated)
 
@@ -281,7 +289,8 @@ node scripts/runtime-tests.js
 # 7. Navigation Config (6 tests) - 77 routes, Stack/Tab navigators
 # 8. Configuration (3 tests) - API URL, environment detection
 # 9. Package Dependencies (7 tests) - All critical deps verified
-```
+
+```http
 
 #### Manual Testing
 
@@ -297,21 +306,22 @@ npm audit            # Expected: 0 vulnerabilities
 
 # Metro bundler test
 npm start            # Should start successfully on port 8081
-```
+
+```text
 
 ### Test Results (December 2025)
 
-**Automated Tests:**
+#### Automated Tests:
 - ✅ Structure tests: 51/58 passed (87.9% pass rate, 6 warnings, 1 non-critical failure)
 - ✅ Runtime tests: 51/51 passed (100% pass rate, 8 minor warnings)
 
-**Code Quality:**
+#### Code Quality:
 - ✅ ESLint: 0 errors, 2 intentional warnings (SignupStepTwo, StoryViewScreen)
 - ✅ TypeScript: 0 compilation errors
 - ✅ Security: 0 vulnerabilities (glob CVE fixed with npm overrides)
 - ✅ Dead Code: 760+ lines removed from 19 files (99.6% cleanup)
 
-**Build Status:**
+#### Build Status:
 - ✅ Metro Bundler: Starts successfully
 - ✅ Gradle: Clean successful (version 8.9)
 - ⚠️ Android APK: Requires Android SDK 35 (local Android Studio needed)
@@ -356,7 +366,8 @@ npm test
 # Clean Metro cache
 npm run clean
 npx react-native start --reset-cache
-```
+
+```text
 
 ### Current Status (December 2025)
 
@@ -427,19 +438,28 @@ Proprietary - ShareUp Development Team
 **Version**: 1.0.0  
 **Last Updated**: December 12, 2025  
 **Status**: ✅ Production Ready - All Core Systems Verified (51/51 runtime tests passed)  
-**Repository**: <https://github.com/Shareup-dev/Shareup-Mobile-App-CLI>  
-**Backend**: <https://www.shareuptime.com>  
+**Repository**: <<https://github.com/Shareup-dev/Shareup-Mobile-App-CLI>>  
+**Backend**: <<https://www.shareuptime.com>>  
 **Project Name**: ShareUpTime Mobile App
 
 ### Quality Metrics (December 2025)
 
 | Metric | Status | Details |
+
 |--------|--------|---------|
+
 | ESLint | ✅ 0 errors | 2 intentional warnings (99.6% cleanup) |
+
 | TypeScript | ✅ 0 errors | Full type safety |
+
 | Security | ✅ 0 vulnerabilities | npm audit clean (glob CVE fixed) |
+
 | Structure Tests | ✅ 87.9% pass | 51/58 passed, 6 warnings, 1 non-critical |
+
 | Runtime Tests | ✅ 100% pass | 51/51 passed, all core systems verified |
+
 | Dead Code | ✅ 760+ lines removed | 19 files cleaned |
+
 | Metro Bundler | ✅ Working | Starts successfully |
+
 | Dependencies | ✅ All installed | React 18, RN 0.82, Nav 7.x, Redux 2.x |

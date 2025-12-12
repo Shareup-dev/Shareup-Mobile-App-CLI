@@ -110,28 +110,28 @@ You are solely responsible for your User Content. You represent and warrant that
 
 You agree not to post User Content that:
 
-**Illegal Activity:**
+#### Illegal Activity:
 
 - Promotes or facilitates illegal activities
 - Violates any applicable laws or regulations
 - Infringes intellectual property rights
 - Contains malware, viruses, or harmful code
 
-**Harmful Content:**
+#### Harmful Content:
 
 - Contains hate speech, discrimination, or harassment
 - Promotes violence or self-harm
 - Exploits or endangers minors
 - Contains graphic violence or gore
 
-**Inappropriate Content:**
+#### Inappropriate Content:
 
 - Contains sexually explicit material or pornography
 - Promotes illegal drugs or substance abuse
 - Involves gambling or illegal financial schemes
 - Contains spam, scams, or fraudulent content
 
-**Misleading Content:**
+#### Misleading Content:
 
 - Impersonates others or misrepresents identity
 - Spreads misinformation or fake news
@@ -166,28 +166,28 @@ You may use the App to:
 
 You agree not to:
 
-**Abuse the App:**
+#### Abuse the App:
 
 - Use the App for any illegal purpose
 - Harass, bully, or threaten other users
 - Spam or send unsolicited commercial messages
 - Create fake accounts or impersonate others
 
-**Interfere with the App:**
+#### Interfere with the App:
 
 - Reverse engineer, decompile, or disassemble the App
 - Attempt to gain unauthorized access to our systems
 - Use bots, scripts, or automated tools
 - Interfere with or disrupt the App's functionality
 
-**Violate Rights:**
+#### Violate Rights:
 
 - Infringe on intellectual property rights
 - Violate privacy or publicity rights
 - Collect user information without consent
 - Use Content for commercial purposes without permission
 
-**Evade Enforcement:**
+#### Evade Enforcement:
 
 - Circumvent security features or access controls
 - Create new accounts to evade bans
@@ -303,7 +303,7 @@ We reserve the right to change prices at any time. Price changes for subscriptio
 
 ### 9.1 App Availability
 
-**THE APP IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND.**
+#### THE APP IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND.
 
 We do not warrant that:
 
@@ -323,7 +323,7 @@ We are not responsible for:
 
 ### 9.3 Limitation of Liability
 
-**TO THE MAXIMUM EXTENT PERMITTED BY LAW:**
+#### TO THE MAXIMUM EXTENT PERMITTED BY LAW:
 
 We shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including:
 
@@ -360,7 +360,7 @@ These Terms are governed by the laws of [State/Country], without regard to confl
 
 ### 11.2 Arbitration Agreement
 
-**PLEASE READ THIS SECTION CAREFULLY. IT AFFECTS YOUR LEGAL RIGHTS.**
+#### PLEASE READ THIS SECTION CAREFULLY. IT AFFECTS YOUR LEGAL RIGHTS.
 
 You agree that any dispute arising from these Terms or the App will be resolved through binding arbitration, rather than in court, except:
 
@@ -377,11 +377,11 @@ You agree that any dispute arising from these Terms or the App will be resolved 
 
 ### 11.4 Class Action Waiver
 
-**YOU AGREE TO BRING CLAIMS ONLY IN YOUR INDIVIDUAL CAPACITY, NOT AS A PLAINTIFF OR CLASS MEMBER IN ANY CLASS ACTION.**
+#### YOU AGREE TO BRING CLAIMS ONLY IN YOUR INDIVIDUAL CAPACITY, NOT AS A PLAINTIFF OR CLASS MEMBER IN ANY CLASS ACTION.
 
 ### 11.5 Opt-Out
 
-You may opt out of arbitration within 30 days of accepting these Terms by emailing legal@shareuptime.com with your name and "Arbitration Opt-Out" in the subject line.
+You may opt out of arbitration within 30 days of accepting these Terms by emailing <l<egal@shareuptime.co>m> with your name and "Arbitration Opt-Out" in the subject line.
 
 ---
 
@@ -392,7 +392,7 @@ You may opt out of arbitration within 30 days of accepting these Terms by emaili
 You may terminate your account at any time by:
 
 - Using the account deletion feature in the App
-- Contacting support at support@shareuptime.com
+- Contacting support at <s<upport@shareuptime.co>m>
 
 ### 12.2 Termination by Us
 
@@ -470,28 +470,28 @@ These Terms may be translated into other languages. In case of conflict, the Eng
 
 If you have questions about these Terms, please contact us:
 
-**ShareUp Legal Department**
+#### ShareUp Legal Department
 
-- **Email:** legal@shareuptime.com
-- **Support:** support@shareuptime.com
-- **Website:** https://www.shareuptime.com
+- **Email:** <l<egal@shareuptime.co>m>
+- **Support:** <s<upport@shareuptime.co>m>
+- **Website:** <https://www.shareuptime.com>
 - **Address:** [To be added - Physical address required]
 
-**For Legal Inquiries:**
+#### For Legal Inquiries:
 
-- **DMCA Notices:** dmca@shareuptime.com
+- **DMCA Notices:** <d<mca@shareuptime.co>m>
 - **Copyright Agent:** [To be designated]
 
-**For Privacy Matters:**
+#### For Privacy Matters:
 
-- **Privacy Email:** privacy@shareuptime.com
-- **Data Protection Officer:** dpo@shareuptime.com
+- **Privacy Email:** <p<rivacy@shareuptime.co>m>
+- **Data Protection Officer:** <d<po@shareuptime.co>m>
 
 ---
 
 ## 16. Acknowledgment
 
-**BY USING THE APP, YOU ACKNOWLEDGE THAT YOU HAVE READ THESE TERMS, UNDERSTAND THEM, AND AGREE TO BE BOUND BY THEM.**
+#### BY USING THE APP, YOU ACKNOWLEDGE THAT YOU HAVE READ THESE TERMS, UNDERSTAND THEM, AND AGREE TO BE BOUND BY THEM.
 
 If you do not agree to these Terms, you must not access or use the App.
 
@@ -502,24 +502,36 @@ If you do not agree to these Terms, you must not access or use the App.
 For your convenience, here is a summary of key terms:
 
 | Topic | Key Point |
+
 |-------|-----------|
+
 | **Age Requirement** | Must be 13+ (or 16+ in EEA) |
+
 | **Account** | You are responsible for account security |
+
 | **Content** | You own your content; we have a license to use it |
+
 | **Prohibited Content** | No illegal, harmful, or inappropriate content |
+
 | **Intellectual Property** | App and features are owned by ShareUp |
+
 | **Privacy** | Governed by our Privacy Policy |
+
 | **Payments** | In-app purchases and subscriptions available |
+
 | **Liability** | Limited to amount paid or $100 |
+
 | **Disputes** | Resolved through arbitration (opt-out available) |
+
 | **Termination** | We may terminate for violations |
+
 | **Changes** | We may update Terms with notice |
 
-**This summary is for convenience only and does not replace the full Terms.**
+#### This summary is for convenience only and does not replace the full Terms.
 
 ---
 
-**END OF TERMS OF SERVICE**
+#### END OF TERMS OF SERVICE
 
 **Version:** 1.0  
 **Document ID:** TOS-SHAREUP-2025-001  

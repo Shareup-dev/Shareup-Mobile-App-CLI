@@ -6,7 +6,7 @@ See: `scripts/integration/auth_profile_smoke.js` and `docs/INTEGRATION.md`
 
 Backend canonical README:
 
-https://github.com/Shareup-dev/shareuptime-social-media/blob/main/backend/README.md
+<https://github.com/Shareup-dev/shareuptime-social-media/blob/main/backend/README.md>
 
 Run instructions:
 1. Copy `.env.example` to `.env` and set `TEST_EMAIL` and `TEST_PASSWORD`.
@@ -15,11 +15,13 @@ Run instructions:
 ```bash
 npm ci
 npm install dotenv axios --no-save
-```
 
-3. Run the smoke test:
+```text
+
+1. Run the smoke test:
 
 ```bash
 node scripts/integration/auth_profile_smoke.js
-```
+
+```text
 

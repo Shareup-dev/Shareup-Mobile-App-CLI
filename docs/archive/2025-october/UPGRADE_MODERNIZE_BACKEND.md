@@ -29,10 +29,10 @@ How to run locally (smoke tests)
    - npm install
    - npm run dev
 
-2. From repo root, run the local socket test to verify WS handshake (creates a test JWT signed with the dev secret `shareuptime-secret`) if you are running the backend locally:
+1. From repo root, run the local socket test to verify WS handshake (creates a test JWT signed with the dev secret `shareuptime-secret`) if you are running the backend locally:
    - npm run socket-test-local
 
-3. Start the React Native packager or run on device/emulator as usual:
+1. Start the React Native packager or run on device/emulator as usual:
    - npm start
    - npm run android  # or npm run ios
 
@@ -51,4 +51,4 @@ If you cannot push from this environment
 Contact
 - For questions about this upgrade, contact the development lead or open an issue in the repo.
 
-```
+```text

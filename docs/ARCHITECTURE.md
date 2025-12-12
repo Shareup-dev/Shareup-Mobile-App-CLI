@@ -9,7 +9,7 @@
 
 ShareUp is a full-featured social media mobile application built with React Native, integrating with the ShareUpTime.com backend infrastructure. The app follows a layered architecture with clear separation of concerns.
 
-```
+```text
 ┌─────────────────────────────────────────────────┐
 │           React Native Application              │
 ├─────────────────────────────────────────────────┤
@@ -38,7 +38,8 @@ ShareUp is a full-featured social media mobile application built with React Nati
 │  - WebSocket (wss://www.shareuptime.com)       │
 │  - JWT Authentication                           │
 └─────────────────────────────────────────────────┘
-```
+
+```text
 
 ## 🎯 Core Principles
 
@@ -52,7 +53,7 @@ ShareUp is a full-featured social media mobile application built with React Nati
 
 ## 📁 Directory Structure
 
-```
+```text
 app/
 ├── api/                    # Legacy API helpers (apisauce-based)
 │   ├── client.js          # Base API client
@@ -167,13 +168,14 @@ app/
 │
 ├── authContext.js     # Auth context provider
 └── UserContext.js     # User context provider
-```
+
+```text
 
 ## 🔄 Data Flow Architecture
 
 ### 1. Authentication Flow
 
-```
+```text
 ┌──────────────┐
 │ LoginScreen  │
 └──────┬───────┘
@@ -208,11 +210,12 @@ app/
 ┌──────────────────┐
 │ HomeNavigator    │
 └──────────────────┘
-```
+
+```text
 
 ### 2. API Request Flow
 
-```
+```text
 ┌──────────────┐
 │  Component   │
 └──────┬───────┘
@@ -232,7 +235,7 @@ app/
        ▼
 ┌────────────────────────┐
 │ Backend API            │
-│ https://www.shareuptime.com/api
+│ <https://www.shareuptime.com/api>
 └──────┬─────────────────┘
        │ 4. Response
        ▼
@@ -256,11 +259,12 @@ app/
 ┌──────────────────┐     ┌──────────────────┐
 │  Redux Store     │     │  Local State     │
 └──────────────────┘     └──────────────────┘
-```
+
+```text
 
 ### 3. Real-time Updates Flow
 
-```
+```text
 ┌────────────────────────┐
 │ ShareupAuthentication  │
 └──────┬─────────────────┘
@@ -299,7 +303,8 @@ app/
 ┌──────────────────────┐     ┌──────────────────────┐
 │ ActivityScreen       │     │  MessagesScreen      │
 └──────────────────────┘     └──────────────────────┘
-```
+
+```text
 
 ## 🗄️ State Management
 
@@ -327,7 +332,8 @@ app/
   },
   // ... 12 more slices
 }
-```
+
+```text
 
 ### Context Providers
 
@@ -336,16 +342,16 @@ app/
    - Auth actions (login, logout)
    - User data
 
-2. **UserContext** (`UserContext.js`)
+1. **UserContext** (`UserContext.js`)
    - Current user profile
    - User preferences
 
-3. **NotificationsContext** (`contexts/NotificationsContext.js`)
+1. **NotificationsContext** (`contexts/NotificationsContext.js`)
    - Real-time notifications
    - Notification count
    - Mark as read functionality
 
-4. **MessagesContext** (`contexts/MessagesContext.js`)
+1. **MessagesContext** (`contexts/MessagesContext.js`)
    - Real-time message updates
    - Active conversation
    - Typing indicators
@@ -358,16 +364,17 @@ app/
 // app/config/settings.js
 const settings = {
   dev: {
-    apiUrl: 'https://www.shareuptime.com'
+    apiUrl: '<https://www.shareuptime.com'>
   },
   staging: {
-    apiUrl: 'https://www.shareuptime.com'
+    apiUrl: '<https://www.shareuptime.com'>
   },
   prod: {
-    apiUrl: 'https://www.shareuptime.com'
+    apiUrl: '<https://www.shareuptime.com'>
   }
 };
-```
+
+```text
 
 ### HTTP Client Setup
 
@@ -402,7 +409,8 @@ AuthAxios.interceptors.response.use(
     return Promise.reject(error);
   }
 );
-```
+
+```text
 
 ### WebSocket Client
 
@@ -413,7 +421,7 @@ import io from 'socket.io-client';
 const connect = async () => {
   const token = await tokenStorage.getToken();
   
-  socket = io('https://www.shareuptime.com', {
+  socket = io('<https://www.shareuptime.com',> {
     transports: ['websocket', 'polling'],
     auth: { token },
     reconnection: true,
@@ -430,27 +438,28 @@ socket.on('notification', (data) => {
 socket.on('message', (data) => {
   // Broadcast to MessagesContext
 });
-```
+
+```text
 
 ## 🧩 Feature Modules
 
 ### 1. News Feed System
 
-**Components:**
+#### Components:
 
 - `NewsFeedScreen.js` - Main feed
 - `WritePost.js` - Post creation prompt
 - `Card.js` - Post card component
 
-**Services:**
+#### Services:
 
 - `post.service.js` - Post CRUD operations
 
-**Redux:**
+#### Redux:
 
 - `postsSlice.js` - Posts state management
 
-**Key Features:**
+#### Key Features:
 
 - Infinite scroll pagination
 - Like/Unlike with emoji reactions
@@ -460,23 +469,23 @@ socket.on('message', (data) => {
 
 ### 2. Messaging System
 
-**Components:**
+#### Components:
 
 - `MessagesScreen.js` - Conversations list
 - `ChatRoomScreen.js` - Active chat
 - `ChatsList.js` - Message threads
 - `MessageItem.js` - Individual message
 
-**Services:**
+#### Services:
 
 - `messageService.js` - Message API
 - `websocketClient.js` - Real-time messages
 
-**Context:**
+#### Context:
 
 - `MessagesContext.js` - Live message updates
 
-**Key Features:**
+#### Key Features:
 
 - Real-time messaging
 - Read receipts
@@ -485,24 +494,24 @@ socket.on('message', (data) => {
 
 ### 3. Group Management
 
-**Components:**
+#### Components:
 
 - `CreateGroupScreen.js` - Group creation
 - `EditGroupScreen.js` - Group editing
 - `GroupFeedScreen.js` - Group posts
 - `GroupMembersScreen.js` - Member list
 
-**Services:**
+#### Services:
 
 - `GroupService.js` - Group API
 - `group.service.js` - Group helpers
 
-**Redux:**
+#### Redux:
 
 - `groupsSlice.js` - Groups state
 - `userGroupsSlice.js` - User's groups
 
-**Key Features:**
+#### Key Features:
 
 - Create/Edit/Delete groups
 - Join/Leave groups
@@ -511,20 +520,20 @@ socket.on('message', (data) => {
 
 ### 4. User Profile & Social
 
-**Components:**
+#### Components:
 
 - `UserProfileScreen.js` - Profile view
 - `EditProfileScreen.js` - Profile editing
 - `AllFriendsScreen.js` - Friends list
 - `FriendRequestsScreen.js` - Pending requests
 
-**Services:**
+#### Services:
 
 - `user.service.js` - User API
 - `FriendService.js` - Friends API
 - `profile.service.js` - Profile helpers
 
-**Key Features:**
+#### Key Features:
 
 - Profile customization
 - Follow/Unfollow system
@@ -534,18 +543,18 @@ socket.on('message', (data) => {
 
 ### 5. Stories & Reels
 
-**Components:**
+#### Components:
 
 - `StoryScreen.js` - Story viewer
 - `ReelScreen.js` - Reel viewer
 - `AddStoryScreen.js` - Story creation
 
-**Services:**
+#### Services:
 
 - `story.service.js` - Stories API
 - `Reels.service.js` - Reels API
 
-**Key Features:**
+#### Key Features:
 
 - 24h story expiration
 - Viewers list
@@ -554,18 +563,18 @@ socket.on('message', (data) => {
 
 ### 6. Swap/Trade System
 
-**Components:**
+#### Components:
 
 - `SwapScreen.js` - Swap listings
 - `SwapDisplayScreen.js` - Item details
 - `SwapCategorySelector.js` - Category picker
 - `CheckoutScreen.js` - Checkout flow
 
-**Services:**
+#### Services:
 
 - `swap.service.js` - Swap API
 
-**Key Features:**
+#### Key Features:
 
 - Item listing
 - Category browsing
@@ -593,7 +602,8 @@ export default {
     await EncryptedStorage.removeItem('auth_token');
   }
 };
-```
+
+```text
 
 ### 2. Authorization Flow
 
@@ -613,7 +623,7 @@ export default {
 
 ### Navigation Hierarchy
 
-```
+```text
 AppNavigator (Root)
 ├── AuthNavigator (Unauthenticated)
 │   ├── LoginScreen
@@ -645,7 +655,8 @@ AppNavigator (Root)
         ├── ChatRoomScreen
         ├── StoryScreen
         └── ...
-```
+
+```text
 
 ### Navigation Types
 
@@ -658,17 +669,17 @@ AppNavigator (Root)
    - ProfileNavigator
    - SettingsNavigator
 
-2. **Bottom Tab Navigator** (1 instance)
+1. **Bottom Tab Navigator** (1 instance)
    - Main app navigation (5 tabs)
 
-3. **Drawer Navigator** (1 instance)
+1. **Drawer Navigator** (1 instance)
    - Side menu for additional options
 
 ## 🧪 Testing Architecture
 
 ### Test Structure
 
-```
+```text
 __tests__/
 ├── App-test.js           # App component tests
 ├── components/           # Component unit tests
@@ -681,7 +692,8 @@ __mocks__/
 ├── @react-navigation/
 ├── react-native-encrypted-storage.js
 └── ... (25+ mocks for native modules)
-```
+
+```text
 
 ### Testing Stack
 
@@ -712,7 +724,8 @@ npm test
 
 # Lint
 npm run lint
-```
+
+```text
 
 ### Production Build
 
@@ -725,15 +738,17 @@ cd android
 cd ios
 pod install
 xcodebuild -workspace shareup.xcworkspace -scheme shareup archive
-```
+
+```text
 
 ### Environment Configuration
 
 ```javascript
 // .env (not in repo)
-API_URL=https://www.shareuptime.com
+API_URL=<https://www.shareuptime.com>
 NODE_ENV=production
-```
+
+```text
 
 ## 📊 Performance Optimization
 
@@ -757,7 +772,7 @@ NODE_ENV=production
 
 ### ShareUp.qa → ShareUpTime.com (Oct 2025)
 
-**Major Changes:**
+#### Major Changes:
 
 1. Removed Backendless SDK → Direct REST API
 2. Added WebSocket support (Socket.IO v4)
