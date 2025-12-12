@@ -1,10 +1,10 @@
 import React, { /* useEffect, */ useState } from "react";
-import { /* View, StyleSheet, FlatList, */ Text } from "react-native";
+import { /* View, FlatList, */ Text, StyleSheet } from "react-native";
 // import Modal from "react-native-modal";
 
 // import ListItem from "../lists/ListItem";
 // import Icon from "../Icon";
-// import colors from "../../config/colors";
+import colors from "../../config/colors";
 import DownModal from "./DownModal";
 import DrawerList from "./DrawerList";
 

@@ -1,5 +1,5 @@
 import React, { useCallback, useState, useEffect } from "react";
-import { View,TextInput, StyleSheet, Text,/* Dimensions, */TouchableOpacity } from "react-native";
+import { View,TextInput, StyleSheet, Text, Dimensions, TouchableOpacity } from "react-native";
 import postService from "../../services/post.service";
 import colors from "../../config/colors";
 // import {useDispatch, useSelector} from 'react-redux';
@@ -29,6 +29,7 @@ export default function CommentText({ readMoreStyle, comment, textStyle, style, 
       .editReply(cid, newComment)
       .then(res => {
         if (res.status === 200) {
+          // Success - edit applied
         }
         // const cmnt = {id:cid,comment:newComment}
         // dispatch(commentsActions.setComment(cmnt)),
@@ -40,6 +41,7 @@ export default function CommentText({ readMoreStyle, comment, textStyle, style, 
       .editComment(cid, newComment)
       .then(_ => {
         if (_.status === 200) {
+          // Success - edit applied
         }
         // const cmnt = {id:cid,comment:newComment}
         // dispatch(commentsActions.setComment(cmnt)),
