@@ -10,13 +10,13 @@
 
 ### Required Tools & Accounts
 
-**For Android:**
+#### For Android:
 - ✅ Google Play Developer account ($25 one-time fee)
 - ✅ Android keystore file (`shareup-key.keystore`) - **CREATED** ✓
 - ✅ Keystore passwords - **CONFIGURED** (Fy@260177) ✓
 - ✅ GitHub repository access with Secrets permissions
 
-**For iOS:**
+#### For iOS:
 - ⚠️ Apple Developer account ($99/year) - **REQUIRED**
 - ⚠️ Mac with Xcode 15+ - **REQUIRED FOR LOCAL BUILD**
 - ⚠️ Apple certificates & provisioning profiles - **NEED SETUP**
@@ -29,22 +29,26 @@
 ### Step 1: Verify Local Keystore Setup
 
 The production keystore has been created at:
-```
-/android/app/shareup-key.keystore
-```
 
-**Keystore Details:**
+```text
+/android/app/shareup-key.keystore
+
+```text
+
+#### Keystore Details:
 - **File**: `shareup-key.keystore`
 - **Alias**: `shareup-alias`
 - **Algorithm**: RSA 2048-bit
 - **Validity**: 10,000 days
 - **Password**: Configured in `android/gradle.properties` (git-ignored)
 
-**Verify keystore:**
+#### Verify keystore:
+
 ```bash
 keytool -list -v -keystore android/app/shareup-key.keystore -alias shareup-alias
 # Password: Fy@260177
-```
+
+```text
 
 ### Step 2: Configure GitHub Secrets for CI/CD
 
@@ -52,59 +56,75 @@ Go to: **GitHub Repository** → **Settings** → **Secrets and variables** → 
 
 Add the following secrets:
 
-**1. Encode keystore to base64:**
+#### 1. Encode keystore to base64:
+
 ```bash
 base64 android/app/shareup-key.keystore > keystore.b64
 # Copy the content of keystore.b64
-```
 
-**2. Add these secrets:**
+```bash
+
+#### 2. Add these secrets:
+
 | Secret Name | Value | Description |
+
 |-------------|-------|-------------|
+
 | `ANDROID_KEYSTORE_BASE64` | *(base64 encoded keystore)* | Base64 encoded shareup-key.keystore |
+
 | `ANDROID_KEY_ALIAS` | `shareup-alias` | Keystore alias |
+
 | `ANDROID_STORE_PASSWORD` | `Fy@260177` | Keystore password |
+
 | `ANDROID_KEY_PASSWORD` | `Fy@260177` | Key password (same as store) |
 
 ### Step 3: Build Locally (Optional - for testing)
 
-**Build Release APK:**
+#### Build Release APK:
+
 ```bash
 cd android
 ./gradlew clean
 ./gradlew assembleRelease
 
 # Output: android/app/build/outputs/apk/release/app-release.apk
-```
 
-**Build App Bundle (AAB) - Recommended for Play Store:**
+```text
+
+#### Build App Bundle (AAB) - Recommended for Play Store:
+
 ```bash
 cd android
 ./gradlew bundleRelease
 
 # Output: android/app/build/outputs/bundle/release/app-release.aab
-```
 
-**Using npm scripts:**
+```text
+
+#### Using npm scripts:
+
 ```bash
 npm run android:clean
 npm run android:build    # APK
 npm run android:bundle   # AAB (Play Store recommended)
-```
+
+```text
 
 ### Step 4: Deploy via GitHub Actions (Automated)
 
-**Trigger manual deployment:**
+#### Trigger manual deployment:
 1. Go to: **GitHub Repository** → **Actions** → **Build and Deploy**
 2. Click **Run workflow**
 3. Select platform: `android` or `both`
 4. Click **Run workflow**
 
-**Or create a release tag:**
+#### Or create a release tag:
+
 ```bash
 git tag -a v1.0.0 -m "Release version 1.0.0"
 git push origin v1.0.0
-```
+
+```bash
 
 GitHub Actions will automatically:
 - Build release APK
@@ -113,7 +133,7 @@ GitHub Actions will automatically:
 
 ### Step 5: Upload to Google Play Console
 
-1. **Go to**: https://play.google.com/console
+1. **Go to**: <https://play.google.com/console>
 2. **Create app** (first time only):
    - App name: **ShareUp**
    - Default language: Turkish (or English)
@@ -141,38 +161,42 @@ GitHub Actions will automatically:
 
 ### Step 1: Setup Apple Developer Account
 
-1. **Enroll** at: https://developer.apple.com/programs/
+1. **Enroll** at: <https://developer.apple.com/programs/>
 2. **Cost**: $99/year
 3. **Wait for approval**: 24-48 hours
 
 ### Step 2: Create Certificates & Provisioning Profiles
 
-**A. Install Xcode:**
+#### A. Install Xcode:
+
 ```bash
 # Requires macOS - install from App Store
 xcode-select --install
-```
 
-**B. Create App ID:**
-1. Go to: https://developer.apple.com/account/resources/identifiers
+```bash
+
+#### B. Create App ID:
+1. Go to: <https://developer.apple.com/account/resources/identifiers>
 2. Click **+** → **App IDs**
 3. **Description**: ShareUp Mobile
 4. **Bundle ID**: `com.shareup.mobile` (or your registered ID)
 5. Enable capabilities: Push Notifications, Sign in with Apple (if needed)
 
-**C. Create Distribution Certificate:**
+#### C. Create Distribution Certificate:
+
 ```bash
 # Generate CSR (Certificate Signing Request)
 # Keychain Access → Certificate Assistant → Request from CA
 # Save as: shareup.certSigningRequest
-```
+
+```text
 
 1. Upload CSR to Apple Developer Portal
 2. Download certificate: `distribution.cer`
 3. Double-click to install in Keychain
 
-**D. Create Provisioning Profile:**
-1. Go to: https://developer.apple.com/account/resources/profiles
+#### D. Create Provisioning Profile:
+1. Go to: <https://developer.apple.com/account/resources/profiles>
 2. Click **+** → **App Store**
 3. Select your App ID
 4. Select Distribution Certificate
@@ -180,13 +204,15 @@ xcode-select --install
 
 ### Step 3: Configure Xcode Project
 
-**Open project:**
+#### Open project:
+
 ```bash
 cd ios
 open shareup.xcworkspace  # Use .xcworkspace, NOT .xcodeproj
-```
 
-**In Xcode:**
+```bash
+
+#### In Xcode:
 1. Select `shareup` project in left panel
 2. Select **shareup** target
 3. **Signing & Capabilities** tab:
@@ -205,11 +231,12 @@ cd ios
 pod install
 # Or use npm script:
 npm run ios:pods
-```
+
+```bash
 
 ### Step 5: Build & Archive (Local)
 
-**In Xcode:**
+#### In Xcode:
 1. **Product** → **Scheme** → Select **shareup**
 2. **Product** → **Destination** → **Any iOS Device (arm64)**
 3. **Product** → **Archive**
@@ -218,7 +245,8 @@ npm run ios:pods
 6. Select **App Store Connect**
 7. Follow wizard to upload
 
-**Or use command line:**
+#### Or use command line:
+
 ```bash
 cd ios
 xcodebuild archive \
@@ -231,11 +259,12 @@ xcodebuild -exportArchive \
   -archivePath build/shareup.xcarchive \
   -exportPath build \
   -exportOptionsPlist exportOptions.plist
-```
+
+```text
 
 ### Step 6: Upload to App Store Connect
 
-1. **Go to**: https://appstoreconnect.apple.com
+1. **Go to**: <https://appstoreconnect.apple.com>
 2. **My Apps** → **+** → **New App**
 3. **Fill details**:
    - Platform: iOS
@@ -267,13 +296,19 @@ Export certificate & provisioning profile:
 # Base64 encode
 base64 -i distribution.p12 -o certificate.b64
 base64 -i ShareUp_AppStore.mobileprovision -o provisioning.b64
-```
 
-**Add GitHub Secrets:**
+```text
+
+#### Add GitHub Secrets:
+
 | Secret Name | Value | Description |
+
 |-------------|-------|-------------|
+
 | `IOS_CERTIFICATE_BASE64` | *(base64 .p12)* | Distribution certificate |
+
 | `IOS_CERTIFICATE_PASSWORD` | *(your password)* | P12 file password |
+
 | `IOS_PROVISIONING_PROFILE_BASE64` | *(base64 .mobileprovision)* | Provisioning profile |
 
 ---
@@ -285,24 +320,28 @@ base64 -i ShareUp_AppStore.mobileprovision -o provisioning.b64
 
 ### Trigger Options
 
-**1. Manual Trigger:**
+#### 1. Manual Trigger:
 - GitHub → Actions → Build and Deploy → Run workflow
 - Select platform: `android`, `ios`, or `both`
 
-**2. Tag-based Release:**
+#### 2. Tag-based Release:
+
 ```bash
 git tag -a v1.0.0 -m "Release 1.0.0"
 git push origin v1.0.0
-```
 
-**3. Branch Push (if configured):**
+```bash
+
+#### 3. Branch Push (if configured):
+
 ```bash
 git push origin main  # or release branch
-```
+
+```bash
 
 ### What CI/CD Does
 
-**For Android:**
+#### For Android:
 1. ✅ Setup Node.js and dependencies
 2. ✅ Setup Java 11 and Gradle
 3. ✅ Decode keystore from GitHub Secret
@@ -312,7 +351,7 @@ git push origin main  # or release branch
 7. ✅ Upload artifacts to GitHub
 8. ✅ Create GitHub Release (if tag)
 
-**For iOS:**
+#### For iOS:
 1. ✅ Setup Node.js and Ruby
 2. ✅ Install CocoaPods dependencies
 3. ✅ Build iOS archive
@@ -326,37 +365,43 @@ git push origin main  # or release branch
 
 ### Current Version: 1.0.0
 
-**Files to update for new version:**
+#### Files to update for new version:
 
 1. **package.json**
+
 ```json
 {
   "version": "1.0.0"
 }
-```
 
-2. **app.json**
+```json
+
+1. **app.json**
+
 ```json
 {
   "version": "1.0.0"
 }
-```
 
-3. **Android**: `android/app/build.gradle`
+```json
+
+1. **Android**: `android/app/build.gradle`
+
 ```gradle
 defaultConfig {
     versionCode 1        // Increment for each release
     versionName "1.0.0"  // Semantic version
 }
-```
 
-4. **iOS**: Update in Xcode
+```text
+
+1. **iOS**: Update in Xcode
    - Open `ios/shareup.xcworkspace`
    - Select target → General
    - **Version**: 1.0.0
    - **Build**: 1 (increment for each upload)
 
-**Versioning Strategy:**
+#### Versioning Strategy:
 - **Major.Minor.Patch** (e.g., 1.0.0)
 - **Major**: Breaking changes
 - **Minor**: New features
@@ -406,45 +451,51 @@ defaultConfig {
 
 ### Android Issues
 
-**"Could not get unknown property 'MYAPP_UPLOAD_STORE_PASSWORD'"**
+#### "Could not get unknown property 'MYAPP_UPLOAD_STORE_PASSWORD'"
+
 ```bash
 # Ensure passwords are in android/gradle.properties (git-ignored)
 echo "MYAPP_UPLOAD_STORE_PASSWORD=Fy@260177" >> android/gradle.properties
 echo "MYAPP_UPLOAD_KEY_PASSWORD=Fy@260177" >> android/gradle.properties
-```
 
-**"Execution failed for task ':app:validateSigningRelease'"**
+```text
+
+#### "Execution failed for task ':app:validateSigningRelease'"
 - Verify keystore file exists: `android/app/shareup-key.keystore`
 - Check keystore password is correct
 - Run: `keytool -list -v -keystore android/app/shareup-key.keystore`
 
-**Gradle build fails**
+#### Gradle build fails
+
 ```bash
 cd android
 ./gradlew clean
 ./gradlew --stop  # Stop daemon
 ./gradlew assembleRelease --stacktrace
-```
+
+```text
 
 ### iOS Issues
 
-**"Code signing is required"**
+#### "Code signing is required"
 - Ensure provisioning profile is installed
 - Check Xcode → Preferences → Accounts → Your Apple ID
 - Download Manual Profiles
 
-**"No suitable application records were found"**
+#### "No suitable application records were found"
 - Create App ID in Apple Developer Portal first
 - Bundle ID must match exactly
 
-**CocoaPods errors**
+#### CocoaPods errors
+
 ```bash
 cd ios
 rm -rf Pods Podfile.lock
 pod install --repo-update
-```
 
-**Archive fails**
+```bash
+
+#### Archive fails
 - Clean build folder: **Product** → **Clean Build Folder** (Cmd+Shift+K)
 - Delete DerivedData: `rm -rf ~/Library/Developer/Xcode/DerivedData`
 
@@ -453,10 +504,10 @@ pod install --repo-update
 ## 📞 Support & Resources
 
 ### Official Documentation
-- **React Native**: https://reactnative.dev/docs/signed-apk-android
-- **Google Play Console**: https://support.google.com/googleplay/android-developer
-- **App Store Connect**: https://developer.apple.com/app-store-connect/
-- **Fastlane** (advanced): https://fastlane.tools/
+- **React Native**: <https://reactnative.dev/docs/signed-apk-android>
+- **Google Play Console**: <https://support.google.com/googleplay/android-developer>
+- **App Store Connect**: <https://developer.apple.com/app-store-connect/>
+- **Fastlane** (advanced): <https://fastlane.tools/>
 
 ### Internal Documentation
 - [README.md](./README.md) - Project overview
@@ -464,19 +515,22 @@ pod install --repo-update
 - [Copilot Instructions](./.github/copilot-instructions.md) - Development guide
 
 ### Team Contacts
-- **Repository**: https://github.com/Shareup-dev/Shareup-Mobile-App-CLI
-- **Backend**: https://www.shareuptime.com
+- **Repository**: <https://github.com/Shareup-dev/Shareup-Mobile-App-CLI>
+- **Backend**: <https://www.shareuptime.com>
 
 ---
 
 ## ✅ Deployment Status
 
 | Platform | Status | Version | Last Deploy | Store Link |
+
 |----------|--------|---------|-------------|------------|
+
 | Android | ⚠️ Ready (Secrets needed) | 1.0.0 | Pending | - |
+
 | iOS | ⚠️ Ready (Certificates needed) | 1.0.0 | Pending | - |
 
-**Next Actions:**
+#### Next Actions:
 1. ✅ Android keystore created
 2. ⚠️ Add GitHub Secrets (Android)
 3. ⚠️ Setup Apple Developer account

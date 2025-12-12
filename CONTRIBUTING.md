@@ -8,19 +8,22 @@ Local checks
 
 ```bash
 npm ci
-```
+
+```bash
 
 1. Run lint
 
 ```bash
 npx eslint . --ext .js,.jsx,.ts,.tsx
-```
+
+```bash
 
 1. Run tests
 
 ```bash
 npm test -- --runInBand
-```
+
+```bash
 
 Branching and PRs
 
@@ -54,4 +57,4 @@ Code style
 CI
 - A GitHub Actions workflow runs lint and tests on PRs. Fix any reported issues before merging.
 
-```
+```text

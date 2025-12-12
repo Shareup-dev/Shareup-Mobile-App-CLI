@@ -65,7 +65,8 @@
   "description": "Connect, Share, and Engage with ShareUp Social Media",
   "primaryColor": "#044566"
 }
-```
+
+```text
 
 ### Step 2: Update android/app/build.gradle
 
@@ -99,7 +100,8 @@ android {
         }
     }
 }
-```
+
+```text
 
 ### Step 3: Create Keystore
 
@@ -112,7 +114,8 @@ keytool -genkeypair -v -storetype PKCS12 \
 
 # Store keystore securely
 # NEVER commit keystore to git!
-```
+
+```text
 
 ### Step 4: Configure gradle.properties
 
@@ -123,18 +126,20 @@ MYAPP_RELEASE_STORE_FILE=shareup-release-key.keystore
 MYAPP_RELEASE_KEY_ALIAS=shareup-key-alias
 MYAPP_RELEASE_STORE_PASSWORD=***SECRET***
 MYAPP_RELEASE_KEY_PASSWORD=***SECRET***
-```
+
+```text
 
 ### Step 5: Environment Configuration
 
 Create `.env.production`:
 
 ```bash
-API_URL=https://www.shareuptime.com
+API_URL=<https://www.shareuptime.com>
 NODE_ENV=production
 ENABLE_ANALYTICS=true
-SENTRY_DSN=https://your-sentry-dsn
-```
+SENTRY_DSN=<https://your-sentry-dsn>
+
+```text
 
 ## 🏗️ Building the APK
 
@@ -149,7 +154,8 @@ cd android
 ./gradlew assembleRelease
 
 # Output: android/app/build/outputs/apk/release/app-release.apk
-```
+
+```text
 
 ### Build AAB (Android App Bundle) - Recommended
 
@@ -159,7 +165,8 @@ cd android
 ./gradlew bundleRelease
 
 # Output: android/app/build/outputs/bundle/release/app-release.aab
-```
+
+```text
 
 **Note**: Google Play now requires AAB format for new apps.
 
@@ -176,7 +183,8 @@ bundletool build-apks --bundle=android/app/build/outputs/bundle/release/app-rele
 
 # Install universal APK for testing
 adb install shareup.apks
-```
+
+```text
 
 ## 📱 Testing Release Build
 
@@ -188,7 +196,8 @@ adb install android/app/build/outputs/apk/release/app-release.apk
 
 # Monitor logs
 adb logcat | grep ShareUp
-```
+
+```text
 
 ### 2. Test Checklist
 
@@ -221,18 +230,18 @@ adb logcat | grep ShareUp
    - 32-bit PNG (with alpha)
    - High resolution logo
 
-2. **Feature Graphic** (Required)
+1. **Feature Graphic** (Required)
    - 1024 x 500 pixels
    - JPG or 24-bit PNG (no alpha)
    - Showcases app's main value
 
-3. **Screenshots** (Minimum 2, Maximum 8)
+1. **Screenshots** (Minimum 2, Maximum 8)
    - Phone: 1080 x 1920 pixels (portrait) or 1920 x 1080 (landscape)
    - 7-inch Tablet: 1200 x 1920 pixels
    - 10-inch Tablet: 1920 x 2560 pixels
    - JPG or 24-bit PNG (no alpha)
 
-4. **Promotional Video** (Optional)
+1. **Promotional Video** (Optional)
    - YouTube video URL
    - 30 seconds to 2 minutes
    - Showcases main features
@@ -254,23 +263,25 @@ Capture screens showing:
 
 ### App Title
 
-```
+```text
 ShareUp - Social Media & Community
-```
+
+```text
 
 (Max 50 characters)
 
 ### Short Description
 
-```
+```text
 Connect with friends, share moments, join groups, and discover new communities. ShareUp brings social networking to life with real-time messaging, stories, and more!
-```
+
+```text
 
 (Max 80 characters)
 
 ### Full Description
 
-```
+```text
 ShareUp - Your Complete Social Media Experience
 
 🌟 CONNECT WITH FRIENDS
@@ -324,10 +335,11 @@ ShareUp - Your Complete Social Media Experience
 
 Download ShareUp today and join millions of users sharing, connecting, and engaging!
 
-Questions or feedback? Contact us at support@shareuptime.com
-Privacy Policy: https://www.shareuptime.com/privacy
-Terms of Service: https://www.shareuptime.com/terms
-```
+Questions or feedback? Contact us at <s<upport@shareuptime.co>m>
+Privacy Policy: <https://www.shareuptime.com/privacy>
+Terms of Service: <https://www.shareuptime.com/terms>
+
+```text
 
 (Max 4000 characters)
 
@@ -346,7 +358,7 @@ Apply for rating questionnaire:
 ### Contact Details
 
 - **Website**: <https://www.shareuptime.com>
-- **Email**: support@shareuptime.com
+- **Email**: <s<upport@shareuptime.co>m>
 - **Phone**: +1 (XXX) XXX-XXXX
 - **Privacy Policy**: <https://www.shareuptime.com/privacy>
 
@@ -461,17 +473,17 @@ Review and fix any issues.
    - Use environment variables
    - Rotate keys regularly
 
-2. **Code Obfuscation**
+1. **Code Obfuscation**
    - Enable ProGuard/R8
    - Obfuscate sensitive code
    - Remove debug logs
 
-3. **Network Security**
+1. **Network Security**
    - Use HTTPS only
    - Implement certificate pinning
    - Validate server responses
 
-4. **User Data**
+1. **User Data**
    - Encrypt sensitive data
    - Implement data deletion
    - Respect privacy preferences
