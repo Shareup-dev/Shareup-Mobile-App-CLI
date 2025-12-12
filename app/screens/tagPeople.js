@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, {useState, useEffect, useContext} from 'react';
 import {TouchableOpacity, View, StyleSheet, Text, Image} from 'react-native';
 

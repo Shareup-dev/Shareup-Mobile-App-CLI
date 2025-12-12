@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, {useState} from 'react';
 import {StyleSheet, Text, View, Image} from 'react-native';
 
