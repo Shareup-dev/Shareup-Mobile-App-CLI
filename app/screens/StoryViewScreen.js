@@ -364,15 +364,6 @@ function StoryViewScreen({navigation, route}) {
     <Screen>
       <TouchableOpacity
         activeOpacity={1}
-        // onPress={() => nextSlideHandler()}
-        // onPressIn={() => {
-        //   setPaused(true);
-        //   pauseProgress();
-        // }}
-        // onPressOut={() => {
-        //   setPaused(false);
-        //   startProgress();
-        // }}
         style={styles.mediaContainer}>
         <PanGestureHandler onGestureEvent={panGestureEvent}>
           <Reanimated.View>
@@ -503,11 +494,6 @@ function StoryViewScreen({navigation, route}) {
 
               {feelings.map((feeling, index) => (
                 <View key={index}>
-                  {/* <BetterImage
-                    noBackground
-                    source={feeling.img}
-                    style={styles.imgSize}
-                  /> */}
                   <Texts style={styles.emojiContainer} size={35}>
                     {feeling.emoji}
                   </Texts>

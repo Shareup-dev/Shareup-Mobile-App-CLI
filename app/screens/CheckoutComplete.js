@@ -39,21 +39,6 @@ const CheckoutComplete = ({ navigation, route }) => {
 
   const createHang =() => {
     
-    //   const swapContent = {
-    //     text: item.title,
-    //     category: "gifts",
-    //     images: ["assets/gift-images/flower.png"],
-    //   };
-    //   const formData = createPostFormData(swapContent);
-    //     hangShareService
-    //       .createHang(user.id, formData)
-    //       .then(resp => {
-    //         //store.dispatch(feedPostsAction.addFeedPost(resp.data));
-    //         navigation.navigate(routes.FEED);
-    //       })
-    //       .catch(e => {
-    //         console.error(e);
-    //       }).finally(_ => navigation.navigate(routes.FEED));;
           navigation.navigate(routes.FEED);
   }
   return (

@@ -112,13 +112,6 @@ export default function ActivityScreen({navigation}) {
       return;
     }
     if (sentto.filter(user => user.email === recievedUser.email)[0]) {
-      // Toast.show({
-      //   position: 'bottom',
-      //   visibilityTime: 5000,
-      //   type: 'error',
-      //   text1: 'Error',
-      //   text2: 'Already sent to this user',
-      // });
       alreadySentTo = alreadySentTo.filter(
         dost => dost.email !== recievedUser.email,
       );

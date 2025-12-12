@@ -99,11 +99,6 @@ export default function SharedPostCard(props) {
       onPress: () => {
         dispatch(postDataSliceAction.setEditPost(true));
         dispatch(postDataSliceAction.setPostData(postData));
-        // dispatch(
-        //   postDataSliceAction.setImages(
-        //     postData.media?.map(image => image.mediaPath),
-        //   ),
-        // );
         navigation.navigate(routes.ADD_POST, {
           postType: constants.postTypes.SHARE_POST,
         });
@@ -301,20 +296,7 @@ export default function SharedPostCard(props) {
             // route={route}
             item={item.post}
             userId={item.post.userdata.id}
-            // onPress={() => {
-            //   navigation.navigate(routes.POST_DETAILS_SCREEN, {
-            //     postData: item.post,
-            //   });
-            // }}
           />
-          // <HangFeedCard //style={styles.listItem}
-          //   user={item.userdata}
-          //   postData={item}
-          //   navigation={navigation}
-          //   reloadPosts={loadNews}
-          //   postType={item.allPostsType}
-          //   onPress={() => { navigation.navigate(routes.POST_DETAILS_SCREEN, { postData: item }) }}
-          // />
         );
       default:
         return (
@@ -360,7 +342,6 @@ export default function SharedPostCard(props) {
           </View>
         </View>
 
-        {/********************************* Post Feelings and tags ****************************************/}
       <View style={{ flexDirection: "row", alignItems: 'center', flexWrap: 'wrap' }}>
         {postData?.feelings && (
         <View style={styles.row}>

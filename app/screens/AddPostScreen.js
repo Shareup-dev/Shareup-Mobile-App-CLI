@@ -204,10 +204,6 @@ export default function AddPostScreen({ navigation, route }) {
   useEffect(() => {
     console.log("here", postType, postData['groupId']);
 
-    // if (postType === postTypes.GROUP_POST) {
-    //   console.log("group");
-    //   dispatch(postDataSliceAction.setGroupId(groupId));
-    // }
     if (postData.postDetail.group) {
       console.log("group2");
       dispatch(postDataSliceAction.setGroupId(postData.postDetail.group.id));
@@ -228,17 +224,10 @@ export default function AddPostScreen({ navigation, route }) {
   }, [postData]);
 
   const loadImages = () => {
-    // const selectedImageUris = postData['postImages']?.map(image => {
-    //   return image['uri'];
-    // });
-    // setImageUriArray(selectedImageUris);
     setImages(postData['postImages']);
     handleButtonActivation(text, postData['postImages']);
     handleAlbumActivation(postData['postImages'])
   };
-  // const setTagedUser = userData => {
-  //   setTagedUserData(userData);
-  // };
 
   const createPostFormData = content => {
     const formData = new FormData();
@@ -313,7 +302,6 @@ export default function AddPostScreen({ navigation, route }) {
     }
   };
 
-  //******************* POST HANDLE METHODS *********************//
 
   //........GROUP POST................//
   const group = () => {
@@ -357,9 +345,6 @@ export default function AddPostScreen({ navigation, route }) {
     const swapContent = {
       text: text === '' ? placeholder : text,
       images: images,
-      // feelings: postFeel.type === "Feeling" ? postFeel.feeling : null,
-      // tag: postData.tagedList.ids,
-      // activity: postFeel.type === "Activity" ? postFeel.feeling : null,
     };
 
     const formData = createPostFormData(swapContent);
@@ -398,9 +383,6 @@ export default function AddPostScreen({ navigation, route }) {
       text: text === '' ? placeholder : text,
       category: 'gifts',
       images: images,
-      // feelings: postFeel.type === "Feeling" ? postFeel.feeling : null,
-      // tag: postData.tagedList.ids,
-      // activity: postFeel.type === "Activity" ? postFeel.feeling : null,
     };
     const formData = createPostFormData(swapContent);
     if (postData['EditPost']) {
@@ -632,7 +614,6 @@ export default function AddPostScreen({ navigation, route }) {
               <Title size={16}>
                 {user.firstName} {user.lastName}
               </Title>
-              {/**Content */}
               {postFeel.feeling ? (
                 <TouchableOpacity
                   activeOpacity={0.5}
@@ -680,22 +661,6 @@ export default function AddPostScreen({ navigation, route }) {
                   <TouchableOpacity onPress={() => { navigation.navigate(routes.TAG_PEOPLE); }}>
                     <Texts size={14} color={'#333'} style={{ fontWeight: 'bold' }} > {postData.tagedList.names[0]} and {(postData.tagedList.names.length - 1 === 1) ? postData.tagedList.names[1] : `${postData.tagedList.names.length - 1} others`} </Texts>
                   </TouchableOpacity>
-                  {/* <FlatList
-                    horizontal
-                    data={postData.tagedList.names}
-                    keyExtractor={item => item}
-                    renderItem={({ item }) => (
-                      <TouchableOpacity onPress={() => { }}>
-                        <Texts
-                          size={14}
-                          style={{ fontWeight: '700' }}
-                          truncate={true}>
-                          {' '}
-                          {item}
-                        </Texts>
-                      </TouchableOpacity>
-                    )}
-                  /> */}
                 </View>
               ) : null}
             </View>
@@ -751,8 +716,6 @@ export default function AddPostScreen({ navigation, route }) {
                     </View>
                 )}
               </TouchableOpacity>
-              {/* ))} */}
-              {/*** // Todo: Create swap category! */}
             </View>
           </View>
 
@@ -846,21 +809,6 @@ export default function AddPostScreen({ navigation, route }) {
           onRemoveImage={onRemoveImage}
         />
 
-        {/* {loading ? (
-          <ActivityIndicator
-            style={styles.topContainer}
-            animating={true}
-            size="large"
-            color={colors.iondigoDye}
-          />
-        ) : (
-          <ActivityIndicator
-            style={styles.activity}
-            animating={false}
-            size="large"
-            color={colors.iondigoDye}
-          />
-        )} */}
       </View>
       {postType === postTypes.CREATE_POST && (
         <EnhancedOptionsDrawer

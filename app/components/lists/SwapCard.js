@@ -137,24 +137,6 @@ const SwapCard = ({
         onShareHandler(item);
       },
     },
-    // {
-    //   title: 'Unfollow',
-    //   icon: {
-    //     image: require('../../assets/post-options-icons/unfollow-icon.png'),
-    //   },
-    //   onPress: () => {
-    //     alert('Unfollow');
-    //   },
-    // },
-    // {
-    //   title: 'Report',
-    //   icon: {
-    //     image: require('../../assets/post-options-icons/report-icon.png'),
-    //   },
-    //   onPress: () => {
-    //     alert('Report');
-    //   },
-    // },
     {
       title:
         userState?.userData?.id !== userId? (
@@ -225,11 +207,6 @@ const SwapCard = ({
   const {width} = Dimensions.get('window');
 
   const checkIfLiked = () => {
-    // if (postData.likedType === 'false') {
-    //   return setIsUserLiked(false);
-    // } else {
-    //   return setIsUserLiked(true);
-    // }
   };
   const handleReactions = async () => {
     postService
@@ -255,7 +232,6 @@ const SwapCard = ({
           />
         )}
 
-        {/** Post Image */}
         <View style={styles.imageContainer} onLayout={onLayout}>
           {images.length !== 0 && (
             <CustomImageSlider

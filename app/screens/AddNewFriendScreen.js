@@ -73,37 +73,11 @@ export default function AddNewFriendScreen({navigation}) {
 
   // const redirectToProfile = (userEmail) => {
 
-  //   navigation.navigate(routes.USER_PROFILE, {userEmail:userEmail} )
-  // }
-  // const onSearchFriend = searchKey => {
-  //   if (searchKey == '') {
-  //     setIsSearch(false);
-  //   } else {
-  //     UserService.search(searchKey).then(resp => {
-  //       let filteredResult = resp.data.filter(
-  //         person => person.id !== userState?.userData?.id,
-  //       );
-  //       setSearchResult(filteredResult);
-  //       setIsSearch(true);
-  //     });
-  //   }
-  //   return;
-  // };
 
-  // useEffect(() => {
-  //   UserService.getUsers().then(resp => {
-  //     let allUsers = resp.data.filter(person => person.id !== loggedInUser.id);
 
   //     UserService.getFriendRequestSent(loggedInUser.email).then(resp => {
   //       let sentRequests = resp.data;
 
-  //       let differedReqs = allUsers.filter(
-  //         ({id: id1}) => !sentRequests.some(({id: id2}) => id2 === id1),
-  //       );
-  //       setusers(differedReqs);
-  //     });
-  //   });
-  // }, []);
 
   const onSendRequest = recievedUser => {
     if (!recievedUser.firstName) {

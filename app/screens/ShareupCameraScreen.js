@@ -26,14 +26,7 @@ export default function ShareupCameraScreen({navigation, route}) {
   const [capturing] = useState(false);
   const scale = useRef(new Animated.Value(0)).current;
 
-  // const options = {
-  //   onUploadProgress: e => {
-  //     const {loaded, total} = e;
-  //     const percentage = Math.floor((loaded * 1) / total);
 
-  //     setProgress(percentage - 0.1);
-  //   },
-  // };
 
   // let pauseTime;
 
@@ -61,28 +54,8 @@ export default function ShareupCameraScreen({navigation, route}) {
           console.error(error);
         });
     }
-    // else if (mode === 'video') {
-    //   if (capturing) {
-    //     return StopRecording();
-    //   }
-    //   setCapturing(true);
-    //   startProgress();
 
-    //   const video = await cameraRef.recordAsync({
-    //     // maxDuration: 10,
-    //     // quality: RNCamera.Constants.VideoQuality['288p'],
-    //     quality: RNCamera.Constants.VideoQuality['480p'],
-    //     orientation: 'portrait',
-    //     mirrorVideo: Platform.OS == 'ios', // allows me to get a .mp4 video on iOS (it's .mov otherwise)
-    //     mute: false,
-    //     codec: Platform.OS == 'ios' ? RNCamera.Constants.VideoCodec.H264 : undefined,
-    // })
-    //     .then(data => {  })
-    //     .catch(error => { console.error(error); })
 
-    //   //setStory(video);
-    // }
-    //setScreen('view');
   }
 
   const imagePickHandler = () => {
@@ -120,9 +93,6 @@ export default function ShareupCameraScreen({navigation, route}) {
         console.error('Error reading an image', e.message);
       });
 
-    // if (result.didCancel === true) {
-    //   return;
-    // }
   };
 
   const handelRevertCamera = () => {
@@ -135,26 +105,8 @@ export default function ShareupCameraScreen({navigation, route}) {
 
   //   let storyData = new FormData();
 
-  //   const uniId = new Date().valueOf();
-  //   storyData.append('caption', caption);
-  //   storyData.append('stryfiles', {
-  //     name:
-  //       mode === 'photo'
-  //         ? `story-image-${uniId}.jpg`
-  //         : `story-video-${uniId}.mp4`,
-  //     type: mode === 'photo' ? 'image/jpg' : 'video/mp4',
-  //     uri: story.uri,
-  //   });
 
   //   storyService
-  //     .addStory(userData.id, storyData)
-  //     .then(res => res)
-  //     .catch(e => console.error(e.message))
-  //     .finally(() => {
-  //       setIsUploading(false);
-  //       navigation.goBack();
-  //     });
-  // };
 
   return (
     <View style={styles.container}>
@@ -192,7 +144,6 @@ export default function ShareupCameraScreen({navigation, route}) {
           }}
         />
       </RNCamera>
-      {/* <ProgressBar indeterminate={isUploading} visible={isUploading} color={colors.iondigoDye}  /> */}
     </View>
   );
 }
