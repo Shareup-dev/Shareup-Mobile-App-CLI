@@ -1,5 +1,5 @@
 /* eslint-disable no-unused-vars */
-import React, {useStateuseRef} from 'react';
+import React, {useState, useRef} from 'react';
 import {
   StyleSheet,
   FlatList,
