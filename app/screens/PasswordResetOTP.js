@@ -21,7 +21,7 @@ export default function PasswordResetOTP({navigation, route}) {
   const {email: username} = route?.params || {};
 
   const [message, setMessage] = useState({
-    text: 'Shareup has sent you a verification code to the email',
+    text: 'ShareUpTime has sent you a verification code to the email',
     type: 'default',
     isSending: false,
   });
@@ -80,7 +80,7 @@ export default function PasswordResetOTP({navigation, route}) {
         res.status === 200
           ? setMessage({
               isSending: false,
-              text: 'Shareup has re-sent your verification code',
+              text: 'ShareUpTime has re-sent your verification code',
               type: 'success',
             })
           : null,

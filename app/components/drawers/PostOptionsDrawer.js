@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from "react";
-import { View, StyleSheet, FlatList, Text } from "react-native";
-import Modal from "react-native-modal";
+import React, { /* useEffect, */ useState } from "react";
+import { /* View, StyleSheet, FlatList, */ Text } from "react-native";
+// import Modal from "react-native-modal";
 
-import ListItem from "../lists/ListItem";
-import Icon from "../Icon";
-import colors from "../../config/colors";
+// import ListItem from "../lists/ListItem";
+// import Icon from "../Icon";
+// import colors from "../../config/colors";
 import DownModal from "./DownModal";
 import DrawerList from "./DrawerList";
 
@@ -13,9 +13,9 @@ export default function PostOptionDrawer({
   isVisible,
   setIsVisible,
   title,
-  source,
-  postId,
-  postText,
+  // source,
+  // postId,
+  // postText,
 }) {
   const [optionsList, setOptionsList] = useState(() => options)//.slice(0, -1));
   //const [lastItem, setLastItem] = useState(() => options.slice(-1).pop());

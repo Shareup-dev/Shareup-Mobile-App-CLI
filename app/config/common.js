@@ -7,13 +7,13 @@ const common = {
           icon: require('../assets/post-privacy-options-icons/public-icon.png'),
           label: 'Public',
           value: 'Public',
-          description: 'Anyone on or off Shareup',
+          description: 'Anyone on or off ShareUpTime',
         },
         {
           icon: require('../assets/post-privacy-options-icons/friends-icon.png'),
           label: 'Friends',
           value: 'Friends',
-          description: 'Your friends on Shareup',
+          description: 'Your friends on ShareUpTime',
         },
         {
           icon: require('../assets/post-privacy-options-icons/friends-except-icon.png'),
