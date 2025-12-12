@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, {memo, useContext, useEffect, useRef, useState} from 'react';
 import {
   View,

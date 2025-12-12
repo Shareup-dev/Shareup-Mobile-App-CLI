@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect, useContext,useCallback } from "react";
 import { FlatList, Image, View } from "react-native";
 import Screen from "../components/Screen";

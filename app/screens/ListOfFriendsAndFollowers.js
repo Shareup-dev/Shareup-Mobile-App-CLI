@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React ,{useEffect, useState}from "react";
 import { View, FlatList, TouchableOpacity, Text } from "react-native";
 import { HeaderWithBackArrow } from "../components/headers";

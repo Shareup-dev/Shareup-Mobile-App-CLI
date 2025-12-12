@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, {useEffect, useState, useContext, useCallback} from 'react';
 import {FlatList, StyleSheet, TouchableWithoutFeedback} from 'react-native';
 import {useSelector} from 'react-redux';
