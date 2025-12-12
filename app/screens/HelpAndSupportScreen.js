@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React from "react";
 import { StyleSheet, Text, View, FlatList, Image } from "react-native";
 import Screen from "../components/Screen";

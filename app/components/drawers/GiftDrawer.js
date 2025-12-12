@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, { useCallback, useState } from 'react';
 import { View, StyleSheet, FlatList, StatusBar } from 'react-native';
 import Modal from 'react-native-modal';

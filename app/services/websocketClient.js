@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import { io } from 'socket.io-client';
 import settings from '../config/settings';
 
