@@ -105,7 +105,7 @@ export default function ManageEmail({navigation, route}) {
           <View style={styles.body}>
             <View style={styles.card}>
               <Text style={{textAlign: 'center', marginVertical: 10}}>
-                Shareup has sent you a verification code to the email
+                ShareUpTime has sent you a verification code to the email
               </Text>
               <View style={{alignItems: 'center'}}>
                 <Text

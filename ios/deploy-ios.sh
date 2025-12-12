@@ -1,12 +1,12 @@
 #!/bin/bash
-# ShareUp iOS Deployment Script
+# ShareUpTime iOS Deployment Script
 # This script prepares iOS app for deployment to TestFlight/App Store
 # Usage: ./deploy-ios.sh [Release|Debug]
 
 set -e  # Exit on any error
 
-echo "🚀 ShareUp iOS Deployment Script"
-echo "=================================="
+echo "🚀 ShareUpTime iOS Deployment Script"
+echo "======================================"
 
 # Colors for output
 RED='\033[0;31m'

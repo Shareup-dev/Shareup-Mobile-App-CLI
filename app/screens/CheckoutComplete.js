@@ -67,7 +67,7 @@ const CheckoutComplete = ({ navigation, route }) => {
         <View style={styles.infoContainer}>
           <Text style={styles.congrats}>Congratulation !!!</Text>
           <Text style={styles.checkoutMessage}>
-            Thank you for choosing ShareUp to swap items, your item will be
+            Thank you for choosing ShareUpTime to swap items, your item will be
             shipped soon
           </Text>
           <TouchableOpacity

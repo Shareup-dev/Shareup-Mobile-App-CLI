@@ -4,9 +4,9 @@ import Modal from 'react-native-modal';
 import { useFocusEffect } from '@react-navigation/native';
 import colors from '../../config/colors';
 import DropDownListItem from '../lists/DropDownListItem';
-import {  } from '@react-navigation/native';
+// import {  } from '@react-navigation/native';
 import hangShareService from '../../services/hangShare.service';
-import { SafeAreaView } from 'react-native-safe-area-context';
+// import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function GiftDrawer({ isVisible, setIsVisible ,onPress}) {
   useFocusEffect(
@@ -19,7 +19,7 @@ export default function GiftDrawer({ isVisible, setIsVisible ,onPress}) {
       //setListItems(res.data)
     })
   }
-  const [listItems1, setListItems] = useState([])
+  // const [listItems1, setListItems] = useState([])
   const listItems = [
     {
       title: 'Best Buy',

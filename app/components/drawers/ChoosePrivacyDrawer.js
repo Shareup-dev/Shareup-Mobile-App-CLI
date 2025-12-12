@@ -62,7 +62,7 @@ export default function ChoosePrivacyDrawer({
               labelStyle={styles.RadioLabelStyle}
             />
             <Text style={styles.radioButtonDescription}>
-              Anyone on or off Shareup
+              Anyone on or off ShareUpTime
             </Text>
           </View>
           <View style={styles.separator} />
