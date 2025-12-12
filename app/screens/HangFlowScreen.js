@@ -83,19 +83,6 @@ export default function HangFlowScreen({navigation, route}) {
               : 'Swaps'}
           </HeaderTitle>
         }
-        // rightComponent={
-        //     <IconButton
-        //         onPress={() => navigation.navigate(routes.KEEP_HANG,{postType:constants.postTypes.HANG_SHARE})}
-        //         IconComponent={
-        //           <Icon
-        //             image={require('../assets/icons/squared-add-icon.png')}
-        //             color={colors.iondigoDye}
-        //             backgroundSizeRatio={0.8}
-        //           />
-        //         }
-        //         style={styles.plusIcon}
-        //     />
-        // }
       />
       <View style={styles.searchContainer}>
         <TextField
@@ -103,11 +90,6 @@ export default function HangFlowScreen({navigation, route}) {
           iconName="search1"
           iconType="AntDesign"
           style={styles.searchbar}
-          //   ref={searchTextFieldRef}
-          //   onChangeText={text => {
-          //     onSearch(text);
-          //     store.dispatch(recentSearchActions.setList(text))
-          //   }}
         />
       </View> 
 

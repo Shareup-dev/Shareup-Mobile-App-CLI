@@ -11,7 +11,6 @@ import {
   ScrollView,
   SafeAreaView,
 } from 'react-native';
-//import Text from "../components/Text";
 import Tab from '../components/buttons/Tab';
 import Screen from '../components/Screen';
 import { Header } from '../components/headers';
@@ -236,7 +235,6 @@ export default function PostDetailScreen({ navigation, route }) {
           />
         )}
 
-        {/** Post Image */}
 
         {images?.length !== 0 && (
           <SliderBox

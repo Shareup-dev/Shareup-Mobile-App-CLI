@@ -6,17 +6,8 @@ import {
   FlatList,
 } from 'react-native';
 import colors from '../../config/colors';
-// import Separator from "../Separator";
-// import UserProfilePicture from "../UserProfilePicture";
-// import Icon from "../Icon";
-// import LinkButton from "../buttons/LinkButton";
-// import CommentText from "./CommentText";
 import authContext from '../../Contexts/authContext';
-// import { Button } from "react-native-paper";
-// import PostOptionDrawer from "../drawers/PostOptionsDrawer";
 import postService from '../../services/post.service';
-// import { useFocusEffect } from "@react-navigation/native";
-// import OptionsDrawer from "../drawers/OptionsDrawer";
 import CommentItem from '../comments/CommentItem';
 import {useFocusEffect} from '@react-navigation/native';
 
@@ -50,70 +41,19 @@ export default function ReplyList({
   );
 
   // Options drawer functionality disabled - no UI element to trigger it
-  // const options = [
-  //   {
-  //     title: 'Edit',
-  //     icon: {
-  //       name: 'edit',
-  //       type: 'Entypo',
-  //       size: 15,
-  //     },
-  //     onPress: () => {
-  //       setIsOptionsVisible(false);
-  //       setIsEdit(true);
-  //     },
-  //   },
-  //   {
-  //     title: <Text>Delete</Text>,
-  //     icon: {
-  //       name: 'delete',
-  //       color: 'crimson',
-  //       size: 20,
-  //     },
-  //     onPress: () =>
-  //       Alert.alert('Delete', 'Are you sure you want to delete this comment?', [
-  //         {text: 'Yes', onPress: () => handleDeleteComment()},
-  //         {text: 'No'},
-  //       ]),
-  //   ],
-  // ];
   
   // handleDeleteComment functionality disabled - no UI trigger
-  // const handleDeleteComment = () => {
-  //   postService
-  //     .deleteReply(comment.id)
-  //     .then(() => {
-  //       refreshComments();
-  //       Keyboard.dismiss();
-  //     })
-  //     .catch(e => console.error(e));
-  // };
 
   // handleLongPress is defined but never used - commenting out
-  // const handleLongPress = commendId => {
-  //   setIsOptionsVisible(true);
-  // };
 
   // Note: handleReply, hideReply, onReply, setshowReply are not passed as props
   // These functions are commented out as they reference undefined variables
-  // const handleReply = commentId => {
-  //   onReply(commentId, true);
-  //   setshowReply(true);
-  //   loadReply(commentId);
-  // };
-  // const hideReply = () => {
-  //   setshowReply(false);
-  //   onReply(comment.id, false);
-  // };
   
   const handleEditComment = status => {
     setIsEdit(status);
   };
   
   // refreshList disabled - using parent's refresh prop instead
-  // const refreshList = async () => {
-  //   loadReply();
-  // };
   
   const handleReactions = async cid => {
     const params = {reaction: 'null'};
@@ -149,9 +89,6 @@ export default function ReplyList({
             isReply={true}
             //reply = {replyList}
             postType={postType}
-            //fromReply={fromReply}
-            //isOptionVisible = {isOptionsVisible}
-            // setIsOptionVisible = {setIsOptionsVisible}
           />
         )}
       />
