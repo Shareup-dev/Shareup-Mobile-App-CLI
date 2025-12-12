@@ -46,7 +46,7 @@ import { ProgressBar } from 'react-native-paper';
 import { usersPostActions } from '../redux/usersPostsSlice';
 
 export default function AddPostScreen({ navigation, route }) {
-  const { groupId, postType } = route.params;
+  const { postType } = route.params;
   const { userData: user } = useContext(authContext)?.userState || {};
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -65,15 +65,12 @@ export default function AddPostScreen({ navigation, route }) {
   const privacyOptions = useMemo(() => common.privacyOptions, []);
   const [text, setText] = useState('');
 
-  const [imageUriArray, setImageUriArray] = useState([]);
-  const [displayImage, setDisplayImage] = useState(false);
   const [isButtonActive, setIsButtonActive] = useState(false);
   const [isAlbumActive, setIsAlbumActive] = useState(false)
   const [isOptionsVisible, setIsOptionsVisible] = useState(false);
   const [isPrivacyOptionsVisible, setIsPrivacyOptionsVisible] = useState(false);
   const [images, setImages] = useState([]);
   const [postPrivacyOption, setPostPrivacyOption] = useState(privacyOptions[0]); // object to present the current privacy option
-  const [tagedUserData, setTagedUserData] = useState(null); // state for tagged user data
 
   const shareUpOptions = useMemo(() => {
     [
@@ -230,17 +227,17 @@ export default function AddPostScreen({ navigation, route }) {
   }, [postData]);
 
   const loadImages = () => {
-    const selectedImageUris = postData['postImages']?.map(image => {
-      return image['uri'];
-    });
-    setImageUriArray(selectedImageUris);
+    // const selectedImageUris = postData['postImages']?.map(image => {
+    //   return image['uri'];
+    // });
+    // setImageUriArray(selectedImageUris);
     setImages(postData['postImages']);
     handleButtonActivation(text, postData['postImages']);
     handleAlbumActivation(postData['postImages'])
   };
-  const setTagedUser = userData => {
-    setTagedUserData(userData);
-  };
+  // const setTagedUser = userData => {
+  //   setTagedUserData(userData);
+  // };
 
   const createPostFormData = content => {
     const formData = new FormData();
@@ -347,7 +344,7 @@ export default function AddPostScreen({ navigation, route }) {
         .catch(e => {
           console.error(e);
         })
-        .finally(_ => {
+        .finally(() => {
           setLoading(false);
           clearFields();
         });
@@ -376,7 +373,7 @@ export default function AddPostScreen({ navigation, route }) {
         .catch(e => {
           console.error(e);
         })
-        .finally(_ => setLoading(false));
+        .finally(() => setLoading(false));
     } else {
       swapService
         .createSwap(user.id, formData)
@@ -387,7 +384,7 @@ export default function AddPostScreen({ navigation, route }) {
         .catch(e => {
           console.error(e);
         })
-        .finally(_ => {
+        .finally(() => {
           setLoading(false);
           clearFields();
         });
@@ -416,7 +413,7 @@ export default function AddPostScreen({ navigation, route }) {
         .catch(e => {
           console.error(e);
         })
-        .finally(_ => setLoading(false));
+        .finally(() => setLoading(false));
     } else {
       hangShareService
         .createHang(user.id, formData)
@@ -427,7 +424,7 @@ export default function AddPostScreen({ navigation, route }) {
         .catch(e => {
           console.error(e);
         })
-        .finally(_ => {
+        .finally(() => {
           setLoading(false);
           clearFields();
         });
@@ -452,7 +449,7 @@ export default function AddPostScreen({ navigation, route }) {
         navigation.navigate(routes.FEED);
       })
       .catch(e => console.error(e.message))
-      .finally(_ => {
+      .finally(() => {
         setLoading(false);
         clearFields();
       });
@@ -483,7 +480,7 @@ export default function AddPostScreen({ navigation, route }) {
           .catch(e => {
             console.error(e);
           })
-          .finally(_ => {
+          .finally(() => {
             setLoading(false);
             clearFields();
           });
@@ -497,7 +494,7 @@ export default function AddPostScreen({ navigation, route }) {
           .catch(e => {
             console.error(e);
           })
-          .finally(_ => {
+          .finally(() => {
             setLoading(false);
             clearFields();
           });
@@ -539,7 +536,7 @@ export default function AddPostScreen({ navigation, route }) {
   const clearFields = () => {
     setText('');
     // setFile([]);
-    setDisplayImage(false);
+    // setDisplayImage(false);
     setImages([]);
     setIsButtonActive(false);
     setIsAlbumActive(false)
@@ -612,8 +609,7 @@ export default function AddPostScreen({ navigation, route }) {
       );
   };
 
-  const { width, height } = Dimensions.get('window');
-  const [activeIndex, setActiveIndex] = useState(0);
+  const { width } = Dimensions.get('window');
 
   return (
     <Screen>
