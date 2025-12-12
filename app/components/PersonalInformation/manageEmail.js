@@ -1,4 +1,5 @@
 /* eslint-disable no-unused-vars */
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, {useContext, useEffect, useState} from 'react';
 import {View,TouchableOpacity, StyleSheet, Text, TextInput} from 'react-native';
 import AuthContext from '../../Contexts/authContext';

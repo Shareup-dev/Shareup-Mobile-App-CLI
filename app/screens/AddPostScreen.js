@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, { useContext, useState, useRef, useEffect, useMemo } from 'react';
 import {
   StyleSheet,
