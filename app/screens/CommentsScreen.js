@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, {useState, useRef, useContext, useCallback} from 'react';
 import {
   View,

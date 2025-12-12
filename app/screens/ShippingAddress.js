@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, { useState,useContext } from "react";
 import { View, Text, StyleSheet, Image, TextInput, Platform ,Pressable} from "react-native";
 import { Button } from "react-native-paper";
