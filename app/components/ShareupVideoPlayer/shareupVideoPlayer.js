@@ -1,3 +1,5 @@
+/* eslint-disable no-unused-vars */
+// PanResponder callbacks require unused parameters (_evt, _gestureState) per React Native API
 import React, { Component /* , useEffect */ } from 'react';
 import Video from 'react-native-video';
 import {
