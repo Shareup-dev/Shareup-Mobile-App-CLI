@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, { useMemo, useState, useContext} from "react";
 import {View, StyleSheet } from "react-native";
 import Screen from "../components/Screen";

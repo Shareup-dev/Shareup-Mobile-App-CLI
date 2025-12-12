@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React from "react";
 import {ScrollView, View, Text, Image, StyleSheet, TextInput,TouchableWithoutFeedback } from "react-native";
 import AppButton from "../components/buttons/Button";

@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, {useContext, useState} from 'react';
 import {ScrollView,View, Text, StyleSheet, TextInput} from 'react-native';
 

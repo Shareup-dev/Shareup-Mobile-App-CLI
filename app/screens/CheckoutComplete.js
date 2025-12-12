@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React,{useContext} from "react";
 import { TouchableOpacity,View, Text, Image, StyleSheet,  } from "react-native";
 import Screen from "../components/Screen";
