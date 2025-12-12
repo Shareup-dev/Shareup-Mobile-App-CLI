@@ -15,7 +15,7 @@ This file gives focused, actionable facts to help an AI coding agent be producti
 - **Real-time state**: 
   - `app/contexts/NotificationsContext.js` - global notification provider with `__shareup_notify__` bridge
   - `app/contexts/MessagesContext.js` - conversation state with `__shareup_new_message__` bridge
-- **Environment config**: `app/config/settings.js` determines API URL (defaults to `https://www.shareuptime.com`).
+- **Environment config**: `app/config/settings.js` determines API URL (defaults to `<https://www.shareuptime.com>`).
 
 ### 3) Developer workflows & Critical commands
 - **Setup**: `npm ci` (requires Node 20+)

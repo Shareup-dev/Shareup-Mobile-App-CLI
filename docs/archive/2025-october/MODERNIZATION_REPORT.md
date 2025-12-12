@@ -4,7 +4,7 @@
 **Project:** ShareUp Social Media Mobile Application  
 **Repository:** Shareup-Mobile-App-CLI  
 **Branch:** new_dev  
-**Backend:** https://www.shareuptime.com
+**Backend:** <https://www.shareuptime.com>
 
 ---
 
@@ -28,26 +28,43 @@ Complete modernization of a 4-year-old React Native codebase with **398 project 
 ### Core Dependencies
 
 | Package | Old Version | New Version | Status |
+
 |---------|------------|-------------|--------|
+
 | React | 18.2.0 | **18.3.1** | ✅ Latest for RN 0.82 |
+
 | React Native | 0.82.1 | **0.82.1** | ✅ Latest Stable |
+
 | @react-navigation/native | 6.x | **7.1.18** | ✅ Major Update |
+
 | @react-navigation/stack | 6.x | **7.4.10** | ✅ Major Update |
+
 | @react-navigation/bottom-tabs | 6.x | **7.4.9** | ✅ Major Update |
+
 | react-native-reanimated | 3.19.3 | **4.1.3** | ✅ Major Update |
+
 | react-native-screens | 3.37.0 | **4.17.1** | ✅ Major Update |
+
 | react-native-safe-area-context | 4.x | **5.6.1** | ✅ Major Update |
 
 ### Development Tools
 
 | Package | Old Version | New Version | Status |
+
 |---------|------------|-------------|--------|
+
 | ESLint | 8.57.1 | **9.38.0** | ✅ Flat Config |
+
 | @typescript-eslint/eslint-plugin | 5.62.0 | **8.46.2** | ✅ Major Update |
+
 | @typescript-eslint/parser | 5.62.0 | **8.46.2** | ✅ Major Update |
+
 | eslint-plugin-react-hooks | 7.0.0 | **5.1.0** | ✅ React 18 Compatible |
+
 | Prettier | 2.8.8 | **3.6.2** | ✅ Latest |
+
 | Jest | 29.7.0 | **29.7.0** | ✅ RN Compatible |
+
 | TypeScript | 5.x | **5.7.2** | ✅ Latest |
 
 ---
@@ -56,7 +73,7 @@ Complete modernization of a 4-year-old React Native codebase with **398 project 
 
 ### Project Structure (398 Files)
 
-```
+```text
 ShareUp Mobile App/
 ├── 📱 Screens (71 files)
 │   ├── Authentication (Login, SignUp, Verification)
@@ -105,7 +122,8 @@ ShareUp Mobile App/
     ├── Redux Store (posts, messages, conversations, groups)
     ├── React Contexts (Auth, Notifications, Messages)
     └── Custom Hooks (useApi, useImagePicker, useAuth)
-```
+
+```text
 
 ---
 
@@ -113,41 +131,58 @@ ShareUp Mobile App/
 
 ### Configuration
 
-**Primary Backend:** `https://www.shareuptime.com`
+**Primary Backend:** `<https://www.shareuptime.com`>
 
 ```javascript
 // app/config/settings.js
 const settings = {
   dev: {
-    apiUrl: 'https://www.shareuptime.com',
+    apiUrl: '<https://www.shareuptime.com',>
   },
   staging: {
-    apiUrl: 'https://www.shareuptime.com',
+    apiUrl: '<https://www.shareuptime.com',>
   },
   prod: {
-    apiUrl: 'https://www.shareuptime.com',
+    apiUrl: '<https://www.shareuptime.com',>
   },
 };
-```
+
+```text
 
 ### Service Status
 
 | Service | File | Integration | Status |
+
 |---------|------|-------------|--------|
+
 | HTTP Client | authAxios.js | JWT Auto-injection | ✅ Configured |
+
 | WebSocket | websocketClient.js | Socket.IO (wss://) | ✅ Configured |
+
 | Authentication | auth.service.js | Login, Register, Verify | ✅ Configured |
+
 | Posts | post.service.js | CRUD, Like, Comment | ✅ Configured |
+
 | Users | user.service.js | Profile, Search | ✅ Configured |
+
 | Groups | group.service.js | Create, Join, Manage | ✅ Configured |
+
 | Messages | chat.service.js | Send, Receive, History | ✅ Configured |
+
 | Stories | story.service.js | Upload, View, Delete | ✅ Configured |
+
 | Reels | Reels.service.js | Upload, Browse | ✅ Configured |
+
 | Friends | friends.service.js | Add, Remove, Requests | ✅ Configured |
+
 | Swap | swap.service.js | Trading, Offers | ✅ Configured |
+
 | Profile | profile.service.js | Edit, Settings | ✅ Configured |
+
 | Notifications | notificationService.js | Push, In-app | ✅ Configured |
+
 | Messages | messageService.js | Real-time messaging | ✅ Configured |
+
 | Hang Share | hangShare.service.js | Hang feature | ✅ Configured |
 
 **Backend Health:** ✅ ONLINE (LiteSpeed Server)  
@@ -160,14 +195,14 @@ const settings = {
 
 ### Critical Issue #1: ESLint Plugin Incompatibility (RESOLVED)
 
-**Problem:**
+#### Problem:
 
 - `eslint-plugin-react-hooks v7.0.0` was automatically installed
 - v7.0.0 designed for **React 19** + **React Compiler**
 - Project uses **React 18.3.1**
 - Caused 46 false positive errors
 
-**Solution:**
+#### Solution:
 
 - Downgraded to `v5.1.0` (React 18 compatible)
 - **Result:** 865 problems (46 errors) → 819 problems (0 errors)
@@ -177,14 +212,14 @@ const settings = {
 
 ### Known Issue #2: Jest + React Native 0.82.1
 
-**Problem:**
+#### Problem:
 
 - RN 0.82.1 internal files use Flow+TypeScript hybrid syntax
 - Jest/Babel cannot parse this mix
 - Examples: `callback: number => void` (Flow) + `ref as string` (TypeScript)
 
 **Status:** Known upstream issue, not blocking  
-**Workaround:**
+#### Workaround:
 
 - Use React Native Testing Library (doesn't require Jest mocks)
 - Use E2E testing (Detox)
@@ -198,7 +233,7 @@ const settings = {
 
 ### ESLint Analysis
 
-```
+```text
 Total Issues: 819 (0 errors, 819 warnings)
 
 Warning Breakdown:
@@ -208,9 +243,10 @@ Warning Breakdown:
 ├── 16 @typescript-eslint/no-unused-vars (2.0%)
 ├── 5 @typescript-eslint/no-explicit-any (0.6%)
 └── 4 no-empty (0.5%) - Empty blocks
-```
 
-**Recommendations:**
+```text
+
+#### Recommendations:
 
 1. **High Priority:** Review 60 `no-undef` warnings (potential bugs)
 2. **Medium Priority:** Fix 65 `react-hooks/exhaustive-deps` (performance)
@@ -221,7 +257,8 @@ Warning Breakdown:
 ```bash
 npm audit
 # found 0 vulnerabilities ✅
-```
+
+```text
 
 **Status:** All dependencies secure and up-to-date
 
@@ -251,30 +288,30 @@ npm audit
    ./gradlew clean
    ./gradlew assembleDebug
    # Test APK on emulator/device
-   ```
+   ```text
 
-2. **iOS Build** (3-5 hours)
+1. **iOS Build** (3-5 hours)
 
    ```bash
    cd ios
    pod install
    # Build with Xcode
    # Test on simulator/device
-   ```
+   ```text
 
-3. **Integration Testing** (1-2 days)
+1. **Integration Testing** (1-2 days)
    - Test all 71 screens
    - Verify navigation flows
    - Test real-time features (WebSocket)
    - Test backend API calls
 
-4. **Performance Testing** (1 day)
+1. **Performance Testing** (1 day)
    - Measure startup time
    - Profile navigation performance
    - Check memory usage
    - Analyze bundle size
 
-5. **Production Builds** (1 day)
+1. **Production Builds** (1 day)
    - Generate signed Android APK/AAB
    - Create iOS IPA with provisioning profiles
    - Test on real devices
@@ -294,7 +331,8 @@ export default [
   // React, TypeScript, and Hooks plugins
   // Comprehensive globals (browser, Node, Jest)
 ];
-```
+
+```text
 
 ### Babel
 
@@ -308,7 +346,8 @@ module.exports = {
     // Reanimated 4.x plugin in production only
   ],
 };
-```
+
+```text
 
 ### TypeScript
 
@@ -323,7 +362,8 @@ module.exports = {
     "strict": true
   }
 }
-```
+
+```text
 
 ---
 
@@ -333,7 +373,7 @@ module.exports = {
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/Shareup-dev/Shareup-Mobile-App-CLI.git
+git clone <https://github.com/Shareup-dev/Shareup-Mobile-App-CLI.git>
 cd Shareup-Mobile-App-CLI
 
 # 2. Install dependencies
@@ -353,15 +393,17 @@ npm run lint
 
 # 7. Test backend integration
 node scripts/test-backend-integration.js
-```
+
+```text
 
 ### Environment Variables
 
 ```bash
 # .env (create if needed)
-API_URL=https://www.shareuptime.com
+API_URL=<https://www.shareuptime.com>
 NODE_ENV=development
-```
+
+```text
 
 ### Common Commands
 
@@ -383,7 +425,8 @@ npm outdated
 
 # Security audit
 npm audit
-```
+
+```text
 
 ---
 
@@ -433,7 +476,8 @@ main/dev     # Production code
 new_dev      # Current modernization work
 feature/*    # Feature branches
 bugfix/*     # Bug fixes
-```
+
+```text
 
 ---
 
@@ -457,7 +501,7 @@ bugfix/*     # Bug fixes
 
 ### Backend API
 
-- **Base URL:** https://www.shareuptime.com/api
+- **Base URL:** <https://www.shareuptime.com/api>
 - **WebSocket:** wss://www.shareuptime.com
 - **Documentation:** Contact backend team
 
@@ -486,7 +530,7 @@ bugfix/*     # Bug fixes
 **Date:** October 21, 2025  
 **Status:** ✅ Phase 1-5 Complete, Ready for Build Testing  
 
-**Next Actions:**
+#### Next Actions:
 
 1. Android build test
 2. iOS build test

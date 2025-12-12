@@ -4,7 +4,8 @@
 
 ```bash
 npm test
-```
+
+```text
 
 - Jest is configured for react-native and several manual mocks exist under `__mocks__` to stabilize tests in Node environment.
 
