@@ -7,7 +7,6 @@ import colors from '../../config/colors';
 import Icon from '../Icon';
 import authContext from '../../Contexts/authContext';
 import PostService from '../../services/post.service';
-//import Text from "../../components/Text";
 import PostOptionDrawer from '../drawers/PostOptionsDrawer';
 import ImageView from 'react-native-image-viewing';
 import UserProfilePicture from '../UserProfilePicture';
@@ -120,7 +119,6 @@ export default function SavedListItem({
           />
         )}
 
-        {/** Post Image */}
 
         {images?.length !== 0 && (
           <Image source={{ uri: images[0] }} style={styles.image} />

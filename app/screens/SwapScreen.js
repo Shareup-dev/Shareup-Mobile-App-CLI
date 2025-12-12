@@ -25,14 +25,6 @@ export default function SwapScreen({navigation, route}) {
       selectionLimit: 1,
     }).then(({didCancel, assets}) => {
       if (!didCancel) {
-        //setFile(assets[0]);
-        // navigation.navigate(routes.SWAP_DISPLAY, {
-        //   swapImage: assets[0].uri,
-        //   returnSwap: route.params?.returnSwap
-        //     ? route.params.returnSwap
-        //     : false,
-        //   swapPostId: route.params?.swapPostId,
-        // });
         const uris = assets.map(item => {
           return item.uri;
         });
@@ -55,14 +47,6 @@ export default function SwapScreen({navigation, route}) {
       
     }).then(({didCancel, assets}) => {
       if (!didCancel) {
-        // setFile(assets[0]);
-        // navigation.navigate(routes.SWAP_DISPLAY, {
-        //   swapImage: assets[0].uri,
-        //   returnSwap: route.params?.returnSwap
-        //     ? route.params.returnSwap
-        //     : false,
-        //   swapPostId: route.params?.swapPostId,
-        // });
         const uris = assets.map(item => {
           return item.uri;
         });
@@ -78,12 +62,10 @@ export default function SwapScreen({navigation, route}) {
   };
   return (
     <Screen>
-      {/** Header */}
       <Header
         left={<HeaderCloseIcon onPress={() => navigation.goBack()} />}
         middle={<HeaderTitle>Let&apos;s Swap</HeaderTitle>}
       />
-      {/** Contact */}
       <View style={styles.content}>
         <View style={styles.upperContainer}>
           <Text style={styles.text}>
@@ -119,15 +101,6 @@ export default function SwapScreen({navigation, route}) {
             onPress={imagePickHandler}
           />
         </View>
-        {/* <Tab
-          title="Proceed"
-          color={colors.iondigoDye}
-          style={styles.button}
-          titleStyle={styles.buttonTitleStyle}
-          onPress={() => {
-            navigation.navigate(routes.SWAP_DISPLAY, { image: file.uri });
-          }}
-        /> */}
       </View>
     </Screen>
   );

@@ -9,21 +9,6 @@ export default function AppCamera({
 }) {
   // Note: Entire Camera component is commented out
   // Removed unused params: type, statusPadding, forwardRef
-  // return (
-  //   <Camera
-  //     ratio={'16:9'}
-  //     ref={forwardRef}
-  //     type={type}
-  //     behavior={Platform.OS === 'ios' ? 'height' : 'height'}
-  //     style={[
-  //       styles.camera,
-  //       {paddingTop: statusPadding ? StatusBar.currentHeight : 0},
-  //       style,
-  //     ]}>
-  //     <CameraHeader title="Story " />
-  //     {children}
-  //   </Camera>
-  // );
   return <></>;
 }
 
