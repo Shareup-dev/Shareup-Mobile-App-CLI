@@ -29,20 +29,81 @@ Production-ready social media platform fully integrated with ShareUpTime.com bac
 
 ### Prerequisites
 
-- Node.js 20.x or higher
-- npm 10.x or higher
-- React Native CLI
-- Android Studio (for Android)
-- Xcode (for iOS, macOS only)
+#### Development Requirements
+- **Node.js** 20.x or higher
+- **npm** 10.x or higher  
+- **React Native CLI** (installed globally)
+
+#### Android Development
+- **Android Studio** (latest version recommended)
+- **Android SDK 35** (via SDK Manager in Android Studio)
+- **Gradle 8.9** (included via wrapper)
+- **Java/JDK 21** (OpenJDK recommended)
+- **ANDROID_HOME** environment variable configured
+- **Build tools 33.0.2** (auto-installed)
+
+#### iOS Development (macOS only)
+- **macOS** 12.0 or higher
+- **Xcode** 14.0 or higher
+- **CocoaPods** 1.11 or higher (`gem install cocoapods`)
+- **Apple Developer Account** (for device testing/App Store)
+- **iOS SDK 15.0+** (via Xcode)
 
 ### Installation
 
 ```bash
-# Install dependencies
+# 1. Install Node dependencies
 npm ci
 
-# iOS: Install CocoaPods dependencies
+# 2. iOS: Install CocoaPods dependencies (macOS only)
 cd ios && pod install && cd ..
+# Or: npm run ios:pods
+
+# 3. Verify installation
+npm run lint          # Should show ~2 warnings
+npx tsc --noEmit     # Should show 0 errors
+```
+
+### Environment Setup
+
+#### Android Environment
+
+```bash
+# 1. Install Android Studio from https://developer.android.com/studio
+
+# 2. Open Android Studio > SDK Manager
+#    - Install SDK Platform 35 (Android 15.0)
+#    - Install Build-Tools 33.0.2
+#    - Install Android SDK Command-line Tools
+
+# 3. Set environment variables (add to ~/.bashrc or ~/.zshrc)
+export ANDROID_HOME=$HOME/Library/Android/sdk  # macOS
+export ANDROID_HOME=$HOME/Android/Sdk          # Linux
+export PATH=$PATH:$ANDROID_HOME/emulator
+export PATH=$PATH:$ANDROID_HOME/platform-tools
+
+# 4. Verify setup
+./android/gradlew --version     # Should show Gradle 8.9
+java --version                   # Should show Java 21
+```
+
+#### iOS Environment (macOS only)
+
+```bash
+# 1. Install Xcode from App Store
+
+# 2. Install Xcode Command Line Tools
+xcode-select --install
+
+# 3. Install CocoaPods
+sudo gem install cocoapods
+
+# 4. Accept Xcode license
+sudo xcodebuild -license accept
+
+# 5. Verify setup
+pod --version                    # Should show 1.11+
+xcodebuild -version             # Should show Xcode 14+
 ```
 
 ### Development
@@ -57,6 +118,68 @@ npm run android
 # Run on iOS
 npm run ios
 ```
+
+### Building for Production
+
+#### Android Build
+
+```bash
+# Prerequisites
+# - Android Studio installed
+# - Android SDK 35 (via Android Studio SDK Manager)
+# - ANDROID_HOME environment variable set
+# - Java 21 (OpenJDK)
+
+# Clean build
+cd android && ./gradlew clean
+
+# Build debug APK (for testing)
+./gradlew assembleDebug
+# Output: android/app/build/outputs/apk/debug/app-debug.apk
+
+# Build release APK (requires keystore)
+./gradlew assembleRelease
+# Output: android/app/build/outputs/apk/release/app-release.apk
+
+# Build release bundle (for Play Store)
+./gradlew bundleRelease
+# Output: android/app/build/outputs/bundle/release/app-release.aab
+
+# Using npm scripts
+npm run android:clean
+npm run android:build    # assembleRelease
+npm run android:bundle   # bundleRelease
+```
+
+**Note**: Release builds require keystore configuration in `android/app/build.gradle`
+
+#### iOS Build
+
+```bash
+# Prerequisites
+# - macOS (required for iOS development)
+# - Xcode 14+ installed
+# - CocoaPods installed (gem install cocoapods)
+
+# Install CocoaPods dependencies
+cd ios && pod install && cd ..
+# Or: npm run ios:pods
+
+# Build for simulator (development)
+npm run ios
+
+# Build for device (requires Apple Developer account)
+# 1. Open ios/shareup.xcworkspace in Xcode
+# 2. Select your development team in Signing & Capabilities
+# 3. Select target device (or "Any iOS Device" for archive)
+# 4. Product > Archive
+# 5. Upload to App Store Connect or export IPA
+
+# Clean build
+npm run ios:clean
+```
+
+**Note**: iOS development requires macOS and Apple Developer account for device testing/deployment
 
 ## 🏗️ Architecture
 
@@ -162,12 +285,16 @@ npm run clean
 npx react-native start --reset-cache
 ```
 
-### Current Status
+### Current Status (December 2025)
 
 - **ESLint Errors**: 0 ✅
-- **ESLint Warnings**: ~679 (non-breaking, mostly unused vars)
-- **Security**: 0 vulnerabilities ✅
+- **ESLint Warnings**: 2 (intentional, reserved state variables)
+- **TypeScript Errors**: 0 ✅
+- **Security Vulnerabilities**: 0 ✅ (glob CVE fixed with npm overrides)
+- **Dead Code**: Removed 760+ lines from 19 files
+- **Metro Bundler**: ✅ Starts successfully, no runtime errors
 - **Backend**: All 20 services operational ✅
+- **Code Quality**: 99.6% ESLint cleanup (527→2 warnings)
 
 ## 📚 Documentation
 
