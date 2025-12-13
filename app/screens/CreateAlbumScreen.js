@@ -29,7 +29,6 @@ export default function CreateAlbumScreen({navigation, route}) {
     const option = privacyOptions[index];
     setPostPrivacyOption(option);
     setIsPrivacyOptionsVisible(!isPrivacyOptionsVisible);
-    console.log(postPrivacyOption);
   };
 
   return (

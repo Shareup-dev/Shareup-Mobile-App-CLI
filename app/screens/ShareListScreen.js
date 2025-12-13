@@ -22,7 +22,6 @@ export default function ShareListScreen({navigation, route}) {
   useEffect(() => {
     if (parent === constants.constant.SHOW_SHARELIST)
       postService.getShareList(postData.id).then(res => {
-        console.log(res.data);
         setData(res.data);
       });
     else if (parent === constants.constant.SHOW_TAGLIST)
@@ -30,7 +29,6 @@ export default function ShareListScreen({navigation, route}) {
   }, []);
 
   const renderItem = ({item}) => {
-    console.log(item);
     return (
       <TouchableOpacity
         onPress={() =>

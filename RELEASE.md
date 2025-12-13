@@ -33,7 +33,34 @@ gh release create v1.0.0-migration --notes-file release_notes.md
 
 Notes:
 - Replace placeholders in `fastlane/Appfile` with your app identifiers and Apple ID before using Fastlane.
-- Add `GH_PAT`, keystore, and Apple credentials to GitHub Secrets for full CI automation.
+ - Replace placeholders in `fastlane/Appfile` with your app identifiers and Apple ID before using Fastlane.
+ - Add `GH_PAT`, keystore, and Apple credentials to GitHub Secrets for full CI automation.
+
+Required repository secrets for automated publish workflows (set in GitHub Settings → Secrets):
+
+ - `ANDROID_KEYSTORE_BASE64` — base64-encoded keystore file (used by Fastlane/gradle)
+ - `ANDROID_KEYSTORE_PASSWORD`
+ - `ANDROID_KEY_ALIAS`
+ - `ANDROID_KEY_PASSWORD`
+ - `FASTLANE_USER` — Apple developer account email
+ - `FASTLANE_APPLE_APPLICATION_SPECIFIC_PASSWORD` — app-specific password for uploading
+ - `MATCH_PASSWORD` — if using `match` to manage certificates
+
+How to add the keystore (example):
+
+ ```bash
+ # base64 encode keystore
+ base64 my-release-key.jks > keystore.base64
+ # copy the contents and add to GitHub Secrets as ANDROID_KEYSTORE_BASE64
+ ```
+
+Triggering full publish (example):
+
+ ```bash
+ git tag -a v1.0.0 -m "release v1.0.0"
+ git push origin v1.0.0
+ # GitHub Actions publish.yml will run and attempt to publish when secrets are configured
+ ```
 # Release & CI Guide
 
 This document explains how releases are created and how to configure CI for building the app.
