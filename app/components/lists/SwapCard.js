@@ -197,7 +197,7 @@ const SwapCard = ({
     navigation.navigate(routes.SHIPPING_ADDRESS, item);
   };
   const acceptSwap = () => {
-    navigation.navigate(routes.CHECKOUT, {postType: item.allPostsType});
+    navigation.navigate(routes.SWAP_SHIPPING, item);
   };
 
   const {width} = Dimensions.get('window');

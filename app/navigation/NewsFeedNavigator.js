@@ -14,7 +14,7 @@ import GroupFeedScreen from '../screens/GroupFeedScreen';
 import SetPostAudience from '../screens/SetPostAudience';
 import SettingPrivacyScreen from '../screens/SettingPrivacyScreen';
 import SwapDisplay from '../screens/SwapDisplay';
-import ShippingAddress from '../screens/ShippingAddress';
+import SwapShipping from '../screens/SwapShipping';
 import Checkout from '../screens/Checkout';
 import CheckoutComplete from '../screens/CheckoutComplete';
 
@@ -176,7 +176,7 @@ export default function NewsFeedNavigator() {
       />
       <Stack.Screen
         name={routes.SWAP_SHIPPING}
-        component={ShippingAddress}
+        component={SwapShipping}
         options={{
           headerShown: false,
           headerTitle: '',
