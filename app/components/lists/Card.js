@@ -35,7 +35,7 @@ function Card({
   postType,
   noActionBar,
   noOptions,
-  insideGroup = false
+  insideGroup = false,
 }) {
   const {
     userState: {userData},
@@ -94,16 +94,16 @@ function Card({
             postData.media?.map(image => image.mediaPath),
           ),
         );
-        if (postData.group){
+        if (postData.group) {
           navigation.navigate(routes.ADD_POST, {
             postType: constants.postTypes.GROUP_POST,
           });
-        }else{
+        } else {
           navigation.navigate(routes.ADD_POST, {
             postType: constants.postTypes.CREATE_POST,
           });
         }
-        
+
         setIsOptionsVisible(false);
       },
     },
@@ -257,7 +257,8 @@ function Card({
     <TouchableWithoutFeedback onPress={onPress}>
       <View
         style={[styles.card, defaultStyles.cardBorder, style]}
-        onLayout={onLayout}>
+        onLayout={onLayout}
+      >
         {/** Post Image */}
         {images?.length !== 0 && (
           <CustomImageSlider
@@ -285,7 +286,7 @@ function Card({
           reactionType={reactionType}
           setReactionType={setReactionType}
           navigateToShare={navigateToShare}
-          insideGroup = {insideGroup}
+          insideGroup={insideGroup}
         />
 
         {!noOptions && (

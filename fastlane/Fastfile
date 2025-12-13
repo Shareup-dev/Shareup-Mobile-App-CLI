@@ -1,0 +1,57 @@
+default_platform(:ios)
+
+platform :android do
+  desc "Assemble Android debug APK"
+  lane :assemble_debug do
+    sh("cd android && ./gradlew clean assembleDebug -x lint")
+  end
+  desc "Release Android build (requires keystore secrets)"
+  lane :release_android do
+    # expects ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
+    sh("echo \"Decoding keystore and running assembleRelease\"")
+    # decode keystore if provided
+    if ENV['ANDROID_KEYSTORE_BASE64']
+      sh("echo $ANDROID_KEYSTORE_BASE64 | base64 --decode > /tmp/keystore.jks")
+    end
+    sh("cd android && ./gradlew clean assembleRelease")
+    # supply/publish step can be added here using fastlane supply (google-play) with appropriate env vars
+  end
+end
+
+platform :ios do
+  desc "Install pods and build iOS simulator binary"
+  lane :build_simulator do
+    sh("cd ios && pod install --repo-update")
+    sh("xcodebuild -workspace ios/shareup.xcworkspace -scheme shareup -sdk iphonesimulator -destination 'platform=iOS Simulator,name=iPhone 14' build")
+  end
+  desc "Release iOS build (requires Apple credentials)"
+  lane :release_ios do
+    # expects FASTLANE_APPLE_APPLICATION_SPECIFIC_PASSWORD and/or MATCH_PASSWORD
+    sh("echo \"Running iOS release lane (configure match/codesign in CI)\"")
+    sh("cd ios && pod install --repo-update")
+    # Build and archive steps would go here; signing requires certificates
+    sh("xcodebuild -workspace ios/shareup.xcworkspace -scheme shareup -sdk iphoneos -configuration Release archive -archivePath $PWD/build/shareup.xcarchive")
+    # Upload to TestFlight via pilot / deliver (requires configured fastlane credentials)
+  end
+end
+default_platform(:android)
+
+platform :android do
+  desc "Build Android release via Gradle"
+  lane :build_release do
+    gradle(task: 'assembleRelease')
+  end
+
+  desc "Run Android unit tests"
+  lane :test do
+    gradle(task: 'test')
+  end
+end
+
+platform :ios do
+  desc "iOS placeholder lane — configure codesigning and provisioning"
+  lane :build_simulator do
+    cocoapods
+    build_app(scheme: "shareup", export_method: "development", workspace: "ios/shareup.xcworkspace")
+  end
+end

@@ -76,5 +76,5 @@ export default Object.freeze({
   ALBUMLIST_SCREEN: 'AlbumListScreen',
   CREATE_ALBUM: 'CreateAlbumScreen',
   SHARE_LIST: 'ShareListScreen',
-  LIST_FRIENDS_FOLLOWERS:'LostOfFriendsAndFollowers',
+  LIST_FRIENDS_FOLLOWERS: 'LostOfFriendsAndFollowers',
 });

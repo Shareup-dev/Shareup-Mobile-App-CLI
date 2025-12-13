@@ -22,7 +22,7 @@ import hangShareService from '../services/hangShare.service';
 import SwapCard from '../components/lists/SwapCard';
 import constants from '../config/constants';
 import swapService from '../services/swap.service';
-import { Texts } from '../Materials/Text';
+import {Texts} from '../Materials/Text';
 
 export default function HangFlowScreen({navigation, route}) {
   const postType = route.params;
@@ -54,8 +54,6 @@ export default function HangFlowScreen({navigation, route}) {
     });
   };
 
-  
-  
   const renderItem = ({item}) => {
     return (
       <SwapCard
@@ -91,7 +89,7 @@ export default function HangFlowScreen({navigation, route}) {
           iconType="AntDesign"
           style={styles.searchbar}
         />
-      </View> 
+      </View>
 
       <FlatList
         initialNumToRender={10}

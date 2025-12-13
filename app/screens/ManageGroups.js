@@ -56,7 +56,8 @@ export default function ManageGroups({navigation}) {
           borderColor: '#cacaca',
           borderWidth: 0.3,
           marginVertical: 5,
-        }}>
+        }}
+      >
         <TouchableOpacity
           activeOpacity={0.6}
           onPress={_ => navigation.navigate(routes.GROUP_FEED, item)}
@@ -66,7 +67,8 @@ export default function ManageGroups({navigation}) {
             style={{
               flexDirection: 'row',
               alignItems: 'center',
-            }}>
+            }}
+          >
             <Image
               source={
                 item.groupImagePath
@@ -85,7 +87,8 @@ export default function ManageGroups({navigation}) {
           <TouchableOpacity
             activeOpacity={0.6}
             style={{flexDirection: 'row', alignItems: 'center'}}
-            onPress={_ => navigation.navigate(routes.MEMBER_REQUEST, item)}>
+            onPress={_ => navigation.navigate(routes.MEMBER_REQUEST, item)}
+          >
             <Icon
               name={'md-people-sharp'}
               noBackground
@@ -104,7 +107,8 @@ export default function ManageGroups({navigation}) {
           <TouchableOpacity
             activeOpacity={0.6}
             onPress={() => deleteGroup(item.id)}
-            style={{flexDirection: 'row', alignItems: 'center'}}>
+            style={{flexDirection: 'row', alignItems: 'center'}}
+          >
             <Icon name={'delete'} noBackground size={50} />
             <Text style={{fontSize: 16}}>Delete this group</Text>
           </TouchableOpacity>
@@ -135,7 +139,8 @@ export default function ManageGroups({navigation}) {
                   style={[
                     {marginVertical: 5, textAlign: 'center'},
                     styles.title,
-                  ]}>
+                  ]}
+                >
                   Groups you manage
                 </Text>
               }

@@ -17,7 +17,8 @@ export function GradientColorsIcon({...rest}) {
               backgroundColor: 'transparent',
               justifyContent: 'center',
               alignItems: 'center',
-            }}>
+            }}
+          >
             <MaterialCommunityIcons
               name="power"
               size={size}
@@ -25,7 +26,8 @@ export function GradientColorsIcon({...rest}) {
               style={styles.shadow}
             />
           </View>
-        }>
+        }
+      >
         {/* <LinearGradient
           colors={[colors.linearGradientIndex0, colors.linearGradientIndex1]}
           style={{flex: 1, width: size, height: size}}

@@ -1,18 +1,18 @@
-import React from "react";
-import { View, StyleSheet, TouchableOpacity } from "react-native";
-import { useSelector } from "react-redux";
-import Icon from "../components/Icon";
+import React from 'react';
+import {View, StyleSheet, TouchableOpacity} from 'react-native';
+import {useSelector} from 'react-redux';
+import Icon from '../components/Icon';
 
-export default function AddPostButton({ onPress }) {
-  let isReelScreen = useSelector((state) => state.reelScreenDetector);
+export default function AddPostButton({onPress}) {
+  let isReelScreen = useSelector(state => state.reelScreenDetector);
   return (
     <TouchableOpacity onPress={onPress}>
       <View style={styles.container}>
         <Icon
           image={
             isReelScreen
-              ? require("../assets/tab-navigation-icons/aperture-icon.png")
-              : require("../assets/tab-navigation-icons/add-icon.png")
+              ? require('../assets/icons/aperture-icon.png')
+              : require('../assets/icons/add-icon.png')
           }
           backgroundColor={null}
           backgroundSizeRatio={1}

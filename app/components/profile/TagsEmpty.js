@@ -1,14 +1,14 @@
 /* eslint-disable no-unused-vars */
-import React from "react";
-import { View, StyleSheet, Text } from "react-native";
-import colors from "../../config/colors";
-import Icon from "../Icon";
+import React from 'react';
+import {View, StyleSheet, Text} from 'react-native';
+import colors from '../../config/colors';
+import Icon from '../Icon';
 ///assets/icons/circled-tag-icon.png
-export default function TagsEmpty({ navigation }) {
+export default function TagsEmpty({navigation}) {
   return (
     <View style={styles.container}>
       <Icon
-        image={require("../../assets/icons/circled-tag-icon.png")}
+        image={require('../../assets/icons/circled-tag-icon.png')}
         size={90}
         backgroundSizeRatio={1}
       />
@@ -22,8 +22,8 @@ export default function TagsEmpty({ navigation }) {
 
 const styles = StyleSheet.create({
   container: {
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
     paddingTop: 50,
   },
   text1: {
@@ -34,7 +34,7 @@ const styles = StyleSheet.create({
     color: colors.mediumGray,
     fontSize: 12,
     marginTop: 10,
-    textAlign: "center",
-    width: "70%",
+    textAlign: 'center',
+    width: '70%',
   },
 });

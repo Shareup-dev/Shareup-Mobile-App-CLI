@@ -51,12 +51,14 @@ export default function FeelingAndActivity({navigation}) {
           )}
           <View style={{flexDirection: 'row', alignItems: 'center'}}>
             <Text
-              style={(styles.postFeelText, {fontWeight: '700', fontSize: 14})}>
+              style={(styles.postFeelText, {fontWeight: '700', fontSize: 14})}
+            >
               {postFeel.feeling}
             </Text>
             <TouchableOpacity
               activeOpacity={0.6}
-              onPress={() => dispatch(postFeelingsActions.setDefault())}>
+              onPress={() => dispatch(postFeelingsActions.setDefault())}
+            >
               <Icon
                 name="close"
                 color={colors.dimGray}

@@ -14,7 +14,7 @@ const AuthAxios = axios.create({
 
 // Attach JWT token from AsyncStorage to Authorization header for each request
 AuthAxios.interceptors.request.use(
-  async (config) => {
+  async config => {
     try {
       const token = await tokenStorage.getToken();
       if (token && config.headers) {
@@ -22,17 +22,18 @@ AuthAxios.interceptors.request.use(
       }
     } catch (e) {
       // ignore and proceed without token - log in development
-      if (process.env.NODE_ENV === 'development') console.warn('authAxios: failed to read token', e);
+      if (process.env.NODE_ENV === 'development')
+        console.warn('authAxios: failed to read token', e);
     }
     return config;
   },
-  (error) => Promise.reject(error),
+  error => Promise.reject(error),
 );
 
 // Response interceptor: surface 401s in a consistent shape
 AuthAxios.interceptors.response.use(
-  (response) => response,
-  (error) => {
+  response => response,
+  error => {
     if (error.response && error.response.status === 401) {
       // Optionally emit an event / handle global logout elsewhere
       // For now, attach a flag so callers can handle it

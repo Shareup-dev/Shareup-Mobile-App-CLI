@@ -32,7 +32,6 @@ export default function UpdatePassword({navigation}) {
       .editProfile(username, values)
       .then(({status, data}) => {
         if (status === 200) {
-
           authActions.updateUserInfo(data);
           setLoading(false);
           navigation.goBack();
@@ -54,16 +53,18 @@ export default function UpdatePassword({navigation}) {
       />
       {loading && <Loading text="Saving.." modal />}
       <TouchableOpacity
-      activeOpacity={1}
+        activeOpacity={1}
         style={{flex: 1}}
-        onPress={_ => Keyboard.dismiss()}>
+        onPress={_ => Keyboard.dismiss()}
+      >
         <Formik
           initialValues={{
-              password:'',
-              confirmPassword:''
+            password: '',
+            confirmPassword: '',
           }}
           onSubmit={handleSubmit}
-          validationSchema={validation}>
+          validationSchema={validation}
+        >
           {({values, handleChange, handleSubmit, handleBlur, errors}) => (
             <View style={styles.card}>
               <Text style={styles.label}>Password</Text>
@@ -71,13 +72,23 @@ export default function UpdatePassword({navigation}) {
                 value={values['password']}
                 onBlur={handleBlur('password')}
                 onChangeText={handleChange('password')}
-                style={[styles.input,{borderColor: errors['password'] ? "crimson":"#cacaca" }]}
+                style={[
+                  styles.input,
+                  {borderColor: errors['password'] ? 'crimson' : '#cacaca'},
+                ]}
               />
               {/* <Text style={styles.error}>{errors['firstName']}</Text> */}
 
               <Text style={styles.label}>Confirm Password</Text>
               <TextInput
-                style={[styles.input,{borderColor: errors['confirmPassword'] ? "crimson":"#cacaca" }]}
+                style={[
+                  styles.input,
+                  {
+                    borderColor: errors['confirmPassword']
+                      ? 'crimson'
+                      : '#cacaca',
+                  },
+                ]}
                 value={values['confirmPassword']}
                 onBlur={handleBlur('confirmPassword')}
                 onChangeText={handleChange('confirmPassword')}

@@ -34,7 +34,11 @@ export default function ChoosePrivacyDrawer({
             backgroundColor={colors.white}
           />
         }
-  middle={<HeaderTitle><Text>Group Privacy</Text></HeaderTitle>}
+        middle={
+          <HeaderTitle>
+            <Text>Group Privacy</Text>
+          </HeaderTitle>
+        }
         backgroundColor={colors.white}
         right={
           <HeaderButton onPress={handleAddGroup} title="Done" isActive={true} />
@@ -46,7 +50,8 @@ export default function ChoosePrivacyDrawer({
           setValue(newValue);
           setPrivacy(newValue);
         }}
-        value={value}>
+        value={value}
+      >
         <View style={styles.radioGroupWrapper}>
           <View style={styles.radioButtonItemWrapper}>
             <Icon

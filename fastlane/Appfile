@@ -1,0 +1,2 @@
+app_identifier("com.shareup.mobile") # TODO: replace with actual application id
+apple_id("your@apple.id") # TODO: replace with Apple ID

@@ -20,31 +20,43 @@ import authContext from '../Contexts/authContext';
 import postService from '../services/post.service';
 import constants from '../config/constants';
 import swapService from '../services/swap.service';
-import { Texts } from '../Materials/Text';
+import hangShareService from '../services/hangShare.service';
+import {Texts} from '../Materials/Text';
 
 export default function SavedPostsScreen({navigation, route}) {
   const {params} = route;
   const {userState} = useContext(authContext);
   const [savedData, setSavedData] = useState([]);
- 
+
   useFocusEffect(
     useCallback(() => {
       getSavedPost(userState.userData.id);
     }, []),
   );
   const getSavedPost = id => {
-    if (params.category === constants.postTypes.SWAP){
+    if (params.category === constants.postTypes.SWAP) {
       swapService.getSavedPost(id).then(res => {
         setSavedData(res.data);
       });
-    }else if (params.category === constants.postTypes.HANG_SHARE){
-      // TODO: Implement HANG_SHARE saved posts logic
-      console.log('HANG_SHARE category - implementation pending');
-    }else{
-    postService.getSavedPost(id).then(res => {
-      setSavedData(res.data);
-    });
-  }
+    } else if (params.category === constants.postTypes.HANG_SHARE) {
+      // Try hangShareService if it exposes a saved posts endpoint; otherwise
+      // fall back to postService's saved posts endpoint.
+      if (hangShareService.getSavedPost) {
+        hangShareService
+          .getSavedPost(id)
+          .then(res => setSavedData(res.data))
+          .catch(e => console.error(e));
+      } else {
+        postService
+          .getSavedPost(id)
+          .then(res => setSavedData(res.data))
+          .catch(e => console.error(e));
+      }
+    } else {
+      postService.getSavedPost(id).then(res => {
+        setSavedData(res.data);
+      });
+    }
   };
   const renderItem = ({item}) => {
     return (
@@ -68,7 +80,7 @@ export default function SavedPostsScreen({navigation, route}) {
   return (
     <Screen>
       <HeaderWithBackArrow
-      onBackButton={()=> navigation.goBack()}
+        onBackButton={() => navigation.goBack()}
         title={<HeaderTitle>Saved</HeaderTitle>}
       />
 
@@ -107,7 +119,5 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    
   },
-  
 });

@@ -1,10 +1,10 @@
-import React from "react";
-import { StyleSheet, View } from "react-native";
+import React from 'react';
+import {StyleSheet, View} from 'react-native';
 
-import colors from "../../config/colors";
-import TabButton from "../buttons/Tab";
+import colors from '../../config/colors';
+import TabButton from '../buttons/Tab';
 
-export default function IconTab({ icon, onPress, tabbed, showSeparator }) {
+export default function IconTab({icon, onPress, tabbed, showSeparator}) {
   return (
     <>
       <TabButton
@@ -30,26 +30,26 @@ const styles = StyleSheet.create({
     margin: 5,
   },
   inactive: {
-    backgroundColor: "transparent",
+    backgroundColor: 'transparent',
   },
 
   separator: {
     backgroundColor: colors.dark,
-    height: "90%",
+    height: '90%',
     width: 2,
   },
 
   tabButton: {
-    alignItems: "center",
+    alignItems: 'center',
     borderRadius: 5,
     height: 25,
-    justifyContent: "center",
+    justifyContent: 'center',
     width: 70,
   },
 
   underLine: {
-    alignSelf: "center",
-    backgroundColor: "#4485F2",
+    alignSelf: 'center',
+    backgroundColor: '#4485F2',
     borderRadius: 15,
     height: 4,
     marginTop: 3,
