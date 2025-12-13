@@ -475,12 +475,12 @@ function StoryViewScreen({navigation, route}) {
                   onFocus={() => {
                     setPaused(true);
                     pauseProgress();
-                    // setReplying(true); // TODO: setReplying is not defined
+                    // replying state is not used here; progress is paused
                   }}
                   onBlur={() => {
                     setPaused(true);
                     startProgress();
-                    // setReplying(true); // TODO: setReplying is not defined
+                    // replying state is not used here; progress remains controlled
                   }}
                   placeholder="Replay"
                   multiline

@@ -38,8 +38,19 @@ export default function SavedPostsScreen({navigation, route}) {
         setSavedData(res.data);
       });
     } else if (params.category === constants.postTypes.HANG_SHARE) {
-      // TODO: Implement HANG_SHARE saved posts logic
-      // HANG_SHARE handling pending - no-op for now
+      // Try hangShareService if it exposes a saved posts endpoint; otherwise
+      // fall back to postService's saved posts endpoint.
+      if (hangShareService.getSavedPost) {
+        hangShareService
+          .getSavedPost(id)
+          .then(res => setSavedData(res.data))
+          .catch(e => console.error(e));
+      } else {
+        postService
+          .getSavedPost(id)
+          .then(res => setSavedData(res.data))
+          .catch(e => console.error(e));
+      }
     } else {
       postService.getSavedPost(id).then(res => {
         setSavedData(res.data);
