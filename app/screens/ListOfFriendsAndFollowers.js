@@ -50,7 +50,7 @@ export default function ListOfFriendsAndFollowers({navigation, route}) {
   ]);
 
   useEffect(() => {
-    console.log(currentTab.length);
+    // currentTab length is available if needed for UI sizing
     switch (currentTab) {
       case 'Friends':
         //API for get friends
@@ -91,7 +91,6 @@ export default function ListOfFriendsAndFollowers({navigation, route}) {
   };
 
   const renderItem = ({item}) => {
-    console.log(item);
     return (
       <TouchableOpacity
         onPress={() =>

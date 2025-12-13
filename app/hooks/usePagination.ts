@@ -22,7 +22,7 @@ const usePagination = (
         if (data.length < pageSize) setEndReached(true);
         else if (endReached) setEndReached(false);
       } catch (e) {
-        console.log(e);
+        console.error(e);
       }
 
       setLoading(false);

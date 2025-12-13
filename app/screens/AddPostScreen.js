@@ -202,10 +202,7 @@ export default function AddPostScreen({navigation, route}) {
   ];
 
   useEffect(() => {
-    console.log('here', postType, postData['groupId']);
-
-    if (postData.postDetail.group) {
-      console.log('group2');
+    if (postData.postDetail && postData.postDetail.group) {
       dispatch(postDataSliceAction.setGroupId(postData.postDetail.group.id));
     }
 
@@ -303,7 +300,7 @@ export default function AddPostScreen({navigation, route}) {
 
   //........GROUP POST................//
   const group = () => {
-    console.log('inside posting', postData['groupId']);
+    // group post flow
     if (text === '' && images.length === 0) {
       setError("Can't Create empty post");
     } else {
@@ -316,7 +313,6 @@ export default function AddPostScreen({navigation, route}) {
         activity: postFeel.type === 'Activity' ? postFeel.feeling : null,
       };
       const formData = createPostFormData(postContent);
-      console.log('formData', formData);
       PostService.createPost(user.id, formData)
         .then(resp => {
           let existingPosts = store.getState().groupPosts;
@@ -449,9 +445,8 @@ export default function AddPostScreen({navigation, route}) {
         activity: postFeel.type === 'Activity' ? postFeel.feeling : null,
       };
       const formData = createPostFormData(postContent);
-      console.log(formData, postContent);
       if (postData['EditPost']) {
-        console.log(formData, postContent);
+        // editing post
         PostService.editPost(postData.postDetail.id, formData)
           .then(resp => {
             store.dispatch(feedPostsAction.updateFeedPost(resp.data));

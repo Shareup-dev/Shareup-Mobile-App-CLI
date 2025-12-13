@@ -39,7 +39,7 @@ export default function SavedPostsScreen({navigation, route}) {
       });
     } else if (params.category === constants.postTypes.HANG_SHARE) {
       // TODO: Implement HANG_SHARE saved posts logic
-      console.log('HANG_SHARE category - implementation pending');
+      // HANG_SHARE handling pending - no-op for now
     } else {
       postService.getSavedPost(id).then(res => {
         setSavedData(res.data);
