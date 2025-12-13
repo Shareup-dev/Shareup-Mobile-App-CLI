@@ -20,6 +20,7 @@ import authContext from '../Contexts/authContext';
 import postService from '../services/post.service';
 import constants from '../config/constants';
 import swapService from '../services/swap.service';
+import hangShareService from '../services/hangShare.service';
 import {Texts} from '../Materials/Text';
 
 export default function SavedPostsScreen({navigation, route}) {
