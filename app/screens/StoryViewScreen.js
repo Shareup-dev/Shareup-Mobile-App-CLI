@@ -66,6 +66,7 @@ function StoryViewScreen({navigation, route}) {
   });
   const [modelOpen, setModelOpen] = useState(false);
   const [paused, setPaused] = useState(false);
+  const [replying, setReplying] = useState(false);
   const [Loaded, setLoaded] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -472,28 +473,36 @@ function StoryViewScreen({navigation, route}) {
                 ]}
               >
                 <TextInput
-                  onFocus={() => {
-                    setPaused(true);
-                    pauseProgress();
-                    // replying state is not used here; progress is paused
-                  }}
-                  onBlur={() => {
-                    setPaused(true);
-                    startProgress();
-                    // replying state is not used here; progress remains controlled
-                  }}
-                  placeholder="Replay"
+                      onFocus={() => {
+                        setPaused(true);
+                        pauseProgress();
+                        setReplying(true);
+                      }}
+                      onBlur={() => {
+                        setPaused(true);
+                        startProgress();
+                        setReplying(false);
+                      }}
+                      placeholder="Replay"
                   multiline
                   style={{
                     width: 200,
                   }}
                 />
                 <Icon
-                  noBackground
-                  name={'send'}
-                  type="FontAwesome"
-                  color={colors.iondigoDye}
-                />
+                    noBackground
+                    name={'send'}
+                    type="FontAwesome"
+                    color={colors.iondigoDye}
+                    onPress={() => {
+                      if (replying) {
+                        // Placeholder: reply send logic can be implemented here.
+                        // Keep minimal: close reply state and resume progress.
+                        setReplying(false);
+                        startProgress();
+                      }
+                    }}
+                  />
               </View>
 
               {feelings.map((feeling, index) => (
