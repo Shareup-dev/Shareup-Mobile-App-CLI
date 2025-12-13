@@ -141,7 +141,8 @@ export default function Drawer({isVisible, setIsVisible}) {
       onSwipeComplete={() => setIsVisible(false)}
       onBackdropPress={() => setIsVisible(false)}
       animationIn="slideInRight"
-      animationOut="slideOutRight">
+      animationOut="slideOutRight"
+    >
       <View style={styles.container}>
         {/* <ScrollView> */}
         <View style={styles.header}>
@@ -235,7 +236,8 @@ function LogoutButton() {
         dispatch(feedPostsAction.reset());
         dispatch(storiesAction.reset());
         authActions.logout();
-      }}>
+      }}
+    >
       <View style={styles.logoutButton}>
         <Texts size={15} style={{fontWeight: '600'}}>
           Logout

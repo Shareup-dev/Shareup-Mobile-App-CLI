@@ -126,7 +126,8 @@ export default function SignupVerification({navigation, route}) {
           otp: '',
         }}
         onSubmit={handleSubmit}
-        validationSchema={validationSchema}>
+        validationSchema={validationSchema}
+      >
         <>
           {params.fromLogin && (
             <Text
@@ -134,7 +135,8 @@ export default function SignupVerification({navigation, route}) {
                 fontWeight: '600',
                 color: 'crimson',
                 marginVertical: 10,
-              }}>
+              }}
+            >
               Your account not verified. Please confirm your Email
             </Text>
           )}
@@ -143,7 +145,8 @@ export default function SignupVerification({navigation, route}) {
               message.type === 'success'
                 ? {color: 'green'}
                 : message.type === 'error' && 'crimson'
-            }>
+            }
+          >
             {message.text}
           </Text>
           <FormField
@@ -165,10 +168,12 @@ export default function SignupVerification({navigation, route}) {
               paddingVertical: 6,
               borderRadius: 30,
             }}
-            disabled={message.isSending}>
+            disabled={message.isSending}
+          >
             <Text
               style={{color: colors.iondigoDye, fontWeight: '700'}}
-              onPress={resendOTP}>
+              onPress={resendOTP}
+            >
               {message.isSending ? 'Sending..' : 'Re-send'}
             </Text>
           </TouchableOpacity>
@@ -180,7 +185,8 @@ export default function SignupVerification({navigation, route}) {
                   fontWeight: '700',
                   fontSize: 18,
                   color: colors.iondigoDye,
-                }}>
+                }}
+              >
                 Send again
               </Text>
             </TouchableOpacity>

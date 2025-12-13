@@ -8,20 +8,21 @@ import colors from '../config/colors';
 
 export default function MultiImagePicker({isVisible, setIsVisible}) {
   // All handlers below are assigned but never used (ImageBrowser component is commented out)
-  
 
-
-
-  
   return (
     <Modal
       isVisible={isVisible}
       setIsVisible={setIsVisible}
-      style={styles.modal}>
+      style={styles.modal}
+    >
       <View style={styles.container}>
         <Header
           left={<HeaderButton title="Cancel" isActive={true} />}
-          middle={<HeaderTitle><Text>Photos</Text></HeaderTitle>}
+          middle={
+            <HeaderTitle>
+              <Text>Photos</Text>
+            </HeaderTitle>
+          }
           right={<HeaderButton title="Done" isActive={true} />}
           headerContainerStyle={styles.header}
         />
@@ -62,6 +63,6 @@ const styles = StyleSheet.create({
     height: '100%',
     margin: 0,
     padding: 0,
-  paddingTop: Platform.OS === 'ios' ? StatusBar.currentHeight : 0,
+    paddingTop: Platform.OS === 'ios' ? StatusBar.currentHeight : 0,
   },
 });

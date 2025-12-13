@@ -46,11 +46,11 @@ function StoryViewScreen({navigation, route}) {
   const {
     data: {stories_List: data, firstName, lastName, id: userID},
   } = route.params;
-  
+
   // Create refs array using useMemo to avoid recreating on every render
   const width = useMemo(
     () => data.map(() => new Animated.Value(0)),
-    [data.length]
+    [data.length],
   );
 
   const {
@@ -251,7 +251,8 @@ function StoryViewScreen({navigation, route}) {
     return (
       <TouchableOpacity
         activeOpacity={1}
-        style={[styles.viewerCard, styles.row]}>
+        style={[styles.viewerCard, styles.row]}
+      >
         <UserProfilePicture profilePicture={item.profilePicture} size={45} />
         <Title>{`${item.firstName} ${item.lastName}`}</Title>
       </TouchableOpacity>
@@ -270,7 +271,8 @@ function StoryViewScreen({navigation, route}) {
                   width: windowWidth / data.length,
                 },
                 styles.ph1,
-              ]}>
+              ]}
+            >
               <View style={styles.animBar}>
                 <Animated.View
                   style={[
@@ -299,7 +301,8 @@ function StoryViewScreen({navigation, route}) {
             <View>
               <Title
                 color={'#fff'}
-                style={[styles.textShadow]}>{`${firstName} ${lastName}`}</Title>
+                style={[styles.textShadow]}
+              >{`${firstName} ${lastName}`}</Title>
 
               <Texts style={[styles.textShadow]} color="#fff" opacity={0.6}>
                 {moment(
@@ -316,7 +319,8 @@ function StoryViewScreen({navigation, route}) {
                 onPress={() => {
                   setMenuOpen(true);
                   pauseProgress();
-                }}>
+                }}
+              >
                 <Icon
                   name={'options'}
                   type={'SimpleLineIcons'}
@@ -332,7 +336,8 @@ function StoryViewScreen({navigation, route}) {
               style={[styles.closeIcon, styles.shadow]}
               onPress={() => {
                 navigation.popToTop();
-              }}>
+              }}
+            >
               <Icon
                 name={'close'}
                 type={'AntDesign'}
@@ -359,9 +364,7 @@ function StoryViewScreen({navigation, route}) {
 
   return (
     <Screen>
-      <TouchableOpacity
-        activeOpacity={1}
-        style={styles.mediaContainer}>
+      <TouchableOpacity activeOpacity={1} style={styles.mediaContainer}>
         <PanGestureHandler onGestureEvent={panGestureEvent}>
           <Reanimated.View>
             {data[activeIndex]?.storyType === 'video' ? (
@@ -422,7 +425,8 @@ function StoryViewScreen({navigation, route}) {
             <Texts
               color={'#fff'}
               truncate
-              style={[styles.textShadow, styles.caption]}>
+              style={[styles.textShadow, styles.caption]}
+            >
               {data[activeIndex].caption}
             </Texts>
             {checkLoginUser() && (
@@ -432,7 +436,8 @@ function StoryViewScreen({navigation, route}) {
                   setPaused(true);
                   pauseProgress();
                   setModelOpen(true);
-                }}>
+                }}
+              >
                 <>
                   <Icon
                     name="eye-outline"
@@ -453,7 +458,8 @@ function StoryViewScreen({navigation, route}) {
             <ScrollView
               style={styles.forwardArrow}
               horizontal
-              showsHorizontalScrollIndicator={false}>
+              showsHorizontalScrollIndicator={false}
+            >
               <View
                 style={[
                   styles.row,
@@ -463,7 +469,8 @@ function StoryViewScreen({navigation, route}) {
                     marginHorizontal: 10,
                     paddingHorizontal: 15,
                   },
-                ]}>
+                ]}
+              >
                 <TextInput
                   onFocus={() => {
                     setPaused(true);

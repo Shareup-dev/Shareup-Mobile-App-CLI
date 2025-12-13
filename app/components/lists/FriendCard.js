@@ -33,14 +33,19 @@ export default function FriendCard({
   fullWidth,
   onPressProfile,
 }) {
-  const { width } = Dimensions.get('window');
+  const {width} = Dimensions.get('window');
   return (
     <View style={[styles.listItem]}>
       <TouchableOpacity
         onPress={onPressProfile}
-        style={{ flexDirection: 'row', alignItems: 'center', minWidth: width / 3 }}>
+        style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+          minWidth: width / 3,
+        }}
+      >
         <>
-          {image && <BetterImage style={styles.image} source={{ uri: image }} />}
+          {image && <BetterImage style={styles.image} source={{uri: image}} />}
           <View style={styles.detailsContainer}>
             <View>
               {displayLeft && (
@@ -48,7 +53,7 @@ export default function FriendCard({
                   <Tab
                     title={tabTitle}
                     titleStyle={styles.buttonTitle}
-                    style={[styles.tab, { width: fullWidth ? 200 : 100 }]}
+                    style={[styles.tab, {width: fullWidth ? 200 : 100}]}
                     height={30}
                     user={user}
                     color={color}
@@ -59,7 +64,7 @@ export default function FriendCard({
                     <Tab
                       title={secondBtnTitle}
                       titleStyle={styles.buttonTitle}
-                      style={[styles.tab, { width: fullWidth ? 200 : 100 }]}
+                      style={[styles.tab, {width: fullWidth ? 200 : 100}]}
                       // fullWidth={false}
                       height={30}
                       user={user}
@@ -84,8 +89,10 @@ export default function FriendCard({
               style={[
                 styles.title,
                 defaultStyles.fontWeightMedium,
-                titleStyle,{marginLeft:10,marginVertical:10}
-              ]}>
+                titleStyle,
+                {marginLeft: 10, marginVertical: 10},
+              ]}
+            >
               {title}
             </Text>
             {subTitle && (
@@ -94,14 +101,14 @@ export default function FriendCard({
                 style={[
                   defaultStyles.listItemSubTitle,
                   defaultStyles.fontWeightMedium,
-                ]}>
+                ]}
+              >
                 {subTitle}
               </Text>
             )}
           </View>
         </>
       </TouchableOpacity>
-
     </View>
   );
 }
@@ -127,8 +134,8 @@ const styles = StyleSheet.create({
 
     elevation: 3,
   },
-  detailsContainer: { marginLeft: 5, flex: 1 },
-  image: { height: 50, width: 50, borderRadius: 35 },
+  detailsContainer: {marginLeft: 5, flex: 1},
+  image: {height: 50, width: 50, borderRadius: 35},
   title: defaultStyles.listItemTitle,
   leftContainer: {
     flexDirection: 'row',

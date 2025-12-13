@@ -3,7 +3,7 @@ import React from 'react';
 import {StyleSheet, TouchableOpacity, Text} from 'react-native';
 
 import colors from '../../config/colors';
-import { Texts } from '../../Materials/Text';
+import {Texts} from '../../Materials/Text';
 import Icon from '../Icon';
 
 export default function OptionBox({currentOption, onPress}) {
@@ -20,7 +20,9 @@ export default function OptionBox({currentOption, onPress}) {
         />
       )}
 
-      <Texts size={14} style={styles.text}>{currentOption.value}</Texts>
+      <Texts size={14} style={styles.text}>
+        {currentOption.value}
+      </Texts>
       <Icon
         type="MaterialIcons"
         name="keyboard-arrow-down"

@@ -8,7 +8,7 @@ import routes from '../navigation/routes';
 
 import defaultStyles from '../config/GlobalStyles';
 import RegistrationContainer from '../components/forms/RegistrationContainer';
-import { authService as authService } from '../services';
+import {authService as authService} from '../services';
 
 const validationSchema = Yup.object().shape({
   email: Yup.string().required().email().label('Email'),
@@ -62,7 +62,8 @@ export default function ForgotPassword({navigation}) {
           email: '',
         }}
         onSubmit={handleSubmit}
-        validationSchema={validationSchema}>
+        validationSchema={validationSchema}
+      >
         <FormField
           autoCapitalize="none"
           autoCorrect={false}

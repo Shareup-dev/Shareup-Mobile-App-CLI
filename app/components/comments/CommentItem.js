@@ -33,7 +33,6 @@ export default function CommentItem({
   refresh,
   refreshComments,
 }) {
-
   const [isOptionsVisible, setIsOptionsVisible] = useState(false);
   const [, setReplyList] = useState([]);
   const [showReply, setshowReply] = useState(false);
@@ -139,7 +138,8 @@ export default function CommentItem({
       <TouchableWithoutFeedback
         onLongPress={() => {
           handleLongPress(comment.id);
-        }}>
+        }}
+      >
         <View style={styles.commentContainer}>
           {/** Left */}
           <View>
@@ -183,7 +183,8 @@ export default function CommentItem({
           <View style={styles.reactionContainer}>
             {isUserLiked ? (
               <TouchableWithoutFeedback
-                onPress={() => onInteraction(comment.id)}>
+                onPress={() => onInteraction(comment.id)}
+              >
                 <Icon
                   name="star"
                   type="AntDesign"
@@ -194,7 +195,8 @@ export default function CommentItem({
               </TouchableWithoutFeedback>
             ) : (
               <TouchableWithoutFeedback
-                onPress={() => onInteraction(comment.id)}>
+                onPress={() => onInteraction(comment.id)}
+              >
                 <Icon
                   name="staro"
                   type="AntDesign"
@@ -211,7 +213,8 @@ export default function CommentItem({
         <View style={styles.replayContainer}>
           <Text
             style={{color: colors.iondigoDye, fontSize: 12}}
-            onPress={hideReply}>
+            onPress={hideReply}
+          >
             -- Hide replies
           </Text>
           <ReplyList

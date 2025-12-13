@@ -26,8 +26,6 @@ export default function ShareupCameraScreen({navigation, route}) {
   const [capturing] = useState(false);
   const scale = useRef(new Animated.Value(0)).current;
 
-
-
   // let pauseTime;
 
   async function onCapture() {
@@ -42,9 +40,7 @@ export default function ShareupCameraScreen({navigation, route}) {
             return item.uri;
           });
 
-          
-            dispatch(postDataSliceAction.setImages(uris));
-          
+          dispatch(postDataSliceAction.setImages(uris));
 
           navigation.navigate(routes.ADD_POST, {
             postType: postType,
@@ -54,8 +50,6 @@ export default function ShareupCameraScreen({navigation, route}) {
           console.error(error);
         });
     }
-
-
   }
 
   const imagePickHandler = () => {
@@ -78,10 +72,9 @@ export default function ShareupCameraScreen({navigation, route}) {
           const uris = res.assets.map(item => {
             return item.uri;
           });
-          
-           
-            dispatch(postDataSliceAction.setImages(uris));
-          
+
+          dispatch(postDataSliceAction.setImages(uris));
+
           navigation.navigate(routes.ADD_POST, {
             postType: postType,
           });
@@ -92,7 +85,6 @@ export default function ShareupCameraScreen({navigation, route}) {
       .catch(e => {
         console.error('Error reading an image', e.message);
       });
-
   };
 
   const handelRevertCamera = () => {
@@ -104,7 +96,6 @@ export default function ShareupCameraScreen({navigation, route}) {
   //   setIsUploading(true);
 
   //   let storyData = new FormData();
-
 
   //   storyService
 
@@ -118,7 +109,8 @@ export default function ShareupCameraScreen({navigation, route}) {
         ref={ref => {
           cameraRef = ref;
         }}
-        type={cameraType}>
+        type={cameraType}
+      >
         <CameraBottomActions
           title={'Post'}
           onPickFile={imagePickHandler}

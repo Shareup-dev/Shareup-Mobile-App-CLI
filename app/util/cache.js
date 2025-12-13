@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import dayjs from "dayjs";
+import dayjs from 'dayjs';
 
-const prefix = "cache";
+const prefix = 'cache';
 const expiryMinutes = 5;
 
 const store = async (key, value) => {
@@ -16,13 +16,13 @@ const store = async (key, value) => {
   }
 };
 
-const isExpired = (item) => {
+const isExpired = item => {
   const now = dayjs();
   const storedTime = dayjs(item.timestamp);
-  return now.diff(storedTime, "minute") > expiryMinutes;
+  return now.diff(storedTime, 'minute') > expiryMinutes;
 };
 
-const get = async (key) => {
+const get = async key => {
   try {
     const value = await AsyncStorage.getItem(prefix + key);
     const item = JSON.parse(value);

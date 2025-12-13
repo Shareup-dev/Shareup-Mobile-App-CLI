@@ -49,9 +49,7 @@ const store = configureStore({
       },
     }).concat(
       // Add Redux Flipper only in development
-      __DEV__ ? 
-        require('redux-flipper').default() : 
-        []
+      __DEV__ ? require('redux-flipper').default() : [],
     ),
   // Enable Redux DevTools only in development
   devTools: __DEV__,

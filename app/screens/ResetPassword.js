@@ -94,7 +94,8 @@ export default function ResetPassword({navigation, route}) {
           confirmPassword: '',
         }}
         onSubmit={handleSubmit}
-        validationSchema={validationSchema}>
+        validationSchema={validationSchema}
+      >
         <FormField
           autoCorrect={false}
           name="password"

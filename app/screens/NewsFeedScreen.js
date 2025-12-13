@@ -58,50 +58,52 @@ export default function NewsFeedScreen({navigation, route}) {
     }
   }, [data, dispatch, pageNo]);
 
-  const renderItem = useCallback(({item}) => {
-    switch (item.allPostsType) {
-      case constants.postTypes.SWAP:
-        return (
-          <SwapCard
-            navigation={navigation}
-            route={route}
-            item={item}
-            userId={item.userdata.id}
-          />
-        );
-      case 'share':
-        return (
-          <SharedPostCard
-            user={item.userdata}
-            postData={item}
-            navigation={navigation}
-            // reloadPosts={loadNews}
-            postType={item.allPostsType}
-          />
-        );
-      case constants.postTypes.HANG_SHARE:
-        return (
-          <SwapCard
-            navigation={navigation}
-            route={route}
-            item={item}
-            userId={item.userdata.id}
-          />
-        );
+  const renderItem = useCallback(
+    ({item}) => {
+      switch (item.allPostsType) {
+        case constants.postTypes.SWAP:
+          return (
+            <SwapCard
+              navigation={navigation}
+              route={route}
+              item={item}
+              userId={item.userdata.id}
+            />
+          );
+        case 'share':
+          return (
+            <SharedPostCard
+              user={item.userdata}
+              postData={item}
+              navigation={navigation}
+              // reloadPosts={loadNews}
+              postType={item.allPostsType}
+            />
+          );
+        case constants.postTypes.HANG_SHARE:
+          return (
+            <SwapCard
+              navigation={navigation}
+              route={route}
+              item={item}
+              userId={item.userdata.id}
+            />
+          );
 
-      default:
-        return (
-          <Card
-            user={item.userdata}
-            postData={item}
-            navigation={navigation}
-            // reloadPosts={loadNews}
-            postType={item.allPostsType}
-          />
-        );
-    }
-  }, [navigation, route]);
-
+        default:
+          return (
+            <Card
+              user={item.userdata}
+              postData={item}
+              navigation={navigation}
+              // reloadPosts={loadNews}
+              postType={item.allPostsType}
+            />
+          );
+      }
+    },
+    [navigation, route],
+  );
 
   const ActivityIndicatorComponent = ({style}) => (
     <View style={[styles.listFooter, style]}>

@@ -39,7 +39,8 @@ export default function MessageItem({item, profilePicture}) {
               opacity: showTime ? 0.8 : 1,
             },
             styles.sentStyle,
-          ]}>
+          ]}
+        >
           <Text style={[styles.text, styles.sentText]}>{item.messageData}</Text>
         </View>
       </TouchableWithoutFeedback>
@@ -69,7 +70,8 @@ export default function MessageItem({item, profilePicture}) {
                 opacity: showTime ? 0.5 : 1,
               },
               styles.receivedStyle,
-            ]}>
+            ]}
+          >
             <Text style={[styles.text, styles.receivedText]}>
               {item.messageData}
             </Text>

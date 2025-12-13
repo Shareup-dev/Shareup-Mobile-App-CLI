@@ -23,7 +23,7 @@ export default function ImageInput({imageUri, onChangeImage, isSwap}) {
   //   const {granted} = await ImagePicker.requestCameraPermissionsAsync();
   //   if (!granted) alert('You need to enable permission to access the library');
   // };
-  
+
   const onPress = () => {
     if (!imageUri) selectImage();
     else
@@ -46,10 +46,9 @@ export default function ImageInput({imageUri, onChangeImage, isSwap}) {
       console.error('Error reading an image', error);
     }
   };
-  
+
   const type = imageUri?.split('.').pop();
-  
-  
+
   return (
     <View style={styles.container}>
       {imageUri ? (
@@ -64,18 +63,18 @@ export default function ImageInput({imageUri, onChangeImage, isSwap}) {
             size={25}
             onPress={onPress}
           />
-          { type === "image" || type === "jpg"
-          ?<Image source={{uri: imageUri}} style={styles.Image} />
-          :<Video
-          resizeMode={'contain'}
-          style={[styles.Image]}
-          source={{
-            uri: imageUri,
-          }}
-          repeat={true}
-        />
-
-          }
+          {type === 'image' || type === 'jpg' ? (
+            <Image source={{uri: imageUri}} style={styles.Image} />
+          ) : (
+            <Video
+              resizeMode={'contain'}
+              style={[styles.Image]}
+              source={{
+                uri: imageUri,
+              }}
+              repeat={true}
+            />
+          )}
         </>
       ) : (
         isSwap && (
@@ -86,7 +85,7 @@ export default function ImageInput({imageUri, onChangeImage, isSwap}) {
             />
           </TouchableWithoutFeedback>
         )
-      )} 
+      )}
     </View>
   );
 }
@@ -117,6 +116,6 @@ const styles = StyleSheet.create({
     zIndex: -10,
     width: '100%',
     height: '100%',
-    backgroundColor:'#333'
+    backgroundColor: '#333',
   },
 });

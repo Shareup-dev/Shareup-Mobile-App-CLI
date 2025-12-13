@@ -5,7 +5,7 @@ const postRefreshSlice = createSlice({
   initialState: false,
   reducers: {
     setPostRefresh: (_previousState, newState) => {
-      return (newState.payload);
+      return newState.payload;
     },
     clearPostRefresh: () => {
       return false;

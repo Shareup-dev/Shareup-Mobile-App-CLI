@@ -1,19 +1,16 @@
-import { createSlice } from "@reduxjs/toolkit";
+import {createSlice} from '@reduxjs/toolkit';
 
 let initialState = [];
 
 const receivedRequestSlice = createSlice({
-  name: "receivedRequestSlice",
+  name: 'receivedRequestSlice',
   initialState,
   reducers: {
     setList: (state, newState) => {
-
       return (state = newState.payload);
     },
-    cancelRequest: () => {
-
-    },
-    getList: (state) => {
+    cancelRequest: () => {},
+    getList: state => {
       return state.payload;
     },
   },

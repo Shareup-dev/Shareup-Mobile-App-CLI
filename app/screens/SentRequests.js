@@ -23,7 +23,7 @@ import defaultStyles from '../config/GlobalStyles';
 import ActivityScreen from './ActivityScreen';
 import routes from '../navigation/routes';
 import FriendCard from '../components/lists/FriendCard';
-import { Texts } from '../Materials/Text';
+import {Texts} from '../Materials/Text';
 
 export default function SentRequests({navigation}) {
   //const {user: loggedInUser} = useContext(authContext);
@@ -57,10 +57,10 @@ export default function SentRequests({navigation}) {
     //store.dispatch(sentRequestsActions.setList(sentto));
     UserService.cancelFriendRequest(userState?.userData?.id, friend.id).then(
       resp => {
-        sentto.filter(user => user.email !== friend.email)[0]
+        sentto.filter(user => user.email !== friend.email)[0];
       },
     );
-   // setFetch(true);
+    // setFetch(true);
     //setSentto(alreadySentTo);
   };
 
@@ -69,7 +69,7 @@ export default function SentRequests({navigation}) {
       return (
         <View style={styles.container}>
           <Texts style={styles.emptyText} size={15}>
-            You don&apos;t have any sent requests  !!
+            You don&apos;t have any sent requests !!
           </Texts>
         </View>
       );

@@ -73,11 +73,8 @@ export default function AddNewFriendScreen({navigation}) {
 
   // const redirectToProfile = (userEmail) => {
 
-
-
   //     UserService.getFriendRequestSent(loggedInUser.email).then(resp => {
   //       let sentRequests = resp.data;
-
 
   const onSendRequest = recievedUser => {
     if (!recievedUser.firstName) {
@@ -114,7 +111,8 @@ export default function AddNewFriendScreen({navigation}) {
         middle={<HeaderTitle>Add New Friends</HeaderTitle>}
         right={
           <TouchableWithoutFeedback
-            onPress={() => navigation.navigate(routes.SEARCH_SCREEN)}>
+            onPress={() => navigation.navigate(routes.SEARCH_SCREEN)}
+          >
             <Icon
               name="search1"
               type="AntDesign"

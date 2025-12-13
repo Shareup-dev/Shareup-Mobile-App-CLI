@@ -1,8 +1,8 @@
-import React from "react";
-import { useFormikContext } from "formik";
+import React from 'react';
+import {useFormikContext} from 'formik';
 
-import ErrorMessage from "./ErrorMessage";
-import Picker from "../Picker";
+import ErrorMessage from './ErrorMessage';
+import Picker from '../Picker';
 
 export default function AppFormPicker({
   items,
@@ -12,14 +12,14 @@ export default function AppFormPicker({
   placeholder,
   width,
 }) {
-  const { errors, setFieldValue, touched, values } = useFormikContext();
+  const {errors, setFieldValue, touched, values} = useFormikContext();
   return (
     <>
       <Picker
         items={items}
         numberOfColumns={numberOfColumns}
         PickerItemComponent={PickerItemComponent}
-        onSelectItem={(item) => setFieldValue(name, item)}
+        onSelectItem={item => setFieldValue(name, item)}
         selectedItem={values[name]}
         placeholder={placeholder}
         width={width}

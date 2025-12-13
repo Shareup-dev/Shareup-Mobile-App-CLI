@@ -9,7 +9,6 @@ import Text from './Text';
 export default function OfflineNotice() {
   const {type, isInternetReachable} = useNetInfo();
 
- 
   if (type !== 'unknown' && isInternetReachable === false)
     return (
       <View style={styles.container}>
