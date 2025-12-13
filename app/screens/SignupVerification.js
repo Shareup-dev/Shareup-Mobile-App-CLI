@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, {useContext, useState} from 'react';
 import {StyleSheet, Text, Alert, TouchableOpacity} from 'react-native';
 import * as Yup from 'yup';
@@ -23,7 +24,7 @@ export default function SignupVerification({navigation, route}) {
   const {params} = route;
 
   const [message, setMessage] = useState({
-    text: 'Shareup has sent you a verification code to the email',
+    text: 'ShareUpTime has sent you a verification code to the email',
     type: 'default',
     isSending: false,
   });
@@ -62,7 +63,7 @@ export default function SignupVerification({navigation, route}) {
         res.status === 200
           ? setMessage({
               isSending: false,
-              text: 'Shareup has re-sent your verification code',
+              text: 'ShareUpTime has re-sent your verification code',
               type: 'success',
             })
           : null,
@@ -125,7 +126,8 @@ export default function SignupVerification({navigation, route}) {
           otp: '',
         }}
         onSubmit={handleSubmit}
-        validationSchema={validationSchema}>
+        validationSchema={validationSchema}
+      >
         <>
           {params.fromLogin && (
             <Text
@@ -133,7 +135,8 @@ export default function SignupVerification({navigation, route}) {
                 fontWeight: '600',
                 color: 'crimson',
                 marginVertical: 10,
-              }}>
+              }}
+            >
               Your account not verified. Please confirm your Email
             </Text>
           )}
@@ -142,7 +145,8 @@ export default function SignupVerification({navigation, route}) {
               message.type === 'success'
                 ? {color: 'green'}
                 : message.type === 'error' && 'crimson'
-            }>
+            }
+          >
             {message.text}
           </Text>
           <FormField
@@ -164,10 +168,12 @@ export default function SignupVerification({navigation, route}) {
               paddingVertical: 6,
               borderRadius: 30,
             }}
-            disabled={message.isSending}>
+            disabled={message.isSending}
+          >
             <Text
               style={{color: colors.iondigoDye, fontWeight: '700'}}
-              onPress={resendOTP}>
+              onPress={resendOTP}
+            >
               {message.isSending ? 'Sending..' : 'Re-send'}
             </Text>
           </TouchableOpacity>
@@ -179,7 +185,8 @@ export default function SignupVerification({navigation, route}) {
                   fontWeight: '700',
                   fontSize: 18,
                   color: colors.iondigoDye,
-                }}>
+                }}
+              >
                 Send again
               </Text>
             </TouchableOpacity>

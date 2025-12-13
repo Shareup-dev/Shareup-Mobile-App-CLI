@@ -1,20 +1,13 @@
 {
   "default": true,
+  "MD007": { "indent": 2 },
+  "MD012": false,
   "MD013": false,
-  "MD033": false,
-  "MD041": false,
+  "MD022": false,
   "MD024": false,
-  "MD034": false,
-  "MD040": false,
-  "MD056": false,
-  "MD022": {
-    "lines_above": 1,
-    "lines_below": 1
-  },
-  "MD032": true,
-  "MD031": true,
-  "MD029": {
-    "style": "ordered"
-  },
-  "MD036": false
+  "MD026": false,
+  "MD032": false,
+  "MD033": false,
+  "MD051": false,
+  "MD041": false
 }

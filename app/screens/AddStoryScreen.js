@@ -180,7 +180,8 @@ export default function AddStoryScreen({navigation}) {
           ref={ref => {
             cameraRef = ref;
           }}
-          type={cameraType}>
+          type={cameraType}
+        >
           <CameraBottomActions
             title={'Story'}
             onPickFile={imagePickHandler}
@@ -207,7 +208,7 @@ export default function AddStoryScreen({navigation}) {
           />
         </RNCamera>
       ) : (
-  <TouchableOpacity activeOpacity={1} onPress={() => Keyboard.dismiss()}>
+        <TouchableOpacity activeOpacity={1} onPress={() => Keyboard.dismiss()}>
           <View>
             <ProgressBar
               indeterminate={isUploading}
@@ -232,7 +233,8 @@ export default function AddStoryScreen({navigation}) {
             <TouchableOpacity
               activeOpacity={0.6}
               disabled={isUploading}
-              onPress={addStoryHandler}>
+              onPress={addStoryHandler}
+            >
               <Icon
                 type={'AntDesign'}
                 color={'#333'}

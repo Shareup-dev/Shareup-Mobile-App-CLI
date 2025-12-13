@@ -33,7 +33,8 @@ export default function ChangePassword({navigation}) {
           password2: '',
         }}
         onSubmit={handleSubmit}
-        validationSchema={validationSchema}>
+        validationSchema={validationSchema}
+      >
         <View style={{marginTop: 10}}>
           <FormField
             autoCorrect={false}

@@ -239,7 +239,7 @@ You have the right to lodge a complaint with a supervisory authority if you beli
 To exercise any of these rights, please:
 
 - Use the privacy settings in the App
-- Contact us at privacy@shareuptime.com
+- Contact us at <p<rivacy@shareuptime.co>m>
 - Submit a request through our support portal
 
 We will respond to your request within 30 days.
@@ -321,7 +321,7 @@ We will not discriminate against you for exercising your CCPA rights.
 
 To exercise your rights under CCPA, contact us at:
 
-- Email: privacy@shareuptime.com
+- Email: <p<rivacy@shareuptime.co>m>
 - Phone: [To be added]
 - Online Form: [To be added]
 
@@ -357,7 +357,7 @@ We process your personal data based on:
 
 You can contact our Data Protection Officer at:
 
-- Email: dpo@shareuptime.com
+- Email: <d<po@shareuptime.co>m>
 
 ---
 
@@ -379,20 +379,20 @@ Your continued use of the App after changes are posted constitutes your acceptan
 
 If you have questions or comments about this Privacy Policy, please contact us:
 
-**ShareUp**
+### ShareUp
 
-- **Email:** privacy@shareuptime.com
-- **Support Email:** support@shareuptime.com
-- **Website:** https://www.shareuptime.com
+- **Email:** <privacy@shareuptime.com>
+- **Support Email:** <support@shareuptime.com>
+- **Website:** <https://www.shareuptime.com>
 - **Address:** [To be added - Physical address required for app store submission]
 
-**For California Residents:**
+#### For California Residents:
 
 - **Toll-Free Phone:** [To be added]
 
-**For EU/UK Residents:**
+#### For EU/UK Residents:
 
-- **Data Protection Officer:** dpo@shareuptime.com
+- **Data Protection Officer:** <d<po@shareuptime.co>m>
 
 ---
 
@@ -409,39 +409,60 @@ If you do not agree with this policy, please do not use the App.
 ### Information Collected
 
 | Category | Data Types | Purpose | Legal Basis |
+
 |----------|------------|---------|-------------|
+
 | Account Data | Email, username, password | Account creation | Contract |
+
 | Profile Data | Name, photo, bio, location | User profile | Contract |
+
 | Content Data | Posts, comments, photos, videos | Social features | Contract |
+
 | Usage Data | App interactions, features used | Improve service | Legitimate interest |
+
 | Device Data | Device type, OS, IP address | Technical support | Legitimate interest |
+
 | Location Data | GPS coordinates, IP location | Location features | Consent |
+
 | Communications | Messages, notifications | Messaging features | Contract |
+
 | Analytics | Usage patterns, crash reports | App improvement | Legitimate interest |
 
 ### Third-Party Services
 
 | Service | Purpose | Data Shared | Privacy Policy |
+
 |---------|---------|-------------|----------------|
-| AWS/Cloud | Hosting and storage | All data | https://aws.amazon.com/privacy/ |
-| Firebase | Analytics, push notifications | Usage data, device tokens | https://firebase.google.com/support/privacy |
-| Google Analytics | Usage analytics | Anonymous usage data | https://policies.google.com/privacy |
+
+| AWS/Cloud | Hosting and storage | All data | <https://aws.amazon.com/privacy/> |
+
+| Firebase | Analytics, push notifications | Usage data, device tokens | <https://firebase.google.com/support/privacy> |
+
+| Google Analytics | Usage analytics | Anonymous usage data | <https://policies.google.com/privacy> |
+
 | Payment Processor | Process payments | Payment information | [Specific processor policy] |
 
 ### Data Retention Periods
 
 | Data Type | Retention Period | Reason |
+
 |-----------|------------------|--------|
+
 | Account Data | Until account deletion + 90 days | Service provision |
+
 | Posts/Content | Until user deletion or account deletion | Service provision |
+
 | Messages | Until user deletion or account deletion | Service provision |
+
 | Analytics Data | 26 months (anonymized) | Service improvement |
+
 | Log Files | 90 days | Security and debugging |
+
 | Backup Data | 30 days after deletion | Disaster recovery |
 
 ---
 
-**End of Privacy Policy**
+#### End of Privacy Policy
 
 **Version:** 1.0  
 **Document ID:** PP-SHAREUP-2025-001  

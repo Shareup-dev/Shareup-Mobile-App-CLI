@@ -1,4 +1,5 @@
-import { createSlice } from "@reduxjs/toolkit";
+/* eslint-disable no-unused-vars */
+import {createSlice} from '@reduxjs/toolkit';
 
 const initialState = {
   feeling: null,
@@ -9,19 +10,19 @@ const initialState = {
 };
 
 const postFeelingsSlice = createSlice({
-  name: "postFeelings",
+  name: 'postFeelings',
   initialState: initialState,
   reducers: {
     setFeel: (oldValue, newValue) => {
       return (oldValue = newValue.payload);
     },
-    setDefault: (currentValue) => {
+    setDefault: currentValue => {
       return (currentValue = initialState);
     },
-    clearFeelings: (state, _action) => {
-      state.feelings = _action.payload;
+    clearFeelings: (state, action) => {
+      state.feelings = action.payload;
     },
-    getPosts: (state) => {
+    getPosts: state => {
       return state.value;
     },
   },

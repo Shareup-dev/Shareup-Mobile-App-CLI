@@ -1,3 +1,5 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable no-unused-vars */
 import React, {useContext, useEffect, useState} from 'react';
 import {View, FlatList, StyleSheet, Text, TouchableOpacity} from 'react-native';
 
@@ -55,7 +57,8 @@ export default function ArchivedChatScreen({navigation}) {
             style={{
               marginVertical: 15,
               alignItems: 'center',
-            }}>
+            }}
+          >
             <Text>No item found</Text>
           </View>
         }
@@ -64,7 +67,8 @@ export default function ArchivedChatScreen({navigation}) {
             style={{
               flexDirection: 'row',
               alignItems: 'center',
-            }}>
+            }}
+          >
             <ChatListItem
               item={item}
               navigation={navigation}

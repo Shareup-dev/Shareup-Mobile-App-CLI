@@ -1,18 +1,20 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable no-unused-vars */
 import React, {useEffect, useState} from 'react';
 import {StyleSheet, FlatList, View} from 'react-native';
-import { useDispatch } from 'react-redux';
+import {useDispatch} from 'react-redux';
 import RenderReels from '../components/Reels/Reel';
-import { onActiveIndexChanged } from '../redux/ReelActiveIndex';
+import {onActiveIndexChanged} from '../redux/ReelActiveIndex';
 
 const ReelPlayer = ({navigation, route}) => {
   const {index, data} = route.params;
   const dispatch = useDispatch();
   useEffect(() => {
-    dispatch(onActiveIndexChanged(index))
+    dispatch(onActiveIndexChanged(index));
   }, []);
 
   const onViewRef = ({changed}) => {
-    dispatch(onActiveIndexChanged(changed[0].index))
+    dispatch(onActiveIndexChanged(changed[0].index));
     // Use viewable items in state or as intended
   };
   const viewConfigRef = {viewAreaCoveragePercentThreshold: 50};

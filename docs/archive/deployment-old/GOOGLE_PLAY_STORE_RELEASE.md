@@ -4,13 +4,13 @@
 
 ### ✅ Completed Items
 
-- [x] Metro bundler working (http://localhost:8081)
+- [x] Metro bundler working (<http://localhost:8081>)
 - [x] All features integrated (Reactions, Reels, Albums, Comments, etc.)
 - [x] Navigation system complete (82 routes)
 - [x] Android build configuration validated
 - [x] Release signing config prepared
 - [x] AndroidManifest.xml configured with permissions
-- [x] Deep linking configured (shareup://, https://www.shareuptime.com)
+- [x] Deep linking configured (shareup://, <https://www.shareuptime.co>m)
 
 ### 📱 App Information
 
@@ -41,16 +41,18 @@ keytool -genkeypair -v \
   -storepass YOUR_STRONG_PASSWORD \
   -keypass YOUR_STRONG_PASSWORD \
   -dname "CN=ShareUp, OU=Mobile, O=ShareUp Inc, L=City, ST=State, C=US"
-```
 
-**⚠️ CRITICAL: Replace passwords in `android/gradle.properties`:**
+```text
+
+#### ⚠️ CRITICAL: Replace passwords in `android/gradle.properties`:
 
 ```properties
 MYAPP_UPLOAD_STORE_FILE=shareup-key.keystore
 MYAPP_UPLOAD_KEY_ALIAS=shareup-alias
 MYAPP_UPLOAD_STORE_PASSWORD=YOUR_STRONG_PASSWORD
 MYAPP_UPLOAD_KEY_PASSWORD=YOUR_STRONG_PASSWORD
-```
+
+```text
 
 ### Option B: Use Existing Credentials (Currently Configured)
 
@@ -60,9 +62,10 @@ MYAPP_UPLOAD_STORE_FILE=shareup-key.keystore
 MYAPP_UPLOAD_KEY_ALIAS=shareup-alias
 MYAPP_UPLOAD_STORE_PASSWORD=123456  # ⚠️ CHANGE THIS!
 MYAPP_UPLOAD_KEY_PASSWORD=123456     # ⚠️ CHANGE THIS!
-```
 
-**🔒 Security Recommendations:**
+```text
+
+#### 🔒 Security Recommendations:
 
 1. **NEVER** commit keystore file to git
 2. Add to `.gitignore`: `*.keystore`
@@ -80,14 +83,16 @@ MYAPP_UPLOAD_KEY_PASSWORD=123456     # ⚠️ CHANGE THIS!
 cd android
 ./gradlew clean
 cd ..
-```
+
+```text
 
 ### Build Release AAB (Android App Bundle - Recommended for Play Store)
 
 ```bash
 cd android
 ./gradlew bundleRelease
-```
+
+```text
 
 **Output**: `android/app/build/outputs/bundle/release/app-release.aab`
 
@@ -96,7 +101,8 @@ cd android
 ```bash
 cd android
 ./gradlew assembleRelease
-```
+
+```text
 
 **Output**: `android/app/build/outputs/apk/release/app-release.apk`
 
@@ -108,7 +114,8 @@ jarsigner -verify -verbose -certs android/app/build/outputs/bundle/release/app-r
 
 # For APK
 jarsigner -verify -verbose -certs android/app/build/outputs/apk/release/app-release.apk
-```
+
+```text
 
 ---
 
@@ -129,7 +136,8 @@ bundletool build-apks --bundle=android/app/build/outputs/bundle/release/app-rele
   --key-pass=pass:YOUR_PASSWORD
 
 bundletool install-apks --apks=shareup.apks
-```
+
+```text
 
 ### Test Checklist
 
@@ -155,7 +163,7 @@ bundletool install-apks --apks=shareup.apks
 
 ### A. Create Developer Account
 
-1. Go to https://play.google.com/console
+1. Go to <https://play.google.com/console>
 2. Pay one-time $25 registration fee
 3. Complete account verification (can take 1-2 days)
 
@@ -179,13 +187,13 @@ Navigate to **Dashboard → Store presence → Main store listing**
 - **App name**: ShareUp
 - **Short description** (80 chars max):
 
-  ```
+  ```text
   Connect, share, and engage with friends through posts, reels, and stories.
-  ```
+  ```text
 
 - **Full description** (4000 chars max):
 
-  ```
+  ```text
   ShareUp - Your Social Connection Hub
   
   Connect with friends and family through ShareUp, a feature-rich social media platform designed for meaningful interactions.
@@ -225,7 +233,7 @@ Navigate to **Dashboard → Store presence → Main store listing**
   ShareUp respects your privacy and gives you control over your data. Customize your profile, manage privacy settings, and enjoy a safe social experience.
   
   Download ShareUp today and start connecting!
-  ```
+  ```text
 
 #### Screenshots (Required)
 
@@ -272,23 +280,23 @@ Navigate to **Dashboard → Policy → App content**
 Complete all sections:
 
 1. **Privacy Policy**: Add URL (required for apps accessing personal data)
-   - Example: https://www.shareuptime.com/privacy-policy
+   - Example: <https://www.shareuptime.com/privacy-policy>
 
-2. **App access**:
+1. **App access**:
    - If login required: "App requires account login"
    - Provide demo credentials for Google review team
 
-3. **Ads**:
+1. **Ads**:
    - Select if app contains ads
 
-4. **Content rating**:
+1. **Content rating**:
    - Complete questionnaire
    - Expected rating: PEGI 3, ESRB Everyone
 
-5. **Target audience**:
+1. **Target audience**:
    - Age group: 13+ (social media apps)
 
-6. **Data safety**:
+1. **Data safety**:
    - Data collection: Yes (user profile, posts, messages)
    - Data sharing: Specify if shared with third parties
    - Security practices: Encryption in transit
@@ -302,10 +310,10 @@ Navigate to **Dashboard → Release → Production**
    - Let Google manage app signing
    - Upload your release AAB
 
-3. **Release name**: 1.0 (1)
-4. **Release notes**:
+1. **Release name**: 1.0 (1)
+2. **Release notes**:
 
-   ```
+   ```text
    🎉 Welcome to ShareUp v1.0!
    
    Initial release featuring:
@@ -319,11 +327,11 @@ Navigate to **Dashboard → Release → Production**
    • Notifications
    • Profile customization
    
-   Thank you for joining ShareUp! Report any issues to support@shareuptime.com
-   ```
+   Thank you for joining ShareUp! Report any issues to <s<upport@shareuptime.co>m>
+   ```text
 
-5. Upload AAB: `android/app/build/outputs/bundle/release/app-release.aab`
-6. Click "Save" → "Review release" → "Start rollout to Production"
+1. Upload AAB: `android/app/build/outputs/bundle/release/app-release.aab`
+2. Click "Save" → "Review release" → "Start rollout to Production"
 
 ---
 
@@ -369,12 +377,12 @@ For version 1.1, 2.0, etc.:
    ```gradle
    versionCode 2
    versionName "1.1"
-   ```
+   ```text
 
-2. Rebuild AAB/APK
-3. Upload to Production or Testing track
-4. Add release notes
-5. Rollout update
+1. Rebuild AAB/APK
+2. Upload to Production or Testing track
+3. Add release notes
+4. Rollout update
 
 ---
 
@@ -387,7 +395,8 @@ For version 1.1, 2.0, etc.:
 cd android
 ./gradlew clean
 ./gradlew bundleRelease --stacktrace
-```
+
+```text
 
 ### 2. Keystore Issues
 
@@ -449,7 +458,8 @@ jarsigner -verify -verbose -certs android/app/build/outputs/bundle/release/app-r
 # View build outputs
 ls -lh android/app/build/outputs/bundle/release/
 ls -lh android/app/build/outputs/apk/release/
-```
+
+```text
 
 ---
 

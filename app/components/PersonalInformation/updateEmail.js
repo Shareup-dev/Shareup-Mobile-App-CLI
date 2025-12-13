@@ -1,14 +1,15 @@
+/* eslint-disable no-unused-vars */
 import {Formik} from 'formik';
 import React, {useContext, useState} from 'react';
 import {
   View,
   StyleSheet,
-  KeyboardAvoidingView,
+  // KeyboardAvoidingView,
   Text,
   TextInput,
   TouchableOpacity,
-  TouchableWithoutFeedback,
-  Keyboard,
+  // TouchableWithoutFeedback,
+  // Keyboard,
 } from 'react-native';
 import AuthContext from '../../Contexts/authContext';
 import {HeaderWithBackArrow} from '../../components/headers';
@@ -68,7 +69,7 @@ export default function UpdateEmail({navigation}) {
       .addOptionalEmail(userData.id, email)
       .then(({status}) => {
         if (status === 200) {
-           authActions.updateUserInfo({
+          authActions.updateUserInfo({
             ...userData,
             optional_email: email,
           });
@@ -100,7 +101,8 @@ export default function UpdateEmail({navigation}) {
               flexDirection: 'row',
               alignItems: 'center',
               justifyContent: 'space-between',
-            }}>
+            }}
+          >
             <View style={{flexDirection: 'row'}}>
               <Icon name={'email'} color="#fff" backgroundColor="#333333" />
               <View style={{marginLeft: 10}}>
@@ -124,7 +126,8 @@ export default function UpdateEmail({navigation}) {
                 flexDirection: 'row',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-              }}>
+              }}
+            >
               <View style={{flexDirection: 'row'}}>
                 {/* <Icon name={'email'} color="#fff" backgroundColor="#333333" /> */}
                 <View style={{marginLeft: 10}}>
@@ -139,7 +142,8 @@ export default function UpdateEmail({navigation}) {
               initialValues={{email: ''}}
               onSubmit={addOptionalEmail}
               // validateOnChange={false}
-              validationSchema={Validation}>
+              validationSchema={Validation}
+            >
               {({handleChange, handleBlur, values, handleSubmit, errors}) => (
                 <>
                   <Text style={styles.label}>Secondary Email</Text>

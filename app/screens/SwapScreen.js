@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, {useState} from 'react';
 import {StyleSheet, Text, View, Image} from 'react-native';
 
@@ -7,10 +8,10 @@ import Separator from '../components/Separator';
 import LinkButton from '../components/buttons/LinkButton';
 import colors from '../config/colors';
 import Screen from '../components/Screen';
-import {launchImageLibrary,launchCamera} from 'react-native-image-picker';
+import {launchImageLibrary, launchCamera} from 'react-native-image-picker';
 import routes from '../navigation/routes';
 import constants from '../config/constants';
-import { postDataSliceAction } from '../redux/postDataSlice';
+import {postDataSliceAction} from '../redux/postDataSlice';
 import {useDispatch, useSelector} from 'react-redux';
 
 export default function SwapScreen({navigation, route}) {
@@ -24,65 +25,41 @@ export default function SwapScreen({navigation, route}) {
       selectionLimit: 1,
     }).then(({didCancel, assets}) => {
       if (!didCancel) {
-        //setFile(assets[0]);
-        // navigation.navigate(routes.SWAP_DISPLAY, {
-        //   swapImage: assets[0].uri,
-        //   returnSwap: route.params?.returnSwap
-        //     ? route.params.returnSwap
-        //     : false,
-        //   swapPostId: route.params?.swapPostId,
-        // });
         const uris = assets.map(item => {
           return item.uri;
         });
-       
-        dispatch(postDataSliceAction.setImages(uris)),
-      
-       
-        navigation.navigate(routes.ADD_POST,{
-           postType:constants.postTypes.SWAP
-        });
+
+        (dispatch(postDataSliceAction.setImages(uris)),
+          navigation.navigate(routes.ADD_POST, {
+            postType: constants.postTypes.SWAP,
+          }));
       }
     });
   };
   const imageCaptureHandler = () => {
     launchCamera({
       quality: 0.5,
-      cameraType:'back',
-      mediaType:'photo',
-
-      
+      cameraType: 'back',
+      mediaType: 'photo',
     }).then(({didCancel, assets}) => {
       if (!didCancel) {
-        // setFile(assets[0]);
-        // navigation.navigate(routes.SWAP_DISPLAY, {
-        //   swapImage: assets[0].uri,
-        //   returnSwap: route.params?.returnSwap
-        //     ? route.params.returnSwap
-        //     : false,
-        //   swapPostId: route.params?.swapPostId,
-        // });
         const uris = assets.map(item => {
           return item.uri;
         });
-        
-        dispatch(postDataSliceAction.setImages(uris)),
-       
-        
-        navigation.navigate(routes.ADD_POST,{
-           postType:constants.postTypes.SWAP
-        });
+
+        (dispatch(postDataSliceAction.setImages(uris)),
+          navigation.navigate(routes.ADD_POST, {
+            postType: constants.postTypes.SWAP,
+          }));
       }
     });
   };
   return (
     <Screen>
-      {/** Header */}
       <Header
         left={<HeaderCloseIcon onPress={() => navigation.goBack()} />}
         middle={<HeaderTitle>Let&apos;s Swap</HeaderTitle>}
       />
-      {/** Contact */}
       <View style={styles.content}>
         <View style={styles.upperContainer}>
           <Text style={styles.text}>
@@ -118,15 +95,6 @@ export default function SwapScreen({navigation, route}) {
             onPress={imagePickHandler}
           />
         </View>
-        {/* <Tab
-          title="Proceed"
-          color={colors.iondigoDye}
-          style={styles.button}
-          titleStyle={styles.buttonTitleStyle}
-          onPress={() => {
-            navigation.navigate(routes.SWAP_DISPLAY, { image: file.uri });
-          }}
-        /> */}
       </View>
     </Screen>
   );

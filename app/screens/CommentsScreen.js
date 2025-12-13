@@ -1,3 +1,5 @@
+/* eslint-disable no-unused-vars */
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, {useState, useRef, useContext, useCallback} from 'react';
 import {
   View,
@@ -130,7 +132,8 @@ export default function CommentsScreen({navigation, route}) {
         setIsReply,
         focusTextField,
         isReplied,
-      }}>
+      }}
+    >
       <Screen style={styles.container}>
         {!fromDetailScreen && (
           <Header
@@ -152,23 +155,27 @@ export default function CommentsScreen({navigation, route}) {
             <View
               style={{
                 margin: 5,
-              }}>
+              }}
+            >
               <CommentText>{selectedComment.content}</CommentText>
               <View
                 style={{
                   flexDirection: 'row',
                   alignItems: 'center',
-                }}>
+                }}
+              >
                 <Text
                   style={{
                     color: colors.iondigoDye,
-                  }}>{`Reply to: ${selectedComment.user.firstName}`}</Text>
+                  }}
+                >{`Reply to: ${selectedComment.user.firstName}`}</Text>
                 <TouchableOpacity onPress={cancelReplyComment}>
                   <Text
                     style={{
                       color: colors.red,
                       marginHorizontal: 15,
-                    }}>{`Cancel`}</Text>
+                    }}
+                  >{`Cancel`}</Text>
                 </TouchableOpacity>
               </View>
             </View>

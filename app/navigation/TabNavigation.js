@@ -1,20 +1,17 @@
-import React, { useState } from "react";
-import { View, StyleSheet, TouchableOpacity, Text } from "react-native";
+import React, {useState} from 'react';
+import {View, StyleSheet, TouchableOpacity, Text} from 'react-native';
 
-export default function TabNavigation({
-  tabMenus,
-  initTab = tabMenus[0].name,
-}) {
+export default function TabNavigation({tabMenus, initTab = tabMenus[0].name}) {
   const [activeTab, setActiveTab] = useState(initTab);
 
-  const TabButton = ({ name }) => {
+  const TabButton = ({name}) => {
     return (
       <TouchableOpacity
         onPress={() => setActiveTab(name)}
         activeOpacity={0.6}
         style={styles.btn}
       >
-        <Text style={name === activeTab ? { fontWeight: "700" } : null}>
+        <Text style={name === activeTab ? {fontWeight: '700'} : null}>
           {name}
         </Text>
       </TouchableOpacity>
@@ -22,13 +19,13 @@ export default function TabNavigation({
   };
 
   const ActiveScreen = () => {
-    return tabMenus.find((menu) => menu.name === activeTab).component;
+    return tabMenus.find(menu => menu.name === activeTab).component;
   };
 
   return (
     <View style={styles.container}>
       <View style={styles.navigation}>
-        {tabMenus.map(({ name }, index) => (
+        {tabMenus.map(({name}, index) => (
           <TabButton key={index} name={name} />
         ))}
       </View>
@@ -41,13 +38,13 @@ export default function TabNavigation({
 
 const styles = StyleSheet.create({
   btn: {
-    alignItems: "center",
-    borderBottomColor: "#cacaca",
+    alignItems: 'center',
+    borderBottomColor: '#cacaca',
     borderBottomWidth: 1,
     height: 40,
     paddingHorizontal: 5,
     paddingVertical: 10,
-    width: "50%",
+    width: '50%',
   },
   container: {
     flex: 1,
@@ -59,7 +56,7 @@ const styles = StyleSheet.create({
   },
   navigation: {
     // backgroundColor: "#cacaca",
-    flexDirection: "row",
-    justifyContent: "space-around",
+    flexDirection: 'row',
+    justifyContent: 'space-around',
   },
 });

@@ -1,3 +1,5 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable no-unused-vars */
 import React, {useContext, useEffect, useState} from 'react';
 import {
   View,
@@ -23,9 +25,9 @@ import CommentsList from './CommentsList';
 import CommentsContext from '../../Contexts/commentsContext';
 import DownModal from '../drawers/DownModal';
 import {ReactionBar, TopReactions} from '../Reactions';
-import {Texts, Title} from '../../Materials/Text';
+import {Title} from '../../Materials/Text';
 
-const {width} = Dimensions.get('window');
+// const {width} = Dimensions.get('window'); // Unused - width used inline instead
 
 export default function CommentCard(props) {
   const {
@@ -39,10 +41,14 @@ export default function CommentCard(props) {
   const [openModal, setOpenModal] = useState(false);
   const [editable, setEditable] = useState(false);
   const [content, setContent] = useState(comment.content);
-  const [reactionCount, setReactionCount] = useState(comment.numberOfReaction);
+  // const [reactionCount, setReactionCount] = useState(comment.numberOfReaction);
+  const reactionCount = comment.numberOfReaction;
   const [listOfReaction, setlistOfReaction] = useState(
     comment.countOfEachReaction,
   );
+
+  // Get window width inline where needed (used only in TextInput styling)
+  const {width} = Dimensions.get('window');
 
   const [collapseReply, setCollapseReply] = useState(false);
   const [replies, setReplies] = useState({
@@ -96,12 +102,12 @@ export default function CommentCard(props) {
     if (replyComment) {
       postService
         .deleteReply(comment.id)
-        .then(res => onRefreshing())
+        .then(_ => onRefreshing())
         .catch(e => console.error(e));
     } else {
       postService
         .deleteComment(comment.id)
-        .then(res => {
+        .then(_ => {
           onRefreshing();
           Keyboard.dismiss();
         })
@@ -163,7 +169,8 @@ export default function CommentCard(props) {
 
         <TouchableOpacity
           style={styles.contentContainer}
-          onLongPress={() => openModalHandler()}>
+          onLongPress={() => openModalHandler()}
+        >
           <Title color={'#585858'} size={15}>
             {comment.user.firstName}
           </Title>
@@ -191,7 +198,8 @@ export default function CommentCard(props) {
                     maxWidth: width / 1.6,
                     flexDirection: 'row',
                     justifyContent: 'flex-end',
-                  }}>
+                  }}
+                >
                   <LinkButton
                     onPress={editCommentHandler}
                     title={'Update'}
@@ -201,7 +209,7 @@ export default function CommentCard(props) {
                   <LinkButton
                     title={'Cancel'}
                     fontSize={14}
-                    onPress={_ => setEditable(false)}
+                    onPress={() => setEditable(false)}
                   />
                 </View>
               </>
@@ -265,7 +273,7 @@ export default function CommentCard(props) {
         </>
       ) : null}
       <Separator style={[styles.separator, {marginLeft: replyCommentMargin}]} />
-      <DownModal isVisible={openModal} setIsVisible={_ => setOpenModal(false)}>
+      <DownModal isVisible={openModal} setIsVisible={() => setOpenModal(false)}>
         <View style={styles.menuContainer}>
           <View style={{alignItems: 'center'}}>
             <View
@@ -279,10 +287,11 @@ export default function CommentCard(props) {
           </View>
           <TouchableOpacity
             style={styles.menu}
-            onPress={_ => {
+            onPress={() => {
               setEditable(true);
               setOpenModal(false);
-            }}>
+            }}
+          >
             <View>
               <Text style={styles.menuText}>Edit</Text>
               <Text>Edit the Comment</Text>

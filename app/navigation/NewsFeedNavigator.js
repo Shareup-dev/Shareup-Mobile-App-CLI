@@ -37,7 +37,8 @@ export default function NewsFeedNavigator() {
       screenOptions={{
         gestureEnabled: true,
         gestureDirection: 'horizontal',
-      }}>
+      }}
+    >
       <Stack.Screen
         name={routes.FEED}
         component={NewsFeedScreen}

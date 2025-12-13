@@ -1,3 +1,5 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable no-unused-vars */
 import React, {useEffect, useReducer, useMemo} from 'react';
 import {View, StyleSheet, Dimensions, ActivityIndicator} from 'react-native';
 import colors from '../config/colors';
@@ -9,7 +11,6 @@ import AuthContext from '../Contexts/authContext';
 import {AuthNavigator} from '../navigation';
 import userService from '../services/user.service';
 import HomeNavigator from '../navigation/HomeNavigator';
-// import  PushNotification  from 'react-native-push-notification';
 
 export default function ShareupAuthentication() {
   const initState = {
@@ -136,12 +137,7 @@ export default function ShareupAuthentication() {
 
   // notification channels
 
-  const createChannels = () => {
-    // PushNotification.createChannel({
-    //   channelId:"shareup-id",
-    //   channelName:'shareup'
-    // })
-  };
+  const createChannels = () => {};
 
   // initial check if token exist
   useEffect(() => {

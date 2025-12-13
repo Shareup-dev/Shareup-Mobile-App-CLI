@@ -2,24 +2,23 @@
 
 This document explains how we handle Android keystore and other sensitive release secrets for the ShareUp frontend.
 
-Goal
-----
+## Goal
+
 - Ensure no plaintext passwords or keystore files are committed to the repository.
 - Provide a safe, reproducible method for CI and local builds to use the keystore.
 - Keep the codebase and UI/UX unchanged by these security changes.
 
-What I removed (workspace)
----------------------------
+## What I removed (workspace)
+
 - Removed local plaintext password files from `security/keystore-backup/` to avoid secret leakage. These files were not tracked by git (ignored), but having them in the workspace is risky. They have been securely deleted from the repo workspace.
 
-Important notes
----------------
+## Important notes
 - Never commit your keystore file (`android/app/shareup-key.keystore`) or passwords to git.
 - Keep keystore files and passwords in a secure secrets manager (GitHub Secrets, Vault, 1Password, etc.).
 - If you accidentally committed secrets to git history, rotate the secrets immediately and (optionally) purge the files from history using `git-filter-repo` or BFG. Contact the team before rewriting history.
 
-How to provide keystore to CI (recommended)
------------------------------------------
+## How to provide keystore to CI (recommended)
+
 1. Encode your `shareup-key.keystore` to base64 and add it as a repository secret (example name: `ANDROID_KEYSTORE_BASE64`).
 2. Add the keystore password and alias as secrets:
    - `MYAPP_UPLOAD_STORE_PASSWORD`
@@ -27,28 +26,32 @@ How to provide keystore to CI (recommended)
    - `MYAPP_UPLOAD_KEY_ALIAS` (if different)
    - `MYAPP_UPLOAD_STORE_FILE` (optional; default `shareup-key.keystore`)
 
-Example GitHub Actions step (snippet)
------------------------------------
+## Example GitHub Actions step (snippet)
+
 ```yaml
 - name: Restore Android keystore
   env:
     KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
   run: |
+
     echo "$KEYSTORE_BASE64" | base64 --decode > android/app/shareup-key.keystore
 
 - name: Build AAB
   run: |
+
     cd android
     ./gradlew bundleRelease -Pandroid.injected.signing.store.file=android/app/shareup-key.keystore \
       -Pandroid.injected.signing.store.password=${{ secrets.MYAPP_UPLOAD_STORE_PASSWORD }} \
       -Pandroid.injected.signing.key.alias=${{ secrets.MYAPP_UPLOAD_KEY_ALIAS }} \
       -Pandroid.injected.signing.key.password=${{ secrets.MYAPP_UPLOAD_KEY_PASSWORD }}
-```
+
+```text
 
 Local developer workflow (secure)
 --------------------------------
 - Do not keep plaintext passwords in the repo. For local builds you can temporarily write the passwords to `android/gradle.properties` (untracked) or export env vars and pass them via Gradle properties as above.
 - Example local step (run from project root):
+
 ```bash
 echo "MYAPP_UPLOAD_STORE_PASSWORD=..." >> android/gradle.properties
 echo "MYAPP_UPLOAD_KEY_PASSWORD=..." >> android/gradle.properties
@@ -57,7 +60,8 @@ cd android && ./gradlew bundleRelease
 # then remove the local gradle properties changes
 sed -i '/MYAPP_UPLOAD_STORE_PASSWORD/d' android/gradle.properties
 sed -i '/MYAPP_UPLOAD_KEY_PASSWORD/d' android/gradle.properties
-```
+
+```text
 
 If secrets were previously committed
 -----------------------------------

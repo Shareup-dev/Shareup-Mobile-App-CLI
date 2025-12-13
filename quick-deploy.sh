@@ -1,5 +1,5 @@
 #!/bin/bash
-# ShareUp Quick Deploy - Complete deployment automation
+# ShareUpTime Quick Deploy - Complete deployment automation
 # Usage: ./quick-deploy.sh [android|ios|both]
 # 
 # This script automates the entire deployment process:
@@ -21,7 +21,7 @@ PLATFORM=${1:-both}
 
 echo -e "${BLUE}"
 echo "╔═══════════════════════════════════════════╗"
-echo "║   ShareUp Quick Deploy Script              ║"
+echo "║   ShareUpTime Quick Deploy Script          ║"
 echo "║   Complete Build & Deploy Automation       ║"
 echo "╚═══════════════════════════════════════════╝"
 echo -e "${NC}"

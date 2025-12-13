@@ -26,7 +26,8 @@
 ```bash
 cd ios
 open shareup.xcworkspace  # Use .xcworkspace, NOT .xcodeproj
-```
+
+```text
 
 ### B. Configure Signing
 
@@ -49,7 +50,7 @@ open shareup.xcworkspace  # Use .xcworkspace, NOT .xcodeproj
    <string>1.0</string>
    <key>CFBundleVersion</key>
    <string>1</string>
-   ```
+   ```text
 
 ---
 
@@ -59,13 +60,15 @@ open shareup.xcworkspace  # Use .xcworkspace, NOT .xcodeproj
 cd ios
 pod install
 cd ..
-```
 
-**If CocoaPods not installed:**
+```text
+
+#### If CocoaPods not installed:
 
 ```bash
 sudo gem install cocoapods
-```
+
+```text
 
 ---
 
@@ -111,7 +114,7 @@ In Organizer:
 
 ### A. Create App
 
-1. Go to https://appstoreconnect.apple.com
+1. Go to <https://appstoreconnect.apple.com>
 2. Click **My Apps** → **+** → **New App**
 3. Fill details:
    - **Platforms**: iOS
@@ -127,7 +130,7 @@ Navigate to **App Information** section:
 
 - **Name**: ShareUp
 - **Subtitle** (30 chars): Connect and share with friends
-- **Privacy Policy URL**: https://www.shareuptime.com/privacy-policy
+- **Privacy Policy URL**: <https://www.shareuptime.com/privacy-policy>
 - **Category**:
   - Primary: Social Networking
   - Secondary: Photo & Video
@@ -186,14 +189,14 @@ Create screenshots for ALL required device sizes:
 - iPad Pro 12.9-inch
 - Min 1, max 10 screenshots
 
-**Screenshot Tips:**
+#### Screenshot Tips:
 
 - Use Simulator: Xcode → Open Developer Tool → Simulator
 - Capture: ⌘S in Simulator
 - Localize to simulator size needed
 - Show actual app screens (no mockups)
 
-**Recommended Screens:**
+#### Recommended Screens:
 
 1. Login/Welcome screen
 2. News Feed with posts
@@ -215,13 +218,14 @@ Create screenshots for ALL required device sizes:
 
 **Promotional Text** (170 chars, can be updated anytime):
 
-```
+```text
 Connect with friends through posts, reels, stories, and messages. Express yourself with reactions, albums, and more. Join ShareUp today!
-```
+
+```text
 
 **Description** (4000 chars max):
 
-```
+```text
 ShareUp - Your Social Connection Hub
 
 Connect with friends and family through ShareUp, a feature-rich social media platform designed for meaningful interactions.
@@ -261,22 +265,24 @@ Bookmark posts to read later. Access your saved content anytime.
 ShareUp respects your privacy and gives you control over your data. Customize your profile, manage privacy settings, and enjoy a safe social experience.
 
 Download ShareUp today and start connecting!
-```
+
+```text
 
 **Keywords** (100 chars max, comma-separated):
 
-```
+```text
 social,network,friends,chat,messages,posts,reels,stories,photos,groups,reactions
-```
 
-**Support URL**: https://www.shareuptime.com/support
-**Marketing URL**: https://www.shareuptime.com (optional)
+```text
+
+**Support URL**: <https://www.shareuptime.com/support>
+**Marketing URL**: <https://www.shareuptime.com> (optional)
 
 ### D. What's New (Release Notes)
 
 For version 1.0:
 
-```
+```text
 🎉 Welcome to ShareUp!
 
 Initial release featuring:
@@ -290,8 +296,9 @@ Initial release featuring:
 • Push Notifications
 • Profile customization
 
-Thank you for joining ShareUp! Report issues to support@shareuptime.com
-```
+Thank you for joining ShareUp! Report issues to <s<upport@shareuptime.co>m>
+
+```text
 
 ---
 
@@ -345,7 +352,7 @@ Thank you for joining ShareUp! Report issues to support@shareuptime.com
 
 - **Sign-In Required**:
   - If yes, provide demo account credentials
-  - Email: demo@shareuptime.com
+  - Email: <d<emo@shareuptime.co>m>
   - Password: DemoPass123!
 - **Contact Information**:
   - First Name, Last Name
@@ -353,7 +360,7 @@ Thank you for joining ShareUp! Report issues to support@shareuptime.com
   - Email Address
 - **Notes**:
 
-  ```
+  ```text
   This is a social media app for connecting with friends.
   
   Demo account provided has sample content (posts, friends, messages).
@@ -366,8 +373,8 @@ Thank you for joining ShareUp! Report issues to support@shareuptime.com
   - Join a group
   
   All features require internet connection.
-  Backend API: https://www.shareuptime.com
-  ```
+  Backend API: <https://www.shareuptime.com>
+  ```text
 
 ### D. App Review Attachments
 
@@ -507,7 +514,8 @@ xcodebuild -workspace ios/shareup.xcworkspace \
   -configuration Release \
   -archivePath build/shareup.xcarchive \
   archive
-```
+
+```text
 
 ---
 

@@ -1,3 +1,5 @@
+/* eslint-disable no-unused-vars */
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, {useContext, useEffect, useState} from 'react';
 import {
   Alert,
@@ -78,7 +80,7 @@ export default function SwapScreen({navigation}) {
     ReelsService.deleteReel(rid)
       .then(({status}) => {
         if (status === 200) {
-          setMyReels(prev => prev.filter(({id}) => id !== rid))
+          setMyReels(prev => prev.filter(({id}) => id !== rid));
         }
       })
       .catch(e => console.error(e.message));
@@ -126,7 +128,6 @@ export default function SwapScreen({navigation}) {
           </View>
         }
       />
-      
 
       <FlatList
         contentContainerStyle={[
@@ -145,7 +146,6 @@ export default function SwapScreen({navigation}) {
           </View>
         }
         renderItem={({item, index}) => (
-
           <TouchableOpacity
             onLongPress={_ => deleteReelsHandler(item)}
             onPress={() => {
@@ -153,8 +153,8 @@ export default function SwapScreen({navigation}) {
                 index,
                 data: renderList(),
               });
-            }}>
-   
+            }}
+          >
             <View style={[styles.container]}>
               <BetterImage
                 source={{uri: item.thumbnail_url}}

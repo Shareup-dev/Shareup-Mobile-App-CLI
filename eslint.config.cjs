@@ -27,6 +27,12 @@ module.exports = [
       // Keep raw-text off globally, but we'll re-enable it specifically for
       // app/screens and app/components below to find UI issues.
       'react-native/no-raw-text': 'off',
+      // Allow unused vars that start with underscore (convention for unused params)
+      'no-unused-vars': ['warn', { 
+        argsIgnorePattern: '^_',
+        varsIgnorePattern: '^_',
+        caughtErrorsIgnorePattern: '^_'
+      }],
     },
   },
 

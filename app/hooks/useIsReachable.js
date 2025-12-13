@@ -1,4 +1,3 @@
-
 // Network reachability hook
 
 const useIsReachable = () => {
@@ -15,7 +14,8 @@ const useIsReachable = () => {
       await Promise.race([timeout, request]);
       return true;
     } catch (error) {
-      if (process.env.NODE_ENV === 'development') console.warn('useIsReachable error', error);
+      if (process.env.NODE_ENV === 'development')
+        console.warn('useIsReachable error', error);
       return false;
     }
   };

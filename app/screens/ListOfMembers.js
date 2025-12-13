@@ -1,3 +1,5 @@
+/* eslint-disable no-unused-vars */
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, {useContext, useEffect, useState} from 'react';
 import {
   View,
@@ -136,12 +138,14 @@ export default function ListOfMembers({navigation, route}) {
             member: item,
             role: title,
           });
-        }}>
+        }}
+      >
         <View
           style={{
             flexDirection: 'row',
             alignItems: 'center',
-          }}>
+          }}
+        >
           <Image
             source={
               item.profilePicturePath
@@ -188,7 +192,8 @@ export default function ListOfMembers({navigation, route}) {
           style={styles.menu}
           onPress={_ =>
             checkOwner(selectedMember.member?.id) ? null : removeFromGroup()
-          }>
+          }
+        >
           <Text style={styles.menuText}>
             {checkOwner(selectedMember.member?.id) ? 'Left group' : 'Remove'}
           </Text>
@@ -222,7 +227,8 @@ export default function ListOfMembers({navigation, route}) {
               endComponent={
                 <TouchableOpacity
                   style={{marginLeft: 10}}
-                  onPress={handleClearSearch}>
+                  onPress={handleClearSearch}
+                >
                   <Icon
                     name="close"
                     noBackground

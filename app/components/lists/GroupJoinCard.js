@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, {useContext, useState} from 'react';
 import {
   View,
@@ -43,10 +44,7 @@ export default function GroupJoinCard({item, navigation}) {
   return (
     <View style={[styles.container, defaultStyle.cardBorder]}>
       {groupImagePath ? (
-        <Image
-          source={{uri: groupImagePath}}
-          style={styles.image}
-        />
+        <Image source={{uri: groupImagePath}} style={styles.image} />
       ) : (
         <Image
           source={require('../../assets/images/group-texture.png')}
@@ -55,9 +53,9 @@ export default function GroupJoinCard({item, navigation}) {
       )}
       <TouchableOpacity
         onPress={() => {
-   
           navigation.navigate(routes.GROUP_FEED, item);
-        }}>
+        }}
+      >
         <Text numberOfLines={1} style={styles.name}>
           {name}
         </Text>
@@ -110,7 +108,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-evenly',
     top: 15,
-    marginHorizontal:5,
+    marginHorizontal: 5,
   },
   tab: {
     borderRadius: 4,

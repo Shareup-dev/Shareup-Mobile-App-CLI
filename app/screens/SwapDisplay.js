@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React from 'react';
 import {
   View,
@@ -17,7 +18,7 @@ import store from '../redux/store';
 import {swapedImagesAction} from '../redux/swapedImages';
 import constants from '../config/constants';
 
-import { postDataSliceAction } from '../redux/postDataSlice';
+import {postDataSliceAction} from '../redux/postDataSlice';
 import {useDispatch, useSelector} from 'react-redux';
 
 const {postTypes} = constants;
@@ -27,21 +28,23 @@ const SwapDisplay = ({navigation, route}) => {
   return (
     <ImageBackground
       style={{
-  flex: 1
-        
+        flex: 1,
       }}
-      source={{uri: route.params.swapImage}}>
+      source={{uri: route.params.swapImage}}
+    >
       <View
         style={[
           defaultStyles.row,
           {justifyContent: 'space-between', paddingHorizontal: 30},
-        ]}>
+        ]}
+      >
         <Text style={styles.title}>Swap</Text>
         <TouchableOpacity
           onPress={() => {
             const popAction = StackActions.pop(1);
             navigation.dispatch(popAction);
-          }}>
+          }}
+        >
           <Icon
             type={'FontAwesome'}
             name={'close'}
@@ -65,10 +68,11 @@ const SwapDisplay = ({navigation, route}) => {
       <View
         style={{
           justifyContent: 'flex-end',
-          alignItems:"flex-end",
+          alignItems: 'flex-end',
           flex: 1,
-          padding: 15
-        }}>
+          padding: 15,
+        }}
+      >
         <TouchableOpacity
           onPress={() => {
             if (route.params.returnSwap) {
@@ -81,15 +85,14 @@ const SwapDisplay = ({navigation, route}) => {
               );
               navigation.navigate(routes.FEED, {...route.params});
             } else {
-              
-              dispatch(postDataSliceAction.setImages([route.params.setImages]))
-              
-              
+              dispatch(postDataSliceAction.setImages([route.params.setImages]));
+
               navigation.navigate(routes.ADD_POST, {
-                 postType: postTypes.SWAP
+                postType: postTypes.SWAP,
               });
             }
-          }}>
+          }}
+        >
           <Icon
             type={'Ionicons'}
             name={'arrow-forward-sharp'}

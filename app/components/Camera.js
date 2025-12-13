@@ -1,30 +1,11 @@
+/* eslint-disable no-unused-vars */
 import React from 'react';
 
-import {StyleSheet, Dimensions, StatusBar} from 'react-native';
-import CameraHeader from './headers/CameraHeader';
+import {StyleSheet, Dimensions} from 'react-native';
 
-export default function AppCamera({
-  children,
-  style,
-  type,
-  statusPadding = true,
-  forwardRef,
-}) {
-  // return (
-  //   <Camera
-  //     ratio={'16:9'}
-  //     ref={forwardRef}
-  //     type={type}
-  //     behavior={Platform.OS === 'ios' ? 'height' : 'height'}
-  //     style={[
-  //       styles.camera,
-  //       {paddingTop: statusPadding ? StatusBar.currentHeight : 0},
-  //       style,
-  //     ]}>
-  //     <CameraHeader title="Story " />
-  //     {children}
-  //   </Camera>
-  // );
+export default function AppCamera({children, style}) {
+  // Note: Entire Camera component is commented out
+  // Removed unused params: type, statusPadding, forwardRef
   return <></>;
 }
 
