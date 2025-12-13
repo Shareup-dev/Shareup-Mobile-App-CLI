@@ -44,7 +44,10 @@ const ShippingAddress = ({navigation, route}) => {
       .finally(() => {
         setLoading(false);
         // After accepting hang, continue to Checkout so user can complete flow
-        navigation.navigate(routes.CHECKOUT, { postType: postData.allPostsType || 0, item: postData });
+        navigation.navigate(routes.CHECKOUT, {
+          postType: postData.allPostsType || 0,
+          item: postData,
+        });
       });
   };
   return (
