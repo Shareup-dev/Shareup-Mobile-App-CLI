@@ -10,6 +10,8 @@ All notable changes for this repository are recorded in this file.
 - Ran Prettier and ESLint fixes across the codebase
 - Added CI workflows for lint/test, Android and iOS builds
 - Deleted obsolete migration scaffolding and finalized `main` branch
+- Removed development debug logs (`console.log`) and tightened error logging
+- Added `docs/ARCHITECTURE_DETAILED.md` with detailed architecture and CI/Release notes
 
 ---
 
