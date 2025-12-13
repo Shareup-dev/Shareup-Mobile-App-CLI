@@ -11,7 +11,7 @@ import React, {useState} from 'react';
 import {Texts} from '../../Materials/Text';
 import colors from '../../config/colors';
 import BetterImage from '../betterImage/BetterImage';
-import {findEmoji} from '../../Constants/reactions';
+import {findEmoji} from '../../Constants/reactions.constants';
 
 // const {width} = Dimensions.get('window');
 
@@ -38,17 +38,16 @@ const TabView = props => {
             <TouchableOpacity
               onPress={() => setactiveIndex(index)}
               key={index}
-              style={[
-                styles.tab,
-                index === activeIndex ? styles.active : null,
-              ]}>
+              style={[styles.tab, index === activeIndex ? styles.active : null]}
+            >
               <Texts
                 size={15}
                 style={{
                   ...(index === activeIndex && {fontWeight: '700'}),
                   textTransform: 'capitalize',
                 }}
-                color={index === activeIndex ? colors.iondigoDye : '#333'}>
+                color={index === activeIndex ? colors.iondigoDye : '#333'}
+              >
                 {tabName !== 'all'
                   ? `${findEmoji(tabName)} ${tabName}`
                   : tabName}

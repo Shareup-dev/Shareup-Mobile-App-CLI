@@ -7,10 +7,11 @@ class GroupService {
   getGroupById = gid => AuthAxios.get(`groups/id/${gid}`);
   getAllGroups = () => AuthAxios.get(`groups`);
   groupSuggestion = uid => AuthAxios.get(`groups/suggestion/${uid}`);
-  addGroupImage = (gid, data) => AuthAxios.post(`groups/upload_image/${gid}`, data);
-  editGroup = (gid,data) => AuthAxios.put(`groups/${gid}/edit_group`,data);
-  newsFeed = (uid) => AuthAxios.get(`groups/newsfeed_groups/${uid}`)
-  
+  addGroupImage = (gid, data) =>
+    AuthAxios.post(`groups/upload_image/${gid}`, data);
+  editGroup = (gid, data) => AuthAxios.put(`groups/${gid}/edit_group`, data);
+  newsFeed = uid => AuthAxios.get(`groups/newsfeed_groups/${uid}`);
+
   search = keyword =>
     AuthAxios({
       url: `groups/search`,
@@ -29,22 +30,27 @@ class GroupService {
   leavegroup = (uid, gid) => AuthAxios.delete(`groups/${uid}/leave/${gid}`);
   checkIsMember = (gid, uid) => AuthAxios.get(`groups/${uid}/is_member/${gid}`);
   addMember = (uid, gid) => AuthAxios.post(`groups/${uid}/join/${gid}`);
-  deleteMember = (aid,uid,gid) => AuthAxios.delete(`groups/${aid}/${gid}/delete/${uid}`);
-  didRequested = (uid,gid) => AuthAxios.get(`groups/${uid}/did_request_join/${gid}`)
-  
-  searchMembers = (keyword,gid) => AuthAxios({
-    method:'GET',
-    url:"groups/members_search",
-    params:{
-      keyword,
-      gid
-    }
-  });
+  deleteMember = (aid, uid, gid) =>
+    AuthAxios.delete(`groups/${aid}/${gid}/delete/${uid}`);
+  didRequested = (uid, gid) =>
+    AuthAxios.get(`groups/${uid}/did_request_join/${gid}`);
+
+  searchMembers = (keyword, gid) =>
+    AuthAxios({
+      method: 'GET',
+      url: 'groups/members_search',
+      params: {
+        keyword,
+        gid,
+      },
+    });
 
   // join requests
   joinRequest = (uid, gid) => AuthAxios.post(`groups/${uid}/Join_group/${gid}`);
-  acceptMemberRequest = rid => AuthAxios.put(`groups/accept_member_requests/${rid}`);
-  rejectMemberRequest = rid => AuthAxios.put(`groups/reject_member_requests/${rid}`);
+  acceptMemberRequest = rid =>
+    AuthAxios.put(`groups/accept_member_requests/${rid}`);
+  rejectMemberRequest = rid =>
+    AuthAxios.put(`groups/reject_member_requests/${rid}`);
   listOfRequests = gid => AuthAxios.get(`groups/${gid}/member_requests`);
 
   // post
@@ -53,7 +59,8 @@ class GroupService {
   getGroupPost = gid => AuthAxios.get(`groups/posts/${gid}`);
 
   // invitations
-  inviteToJoin = (gid, uid, fid) => AuthAxios.post(`groups/${gid}/${uid}/invite/${fid}`);
+  inviteToJoin = (gid, uid, fid) =>
+    AuthAxios.post(`groups/${gid}/${uid}/invite/${fid}`);
   acceptInvitation = rid => AuthAxios.put(`groups/accept_invite/${rid}`);
   rejectInvitation = rid => AuthAxios.put(`groups/reject_invite/${rid}`);
 }

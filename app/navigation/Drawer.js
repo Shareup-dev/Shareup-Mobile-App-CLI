@@ -141,14 +141,15 @@ export default function Drawer({isVisible, setIsVisible}) {
       onSwipeComplete={() => setIsVisible(false)}
       onBackdropPress={() => setIsVisible(false)}
       animationIn="slideInRight"
-      animationOut="slideOutRight">
+      animationOut="slideOutRight"
+    >
       <View style={styles.container}>
         {/* <ScrollView> */}
         <View style={styles.header}>
           <UserProfilePicture size={40} />
           {/* <Icon
             backgroundSizeRatio={1}
-            image={require('../assets/tab-navigation-icons/user-icon.png')}
+            image={require('../assets/icons/user-icon.png')}
           /> */}
           <Texts style={styles.userName} size={25} color={colors.iondigoDye}>
             {userState?.userData?.firstName}
@@ -235,7 +236,8 @@ function LogoutButton() {
         dispatch(feedPostsAction.reset());
         dispatch(storiesAction.reset());
         authActions.logout();
-      }}>
+      }}
+    >
       <View style={styles.logoutButton}>
         <Texts size={15} style={{fontWeight: '600'}}>
           Logout

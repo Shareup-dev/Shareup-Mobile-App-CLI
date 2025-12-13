@@ -13,7 +13,8 @@ import Icon from '../Icon';
 export default function CameraHeader({title, style, onClosePress}) {
   return (
     <View
-      style={[styles.container, {paddingTop: StatusBar.currentHeight}, style]}>
+      style={[styles.container, {paddingTop: StatusBar.currentHeight}, style]}
+    >
       <Text style={styles.title}>{title}</Text>
       <TouchableOpacity onPress={onClosePress}>
         <Icon
@@ -39,7 +40,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     width: '100%',
     zIndex: 1,
-  // ...
+    // ...
   },
   icon: {
     marginTop: 10,

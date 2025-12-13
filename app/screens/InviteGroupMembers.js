@@ -78,7 +78,8 @@ const InviteGroupMembers = ({navigation, route}) => {
                 ...groupData.data,
                 ...groupData,
               })
-            }>
+            }
+          >
             <Text>Done</Text>
           </TouchableOpacity>
         }

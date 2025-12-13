@@ -1,20 +1,17 @@
 /* eslint-disable no-unused-vars */
-import React from "react";
-import { View, StyleSheet, Text } from "react-native";
+import React from 'react';
+import {View, StyleSheet, Text} from 'react-native';
 
-import colors from "../../config/colors";
-import defaultStyles from "../../config/GlobalStyles";
-import Tab from "../buttons/Tab";
-import constants from "../../config/constants";
+import colors from '../../config/colors';
+import defaultStyles from '../../config/GlobalStyles';
+import Tab from '../buttons/Tab';
+import constants from '../../config/constants';
 
-export default function SwapActionContainer({item,onPress}) {
-
+export default function SwapActionContainer({item, onPress}) {
   return (
     <View style={styles.container}>
       <View style={styles.categoryContainer}>
-        <Text style={[styles.title, defaultStyles.fontWeightMedium]}>
-          
-        </Text>
+        <Text style={[styles.title, defaultStyles.fontWeightMedium]}></Text>
         <Text style={styles.description}></Text>
       </View>
       {/* <Text
@@ -29,7 +26,7 @@ export default function SwapActionContainer({item,onPress}) {
           Swap
         </Text> */}
       <Tab
-        title={item.allPostsType === constants.postTypes.SWAP ? "Swap" : "Hang"}
+        title={item.allPostsType === constants.postTypes.SWAP ? 'Swap' : 'Hang'}
         color={colors.iondigoDye}
         fontColor={colors.white}
         width={80}
@@ -43,8 +40,8 @@ export default function SwapActionContainer({item,onPress}) {
 const styles = StyleSheet.create({
   container: {
     backgroundColor: colors.lighterGray,
-    flexDirection: "row",
-    justifyContent: "space-between",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
     padding: 10,
   },
   description: {

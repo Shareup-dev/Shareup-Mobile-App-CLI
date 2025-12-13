@@ -3,10 +3,7 @@ import React from 'react';
 
 import {StyleSheet, Dimensions} from 'react-native';
 
-export default function AppCamera({
-  children,
-  style,
-}) {
+export default function AppCamera({children, style}) {
   // Note: Entire Camera component is commented out
   // Removed unused params: type, statusPadding, forwardRef
   return <></>;

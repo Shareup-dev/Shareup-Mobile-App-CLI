@@ -10,32 +10,31 @@ import routes from '../navigation/routes';
 import constants from '../config/constants';
 import colors from '../config/colors';
 import {Texts} from '../Materials/Text';
-import { useDispatch } from 'react-redux';
-import { postDataSliceAction } from '../redux/postDataSlice';
+import {useDispatch} from 'react-redux';
+import {postDataSliceAction} from '../redux/postDataSlice';
 
 const {postTypes} = constants;
 
 function WritePost({navigation, style, groupPost, groupId}) {
-  const dispatch = useDispatch()
+  const dispatch = useDispatch();
   return (
     <View style={[styles.container, style]}>
       <TouchableOpacity
         onPress={() => {
           groupPost
-            ? (
-              dispatch(postDataSliceAction.setGroupId(groupId)),
+            ? (dispatch(postDataSliceAction.setGroupId(groupId)),
               navigation.navigate(routes.ADD_POST, {
                 postType: postTypes.GROUP_POST,
                 groupPost: groupPost,
                 groupId: groupId,
-              })
-              )
+              }))
             : navigation.navigate(routes.ADD_POST, {
                 postType: postTypes.CREATE_POST,
                 groupPost,
                 groupId,
               });
-        }}>
+        }}
+      >
         <View style={styles.writePostContainer}>
           <UserProfilePicture size={45} navigation={navigation} />
           {/* <LinkButton

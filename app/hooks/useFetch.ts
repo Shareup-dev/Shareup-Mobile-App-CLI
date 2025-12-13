@@ -1,6 +1,6 @@
 import {useEffect, useState} from 'react';
 
-const useFetch = (serviceFunction: () => Promise<{ data: unknown[] }>) => {
+const useFetch = (serviceFunction: () => Promise<{data: unknown[]}>) => {
   const [records, setRecords] = useState<unknown[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string>('');
