@@ -12,6 +12,8 @@ All notable changes for this repository are recorded in this file.
 - Deleted obsolete migration scaffolding and finalized `main` branch
 - Removed development debug logs (`console.log`) and tightened error logging
 - Added `docs/ARCHITECTURE_DETAILED.md` with detailed architecture and CI/Release notes
+ - Added `SwapShipping` screen and route; Swap accept now navigates to shipping before checkout
+ - Added `scripts/check-routes.js` and `check-routes` npm script to validate navigation targets
 
 ---
 

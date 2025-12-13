@@ -1,4 +1,4 @@
-/* eslint-disable no-unused-vars */
+ 
 import React, {useState, useContext} from 'react';
 import {View, Text, StyleSheet, Image, TextInput, Pressable} from 'react-native';
 import AppButton from '../components/buttons/Button';
@@ -7,19 +7,43 @@ import Screen from '../components/Screen';
 import colors from '../config/colors';
 import routes from '../navigation/routes';
 import {useSelector} from 'react-redux';
+import authContext from '../Contexts/authContext';
+import swapService from '../services/swap.service';
 import constants from '../config/constants';
 
 const SwapShipping = ({navigation, route}) => {
   const location = useSelector(state => state.locationSlice);
   const postData = route.params || {};
+  const {userState} = useContext(authContext);
+  const [loading, setLoading] = useState(false);
 
   const proceedToCheckout = () => {
-    // For now, collect minimal data and navigate to Checkout.
-    navigation.navigate(routes.CHECKOUT, {
-      postType: constants.postTypes.SWAP,
-      item: postData,
-      swapedPostId: postData.id,
-    });
+    // Call backend to accept swap (if endpoint exists), then navigate to Checkout.
+    const data = {
+      latitude: location.latitude,
+      longitude: location.longitude,
+      phone_number: 0,
+    };
+    setLoading(true);
+    swapService
+      .acceptSwap(postData.id, userState?.userData?.id, data)
+      .then(() => {
+        navigation.navigate(routes.CHECKOUT, {
+          postType: constants.postTypes.SWAP,
+          item: postData,
+          swapedPostId: postData.id,
+        });
+      })
+      .catch(e => {
+        console.error('acceptSwap error', e);
+        // still navigate to checkout to keep UX moving
+        navigation.navigate(routes.CHECKOUT, {
+          postType: constants.postTypes.SWAP,
+          item: postData,
+          swapedPostId: postData.id,
+        });
+      })
+      .finally(() => setLoading(false));
   };
 
   return (
@@ -53,6 +77,7 @@ const SwapShipping = ({navigation, route}) => {
           style={styles.payButton}
           title={"Proceed to Pay"}
           width={'70%'}
+          disabled={loading}
         />
         <Text style={styles.partners}>See your partners</Text>
       </View>
