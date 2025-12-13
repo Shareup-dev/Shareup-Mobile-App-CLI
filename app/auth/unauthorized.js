@@ -3,7 +3,7 @@
 
 const listeners = new Set();
 
-export const onUnauthorized = (cb) => {
+export const onUnauthorized = cb => {
   listeners.add(cb);
   return () => listeners.delete(cb);
 };
@@ -12,11 +12,11 @@ export const triggerUnauthorized = () => {
   for (const cb of Array.from(listeners)) {
     try {
       cb();
-    } catch (error) {
+    } catch {
       // swallow errors from listeners
       // console.debug('unauthorized listener error', error);
     }
   }
 };
 
-export default { onUnauthorized, triggerUnauthorized };
+export default {onUnauthorized, triggerUnauthorized};

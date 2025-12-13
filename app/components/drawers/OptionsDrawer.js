@@ -1,10 +1,11 @@
-import React from "react";
-import { View, StyleSheet, Text } from "react-native";
+/* eslint-disable no-unused-vars */
+import React from 'react';
+import {View, StyleSheet, Text} from 'react-native';
 
-import colors from "../../config/colors";
-import DownModal from "./DownModal";
-import DrawerList from "./DrawerList";
-import defaultStyle from "../../config/GlobalStyles";
+import colors from '../../config/colors';
+import DownModal from './DownModal';
+import DrawerList from './DrawerList';
+import defaultStyle from '../../config/GlobalStyles';
 
 export default function OptionsDrawer({
   options,

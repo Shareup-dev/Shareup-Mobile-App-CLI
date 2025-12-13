@@ -1,3 +1,5 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable no-unused-vars */
 import React, {useEffect, useState, useContext, useCallback} from 'react';
 import {FlatList, StyleSheet, TouchableWithoutFeedback} from 'react-native';
 import {useSelector} from 'react-redux';
@@ -71,37 +73,8 @@ export default function AddNewFriendScreen({navigation}) {
 
   // const redirectToProfile = (userEmail) => {
 
-  //   navigation.navigate(routes.USER_PROFILE, {userEmail:userEmail} )
-  // }
-  // const onSearchFriend = searchKey => {
-  //   if (searchKey == '') {
-  //     setIsSearch(false);
-  //   } else {
-  //     UserService.search(searchKey).then(resp => {
-  //       let filteredResult = resp.data.filter(
-  //         person => person.id !== userState?.userData?.id,
-  //       );
-  //       setSearchResult(filteredResult);
-  //       setIsSearch(true);
-  //     });
-  //   }
-  //   return;
-  // };
-
-  // useEffect(() => {
-  //   UserService.getUsers().then(resp => {
-  //     let allUsers = resp.data.filter(person => person.id !== loggedInUser.id);
-
   //     UserService.getFriendRequestSent(loggedInUser.email).then(resp => {
   //       let sentRequests = resp.data;
-
-  //       let differedReqs = allUsers.filter(
-  //         ({id: id1}) => !sentRequests.some(({id: id2}) => id2 === id1),
-  //       );
-  //       setusers(differedReqs);
-  //     });
-  //   });
-  // }, []);
 
   const onSendRequest = recievedUser => {
     if (!recievedUser.firstName) {
@@ -138,7 +111,8 @@ export default function AddNewFriendScreen({navigation}) {
         middle={<HeaderTitle>Add New Friends</HeaderTitle>}
         right={
           <TouchableWithoutFeedback
-            onPress={() => navigation.navigate(routes.SEARCH_SCREEN)}>
+            onPress={() => navigation.navigate(routes.SEARCH_SCREEN)}
+          >
             <Icon
               name="search1"
               type="AntDesign"

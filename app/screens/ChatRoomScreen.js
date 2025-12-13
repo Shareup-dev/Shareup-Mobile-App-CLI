@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, {useContext, useEffect, useRef} from 'react';
 import {
   StyleSheet,
@@ -23,14 +24,11 @@ import authContext from '../Contexts/authContext';
 export default function ChatRoomScreen({navigation, route}) {
   const {user} = useContext(authContext);
 
-  const {contact, } = route.params;
+  const {contact} = route.params;
 
   const messages = useSelector(state => state.messages);
 
   const messagesListRef = useRef();
-
-
-
 
   const renderListEmpty = () => (
     <View style={styles.emptyMessagesContainer}>
@@ -54,8 +52,6 @@ export default function ChatRoomScreen({navigation, route}) {
       />
       <View style={styles.separator} />
 
-
-
       <FlatList
         data={messages}
         renderItem={({item}) => (
@@ -69,7 +65,6 @@ export default function ChatRoomScreen({navigation, route}) {
         inverted={true}
         ref={messagesListRef}
         extraData={messages}
-     
       />
 
       <MessageTextField

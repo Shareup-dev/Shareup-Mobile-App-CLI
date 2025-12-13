@@ -1,3 +1,5 @@
+/* eslint-disable no-unused-vars */
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, {useContext, useState, useEffect} from 'react';
 import {
   View,
@@ -41,21 +43,19 @@ const tabs = [
   {name: TAGS, icon: {image: require('../assets/icons/tag-icon.png')}},
 ];
 
-
 export default function UserProfileScreen({navigation, route}) {
   const dispatch = useDispatch();
   const posts = useSelector(state => state.usersPost);
   const tabes = [
-    { name: 'Friends' },
-    { name: 'Followers' },
-    { name: "Following" },
+    {name: 'Friends'},
+    {name: 'Followers'},
+    {name: 'Following'},
     // {name: FAVORITES},
   ];
   const {
     userState: {userData: user},
   } = useContext(authContext);
-  const routeObj = {params:{SelectedTab:"Friends","user":user,"tabes":tabes}}
-  
+  const routeObj = {params: {SelectedTab: 'Friends', user: user, tabes: tabes}};
 
   const [currentTab, setCurrentTab] = useState(POSTS);
   const [media, setMedia] = useState([]);
@@ -64,7 +64,7 @@ export default function UserProfileScreen({navigation, route}) {
     state: false,
     index: 0,
   });
-  
+
   const [tags, setTags] = useState([]);
 
   const handleTapped = name => {
@@ -80,7 +80,6 @@ export default function UserProfileScreen({navigation, route}) {
       .then(res => {
         dispatch(usersPostActions.getPosts(res[0].data));
         setMedia(res[1].data);
-
       })
       .catch(e => console.error(e.message))
       .finally(_ => {
@@ -113,7 +112,8 @@ export default function UserProfileScreen({navigation, route}) {
   const {width} = Dimensions.get('window');
   const ImagesAndVideosItem = ({item, index}) => (
     <TouchableOpacity
-      onPress={_ => setImageSlider({state: true, index: index})}>
+      onPress={_ => setImageSlider({state: true, index: index})}
+    >
       <Image
         source={{uri: item.mediaPath}}
         style={{
@@ -165,7 +165,8 @@ export default function UserProfileScreen({navigation, route}) {
           ListEmptyComponent={() =>
             loading === 2 ? (
               <Text
-                style={styles.listEmptyText}>{`Start adding your posts!`}</Text>
+                style={styles.listEmptyText}
+              >{`Start adding your posts!`}</Text>
             ) : (
               <EmptyPostCard />
             )
@@ -175,16 +176,15 @@ export default function UserProfileScreen({navigation, route}) {
       )}
 
       {currentTab == IMAGE_VIDEOS && (
-        
         <FlatList
           data={media}
-         numColumns={3}
+          numColumns={3}
           showsVerticalScrollIndicator={false}
           renderItem={({item, index}) => (
-        //     <ListOfFriendsAndFollowers 
-        // navigation={navigation}
-        // route={routeObj}
-        // showHeader={false}> </ListOfFriendsAndFollowers>
+            //     <ListOfFriendsAndFollowers
+            // navigation={navigation}
+            // route={routeObj}
+            // showHeader={false}> </ListOfFriendsAndFollowers>
             <ImagesAndVideosItem item={item} index={index} />
           )}
           keyExtractor={(item, index) => index.toString()}

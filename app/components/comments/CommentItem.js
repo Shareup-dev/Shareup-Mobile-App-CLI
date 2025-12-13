@@ -1,4 +1,5 @@
-import React, {useContext, useEffect, useState} from 'react';
+/* eslint-disable no-unused-vars */
+import React, {useContext, /* useEffect, */ useState} from 'react';
 import {
   View,
   StyleSheet,
@@ -6,6 +7,7 @@ import {
   TouchableWithoutFeedback,
   Dimensions,
   Alert,
+  Keyboard,
 } from 'react-native';
 import moment from 'moment';
 import colors from '../../config/colors';
@@ -31,15 +33,15 @@ export default function CommentItem({
   refresh,
   refreshComments,
 }) {
-
   const [isOptionsVisible, setIsOptionsVisible] = useState(false);
-  const [replyList, setReplyList] = useState([]);
+  const [, setReplyList] = useState([]);
   const [showReply, setshowReply] = useState(false);
   const {userState} = useContext(authContext);
   const [isEdit, setIsEdit] = useState(false);
-  const [time, setTime] = useState(
+  // const [time, setTime] = useState(
+  const time = useState(
     moment(comment.published, 'DD MMMM YYYY hh:mm:ss').fromNow(),
-  );
+  )[0];
 
   const options = [
     {
@@ -80,13 +82,13 @@ export default function CommentItem({
     if (isReply) {
       postService
         .deleteReply(comment.id)
-        .then(res => refreshComments())
+        .then(_ => refreshComments())
         .catch(e => console.error(e))
         .finally(() => setIsOptionsVisible(false));
     } else {
       postService
         .deleteComment(comment.id)
-        .then(res => {
+        .then(_ => {
           refreshComments();
           Keyboard.dismiss();
         })
@@ -95,7 +97,7 @@ export default function CommentItem({
     // scrollToListBottom();
   };
 
-  const handleLongPress = commendId => {
+  const handleLongPress = _ => {
     setIsOptionsVisible(true);
   };
 
@@ -117,27 +119,27 @@ export default function CommentItem({
     setshowReply(false);
     onReply(comment.id, false);
   };
-  const handleEditComment = status => {
-    setIsEdit(status);
-  };
+  // const handleEditComment = status => {
+  //   setIsEdit(status);
+  // };
 
-  const handleReactions = async cid => {
-    const params = {reaction: 'null'};
-    postService
-      .likeUnlikeReply(userState?.userData?.id, cid, params)
-      .then(res => {
-        loadReply();
-      }) 
-      .catch(e => console.error(e));
-
-  };
+  // const handleReactions = async cid => {
+  //   const params = {reaction: 'null'};
+  //   postService
+  //     .likeUnlikeReply(userState?.userData?.id, cid, params)
+  //     .then(res => {
+  //       loadReply();
+  //     })
+  //     .catch(e => console.error(e));
+  // };
 
   return (
     <>
       <TouchableWithoutFeedback
         onLongPress={() => {
           handleLongPress(comment.id);
-        }}>
+        }}
+      >
         <View style={styles.commentContainer}>
           {/** Left */}
           <View>
@@ -181,7 +183,8 @@ export default function CommentItem({
           <View style={styles.reactionContainer}>
             {isUserLiked ? (
               <TouchableWithoutFeedback
-                onPress={() => onInteraction(comment.id)}>
+                onPress={() => onInteraction(comment.id)}
+              >
                 <Icon
                   name="star"
                   type="AntDesign"
@@ -192,7 +195,8 @@ export default function CommentItem({
               </TouchableWithoutFeedback>
             ) : (
               <TouchableWithoutFeedback
-                onPress={() => onInteraction(comment.id)}>
+                onPress={() => onInteraction(comment.id)}
+              >
                 <Icon
                   name="staro"
                   type="AntDesign"
@@ -209,7 +213,8 @@ export default function CommentItem({
         <View style={styles.replayContainer}>
           <Text
             style={{color: colors.iondigoDye, fontSize: 12}}
-            onPress={hideReply}>
+            onPress={hideReply}
+          >
             -- Hide replies
           </Text>
           <ReplyList

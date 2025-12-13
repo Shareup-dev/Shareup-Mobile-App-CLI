@@ -1,7 +1,11 @@
-import {ColorValue, StyleSheet, View, ViewStyle} from 'react-native';
+/* eslint-disable react-hooks/exhaustive-deps */
+import {
+  /* ColorValue, */ StyleSheet,
+  View /* , ViewStyle */,
+} from 'react-native';
 import React, {useEffect, useState} from 'react';
 import {Texts} from '../../Materials/Text';
-import {findEmoji} from '../../Constants/reactions';
+import {findEmoji} from '../../Constants/reactions.constants';
 import Icon from '../Icon';
 import {TouchableOpacity} from 'react-native';
 import routes from '../../navigation/routes';
@@ -19,10 +23,10 @@ const TopThreeReactions = props => {
     contentType = 'post',
   } = props;
 
-  const [topReactions, setTopReactions] = useState<[]>([]);
+  const [topReactions, setTopReactions] = useState < [] > [];
 
   useEffect(() => {
-    const sortTopReactions = _ => {
+    const sortTopReactions = () => {
       setTopReactions(
         Object.entries(reactionsList)
           .filter(item => item[1] > 0)
@@ -43,12 +47,14 @@ const TopThreeReactions = props => {
           id: contentId,
           contentType,
         })
-      }>
+      }
+    >
       {topReactions.length ? (
         topReactions.map((item, i) => (
           <View
             key={i}
-            style={[styles.container, {backgroundColor: overlayColor}]}>
+            style={[styles.container, {backgroundColor: overlayColor}]}
+          >
             <Texts size={emojiSize}>{` ${findEmoji(item[0])}`}</Texts>
           </View>
         ))
@@ -66,7 +72,8 @@ const TopThreeReactions = props => {
 
       <Texts
         size={emojiSize}
-        color={overlayColor === '#fff' ? '#333' : '#fff'}>{` ${
+        color={overlayColor === '#fff' ? '#333' : '#fff'}
+      >{` ${
         getTotalCount() ? getTotalCount() : allowNagativeVal ? '0' : ''
       }`}</Texts>
     </TouchableOpacity>
@@ -83,8 +90,7 @@ const styles = StyleSheet.create({
   },
   row: {
     flexDirection: 'row',
-    alignItems:'center',
-    
+    alignItems: 'center',
   },
   icon: {},
 });

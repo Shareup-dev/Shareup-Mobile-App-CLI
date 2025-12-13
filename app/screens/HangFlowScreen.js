@@ -1,3 +1,5 @@
+/* eslint-disable no-unused-vars */
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, {useContext, useState, useCallback} from 'react';
 import {
   StyleSheet,
@@ -8,9 +10,7 @@ import {
   View,
 } from 'react-native';
 import TextField from '../components/TextField';
-import Screen from '../components/Screen';
-import {Header, HeaderTitle} from '../components/headers';
-import {HeaderWithBackArrow} from '../components/headers';
+import {HeaderWithBackArrow, HeaderTitle} from '../components/headers';
 import colors from '../config/colors';
 import Tab from '../components/buttons/Tab';
 import Icon from '../components/Icon';
@@ -22,7 +22,7 @@ import hangShareService from '../services/hangShare.service';
 import SwapCard from '../components/lists/SwapCard';
 import constants from '../config/constants';
 import swapService from '../services/swap.service';
-import { Texts } from '../Materials/Text';
+import {Texts} from '../Materials/Text';
 
 export default function HangFlowScreen({navigation, route}) {
   const postType = route.params;
@@ -54,8 +54,6 @@ export default function HangFlowScreen({navigation, route}) {
     });
   };
 
-  
-  
   const renderItem = ({item}) => {
     return (
       <SwapCard
@@ -83,19 +81,6 @@ export default function HangFlowScreen({navigation, route}) {
               : 'Swaps'}
           </HeaderTitle>
         }
-        // rightComponent={
-        //     <IconButton
-        //         onPress={() => navigation.navigate(routes.KEEP_HANG,{postType:constants.postTypes.HANG_SHARE})}
-        //         IconComponent={
-        //           <Icon
-        //             image={require('../assets/icons/squared-add-icon.png')}
-        //             color={colors.iondigoDye}
-        //             backgroundSizeRatio={0.8}
-        //           />
-        //         }
-        //         style={styles.plusIcon}
-        //     />
-        // }
       />
       <View style={styles.searchContainer}>
         <TextField
@@ -103,13 +88,8 @@ export default function HangFlowScreen({navigation, route}) {
           iconName="search1"
           iconType="AntDesign"
           style={styles.searchbar}
-          //   ref={searchTextFieldRef}
-          //   onChangeText={text => {
-          //     onSearch(text);
-          //     store.dispatch(recentSearchActions.setList(text))
-          //   }}
         />
-      </View> 
+      </View>
 
       <FlatList
         initialNumToRender={10}

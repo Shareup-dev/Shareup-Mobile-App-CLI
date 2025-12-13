@@ -1,16 +1,17 @@
-import React from "react";
-import { View, StyleSheet, Text,TouchableHighlight } from "react-native";
+/* eslint-disable no-unused-vars */
+import React from 'react';
+import {View, StyleSheet, Text, TouchableHighlight} from 'react-native';
 
-import UserProfilePicture from "../UserProfilePicture";
-import defaultStyles from "../../config/GlobalStyles";
-import colors from "../../config/colors";
+import UserProfilePicture from '../UserProfilePicture';
+import defaultStyles from '../../config/GlobalStyles';
+import colors from '../../config/colors';
 
 export default function ChatListItem({
-  title = "",
-  profilePicture = "",
-  lastMessage = "",
-  lastMessageTime = "",
-item,
+  title = '',
+  profilePicture = '',
+  lastMessage = '',
+  lastMessageTime = '',
+  item,
   onPress,
 }) {
   return (
@@ -60,22 +61,22 @@ item,
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: "row",
+    flexDirection: 'row',
     marginHorizontal: 20,
     paddingVertical: 10,
-    alignItems: "center",
+    alignItems: 'center',
     // borderBottomWidth: 1,
     // borderBottomColor:'#cacaca60'
   },
   middle: {
-    flexDirection: "column",
-    width: "70%",
+    flexDirection: 'column',
+    width: '70%',
   },
   right: {
-    alignSelf: "flex-start",
+    alignSelf: 'flex-start',
     marginTop: 10,
-    alignItems: "center",
-    flexDirection: "row",
+    alignItems: 'center',
+    flexDirection: 'row',
   },
   profilePicture: {
     marginRight: 10,
@@ -89,7 +90,7 @@ const styles = StyleSheet.create({
     height: 5,
     backgroundColor: colors.LightGray,
     borderRadius: 100,
-    justifyContent: "center",
+    justifyContent: 'center',
     marginHorizontal: 5,
   },
 });

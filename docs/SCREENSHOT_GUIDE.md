@@ -23,12 +23,16 @@
 ### Google Play Store Requirements
 
 | Device Type | Quantity | Dimensions | Format |
+
 |-------------|----------|------------|--------|
+
 | **Phone (Portrait)** | 2-8 required | 1080x1920 px (9:16) | PNG or JPEG |
+
 | **7" Tablet** | 0-8 optional | 1200x1920 px | PNG or JPEG |
+
 | **10" Tablet** | 0-8 optional | 1600x2560 px | PNG or JPEG |
 
-**Additional Requirements:**
+#### Additional Requirements:
 
 - Minimum 2 screenshots, maximum 8 per device type
 - File size: Maximum 8MB per image
@@ -38,14 +42,20 @@
 ### Apple App Store Requirements
 
 | Device Size | Display Name | Quantity | Dimensions |
+
 |-------------|--------------|----------|------------|
+
 | **6.5" Display** | iPhone 14 Pro Max | 3-10 required | 1284x2778 px |
+
 | **6.7" Display** | iPhone 15 Pro Max | 3-10 optional | 1290x2796 px |
+
 | **5.5" Display** | iPhone 8 Plus | 3-10 optional | 1242x2208 px |
+
 | **12.9" iPad Pro (3rd gen)** | iPad Pro | 3-10 optional | 2048x2732 px |
+
 | **12.9" iPad Pro (2nd gen)** | iPad Pro | 3-10 optional | 2048x2732 px |
 
-**Additional Requirements:**
+#### Additional Requirements:
 
 - Minimum 3 screenshots per required device
 - File format: PNG or JPEG (no transparency)
@@ -143,7 +153,8 @@ For maximum compatibility, capture at **1080x1920 pixels (9:16 aspect ratio)**.
 - [ ] Screenshots are in correct order (1-8)
 - [ ] File sizes under 8MB each
 - [ ] Files named: android_screen_01.png through android_screen_08.png
-```
+
+```text
 
 ---
 
@@ -165,16 +176,16 @@ Use the same content as Android but adjusted for iOS:
 
 #### Priority 2 (Highly Recommended - 3 More)
 
-4. **Reels/Video** (1284x2778px)
-5. **Messages** (1284x2778px)
-6. **Groups** (1284x2778px)
+1. **Reels/Video** (1284x2778px)
+2. **Messages** (1284x2778px)
+3. **Groups** (1284x2778px)
 
 #### Optional Additional Screens
 
-7. **Create Post** - Show content creation
-8. **Search** - Demonstrate discovery features
-9. **Notifications** - Display activity feed
-10. **Settings/Privacy** - Highlight privacy controls
+1. **Create Post** - Show content creation
+2. **Search** - Demonstrate discovery features
+3. **Notifications** - Display activity feed
+4. **Settings/Privacy** - Highlight privacy controls
 
 ### iOS Screenshot Checklist
 
@@ -187,7 +198,8 @@ Use the same content as Android but adjusted for iOS:
 - [ ] Content follows Apple App Store guidelines
 - [ ] Screenshots demonstrate core app value
 - [ ] Files named: ios_6.5_screen_01.png through ios_6.5_screen_XX.png
-```
+
+```text
 
 ---
 
@@ -200,25 +212,25 @@ Use the same content as Android but adjusted for iOS:
    - Hide developer menus
    - Clean status bar (9:41 AM, full battery, Wi-Fi)
 
-2. **Appropriate Content**
+1. **Appropriate Content**
    - No offensive language
    - No copyrighted material
    - No personal/sensitive information
    - Professional usernames and content
 
-3. **Visual Quality**
+1. **Visual Quality**
    - High resolution, no pixelation
    - Good lighting (if showing real device photos)
    - Proper aspect ratio
    - No screenshots of screenshots
 
-4. **Feature Demonstration**
+1. **Feature Demonstration**
    - Show key features in action
    - Demonstrate value proposition
    - Highlight unique selling points
    - Show actual app functionality
 
-5. **Consistency**
+1. **Consistency**
    - Same demo account across screenshots
    - Consistent time/battery/signal in status bar
    - Coherent user journey
@@ -252,13 +264,13 @@ Use the same content as Android but adjusted for iOS:
 
 ### Method 1: Device Screenshots (Recommended)
 
-**Android:**
+#### Android:
 
 - Physical device or Android Emulator
 - Resolution: 1080x1920 (most common)
 - Screenshot: Power + Volume Down
 
-**iOS:**
+#### iOS:
 
 - Physical iPhone or Xcode Simulator
 - Model: iPhone 14 Pro Max (6.5" display)
@@ -266,7 +278,7 @@ Use the same content as Android but adjusted for iOS:
 
 ### Method 2: Emulator/Simulator
 
-**Android Studio Emulator:**
+#### Android Studio Emulator:
 
 ```bash
 # Create AVD with correct resolution
@@ -277,9 +289,10 @@ Use the same content as Android but adjusted for iOS:
 5. Download system image (API 30+)
 6. Start emulator
 7. Take screenshots
-```
 
-**Xcode iOS Simulator:**
+```text
+
+#### Xcode iOS Simulator:
 
 ```bash
 # Use correct device
@@ -289,15 +302,16 @@ Use the same content as Android but adjusted for iOS:
 4. Run app (⌘R)
 5. Screenshots: Cmd + S
 6. Find in: ~/Desktop
-```
+
+```text
 
 ### Method 3: Screenshot Tools
 
-**Recommended Tools:**
+#### Recommended Tools:
 
 1. **Figma/Sketch** - Design perfect screenshots with device frames
-2. **Placeit** - https://placeit.net (paid)
-3. **Mockuphone** - https://mockuphone.com (free device frames)
+2. **Placeit** - <https://placeit.net> (paid)
+3. **Mockuphone** - <https://mockuphone.com> (free device frames)
 4. **Screenshot Framer** - Add device frames to existing screenshots
 
 ### Device Frame Tools
@@ -322,7 +336,8 @@ Add professional device frames to screenshots:
 - [ ] No keyboard visible (unless demonstrating typing)
 - [ ] No loading spinners or partial content
 - [ ] Correct orientation (portrait for phone)
-```
+
+```text
 
 ### Post-Capture Checklist
 
@@ -335,7 +350,8 @@ Add professional device frames to screenshots:
 - [ ] No artifacts or compression issues
 - [ ] Text is readable
 - [ ] Screenshots are in logical order
-```
+
+```text
 
 ### Content Review Checklist
 
@@ -347,7 +363,8 @@ Add professional device frames to screenshots:
 - [ ] Shows key features
 - [ ] Consistent demo account across screenshots
 - [ ] Professional and polished appearance
-```
+
+```text
 
 ---
 
@@ -357,21 +374,22 @@ Add professional device frames to screenshots:
 
 ```markdown
 1. Create demo account:
-   - Email: demo@shareuptime.com
+   - Email: <d<emo@shareuptime.co>m>
    - Username: Alex_ShareUp
    - Profile: Complete bio, appropriate profile photo
 
-2. Create sample posts:
+1. Create sample posts:
    - Mix of photos and text
    - Add appropriate reactions
    - Write friendly comments
    - Join demo groups
 
-3. Prepare conversations:
+1. Prepare conversations:
    - Create test chat with 2nd demo account
    - Write natural-looking messages
    - Show different message types
-```
+
+```text
 
 ### Step 2: Set Up Device
 
@@ -383,12 +401,13 @@ Add professional device frames to screenshots:
    - Good Wi-Fi signal
    - Portrait orientation
 
-2. App setup:
+1. App setup:
    - Log in to demo account
    - Navigate to each screen
    - Ensure content is loaded
    - Test features work correctly
-```
+
+```text
 
 ### Step 3: Capture Screenshots
 
@@ -397,17 +416,18 @@ Add professional device frames to screenshots:
    - Start with welcome/login
    - Main feed → Post → Reels → Messages → Profile → Groups
    
-2. Capture technique:
+1. Capture technique:
    - Android: Power + Volume Down
    - iOS: Side + Volume Up
    - Wait for content to fully load
    - No animations in progress
 
-3. Verify each capture:
+1. Verify each capture:
    - Check image quality immediately
    - Retake if blurry or cut off
    - Ensure correct resolution
-```
+
+```text
 
 ### Step 4: Process Screenshots
 
@@ -416,16 +436,17 @@ Add professional device frames to screenshots:
    - android_screen_01.png, android_screen_02.png, etc.
    - ios_6.5_screen_01.png, ios_6.5_screen_02.png, etc.
 
-2. Verify dimensions:
+1. Verify dimensions:
    - Open in image editor
    - Confirm exact pixels
    - Crop if needed (maintain aspect ratio)
 
-3. Optimize files:
+1. Optimize files:
    - Compress if over size limits
    - Use PNG for UI, JPEG for photos
    - Maintain quality
-```
+
+```text
 
 ### Step 5: Add Device Frames (Optional)
 
@@ -435,15 +456,16 @@ Add professional device frames to screenshots:
    - Full device (with shadows/reflections)
    - Marketing style (with text overlays)
 
-2. Apply frames:
+1. Apply frames:
    - Use Figma/Sketch templates
    - Maintain consistent style
    - Ensure screenshots fit perfectly
 
-3. Export framed versions:
+1. Export framed versions:
    - Separate files for marketing
    - Keep original plain screenshots for stores
-```
+
+```text
 
 ---
 
@@ -452,7 +474,7 @@ Add professional device frames to screenshots:
 ### Google Play Store
 
 ```markdown
-**Phone Screenshots (Required):**
+#### Phone Screenshots (Required):
 - [ ] Minimum 2, maximum 8 screenshots
 - [ ] Resolution: 1080x1920px
 - [ ] Format: PNG or JPEG
@@ -460,26 +482,28 @@ Add professional device frames to screenshots:
 - [ ] Uploaded in correct order
 - [ ] Demonstrates core app features
 
-**Tablet Screenshots (Optional):**
+#### Tablet Screenshots (Optional):
 - [ ] 7" tablet: 1200x1920px (0-8 images)
 - [ ] 10" tablet: 1600x2560px (0-8 images)
-```
+
+```text
 
 ### Apple App Store
 
 ```markdown
-**6.5" Display (Required):**
+#### 6.5" Display (Required):
 - [ ] Minimum 3, maximum 10 screenshots
 - [ ] Resolution: 1284x2778px
 - [ ] Format: PNG or JPEG
 - [ ] Uploaded in App Store Connect
 - [ ] Order represents app flow
 
-**Additional Sizes (Optional):**
+#### Additional Sizes (Optional):
 - [ ] 6.7" Display: 1290x2796px
 - [ ] 5.5" Display: 1242x2208px
 - [ ] 12.9" iPad Pro: 2048x2732px
-```
+
+```text
 
 ---
 
@@ -488,7 +512,7 @@ Add professional device frames to screenshots:
 ### Issue 1: Wrong Dimensions
 
 **Problem:** Screenshots don't match required dimensions  
-**Solution:**
+#### Solution:
 
 - Use device-specific emulators
 - Verify resolution before capturing
@@ -497,7 +521,7 @@ Add professional device frames to screenshots:
 ### Issue 2: File Size Too Large
 
 **Problem:** Screenshots exceed 8MB limit  
-**Solution:**
+#### Solution:
 
 - Convert PNG to JPEG
 - Use image compression tools (TinyPNG, ImageOptim)
@@ -506,7 +530,7 @@ Add professional device frames to screenshots:
 ### Issue 3: Blurry or Pixelated
 
 **Problem:** Screenshots look low quality  
-**Solution:**
+#### Solution:
 
 - Capture on high-res device
 - Use simulator instead of physical device camera
@@ -515,7 +539,7 @@ Add professional device frames to screenshots:
 ### Issue 4: Inconsistent Status Bar
 
 **Problem:** Different times/battery across screenshots  
-**Solution:**
+#### Solution:
 
 - Use developer options to fix status bar
 - Android: Developer Options → Demo Mode
@@ -524,7 +548,7 @@ Add professional device frames to screenshots:
 ### Issue 5: Personal Data Visible
 
 **Problem:** Real user information in screenshots  
-**Solution:**
+#### Solution:
 
 - Always use demo account
 - Review each screenshot carefully
@@ -578,31 +602,31 @@ Add professional device frames to screenshots:
    - Coherent storyline in posts
    - Professional but relatable content
 
-2. **Timing Matters**
+1. **Timing Matters**
    - Show 3-5 posts loaded (not empty, not overloaded)
    - Partial scroll (not top, not bottom)
    - Active state (someone typing, new notification)
 
-3. **Highlight Key Features**
+1. **Highlight Key Features**
    - Circle or arrow annotations (for marketing, not store)
    - Show feature in use, not just UI
    - Before/after if demonstrating change
 
-4. **Test on Real Users**
+1. **Test on Real Users**
    - Show screenshots to people unfamiliar with app
    - Ask: "What does this app do?"
    - Refine based on feedback
 
 ### Marketing vs. Store Screenshots
 
-**Store Submission (Plain):**
+#### Store Submission (Plain):
 
 - No text overlays
 - No decorative elements
 - Just the app interface
 - Required by app stores
 
-**Marketing Materials (Enhanced):**
+#### Marketing Materials (Enhanced):
 
 - Add device frames
 - Include text overlays ("Chat with Friends!")
@@ -620,17 +644,17 @@ After capturing screenshots:
    - Verify file sizes
    - Review content appropriateness
 
-2. **Organize Files**
+1. **Organize Files**
    - Create `screenshots/android/` folder
    - Create `screenshots/ios/` folder
    - Store originals safely
 
-3. **Prepare for Upload**
+1. **Prepare for Upload**
    - Follow store submission guides
    - Have descriptions ready
    - Schedule upload with app builds
 
-4. **Update Documentation**
+1. **Update Documentation**
    - Mark screenshot task complete
    - Update release checklist
    - Document any lessons learned
@@ -646,16 +670,16 @@ After capturing screenshots:
 
 ### Useful Tools
 
-- **Android Studio** - https://developer.android.com/studio
-- **Xcode** - https://developer.apple.com/xcode/
-- **Figma** - https://www.figma.com (free tier available)
-- **TinyPNG** - https://tinypng.com (image compression)
-- **Mockuphone** - https://mockuphone.com (device frames)
+- **Android Studio** - <https://developer.android.com/studio>
+- **Xcode** - <https://developer.apple.com/xcode/>
+- **Figma** - <https://www.figma.com> (free tier available)
+- **TinyPNG** - <https://tinypng.com> (image compression)
+- **Mockuphone** - <https://mockuphone.com> (device frames)
 
 ### Template Resources
 
 - Search Figma Community for "App Store Screenshots"
-- GitHub: https://github.com/topics/screenshot-templates
+- GitHub: <https://github.com/topics/screenshot-templates>
 - Dribbble for design inspiration
 
 ---

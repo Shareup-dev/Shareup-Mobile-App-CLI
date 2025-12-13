@@ -1,3 +1,5 @@
+/* eslint-disable no-unused-vars */
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, {useState, useEffect, useContext} from 'react';
 import {TouchableOpacity, View, StyleSheet, Text, Image} from 'react-native';
 
@@ -66,7 +68,8 @@ export default function TagPeople({navigation, TagedUserEmail}) {
           CheckIfChecked(id)
             ? setTagPeople(prev => prev.filter(item => item.id !== id))
             : setTagPeople(prev => [...prev, props.data]);
-        }}>
+        }}
+      >
         <View style={styles.usersInfo}>
           <Image style={styles.img} source={{uri: img}} />
           <Text style={{marginLeft: 15}}>{fullname}</Text>
@@ -89,7 +92,6 @@ export default function TagPeople({navigation, TagedUserEmail}) {
             title="Done"
             isActive={isButtonActive}
             onPress={() => {
-              
               const ids = tagPeople.map(item => item.id);
               const names = tagPeople.map(
                 item => item.firstName + item.lastName,

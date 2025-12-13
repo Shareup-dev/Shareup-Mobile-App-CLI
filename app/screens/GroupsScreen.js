@@ -1,3 +1,5 @@
+/* eslint-disable no-unused-vars */
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, {useContext, useEffect, useState} from 'react';
 import {
   View,
@@ -25,7 +27,7 @@ import JoinGroupList from '../components/lists/JoinGroupList';
 import EmptyPostCard from '../components/EmptyCards/EmptyPostCard';
 import SwapCard from '../components/lists/SwapCard';
 
-export default function GroupsScreen({navigation}) {
+export default function GroupsScreen({navigation, route}) {
   const {userData} = useContext(authContext).userState;
 
   const initSearchVal = {
@@ -72,12 +74,14 @@ export default function GroupsScreen({navigation}) {
   const SearchResultCard = ({item}) => (
     <TouchableOpacity
       activeOpacity={0.6}
-      onPress={() => navigation.navigate(routes.GROUP_FEED, item)}>
+      onPress={() => navigation.navigate(routes.GROUP_FEED, item)}
+    >
       <View
         style={{
           flexDirection: 'row',
           alignItems: 'center',
-        }}>
+        }}
+      >
         <Image
           source={
             item.groupImagePath
@@ -127,7 +131,6 @@ export default function GroupsScreen({navigation}) {
             item={item}
             userId={item.userdata.id}
           />
-      
         );
       default:
         return (
@@ -159,7 +162,8 @@ export default function GroupsScreen({navigation}) {
             endComponent={
               <TouchableOpacity
                 style={{marginLeft: 0}}
-                onPress={handleClearSearch}>
+                onPress={handleClearSearch}
+              >
                 <Icon
                   name="close"
                   noBackground
@@ -220,7 +224,8 @@ export default function GroupsScreen({navigation}) {
         <View>
           <ScrollView
             style={styles.listContainer}
-            showsVerticalScrollIndicator={false}>
+            showsVerticalScrollIndicator={false}
+          >
             {search.loading === 2 && (
               <>
                 <Text style={[{marginVertical: 5}, styles.title]}>
@@ -234,14 +239,16 @@ export default function GroupsScreen({navigation}) {
                     borderRadius: 10,
                     borderColor: '#cacaca60',
                     borderWidth: 1,
-                  }}>
+                  }}
+                >
                   {search.result.length === 0 && (
                     <Text
                       style={{
                         textAlign: 'center',
                         marginVertical: 15,
                         fontSize: 15,
-                      }}>{`Groups not found`}</Text>
+                      }}
+                    >{`Groups not found`}</Text>
                   )}
                   {search.result.map((result, i) => (
                     <SearchResultCard item={result} key={i} />
@@ -260,9 +267,15 @@ export default function GroupsScreen({navigation}) {
             ListEmptyComponent={() => (
               <>
                 {feed.loading ? (
-                <EmptyPostCard />
+                  <EmptyPostCard />
                 ) : (
-                  <Text style={{alignSelf: 'center',fontSize:14, color:'#33333380'}}>
+                  <Text
+                    style={{
+                      alignSelf: 'center',
+                      fontSize: 14,
+                      color: '#33333380',
+                    }}
+                  >
                     No posts Available
                   </Text>
                 )}
@@ -338,9 +351,9 @@ const styles = StyleSheet.create({
     paddingBottom: 10,
   },
   tab: {
-   // width: '31%',
+    // width: '31%',
     height: 30,
-    alignContent:'space-between',
+    alignContent: 'space-between',
     margin: 10,
   },
   tabTitle: {
@@ -385,7 +398,7 @@ const styles = StyleSheet.create({
     resizeMode: 'cover',
     height: 70,
   },
-  suggestedGroupsWrapper:{
+  suggestedGroupsWrapper: {
     marginLeft: 10,
-  }
+  },
 });

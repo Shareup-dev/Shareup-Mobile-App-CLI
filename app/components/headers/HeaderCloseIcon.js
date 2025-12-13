@@ -1,9 +1,9 @@
-import React from "react";
-import { StyleSheet } from "react-native";
+import React from 'react';
+import {StyleSheet} from 'react-native';
 
-import IconButton from "../buttons/IconButton";
-import Icon from "../Icon";
-import colors from "../../config/colors";
+import IconButton from '../buttons/IconButton';
+import Icon from '../Icon';
+import colors from '../../config/colors';
 
 export default function HeaderCloseIcon({
   onPress,
@@ -26,5 +26,5 @@ export default function HeaderCloseIcon({
 }
 
 const styles = StyleSheet.create({
-  iconButton: { color: colors.dimGray },
+  iconButton: {color: colors.dimGray},
 });

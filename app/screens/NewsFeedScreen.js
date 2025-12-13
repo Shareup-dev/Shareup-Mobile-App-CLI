@@ -1,3 +1,5 @@
+/* eslint-disable no-unused-vars */
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, {
   useContext,
   useState,
@@ -56,63 +58,52 @@ export default function NewsFeedScreen({navigation, route}) {
     }
   }, [data, dispatch, pageNo]);
 
-  const renderItem = useCallback(({item}) => {
-    switch (item.allPostsType) {
-      case constants.postTypes.SWAP:
-        return (
-          <SwapCard
-            navigation={navigation}
-            route={route}
-            item={item}
-            userId={item.userdata.id}
-            // onPress={() => {
-            //   navigation.navigate(routes.POST_DETAILS_SCREEN, {postData: item});
-            // }}
-          />
-        );
-      case 'share':
-        return (
-          <SharedPostCard
-            user={item.userdata}
-            postData={item}
-            navigation={navigation}
-            // reloadPosts={loadNews}
-            postType={item.allPostsType}
-          />
-        );
-      case constants.postTypes.HANG_SHARE:
-        return (
-          <SwapCard
-            navigation={navigation}
-            route={route}
-            item={item}
-            userId={item.userdata.id}
-            // onPress={() => {
-            //   navigation.navigate(routes.POST_DETAILS_SCREEN, {postData: item});
-            // }}
-          />
-        );
+  const renderItem = useCallback(
+    ({item}) => {
+      switch (item.allPostsType) {
+        case constants.postTypes.SWAP:
+          return (
+            <SwapCard
+              navigation={navigation}
+              route={route}
+              item={item}
+              userId={item.userdata.id}
+            />
+          );
+        case 'share':
+          return (
+            <SharedPostCard
+              user={item.userdata}
+              postData={item}
+              navigation={navigation}
+              // reloadPosts={loadNews}
+              postType={item.allPostsType}
+            />
+          );
+        case constants.postTypes.HANG_SHARE:
+          return (
+            <SwapCard
+              navigation={navigation}
+              route={route}
+              item={item}
+              userId={item.userdata.id}
+            />
+          );
 
-      default:
-        return (
-          <Card
-            user={item.userdata}
-            postData={item}
-            navigation={navigation}
-            // reloadPosts={loadNews}
-            postType={item.allPostsType}
-            // onPress={() => {
-            //   navigation.navigate(routes.POST_DETAILS_SCREEN, {postData: item});
-            // }}
-          />
-        );
-    }
-  }, [navigation, route]);
-
-  // const hideActivityIndicator = () => {
-  //   setRefreshing(false);
-  //   setActivityIndicator(false);
-  // };
+        default:
+          return (
+            <Card
+              user={item.userdata}
+              postData={item}
+              navigation={navigation}
+              // reloadPosts={loadNews}
+              postType={item.allPostsType}
+            />
+          );
+      }
+    },
+    [navigation, route],
+  );
 
   const ActivityIndicatorComponent = ({style}) => (
     <View style={[styles.listFooter, style]}>

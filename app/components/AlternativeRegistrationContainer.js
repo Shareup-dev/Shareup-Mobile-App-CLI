@@ -7,17 +7,17 @@ export default function AlternativeRegistrationContainer() {
   return (
     <View style={styles.container}>
       <IconButton
-        image={require("../assets/google-icon.png")}
+        image={require('../assets/google-icon.png')}
         style={styles.iconButton}
       />
 
       <IconButton
-        image={require("../assets/linkedin-icon.png")}
+        image={require('../assets/linkedin-icon.png')}
         style={styles.iconButton}
       />
 
       <IconButton
-        image={require("../assets/facebook-icon.png")}
+        image={require('../assets/facebook-icon.png')}
         style={styles.iconButton}
       />
     </View>

@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, {useState} from 'react';
 import {
   Text,
@@ -22,8 +23,7 @@ import * as ImagePicker from 'react-native-image-picker';
 import {useDispatch, useSelector} from 'react-redux';
 import {useImagePicker} from '../hooks';
 
-import { postDataSliceAction } from '../redux/postDataSlice';
-
+import {postDataSliceAction} from '../redux/postDataSlice';
 
 export default function KeepHangScreen({navigation, route}) {
   const dispatch = useDispatch();
@@ -40,7 +40,7 @@ export default function KeepHangScreen({navigation, route}) {
       title: 'Hang Flow',
       image: '',
       onPress: () => {
-        navigation.navigate(routes.HANG_FLOW_SCREEN,postType);
+        navigation.navigate(routes.HANG_FLOW_SCREEN, postType);
       },
     },
     {
@@ -64,36 +64,34 @@ export default function KeepHangScreen({navigation, route}) {
   const handleImagePicker = async () => {
     ImagePicker.launchImageLibrary({
       mediaType: 'photo',
-     selectionLimit: 1,
-    }).then(image => {
-     
-      const uris = image.assets.map(item => {
-        return item.uri;
-      });
-      
-      dispatch(postDataSliceAction.addNewImage(uris)) ,
+      selectionLimit: 1,
+    })
+      .then(image => {
+        const uris = image.assets.map(item => {
+          return item.uri;
+        });
+
+        (dispatch(postDataSliceAction.addNewImage(uris)),
           navigation.navigate(routes.ADD_POST, {
-             postType: postType,
-          });
-    }).catch(error => console.error(error));
+            postType: postType,
+          }));
+      })
+      .catch(error => console.error(error));
   };
 
- 
   const handleCamera = async () => {
-   ImagePicker.launchCamera({
+    ImagePicker.launchCamera({
       mediaType: 'photo',
-     
     }).then(image => {
       const uris = image.assets.map(item => {
         return item.uri;
       });
-      
-      dispatch(postDataSliceAction.addNewImage(uris)),
-      
-          navigation.navigate(routes.ADD_POST, {
-             postType: postType,
-          });
-     return image;
+
+      (dispatch(postDataSliceAction.addNewImage(uris)),
+        navigation.navigate(routes.ADD_POST, {
+          postType: postType,
+        }));
+      return image;
     });
   };
   return (
@@ -201,11 +199,11 @@ export default function KeepHangScreen({navigation, route}) {
         isVisible={isDrawerVisible}
         setIsVisible={setIsDrawerVisible}
         onPress={item => {
-          navigation.navigate(routes.CHECKOUT, {
+          (navigation.navigate(routes.CHECKOUT, {
             postType: postTypes.HANG_SHARE,
             item,
           }),
-            setIsDrawerVisible(false);
+            setIsDrawerVisible(false));
         }}
       />
     </Screen>

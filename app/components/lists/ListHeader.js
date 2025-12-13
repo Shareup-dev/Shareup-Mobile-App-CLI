@@ -1,17 +1,22 @@
-import React from "react";
-import { View, StyleSheet } from "react-native";
+/* eslint-disable no-unused-vars */
+import React from 'react';
+import {View, StyleSheet} from 'react-native';
 
-import Text from "../Text";
-import defaultStyles from "../../config/GlobalStyles";
-import colors from "../../config/colors";
+import Text from '../Text';
+import defaultStyles from '../../config/GlobalStyles';
+import colors from '../../config/colors';
 
-export default function ListHeader({ title, subtitle, align = 'center', containerStyle }) {
+export default function ListHeader({
+  title,
+  subtitle,
+  align = 'center',
+  containerStyle,
+}) {
   return (
     <View style={[styles.container, containerStyle]}>
-      {title
-        &&
-        <Text style={[styles.title, defaultStyles.titleFontSize]} >{title}</Text>
-      }
+      {title && (
+        <Text style={[styles.title, defaultStyles.titleFontSize]}>{title}</Text>
+      )}
       <Text style={[styles.subtitle, defaultStyles.fontWeightMedium]}>
         {subtitle}
       </Text>
@@ -21,8 +26,8 @@ export default function ListHeader({ title, subtitle, align = 'center', containe
 
 const styles = StyleSheet.create({
   container: {
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
 
     marginVertical: 20,
   },
@@ -32,7 +37,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 25,
-    fontWeight: "bold",
+    fontWeight: 'bold',
     marginBottom: 5,
   },
 });

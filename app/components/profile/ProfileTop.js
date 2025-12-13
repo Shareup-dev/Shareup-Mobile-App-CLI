@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, {useContext} from 'react';
 import {View, StyleSheet, Text, TouchableOpacity} from 'react-native';
 
@@ -174,7 +175,8 @@ export default function ProfileTop({
                 tabes: tabes,
                 showHeader: true,
               });
-            }}>
+            }}
+          >
             <Texts size={14} color={colors.dark} style={[styles.bold]}>
               {user.numberOfFriends}
             </Texts>
@@ -192,7 +194,8 @@ export default function ProfileTop({
                 tabes: tabes,
                 showHeader: true,
               });
-            }}>
+            }}
+          >
             <Texts size={14} color={colors.dark} style={[styles.bold]}>
               {user.numberOfFollowers}
             </Texts>
@@ -210,7 +213,8 @@ export default function ProfileTop({
                 tabes: tabes,
                 showHeader: true,
               });
-            }}>
+            }}
+          >
             <Texts size={14} color={colors.dark} style={[styles.bold]}>
               {user.numberOfFollowing}
             </Texts>
@@ -229,7 +233,8 @@ export default function ProfileTop({
         <View style={styles.row2}>
           <Header
             style={styles.bold}
-            color={colors.dark}>{`${user.firstName} ${user.lastName}`}</Header>
+            color={colors.dark}
+          >{`${user.firstName} ${user.lastName}`}</Header>
           {/* <Texts size={20} color={colors.dark} style={styles.username}></Texts> */}
 
           <Texts size={13} color={colors.dimGray} style={{marginTop: 5}}>

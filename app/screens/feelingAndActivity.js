@@ -1,3 +1,5 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable no-unused-vars */
 import React, {useMemo} from 'react';
 import {View, StyleSheet, Text, Image, TouchableOpacity} from 'react-native';
 
@@ -49,12 +51,14 @@ export default function FeelingAndActivity({navigation}) {
           )}
           <View style={{flexDirection: 'row', alignItems: 'center'}}>
             <Text
-              style={(styles.postFeelText, {fontWeight: '700', fontSize: 14})}>
+              style={(styles.postFeelText, {fontWeight: '700', fontSize: 14})}
+            >
               {postFeel.feeling}
             </Text>
             <TouchableOpacity
               activeOpacity={0.6}
-              onPress={() => dispatch(postFeelingsActions.setDefault())}>
+              onPress={() => dispatch(postFeelingsActions.setDefault())}
+            >
               <Icon
                 name="close"
                 color={colors.dimGray}

@@ -1,12 +1,5 @@
 import React, {useState} from 'react';
-import {
-  ColorValue,
-  Text,
-  TextStyle,
-  StyleSheet,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import {Text, StyleSheet, TouchableOpacity} from 'react-native';
 
 const Texts = ({
   children,
@@ -40,7 +33,7 @@ const Texts = ({
       opacity: opacity,
     },
   });
-  
+
   if (truncate) {
     return (
       <>
@@ -50,17 +43,20 @@ const Texts = ({
           onTextLayout={checkNumOfLines}
           numberOfLines={numberOfLines}
           {...rest}
-          style={[style, styles.text]}>
+          style={[style, styles.text]}
+        >
           {children}
         </Text>
         {isTruncatedText && children !== '' && (
           <TouchableOpacity
             style={{paddingVertical: 5}}
-            onPress={toggleBtnHandler}>
+            onPress={toggleBtnHandler}
+          >
             <Text
               style={{fontSize: 12, color: color}}
               allowFontScaling={false}
-              numberOfLines={numberOfLines}>
+              numberOfLines={numberOfLines}
+            >
               {textCollapse ? `Show Less..` : `Show more..`}
             </Text>
           </TouchableOpacity>

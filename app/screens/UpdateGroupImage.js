@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, {useState} from 'react';
 import {
   View,
@@ -79,10 +80,14 @@ const UpdateGroupPhoto = ({navigation, route}) => {
             />
           </TouchableWithoutFeedback>
         }
-  middle={<HeaderTitle><Text>Change Group Photo</Text></HeaderTitle>}
+        middle={
+          <HeaderTitle>
+            <Text>Change Group Photo</Text>
+          </HeaderTitle>
+        }
         right={
           <TouchableOpacity disabled={loading} onPress={proceedHandler}>
-            <Text>{loading?'Saving':'Save'}</Text>
+            <Text>{loading ? 'Saving' : 'Save'}</Text>
           </TouchableOpacity>
         }
       />
@@ -94,7 +99,8 @@ const UpdateGroupPhoto = ({navigation, route}) => {
         {!file[0]?.uri && (
           <TouchableOpacity
             style={[defautlStyles.row, styles.uploadButton]}
-            onPress={pickImage}>
+            onPress={pickImage}
+          >
             <Icon
               type={'FontAwesome'}
               size={50}

@@ -36,7 +36,7 @@ ShareUp Mobile App has completed comprehensive preparation for Google Play Store
 - **Documented**: `INTEGRATION_STATUS.md` (25 KB verification report)
 - **Status**: All features actively in use
 
-**Confirmed Working Features:**
+#### Confirmed Working Features:
 
 - ✅ Reactions (12 emoji GIFs) - Used in `PostActions.js`
 - ✅ Reels (video) - Service: `app/services/Reels.service.js`
@@ -66,7 +66,7 @@ ShareUp Mobile App has completed comprehensive preparation for Google Play Store
 - ✅ **Java**: OpenJDK 21.0.7
 - ✅ **Gradle**: 8.9
 - ✅ **React Native**: 0.82.1
-- ✅ **Metro Bundler**: 0.83.3 (running on http://localhost:8081)
+- ✅ **Metro Bundler**: 0.83.3 (running on <http://localhost:808>1)
 
 #### Dependencies
 
@@ -82,22 +82,24 @@ ShareUp Mobile App has completed comprehensive preparation for Google Play Store
 
 #### SDK Configuration
 
-```
+```text
 Min SDK:      21 (Android 5.0 Lollipop)
 Target SDK:   30 (Android 11)
 Compile SDK:  30
 Build Tools:  30.0.2
 NDK Version:  21.4.7075529
-```
+
+```text
 
 #### App Information
 
-```
+```text
 Package:      com.shareup
 Version Code: 1
 Version Name: 1.0
 Application ID: com.shareup
-```
+
+```text
 
 #### Build System
 
@@ -116,7 +118,8 @@ MYAPP_UPLOAD_STORE_FILE=shareup-key.keystore
 MYAPP_UPLOAD_KEY_ALIAS=shareup-alias
 MYAPP_UPLOAD_STORE_PASSWORD=[CONFIGURED]
 MYAPP_UPLOAD_KEY_PASSWORD=[CONFIGURED]
-```
+
+```text
 
 **⚠️ Security Note**: Change default passwords before production build!
 
@@ -126,7 +129,7 @@ MYAPP_UPLOAD_KEY_PASSWORD=[CONFIGURED]
 - ✅ **Push Notifications**: Configured with `react-native-push-notification`
 - ✅ **Deep Linking**:
   - `shareup://` custom scheme
-  - `https://www.shareuptime.com` universal link
+  - `<https://www.shareuptime.com`> universal link
 - ✅ **Launch Mode**: `singleTask` configured
 - ✅ **App Icon**: Present in `@mipmap/ic_launcher`
 
@@ -144,11 +147,12 @@ MYAPP_UPLOAD_KEY_PASSWORD=[CONFIGURED]
 
 #### Bundle Configuration
 
-```
+```text
 Bundle ID:    com.shareup (must match exactly)
 Version:      1.0
 Build:        1
-```
+
+```text
 
 **Note**: Requires macOS with Xcode to build and submit
 
@@ -215,9 +219,10 @@ Feature verification report:
 
 ### Short Description (80 chars)
 
-```
+```text
 Connect, share, and engage with friends through posts, reels, and stories.
-```
+
+```text
 
 ### Full Description (4000 chars)
 
@@ -231,9 +236,10 @@ Complete app description prepared with:
 
 ### Keywords
 
-```
+```text
 social, network, friends, chat, messages, posts, reels, stories, photos, groups, reactions
-```
+
+```text
 
 ### Categories
 
@@ -247,7 +253,7 @@ social, network, friends, chat, messages, posts, reels, stories, photos, groups,
 
 ### Privacy Policy
 
-**Required URL**: https://www.shareuptime.com/privacy-policy  
+**Required URL**: <https://www.shareuptime.com/privacy-policy>  
 **Status**: ⚠️ Must be created before store submission
 
 ---
@@ -306,7 +312,7 @@ social, network, friends, chat, messages, posts, reels, stories, photos, groups,
 #### 1. **Create Privacy Policy** 🔴 CRITICAL
 
 - **Why**: Required by both stores
-- **Where**: Host at https://www.shareuptime.com/privacy-policy
+- **Where**: Host at <https://www.shareuptime.com/privacy-policy>
 - **Content**: Must cover data collection, usage, sharing, retention
 - **Tools**: Use privacy policy generator or legal review
 
@@ -358,7 +364,8 @@ cd android && ./gradlew bundleRelease && cd ..
 
 # 5. Verify output
 ls -lh android/app/build/outputs/bundle/release/app-release.aab
-```
+
+```text
 
 **Expected Output**: `app-release.aab` (~30-50 MB)
 
@@ -378,7 +385,8 @@ pod install
 #    - Select "Any iOS Device"
 #    - Product → Archive
 #    - Validate and upload to App Store Connect
-```
+
+```text
 
 ---
 
@@ -471,7 +479,7 @@ pod install
 
 ### Backend Integration
 
-- **API**: https://www.shareuptime.com
+- **API**: <https://www.shareuptime.com>
 - **WebSocket**: Real-time messaging and notifications
 - **Authentication**: JWT tokens with automatic refresh
 
@@ -547,19 +555,33 @@ pod install
 ## 📅 Estimated Timeline
 
 | Phase | Task | Duration | Status |
+
 |-------|------|----------|--------|
+
 | **Preparation** | Create privacy policy | 1-2 days | ⏳ TODO |
+
 | | Capture screenshots | 2-3 hours | ⏳ TODO |
+
 | | Create graphics | 2-3 hours | ⏳ TODO |
+
 | | Generate keystore | 30 min | ⏳ TODO |
+
 | **Build** | Android release build | 1 hour | ⏳ TODO |
+
 | | iOS archive & upload | 2 hours | ⏳ TODO |
+
 | **Testing** | Internal testing | 3-5 days | ⏳ TODO |
+
 | | Beta testing | 1-2 weeks | ⏳ TODO |
+
 | **Submission** | Google Play submission | 1 hour | ⏳ TODO |
+
 | | App Store submission | 1 hour | ⏳ TODO |
+
 | **Review** | Google Play review | 2-7 days | ⏳ TODO |
+
 | | Apple App Store review | 1-2 days | ⏳ TODO |
+
 | **Launch** | Public availability | Immediate | ⏳ TODO |
 
 **Total Estimated Time**: 3-4 weeks from now to public launch

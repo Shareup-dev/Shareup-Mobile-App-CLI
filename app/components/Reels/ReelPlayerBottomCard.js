@@ -10,7 +10,7 @@ import UserProfilePicture from '../UserProfilePicture';
 const BottomCard = React.memo(
   ({
     rid,
-    reactions,
+    // reactions,
     user,
     content,
     publishedDate,
@@ -24,17 +24,17 @@ const BottomCard = React.memo(
     } = useContext(AuthContext);
     const {firstName, lastName, id: userID} = user;
 
-    const [date, setDate] = useState(
+    // const [date, setDate] = useState(
+    const date = useState(
       moment(publishedDate, 'DD MMMM YYYY hh:mm:ss').fromNow(),
       // null
-    );
+    )[0];
     const [like, setLike] = useState(Boolean(reelLiked));
     const [totalLikes, setTotalLikes] = useState(
       numberOfReaction ? numberOfReaction : 0,
     );
-    const [totalComments, setTotalComments] = useState(
-      numberOfComments ? numberOfComments : 0,
-    );
+    // const [totalComments, setTotalComments] = useState(
+    const totalComments = useState(numberOfComments ? numberOfComments : 0)[0];
 
     const toggleLike = () => {
       ReelsService.likeUnLike(userData.id, rid, {})
@@ -63,7 +63,8 @@ const BottomCard = React.memo(
             style={{
               backgroundColor: '#33333345',
               borderRadius: 35,
-            }}>
+            }}
+          >
             <View style={styles.reelsInfo}>
               <UserProfilePicture
                 profilePicture={user?.profilePicturePath}
@@ -77,14 +78,16 @@ const BottomCard = React.memo(
                     marginTop: 2,
                     marginLeft: 5,
                     fontSize: 14,
-                  }}>
+                  }}
+                >
                   {`${firstName} ${lastName}`}
                 </Text>
                 <View
                   style={{
                     flexDirection: 'row',
                     alignItems: 'center',
-                  }}>
+                  }}
+                >
                   <Icon
                     color={like ? '#FFCE45' : '#fff'}
                     name={like ? 'star' : 'star-o'}
@@ -108,7 +111,8 @@ const BottomCard = React.memo(
                 marginTop: 2,
                 marginHorizontal: 15,
                 fontSize: 14,
-              }}>
+              }}
+            >
               {`Posted on: ${date}`}
             </Text>
             <Text
@@ -118,7 +122,8 @@ const BottomCard = React.memo(
                 marginHorizontal: 15,
                 marginBottom: 10,
                 fontSize: 14,
-              }}>
+              }}
+            >
               {content}
             </Text>
           </View>
@@ -138,7 +143,8 @@ const BottomCard = React.memo(
             // onPress={_ =>
             //   navigation.navigate(routes.ADD_COMMENT_REEL, {reelId: rid})
             // }
-            onPress={navigateToComments}>
+            onPress={navigateToComments}
+          >
             <Icon
               color="#fff"
               style={{marginVertical: 5}}

@@ -2,7 +2,7 @@ import React from 'react';
 import {View, StyleSheet, StatusBar, Text, Platform} from 'react-native';
 
 import Modal from 'react-native-modal';
-import {Ionicons, Feather} from 'react-native-vector-icons';
+// import {Ionicons, Feather} from 'react-native-vector-icons'; // Unused
 
 import {Header, HeaderButton, HeaderTitle} from './headers';
 import colors from '../config/colors';
@@ -15,7 +15,11 @@ export default function CustomImagePicker({onCancel}) {
           left={
             <HeaderButton title="Cancel" isActive={true} onPress={onCancel} />
           }
-          middle={<HeaderTitle><Text>Photos</Text></HeaderTitle>}
+          middle={
+            <HeaderTitle>
+              <Text>Photos</Text>
+            </HeaderTitle>
+          }
           right={<HeaderButton title="Done" isActive={true} />}
           headerContainerStyle={styles.header}
         />
@@ -71,6 +75,6 @@ const styles = StyleSheet.create({
     height: '100%',
     margin: 0,
     padding: 0,
-  paddingTop: Platform.OS === 'ios' ? StatusBar.currentHeight : 0,
+    paddingTop: Platform.OS === 'ios' ? StatusBar.currentHeight : 0,
   },
 });

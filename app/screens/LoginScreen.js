@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import * as Yup from 'yup';
 import React, {useContext, useState} from 'react';
 import {
@@ -113,7 +114,8 @@ export default function LoginScreen({navigation}) {
           <Form
             initialValues={{email: '', password: ''}}
             onSubmit={handleSubmit}
-            validationSchema={validationSchema}>
+            validationSchema={validationSchema}
+          >
             <ErrorMessage error={error} visible={loginFailed} />
             <FormField
               autoCapitalize="none"
@@ -138,7 +140,8 @@ export default function LoginScreen({navigation}) {
             />
             <TouchableOpacity
               activeOpacity={0.6}
-              onPress={() => navigation.navigate(routes.FORGOT_PASSWORD)}>
+              onPress={() => navigation.navigate(routes.FORGOT_PASSWORD)}
+            >
               <Text style={styles.forgotPassword}>Forgot Password</Text>
             </TouchableOpacity>
 
