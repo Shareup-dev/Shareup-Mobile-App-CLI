@@ -1,3 +1,19 @@
+default_platform(:ios)
+
+platform :android do
+  desc "Assemble Android debug APK"
+  lane :assemble_debug do
+    sh("cd android && ./gradlew clean assembleDebug -x lint")
+  end
+end
+
+platform :ios do
+  desc "Install pods and build iOS simulator binary"
+  lane :build_simulator do
+    sh("cd ios && pod install --repo-update")
+    sh("xcodebuild -workspace ios/shareup.xcworkspace -scheme shareup -sdk iphonesimulator -destination 'platform=iOS Simulator,name=iPhone 14' build")
+  end
+end
 default_platform(:android)
 
 platform :android do
