@@ -32,7 +32,7 @@ import AuthContext from '../Contexts/authContext';
 import UserProfilePicture from '../components/UserProfilePicture';
 import moment from 'moment';
 import {Texts, Title} from '../Materials/Text';
-import feelings from '../Constants/reactions';
+import feelings from '../Constants/reactions.constants';
 import Screen from '../components/Screen';
 import {storiesAction} from '../redux/stories';
 import {useDispatch} from 'react-redux';
