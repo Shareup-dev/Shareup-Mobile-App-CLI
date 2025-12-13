@@ -1,3 +1,39 @@
+# Release Instructions
+
+This document describes how to create a release locally and via CI.
+
+1) Verify tests and lint pass
+
+```bash
+yarn install
+yarn lint
+yarn test
+```
+
+2) Tag the release (already created for migration):
+
+```bash
+git tag -a v1.0.0-migration -m "v1.0.0-migration: finalized frontend migration and cleanup"
+git push origin v1.0.0-migration
+```
+
+3) Create a GitHub Release from the tag (local alternative to CI)
+
+```bash
+awk '/## \[v1.0.0-migration\]/,/^## \[/{print}' CHANGELOG.md > release_notes.md
+gh release create v1.0.0-migration --notes-file release_notes.md
+```
+
+4) Build artifacts (optional) and upload to Release
+
+- Android: `cd android && ./gradlew assembleRelease` or use `fastlane android assemble_debug`
+- iOS: build with Xcode or use `fastlane ios build_simulator` for simulator builds
+
+5) CI will create a Release automatically when the tag is pushed (see `.github/workflows/release.yml`).
+
+Notes:
+- Replace placeholders in `fastlane/Appfile` with your app identifiers and Apple ID before using Fastlane.
+- Add `GH_PAT`, keystore, and Apple credentials to GitHub Secrets for full CI automation.
 # Release & CI Guide
 
 This document explains how releases are created and how to configure CI for building the app.
