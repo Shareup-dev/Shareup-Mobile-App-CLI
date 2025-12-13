@@ -148,7 +148,7 @@ export default function Drawer({isVisible, setIsVisible}) {
           <UserProfilePicture size={40} />
           {/* <Icon
             backgroundSizeRatio={1}
-            image={require('../assets/tab-navigation-icons/user-icon.png')}
+            image={require('../assets/icons/user-icon.png')}
           /> */}
           <Texts style={styles.userName} size={25} color={colors.iondigoDye}>
             {userState?.userData?.firstName}

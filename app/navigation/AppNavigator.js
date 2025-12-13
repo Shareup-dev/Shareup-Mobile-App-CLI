@@ -60,7 +60,7 @@ export default function AppNavigator() {
             // header: () => <CustomHeaderBar />,
             tabBarIcon: () => (
               <Icon
-                image={require('../assets/tab-navigation-icons/home-icon.png')}
+                image={require('../assets/icons/home-icon.png')}
                 backgroundSizeRatio={1}
                 size={24}
               />
@@ -75,7 +75,7 @@ export default function AppNavigator() {
             headerShown: false,
             tabBarIcon: () => (
               <Icon
-                image={require('../assets/tab-navigation-icons/groups-icon.png')}
+                image={require('../assets/icons/groups-icon.png')}
                 backgroundSizeRatio={1}
                 size={30}
               />
@@ -137,7 +137,7 @@ export default function AppNavigator() {
             headerShown: false,
             tabBarIcon: () => (
               <Icon
-                image={require('../assets/tab-navigation-icons/bell-icon.png')}
+                image={require('../assets/icons/bell-icon.png')}
                 backgroundSizeRatio={1}
                 size={24}
               />
