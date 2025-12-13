@@ -169,7 +169,8 @@ function Icon({
           alignItems: 'center',
         },
         style,
-      ]}>
+      ]}
+    >
       {renderImageOrIcon()}
     </View>
   );

@@ -35,7 +35,7 @@ import BetterImage from '../betterImage/BetterImage';
 export default function SharedPostCard(props) {
   const {postData, navigation, user, ...rest} = props;
   const dispatch = useDispatch();
-  const [feel,setFeel] = useState(postData.feelings)
+  const [feel, setFeel] = useState(postData.feelings);
   const [isOptionsVisible, setIsOptionsVisible] = useState(false);
   const [listOfReactions, setListOfReactions] = useState(
     postData.countOfEachReaction,
@@ -60,7 +60,7 @@ export default function SharedPostCard(props) {
     });
   };
 
-  const savePost = async (postId) => {
+  const savePost = async postId => {
     try {
       const res = await postService.savePost(userData.id, postId);
       if (res.status === 200) {
@@ -197,7 +197,8 @@ export default function SharedPostCard(props) {
             flexDirection: 'row',
             justifyContent: 'space-between',
             alignItems: 'center',
-          }}>
+          }}
+        >
           <View style={styles.userInfo}>
             <TouchableOpacity
               onPress={() =>
@@ -208,7 +209,8 @@ export default function SharedPostCard(props) {
                   : navigation.navigate(routes.FRIEND_PROFILE, {
                       user: postData.userdata,
                     })
-              }>
+              }
+            >
               <Image
                 source={{
                   uri: postData.userdata.profilePicturePath,
@@ -342,32 +344,51 @@ export default function SharedPostCard(props) {
           </View>
         </View>
 
-      <View style={{ flexDirection: "row", alignItems: 'center', flexWrap: 'wrap' }}>
-        {postData?.feelings && (
-        <View style={styles.row}>
-          <BetterImage
-            noBackground
-            source={feel.img}
-            style={styles.feelImg}
-          />
-          <Texts size={13} color={'#333'} style={{fontWeight:'bold'}}>{feel.name}</Texts>
-        </View>)}
-        {postData?.activity && (
-        <View style={styles.row}>
-          <Icon name={feel.icon} color={feel.color} />
-          <Texts size={13} color={'#333'} style={{fontWeight:'bold'}}>{feel.name}</Texts>
-          </View>)}
-        {postData?.taggedList.length !== 0 && (
-          <View style={{ flexDirection: 'row' }}>
-            <Texts size={14} color={colors.dimGray}  > -with </Texts>
-            <TouchableOpacity onPress={()=> showShareList(constants.constant.SHOW_TAGLIST)}>
-              <Texts size={14} color={'#333'} style={{fontWeight:'bold'}} > 
-              {postData.taggedList[0]?.firstName}{postData.taggedList[0]?.lastName} and {(postData.taggedList.length - 1 === 1) ? postData.taggedList[1]?.firstName + postData.taggedList[1]?.lastName : `${postData.taggedList.length - 1} others`} 
+        <View
+          style={{flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap'}}
+        >
+          {postData?.feelings && (
+            <View style={styles.row}>
+              <BetterImage
+                noBackground
+                source={feel.img}
+                style={styles.feelImg}
+              />
+              <Texts size={13} color={'#333'} style={{fontWeight: 'bold'}}>
+                {feel.name}
               </Texts>
+            </View>
+          )}
+          {postData?.activity && (
+            <View style={styles.row}>
+              <Icon name={feel.icon} color={feel.color} />
+              <Texts size={13} color={'#333'} style={{fontWeight: 'bold'}}>
+                {feel.name}
+              </Texts>
+            </View>
+          )}
+          {postData?.taggedList.length !== 0 && (
+            <View style={{flexDirection: 'row'}}>
+              <Texts size={14} color={colors.dimGray}>
+                {' '}
+                -with{' '}
+              </Texts>
+              <TouchableOpacity
+                onPress={() => showShareList(constants.constant.SHOW_TAGLIST)}
+              >
+                <Texts size={14} color={'#333'} style={{fontWeight: 'bold'}}>
+                  {postData.taggedList[0]?.firstName}
+                  {postData.taggedList[0]?.lastName} and{' '}
+                  {postData.taggedList.length - 1 === 1
+                    ? postData.taggedList[1]?.firstName +
+                      postData.taggedList[1]?.lastName
+                    : `${postData.taggedList.length - 1} others`}
+                </Texts>
               </TouchableOpacity>
-          </View>)}
-      </View>
-      
+            </View>
+          )}
+        </View>
+
         {postData.content !== '' && (
           <Texts truncate style={{marginTop: 10}} color={'#333'}>
             {postData.content}
@@ -377,7 +398,8 @@ export default function SharedPostCard(props) {
           style={styles.menuButton}
           onPress={() => {
             setIsOptionsVisible(true);
-          }}>
+          }}
+        >
           <Icon
             name="options"
             type="SimpleLineIcons"
@@ -419,8 +441,7 @@ const styles = StyleSheet.create({
     marginRight: 5,
   },
   userNameContainer: {
-    
-     alignItems: 'flex-start', 
+    alignItems: 'flex-start',
   },
   actionsContainer: {
     flexDirection: 'row',

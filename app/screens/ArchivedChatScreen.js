@@ -57,7 +57,8 @@ export default function ArchivedChatScreen({navigation}) {
             style={{
               marginVertical: 15,
               alignItems: 'center',
-            }}>
+            }}
+          >
             <Text>No item found</Text>
           </View>
         }
@@ -66,7 +67,8 @@ export default function ArchivedChatScreen({navigation}) {
             style={{
               flexDirection: 'row',
               alignItems: 'center',
-            }}>
+            }}
+          >
             <ChatListItem
               item={item}
               navigation={navigation}

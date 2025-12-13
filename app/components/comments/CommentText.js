@@ -22,7 +22,8 @@ export default function CommentText({children}) {
           const {lines} = event.nativeEvent;
           setIsTruncatedText(lines?.length > numberOfLines);
         }}
-        numberOfLines={numberOfLines}>
+        numberOfLines={numberOfLines}
+      >
         {children}
       </Text>
       {isTruncatedText && (
@@ -31,7 +32,8 @@ export default function CommentText({children}) {
           onPress={() => {
             setTextCollapse(prev => !prev);
             setNumberOfLines(prev => (prev ? null : 2));
-          }}>
+          }}
+        >
           <Text style={{color: colors.iondigoDye, fontSize: 12}}>
             {textCollapse ? `Read Less..` : `Read more..`}{' '}
           </Text>

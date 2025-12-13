@@ -19,9 +19,12 @@ export default function ListOfFeelings(props) {
       <TouchableOpacity
         activeOpacity={0.6}
         onPress={() => {
-          dispatch(postFeelingsActions.setFeel({feeling: name, img, type:'Feeling'}));
+          dispatch(
+            postFeelingsActions.setFeel({feeling: name, img, type: 'Feeling'}),
+          );
           props.navigation.goBack();
-        }}>
+        }}
+      >
         <View style={styles.card}>
           <BetterImage noBackground source={img} style={styles.img} />
           <Text style={styles.cardText}>{name}</Text>

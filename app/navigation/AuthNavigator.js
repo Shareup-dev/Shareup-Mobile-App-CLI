@@ -19,7 +19,8 @@ export default function AuthNavigation() {
         headerShown: false,
         gestureEnabled: true,
         gestureDirection: 'horizontal',
-      }}>
+      }}
+    >
       <Stack.Screen name={routes.LOGIN} component={LoginScreen} />
       <Stack.Screen name={routes.SIGNUP} component={SignUpScreen} />
 

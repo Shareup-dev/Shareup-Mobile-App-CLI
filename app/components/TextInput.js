@@ -18,7 +18,8 @@ export default function AppTextInput({
         style={[
           defaultStyles.inputContainer,
           {width, backgroundColor, borderColor: error ? 'crimson' : '#cacaca'},
-        ]}>
+        ]}
+      >
         {icon && (
           <MaterialCommunityIcons
             name={icon}
@@ -44,7 +45,8 @@ export default function AppTextInput({
         />
       </View>
       <Text
-        style={{color: 'crimson', paddingHorizontal: 30, textAlign: 'right'}}>
+        style={{color: 'crimson', paddingHorizontal: 30, textAlign: 'right'}}
+      >
         {error}
       </Text>
     </>

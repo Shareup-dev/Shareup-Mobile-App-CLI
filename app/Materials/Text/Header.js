@@ -1,13 +1,7 @@
 import React from 'react';
 import {Text} from 'react-native';
 
-const Header = ({
-  children,
-  style,
-  size = 18,
-  color = '#333',
-  ...rest
-}) => {
+const Header = ({children, style, size = 18, color = '#333', ...rest}) => {
   return (
     <Text
       {...rest}
@@ -19,7 +13,8 @@ const Header = ({
           fontWeight: '800',
           textTransform: 'capitalize',
         },
-      ]}>
+      ]}
+    >
       {children}
     </Text>
   );

@@ -1,13 +1,13 @@
 /* eslint-disable no-unused-vars */
-import React, { useContext, useEffect, useState } from "react";
-import { View, StyleSheet } from "react-native";
+import React, {useContext, useEffect, useState} from 'react';
+import {View, StyleSheet} from 'react-native';
 
-import Tab from "../buttons/Tab";
-import WritePost from "../WritePost";
-import colors from "../../config/colors";
-import Card from "../lists/Card";
+import Tab from '../buttons/Tab';
+import WritePost from '../WritePost';
+import colors from '../../config/colors';
+import Card from '../lists/Card';
 
-export default function Posts({ navigation }) {
+export default function Posts({navigation}) {
   return (
     <View style={styles.container}>
       <WritePost navigation={navigation} style={styles.writePost} />
@@ -38,7 +38,7 @@ export default function Posts({ navigation }) {
         />
         <Tab
           title="Live Locations"
-          iconImage={require("../../assets/icons/globe-location-icon.png")}
+          iconImage={require('../../assets/icons/globe-location-icon.png')}
           style={styles.smallButtons}
           titleStyle={styles.smallButtonsTitle}
         />
@@ -49,18 +49,18 @@ export default function Posts({ navigation }) {
 
 const styles = StyleSheet.create({
   TabContainer: {
-    flexDirection: "row",
-    justifyContent: "center",
+    flexDirection: 'row',
+    justifyContent: 'center',
     marginTop: 15,
   },
   container: {},
   managePostsButton: {
-    alignSelf: "center",
+    alignSelf: 'center',
     borderRadius: 10,
     height: 35,
     marginBottom: 5,
     marginTop: 10,
-    width: "65%",
+    width: '65%',
   },
   managePostsButtonTitle: {
     fontSize: 14,
@@ -68,7 +68,7 @@ const styles = StyleSheet.create({
   separator: {
     backgroundColor: colors.lighterGray,
     height: 2,
-    width: "100%",
+    width: '100%',
   },
   smallButtons: {
     borderRadius: 10,
@@ -78,5 +78,5 @@ const styles = StyleSheet.create({
   smallButtonsTitle: {
     fontSize: 11,
   },
-  writePost: { marginTop: 30 },
+  writePost: {marginTop: 30},
 });

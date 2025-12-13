@@ -99,7 +99,8 @@ export default function PostById({navigation, route}) {
               style={{
                 alignItems: 'center',
                 marginVertical: 25,
-              }}>
+              }}
+            >
               <Text>Post not found</Text>
             </View>
           );
@@ -128,7 +129,8 @@ export default function PostById({navigation, route}) {
                     flex: 1,
                     alignItems: 'center',
                     justifyContent: 'center',
-                  }}>
+                  }}
+                >
                   <Text>Post not found</Text>
                 </View>
               )}

@@ -1,6 +1,11 @@
 /* eslint-disable no-unused-vars */
 /* eslint-disable react-hooks/exhaustive-deps */
-import {StyleSheet, View, Animated, Dimensions /* , ViewStyle */} from 'react-native';
+import {
+  StyleSheet,
+  View,
+  Animated,
+  Dimensions /* , ViewStyle */,
+} from 'react-native';
 import React, {useContext, useEffect, useRef, useState} from 'react';
 
 import {Texts} from '../../Materials/Text';
@@ -40,8 +45,14 @@ const Reactions = props => {
   const reactionRef3 = useRef(new Animated.Value(1));
   const reactionRef4 = useRef(new Animated.Value(1));
   const reactionRef5 = useRef(new Animated.Value(1));
-  const reactionRefs = [reactionRef1, reactionRef2, reactionRef3, reactionRef4, reactionRef5];
-  
+  const reactionRefs = [
+    reactionRef1,
+    reactionRef2,
+    reactionRef3,
+    reactionRef4,
+    reactionRef5,
+  ];
+
   // adding animated object into reaction array  - for scale animation while hover
   const filterdReactions = reactions.slice(0, 5).map((item, index) => ({
     ...item,
@@ -59,7 +70,7 @@ const Reactions = props => {
   const [selectedReaction, setSelectedReaction] = useState({
     isReacted: isLiked === 'false' ? false : true,
     selectReaction: isLiked === 'false' ? 'star' : isLiked,
-    });
+  });
 
   const scaleHandler = (index, state = 1.7) => {
     Animated.spring(filterdReactions[index].scale, {
@@ -218,7 +229,8 @@ const Reactions = props => {
                   },
                 ],
               },
-            ]}>
+            ]}
+          >
             <Animated.View
               style={[
                 styles.reactions,
@@ -229,14 +241,16 @@ const Reactions = props => {
                     },
                   ],
                 },
-              ]}>
+              ]}
+            >
               {mapReactionsIcons()}
             </Animated.View>
           </Animated.View>
           <View
             style={styles.row}
             onTouchStart={onTouchStartHandler}
-            onTouchEnd={onTouchEndHandler}>
+            onTouchEnd={onTouchEndHandler}
+          >
             {selectedReaction.isReacted ? (
               <Texts size={emojiSize} style={styles.reactionBtn}>
                 {`${findEmoji(selectedReaction.selectReaction)} ${

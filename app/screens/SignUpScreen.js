@@ -11,7 +11,7 @@ import RegistrationContainer from '../components/forms/RegistrationContainer';
 import LinkButton from '../components/buttons/LinkButton';
 // authService kept for future use in signup flow - intentionally unused
 // eslint-disable-next-line no-unused-vars
-import { authService } from '../services';
+import {authService} from '../services';
 import userService from '../services/userService';
 import colors from '../config/colors';
 import AlternativeRegistrationContainer from '../components/AlternativeRegistrationContainer';
@@ -35,12 +35,12 @@ export default function SignUpScreen({navigation}) {
       if (res && res.data && res.data.length > 0) {
         setFieldError('email', 'The Email you provide is already in used.');
       } else {
-        navigation.navigate(routes.SIGNUP_STEP2, { ...values });
+        navigation.navigate(routes.SIGNUP_STEP2, {...values});
       }
     } catch (e) {
       // If backend returns 404 or empty, proceed
       if (e?.response?.status === 404) {
-        navigation.navigate(routes.SIGNUP_STEP2, { ...values });
+        navigation.navigate(routes.SIGNUP_STEP2, {...values});
       } else {
         setError('Unexpected Error.');
       }
@@ -58,7 +58,8 @@ export default function SignUpScreen({navigation}) {
           email: '',
         }}
         onSubmit={handleSubmit}
-        validationSchema={validationSchema}>
+        validationSchema={validationSchema}
+      >
         <FormField
           autoCorrect={false}
           name="firstName"
@@ -93,7 +94,7 @@ export default function SignUpScreen({navigation}) {
           style={styles.submitButton}
         />
         <Separator text="or" />
-<AlternativeRegistrationContainer />
+        <AlternativeRegistrationContainer />
 
         <LinkButton
           title="Do you have an existing account?"
