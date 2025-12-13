@@ -1,0 +1,255 @@
+/* eslint-disable no-unused-vars */
+import React, {useContext, useState} from 'react';
+import {
+  StyleSheet,
+  View,
+  Dimensions,
+  TouchableOpacity,
+  TextInput,
+  StatusBar,
+  Alert,
+} from 'react-native';
+
+import colors from '../config/colors';
+
+import {RNCamera} from 'react-native-camera';
+import CameraBottomActions from '../components/CameraBottomActions';
+import CameraHeader from '../components/headers/CameraHeader';
+import Icon from '../components/Icon';
+import {launchImageLibrary} from 'react-native-image-picker';
+import AuthContext from '../Contexts/authContext';
+import Video from 'react-native-video';
+import ReelService from '../services/Reels.service';
+import {ProgressBar} from 'react-native-paper';
+import {createThumbnail} from 'react-native-create-thumbnail';
+
+export default function AddReelScreen({navigation}) {
+  let cameraRef;
+  const {userData} = useContext(AuthContext)?.userState || {};
+
+  const [isUploading, setIsUploading] = useState(false);
+  const [screen, setScreen] = useState('capture');
+  const [cameraType, setCameraType] = useState('back');
+  const [capturing, setCapturing] = useState(false);
+  const [reel, setReel] = useState({});
+
+  // const [timer, setTimer] = useState(0);
+  // const [duration, setDuration] = useState(20000);
+  const [caption, setCaption] = useState('');
+
+  async function StopRecording() {
+    // stopInterval();
+    await cameraRef.stopRecording();
+  }
+
+
+  // const stopInterval = _ => clearInterval(startInterval);
+
+  async function onCapture() {
+    if (capturing) {
+      return StopRecording();
+    }
+    setCapturing(true);
+
+    // startInterval();
+    cameraRef
+      .recordAsync({
+        maxDuration: 10,
+        quality: RNCamera.Constants.VideoQuality['288p'],
+      })
+      .then(res => {
+        setReel(res);
+        setCapturing(false);
+
+        setScreen('view');
+      });
+  }
+
+
+  const videoPickHandler = () => {
+    launchImageLibrary({
+      quality: 0.8,
+      mediaType: 'video',
+      durationLimit: 1,
+      selectionLimit: 1,
+      maxHeight: 500,
+      maxWidth: 320,
+      videoQuality: 'low',
+    })
+      .then(res => {
+        if (res.didCancel) return;
+        else if (res.assets[0].duration > 20) {
+          Alert.alert('Ops..', "Sorry you can't upload this video", [null], {
+            cancelable: true,
+          });
+        } else {
+          setReel(res.assets[0]);
+          setScreen('view');
+        }
+      })
+      .catch(e => {
+        console.error('Error reading an image', e.message);
+      });
+  };
+
+  const handelRevertCamera = () => {
+    setCameraType(prev => (prev === 'back' ? 'front' : 'back'));
+  };
+
+  const addReelHandler = async () => {
+    setIsUploading(true);
+
+    let reelData = new FormData();
+    const uniId = new Date().valueOf(); // create unique id
+
+    // create video thumbnail -
+
+    await createThumbnail({
+      url: reel.uri,
+      timeStamp: 2000,
+      format: 'jpeg',
+    })
+      .then(res => {
+        reelData.append('thumbnail', {
+          name: `reel-thumbnail-${uniId}.jpeg`,
+          type: res.mime,
+          uri: res.path,
+        });
+      })
+      .catch(e => {
+        return console.error('thumbnail error', e.message);
+      });
+
+    reelData.append('content', caption);
+    reelData.append('reelfiles', {
+      name: `reel-video-${uniId}.mp4`,
+      type: 'video/mp4',
+      uri: reel.uri,
+    });
+
+    ReelService.addReel(userData.id, reelData)
+      .then(res => res)
+      .catch(e => console.error(e.message))
+      .finally(_ => {
+        setIsUploading(false);
+        navigation.goBack();
+      });
+  };
+
+  function timeConvert(num) {
+    var hours = Math.floor(num / 60);
+    var minutes = num % 60 < 10 ? '0' + (num % 60) : num % 60;
+    return hours + ' : ' + minutes;
+  }
+
+  return (
+    <View style={styles.container}>
+      <StatusBar backgroundColor="#000" barStyle="light-content" />
+      {screen === 'capture' ? (
+        <RNCamera
+          style={styles.camera}
+          ratio={'16:9'}
+          captureAudio={true}
+          ref={ref => {
+            cameraRef = ref;
+          }}
+          type={cameraType}>
+          <CameraBottomActions
+            onlyVideo={true}
+            title="Reels"
+            onPickFile={videoPickHandler}
+            navigation={navigation}
+            onCapture={onCapture}
+            onRevertCamera={handelRevertCamera}
+            mode={'video'}
+            capturing={capturing}
+          />
+        </RNCamera>
+      ) : (
+        <View style={styles.reelImgViewer}>
+          <CameraHeader
+            title="Reels"
+            onClosePress={() => setScreen('capture')}
+          />
+          <View style={styles.forwardArrow}>
+            <View style={styles.caption}>
+              <TextInput
+                placeholder="Caption"
+                value={caption}
+                onChangeText={e => setCaption(e)}
+                multiline
+              />
+            </View>
+            <TouchableOpacity
+              activeOpacity={0.6}
+              disabled={isUploading}
+              onPress={addReelHandler}>
+              <Icon
+                type={'AntDesign'}
+                color={'#333'}
+                name={'arrowright'}
+                size={50}
+                style={{
+                  marginLeft: 5,
+                }}
+              />
+            </TouchableOpacity>
+          </View>
+
+          <Video
+            resizeMode={'cover'}
+            style={[styles.backgroundVideo]}
+            source={{uri: reel.uri}}
+            repeat
+          />
+        </View>
+      )}
+      <ProgressBar
+        indeterminate={isUploading}
+        visible={isUploading}
+        color={colors.iondigoDye}
+      />
+    </View>
+  );
+}
+const styles = StyleSheet.create({
+  caption: {
+    paddingHorizontal: 15,
+    backgroundColor: colors.white,
+    borderRadius: 30,
+    justifyContent:'center',
+    fontSize: 18,
+    maxHeight: 100,
+    height:'100%',
+    width: '85%',
+  },
+  backgroundVideo: {
+    flex: 1,
+    zIndex: -5,
+  },
+  container: {
+    flex: 1,
+  },
+  camera: {
+    flex: 1,
+    height: Dimensions.get('screen').height,
+    width: Dimensions.get('screen').width,
+  },
+  reelImgViewer: {
+    flex: 1,
+  },
+  forwardArrow: {
+    position: 'absolute',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
+    bottom: 20,
+    paddingRight: 15,
+    paddingLeft: 10,
+  },
+  title: {
+    fontSize: 32,
+    fontWeight: '500',
+    color: colors.white,
+  },
+});
