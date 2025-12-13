@@ -50,13 +50,15 @@ const RenderReels = ({item, index, navigation}) => {
         }}
         activeOpacity={1}
         onPress={() => setMute(prev => !prev)}
-        onLongPress={() => loaded && setPaused(prev => !prev)}>
+        onLongPress={() => loaded && setPaused(prev => !prev)}
+      >
         <View style={styles.Header}>
           <Text style={styles.HeaderText}>Share Reels</Text>
           <View style={styles.iconContainer}>
             <TouchableOpacity
               style={{marginHorizontal: 10}}
-              onPress={() => setMute(prev => !prev)}>
+              onPress={() => setMute(prev => !prev)}
+            >
               <Icon
                 noBackground
                 type="MaterialCommunityIcons"
@@ -83,14 +85,16 @@ const RenderReels = ({item, index, navigation}) => {
             flex: 1,
             justifyContent: 'center',
             alignItems: 'center',
-          }}>
+          }}
+        >
           {paused && loaded ? (
             <View
               style={{
                 backgroundColor: '#33333320',
                 padding: 15,
                 borderRadius: 40,
-              }}>
+              }}
+            >
               <Icon
                 name={'pause'}
                 noBackground
@@ -108,7 +112,8 @@ const RenderReels = ({item, index, navigation}) => {
                   backgroundColor: '#33333320',
                   padding: 15,
                   borderRadius: 40,
-                }}>
+                }}
+              >
                 <Icon
                   name={'volume-off'}
                   noBackground
@@ -131,7 +136,8 @@ const RenderReels = ({item, index, navigation}) => {
                 height: height,
                 justifyContent: 'center',
                 alignItems: 'center',
-              }}>
+              }}
+            >
               <Loading noBackground />
             </View>
           ) : null}

@@ -68,7 +68,8 @@ export default function UpdateDOB({navigation}) {
       <TouchableOpacity
         activeOpacity={1}
         style={{flex: 1}}
-        onPress={_ => Keyboard.dismiss()}>
+        onPress={_ => Keyboard.dismiss()}
+      >
         <View style={styles.card}>
           <Text style={styles.label}>Date of birth</Text>
 
@@ -85,14 +86,16 @@ export default function UpdateDOB({navigation}) {
               flexDirection: 'row',
               justifyContent: 'space-between',
               alignItems: 'center',
-            }}>
+            }}
+          >
             <TouchableOpacity onPress={showDatePicker}>
               <Text
                 style={{
                   margin: 5,
                   fontSize: 18,
                   fontWeight: '700',
-                }}>
+                }}
+              >
                 {dob.toDateString()}
               </Text>
             </TouchableOpacity>

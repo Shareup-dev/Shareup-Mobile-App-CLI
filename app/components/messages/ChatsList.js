@@ -12,7 +12,8 @@ export default function ChatsList({navigation, loading, chats}) {
       onPress={() => navigation.navigate(routes.ARCHIVED_CHAT)}
       style={{
         alignItems: 'center',
-      }}>
+      }}
+    >
       <Text style={{fontWeight: '600', fontSize: 15, marginVertical: 10}}>
         Archived chats
       </Text>
@@ -30,7 +31,6 @@ export default function ChatsList({navigation, loading, chats}) {
         renderItem={({item}) => (
           <ChatListItem
             item={item}
-
             profilePicture={item.user2ProfilePicture}
             navigation={navigation}
             onPress={() => {

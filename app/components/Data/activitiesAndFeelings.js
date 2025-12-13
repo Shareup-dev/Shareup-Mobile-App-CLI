@@ -1,32 +1,32 @@
 export const feelings = [
   {
     name: 'Feeling Happy',
-    img: require('../../assets/feelings/smiley.gif'),
+    img: require('../../assets/emoji/smiley.gif'),
   },
   {
     name: 'Feeling In Love',
-    img: require('../../assets/feelings/love.gif'),
+    img: require('../../assets/emoji/love.gif'),
   },
   {
     name: 'Feeling Sad',
-    img: require('../../assets/feelings/crying.gif'),
+    img: require('../../assets/emoji/crying.gif'),
   },
   {
     name: 'Feeling Blessed',
-    img: require('../../assets/feelings/angel.gif'),
+    img: require('../../assets/emoji/angel.gif'),
   },
 
   {
     name: 'Feeling Angry',
-    img: require('../../assets/feelings/angry.gif'),
+    img: require('../../assets/emoji/angry.gif'),
   },
   {
     name: 'Feeling Cool',
-    img: require('../../assets/feelings/cool.gif'),
+    img: require('../../assets/emoji/cool.gif'),
   },
   {
     name: 'Feeling Funny',
-    img: require('../../assets/feelings/laughing.gif'),
+    img: require('../../assets/emoji/laughing.gif'),
   },
 ];
 export const activities = [

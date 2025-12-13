@@ -45,7 +45,7 @@ export default React.forwardRef(function AppTextField({
       {endComponent}
     </View>
   );
-})
+});
 
 const styles = StyleSheet.create({
   container: {

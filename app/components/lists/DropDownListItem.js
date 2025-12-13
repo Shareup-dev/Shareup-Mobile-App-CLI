@@ -1,18 +1,18 @@
-import React, { useState } from "react";
+import React, {useState} from 'react';
 import {
   StyleSheet,
   View,
   Image,
   TouchableWithoutFeedback,
   FlatList,
-} from "react-native";
+} from 'react-native';
 
-import colors from "../../config/colors";
-import AppText from "../Text";
-import Icon from "../Icon";
-import defaultStyle from "../../config/GlobalStyles";
-import IconButton from "../buttons/IconButton";
-import ListItemEnhanced from "./ListItemEnhanced";
+import colors from '../../config/colors';
+import AppText from '../Text';
+import Icon from '../Icon';
+import defaultStyle from '../../config/GlobalStyles';
+import IconButton from '../buttons/IconButton';
+import ListItemEnhanced from './ListItemEnhanced';
 
 export default function DropDownListItem({
   title,
@@ -28,7 +28,7 @@ export default function DropDownListItem({
 
   return (
     <>
-      <TouchableWithoutFeedback onPress={()=>{}}>
+      <TouchableWithoutFeedback onPress={() => {}}>
         <View style={[styles.listItem, defaultStyle.lightShadow, style]}>
           {IconComponent}
           {image && <Image source={image} style={styles.image} />}
@@ -80,8 +80,8 @@ export default function DropDownListItem({
         <FlatList
           style={styles.dropDownList}
           data={dropListItems}
-          keyExtractor={(item) => item.id.toString()}
-          renderItem={({ item }) => (
+          keyExtractor={item => item.id.toString()}
+          renderItem={({item}) => (
             <ListItemEnhanced
               item={item}
               title={item.title}
@@ -98,22 +98,22 @@ export default function DropDownListItem({
 }
 
 const styles = StyleSheet.create({
-  detailsContainer: { flex: 1, marginLeft: 10 },
+  detailsContainer: {flex: 1, marginLeft: 10},
   dropDownList: {
     marginBottom: 25,
   },
-  image: { height: 60, width: 60 },
+  image: {height: 60, width: 60},
   leftContainer: {
-    alignItems: "center",
-    flexDirection: "row",
+    alignItems: 'center',
+    flexDirection: 'row',
     marginRight: 15,
   },
   listItem: {
-    alignItems: "center",
+    alignItems: 'center',
     backgroundColor: colors.white,
     borderRadius: 10,
 
-    flexDirection: "row",
+    flexDirection: 'row',
     margin: 2,
     marginVertical: 3,
     padding: 5,
@@ -122,7 +122,7 @@ const styles = StyleSheet.create({
     color: colors.dark,
     fontSize: 12,
   },
-  subTitle: { color: colors.dimGray, fontSize: 12 },
+  subTitle: {color: colors.dimGray, fontSize: 12},
   tab: {
     borderRadius: 7,
     marginRight: 6,
@@ -131,6 +131,6 @@ const styles = StyleSheet.create({
   title: {
     color: colors.dark,
     fontSize: 18,
-    fontWeight: "500",
+    fontWeight: '500',
   },
 });

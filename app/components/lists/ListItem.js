@@ -1,21 +1,21 @@
 /* eslint-disable no-unused-vars */
-import React from "react";
+import React from 'react';
 import {
   StyleSheet,
   View,
   Image,
   TouchableWithoutFeedback,
   Text,
-} from "react-native";
+} from 'react-native';
 
-import colors from "../../config/colors";
-import Tab from "../buttons/Tab";
-import Icon from "../Icon";
-import defaultStyles from "../../config/GlobalStyles";
+import colors from '../../config/colors';
+import Tab from '../buttons/Tab';
+import Icon from '../Icon';
+import defaultStyles from '../../config/GlobalStyles';
 
 export default function ListItem({
   title,
-  tabTitle = "Send Request",
+  tabTitle = 'Send Request',
   titleStyle,
   subTitle,
   image,
@@ -37,12 +37,7 @@ export default function ListItem({
     <TouchableWithoutFeedback onPress={onPress}>
       <View style={[styles.listItem, style]}>
         {IconComponent}
-        {image && (
-          <Image
-            style={styles.image}
-            source={{ uri:  image }}
-          />
-        )}
+        {image && <Image style={styles.image} source={{uri: image}} />}
         <View style={styles.detailsContainer}>
           <Text
             numberOfLines={1}
@@ -68,7 +63,7 @@ export default function ListItem({
             <Tab
               title={tabTitle}
               titleStyle={styles.buttonTitle}
-              style={[styles.tab, { width: fullWidth ? 200 : 100 }]}
+              style={[styles.tab, {width: fullWidth ? 200 : 100}]}
               height={30}
               user={user}
               color={color}
@@ -79,7 +74,7 @@ export default function ListItem({
               <Tab
                 title={secondBtnTitle}
                 titleStyle={styles.buttonTitle}
-                style={[styles.tab, { width: fullWidth ? 200 : 100 }]}
+                style={[styles.tab, {width: fullWidth ? 200 : 100}]}
                 // fullWidth={false}
                 height={30}
                 user={user}
@@ -107,15 +102,15 @@ const styles = StyleSheet.create({
   buttonTitle: {
     fontSize: 11,
   },
-  detailsContainer: { flex: 1, marginLeft: 5 },
-  image: { borderRadius: 35, height: 50, width: 50 },
+  detailsContainer: {flex: 1, marginLeft: 5},
+  image: {borderRadius: 35, height: 50, width: 50},
   leftContainer: {
-    alignItems: "center",
-    flexDirection: "row",
+    alignItems: 'center',
+    flexDirection: 'row',
   },
   listItem: {
-    alignItems: "center",
-    flexDirection: "row",
+    alignItems: 'center',
+    flexDirection: 'row',
     padding: 10,
     paddingVertical: 17,
   },

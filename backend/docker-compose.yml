@@ -1,0 +1,25 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: shareup
+      POSTGRES_PASSWORD: shareup
+      POSTGRES_DB: shareupdb
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  backend:
+    build: .
+    environment:
+      DATABASE_URL: "postgresql://shareup:shareup@db:5432/shareupdb?schema=public"
+    depends_on:
+      - db
+    ports:
+      - "4000:4000"
+    command: ["npm","run","start:dev"]
+
+volumes:
+  db-data:

@@ -1,5 +1,11 @@
 import React from 'react';
-import {View, StyleSheet, ActivityIndicator, Text,  Dimensions} from 'react-native';
+import {
+  View,
+  StyleSheet,
+  ActivityIndicator,
+  Text,
+  Dimensions,
+} from 'react-native';
 import colors from '../config/colors';
 
 export default React.memo(function Loading(props) {
@@ -26,7 +32,7 @@ export default React.memo(function Loading(props) {
     },
   });
 
-  const {width,height} = Dimensions.get('window')
+  const {width, height} = Dimensions.get('window');
 
   if (modal) {
     return (
@@ -39,17 +45,19 @@ export default React.memo(function Loading(props) {
           zIndex: 10,
           backgroundColor: '#00000040',
           position: 'absolute',
-        }}>
+        }}
+      >
         <View
           style={{
             width: width,
             paddingHorizontal: 10,
-          }}>
+          }}
+        >
           <View
             style={{
               height: 80,
-              borderRadius:5,
-              flexDirection:'row',
+              borderRadius: 5,
+              flexDirection: 'row',
               alignItems: 'center',
               justifyContent: 'center',
               backgroundColor: '#fff',
@@ -61,8 +69,13 @@ export default React.memo(function Loading(props) {
               shadowOpacity: 0.25,
               shadowRadius: 4,
               elevation: 5,
-            }}>
-           <ActivityIndicator color={color} style={{marginHorizontal:5}} {...rest} />
+            }}
+          >
+            <ActivityIndicator
+              color={color}
+              style={{marginHorizontal: 5}}
+              {...rest}
+            />
             <Text>{text}</Text>
           </View>
         </View>
@@ -75,7 +88,8 @@ export default React.memo(function Loading(props) {
       style={[
         styles.container,
         !noBackground && {backgroundColor: '#fdfdfd20'},
-      ]}>
+      ]}
+    >
       <ActivityIndicator color={color} {...rest} />
       <Text style={styles.text}>{text}</Text>
     </View>

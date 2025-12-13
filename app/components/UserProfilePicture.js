@@ -24,9 +24,7 @@ export default function UserProfilePicture(props) {
   return (
     <View>
       <BetterImage
-        source={ 
-          {uri:userProfilePicture?userProfilePicture:profilePicture}
-        }
+        source={{uri: userProfilePicture ? userProfilePicture : profilePicture}}
         style={[{width: size, height: size, borderRadius: size / 2}, style]}
       />
 

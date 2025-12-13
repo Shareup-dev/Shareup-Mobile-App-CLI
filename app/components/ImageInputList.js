@@ -1,9 +1,5 @@
 import React, {useRef} from 'react';
-import {
-  View,
-  StyleSheet,
-  ScrollView,
-} from 'react-native';
+import {View, StyleSheet, ScrollView} from 'react-native';
 import Icon from './Icon';
 import ImageInput from './ImageInput';
 
@@ -15,15 +11,14 @@ export default function ImageInputList({
 }) {
   const scrollView = useRef();
   return (
-      <View style={styles.container}>
+    <View style={styles.container}>
       <ScrollView
-      // horizontal
+        // horizontal
         ref={scrollView}
-        showsVerticalScrollIndicator = {false}
+        showsVerticalScrollIndicator={false}
         onContentSizeChange={() => scrollView.current.scrollToEnd()}
       >
-        {imageUris.map((image) => (
-
+        {imageUris.map(image => (
           <View key={image} style={isSwap ? null : styles.imagePadding}>
             <ImageInput
               imageUri={image}
@@ -33,22 +28,16 @@ export default function ImageInputList({
               imageUris.indexOf(image) == 0 &&
               imageUris.length === 2 && (
                 <Icon
-                image={require('../assets/icons/swap-icon.png')}
-                style={styles.swapIcon}
+                  image={require('../assets/icons/swap-icon.png')}
+                  style={styles.swapIcon}
                 />
-                )}
+              )}
           </View>
         ))}
 
         {isSwap && imageUris.length < 2 && (
-         
-          <ImageInput
-            onChangeImage={(uri) => onAddImage(uri)}
-            isSwap={isSwap}
-          />
-          
-        )
-        }
+          <ImageInput onChangeImage={uri => onAddImage(uri)} isSwap={isSwap} />
+        )}
       </ScrollView>
     </View>
   );

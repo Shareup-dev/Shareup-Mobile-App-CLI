@@ -137,8 +137,7 @@ export default function ShareupAuthentication() {
 
   // notification channels
 
-  const createChannels = () => {
-  };
+  const createChannels = () => {};
 
   // initial check if token exist
   useEffect(() => {

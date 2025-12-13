@@ -3,7 +3,7 @@
 
 const listeners = new Set();
 
-export const onUnauthorized = (cb) => {
+export const onUnauthorized = cb => {
   listeners.add(cb);
   return () => listeners.delete(cb);
 };
@@ -19,4 +19,4 @@ export const triggerUnauthorized = () => {
   }
 };
 
-export default { onUnauthorized, triggerUnauthorized };
+export default {onUnauthorized, triggerUnauthorized};

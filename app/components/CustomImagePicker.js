@@ -15,7 +15,11 @@ export default function CustomImagePicker({onCancel}) {
           left={
             <HeaderButton title="Cancel" isActive={true} onPress={onCancel} />
           }
-          middle={<HeaderTitle><Text>Photos</Text></HeaderTitle>}
+          middle={
+            <HeaderTitle>
+              <Text>Photos</Text>
+            </HeaderTitle>
+          }
           right={<HeaderButton title="Done" isActive={true} />}
           headerContainerStyle={styles.header}
         />
@@ -71,6 +75,6 @@ const styles = StyleSheet.create({
     height: '100%',
     margin: 0,
     padding: 0,
-  paddingTop: Platform.OS === 'ios' ? StatusBar.currentHeight : 0,
+    paddingTop: Platform.OS === 'ios' ? StatusBar.currentHeight : 0,
   },
 });

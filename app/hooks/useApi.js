@@ -14,7 +14,7 @@ export default function useApi(apiFunc) {
       return response;
     } catch (e) {
       setError(true);
-      return { ok: false, data: null, error: e };
+      return {ok: false, data: null, error: e};
     } finally {
       setLoading(false);
     }

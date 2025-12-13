@@ -13,7 +13,9 @@ class EmployeeService {
 
   async getEmployees(organizationId, page = 1, limit = 50) {
     try {
-      const response = await AuthAxios.get(`/employees?organizationId=${organizationId}&page=${page}&limit=${limit}`);
+      const response = await AuthAxios.get(
+        `/employees?organizationId=${organizationId}&page=${page}&limit=${limit}`,
+      );
       return response.data;
     } catch (error) {
       console.error('Error fetching employees:', error);
@@ -23,7 +25,10 @@ class EmployeeService {
 
   async updateEmployee(employeeId, employeeData) {
     try {
-      const response = await AuthAxios.put(`/employees/${employeeId}`, employeeData);
+      const response = await AuthAxios.put(
+        `/employees/${employeeId}`,
+        employeeData,
+      );
       return response.data;
     } catch (error) {
       console.error('Error updating employee:', error);
@@ -33,7 +38,9 @@ class EmployeeService {
 
   async updateEmployeeStatus(employeeId, status) {
     try {
-      const response = await AuthAxios.put(`/employees/${employeeId}/status`, { status });
+      const response = await AuthAxios.put(`/employees/${employeeId}/status`, {
+        status,
+      });
       return response.data;
     } catch (error) {
       console.error('Error updating employee status:', error);
@@ -43,7 +50,9 @@ class EmployeeService {
 
   async getEmployeeTimeEntries(employeeId, startDate, endDate) {
     try {
-      const response = await AuthAxios.get(`/employees/${employeeId}/time-entries?start=${startDate}&end=${endDate}`);
+      const response = await AuthAxios.get(
+        `/employees/${employeeId}/time-entries?start=${startDate}&end=${endDate}`,
+      );
       return response.data;
     } catch (error) {
       console.error('Error fetching employee time entries:', error);
@@ -53,7 +62,9 @@ class EmployeeService {
 
   async searchEmployees(query, organizationId) {
     try {
-      const response = await AuthAxios.get(`/employees/search?q=${query}&organizationId=${organizationId}`);
+      const response = await AuthAxios.get(
+        `/employees/search?q=${query}&organizationId=${organizationId}`,
+      );
       return response.data;
     } catch (error) {
       console.error('Error searching employees:', error);

@@ -53,7 +53,9 @@ class GroupService {
 
   async addMember(groupId, userId) {
     try {
-      const response = await AuthAxios.post(`/groups/${groupId}/members`, { userId });
+      const response = await AuthAxios.post(`/groups/${groupId}/members`, {
+        userId,
+      });
       return response.data;
     } catch (error) {
       console.error('Error adding group member:', error);
@@ -63,7 +65,9 @@ class GroupService {
 
   async removeMember(groupId, userId) {
     try {
-      const response = await AuthAxios.delete(`/groups/${groupId}/members/${userId}`);
+      const response = await AuthAxios.delete(
+        `/groups/${groupId}/members/${userId}`,
+      );
       return response.data;
     } catch (error) {
       console.error('Error removing group member:', error);

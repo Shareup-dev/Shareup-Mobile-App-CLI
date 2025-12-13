@@ -109,7 +109,8 @@ export default function AddCommentsOnReels({navigation, route}) {
 
         <TouchableOpacity
           style={styles.menu}
-          onPress={_ => setEditComment(true)}>
+          onPress={_ => setEditComment(true)}
+        >
           <View>
             <Text style={styles.menuText}>Edit</Text>
             <Text>Edit the comment</Text>
@@ -118,7 +119,8 @@ export default function AddCommentsOnReels({navigation, route}) {
         </TouchableOpacity>
         <TouchableOpacity
           style={styles.menu}
-          onPress={_ => deleteCommentHandler(selectedComment?.id)}>
+          onPress={_ => deleteCommentHandler(selectedComment?.id)}
+        >
           <View>
             <Text style={styles.menuText}>Delete</Text>
             <Text>Delete this comment</Text>
@@ -170,7 +172,8 @@ export default function AddCommentsOnReels({navigation, route}) {
           borderBottomWidth: 1,
           flexDirection: 'row',
           alignItems: 'center',
-        }}>
+        }}
+      >
         <UserProfilePicture
           size={45}
           style={{marginHorizontal: 15}}
@@ -185,14 +188,16 @@ export default function AddCommentsOnReels({navigation, route}) {
               borderRadius: 15,
               maxWidth: '90%',
               minWidth: '50%',
-            }}>
+            }}
+          >
             <Text
               style={{
                 fontSize: 13,
                 fontWeight: '600',
                 color: '#00000095',
                 marginVertical: 3,
-              }}>
+              }}
+            >
               {`${firstName} ${lastName}`}
             </Text>
             <Text style={{fontWeight: '600', color: '#333', fontSize: 13}}>
@@ -219,7 +224,8 @@ export default function AddCommentsOnReels({navigation, route}) {
           marginHorizontal: 10,
           justifyContent: 'space-between',
           flex: 1,
-        }}>
+        }}
+      >
         <FlatList
           data={comments}
           key={(item, i) => i.toString()}
@@ -237,7 +243,8 @@ export default function AddCommentsOnReels({navigation, route}) {
         <View
           style={{
             marginBottom: '5%',
-          }}>
+          }}
+        >
           <CommentTextField
             onForwardPress={addComment}
             value={comment}
@@ -261,7 +268,8 @@ export default function AddCommentsOnReels({navigation, route}) {
                 paddingHorizontal: 15,
                 borderRadius: 5,
                 marginVertical: 5,
-              }}>
+              }}
+            >
               <Text style={{color: '#fff', fontWeight: '600'}}>Update</Text>
             </TouchableOpacity>
           </View>

@@ -1,9 +1,9 @@
 /* eslint-disable no-unused-vars */
-import React from "react";
-import { View, StyleSheet } from "react-native";
+import React from 'react';
+import {View, StyleSheet} from 'react-native';
 
-import Button from "../buttons/LinkButton";
-import colors from "../../config/colors";
+import Button from '../buttons/LinkButton';
+import colors from '../../config/colors';
 
 export default function HeaderButton({
   title,
@@ -23,6 +23,6 @@ export default function HeaderButton({
 }
 
 const styles = StyleSheet.create({
-  activeButton: { color: colors.iondigoDye },
-  inactiveButton: { color: colors.dimGray },
+  activeButton: {color: colors.iondigoDye},
+  inactiveButton: {color: colors.dimGray},
 });
