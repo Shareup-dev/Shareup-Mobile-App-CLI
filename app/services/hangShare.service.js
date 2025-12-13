@@ -13,6 +13,9 @@ class HangShareService {
   deleteHang = (uid, hsid) =>
     AuthAxios.delete(`hangshare/${uid}/delete/${hsid}`);
   getHangShareByID = id => AuthAxios.get(`hangshare/${id}`);
+  // Attempt to fetch saved hang shares for a user. Backend endpoint name may vary;
+  // this is a best-effort helper. Saved-post UI already falls back to `postService`.
+  getSavedPost = uid => AuthAxios.get(`${uid}/getSavedHangs`);
   likePost = (uid, pid, emoji) =>
     AuthAxios.put(`hangshare/${uid}/like-unlike/${pid}`, {emoji: emoji});
   acceptHang = (hsid, uid, data) =>
