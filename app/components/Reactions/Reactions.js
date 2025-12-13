@@ -5,7 +5,7 @@ import React, {useContext, useEffect, useRef, useState} from 'react';
 
 import {Texts} from '../../Materials/Text';
 import {Gesture, GestureDetector} from 'react-native-gesture-handler';
-import reactions, {findEmoji} from '../../Constants/reactions';
+import reactions, {findEmoji} from '../../Constants/reactions.constants';
 import postService from '../../services/post.service';
 import AuthContext from '../../Contexts/authContext';
 import Icon from '../Icon';

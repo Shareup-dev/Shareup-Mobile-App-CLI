@@ -11,8 +11,8 @@ export default function AddPostButton({ onPress }) {
         <Icon
           image={
             isReelScreen
-              ? require("../assets/tab-navigation-icons/aperture-icon.png")
-              : require("../assets/tab-navigation-icons/add-icon.png")
+              ? require("../assets/icons/aperture-icon.png")
+              : require("../assets/icons/add-icon.png")
           }
           backgroundColor={null}
           backgroundSizeRatio={1}

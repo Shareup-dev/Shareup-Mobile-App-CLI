@@ -23,19 +23,19 @@ export default function CustomHeaderBar({navigation}) {
       <View style={styles.headerRight}>
         <IconButton
           style={styles.iconButton}
-          image={require('../assets/tab-navigation-icons/aperture-icon.png')}
+          image={require('../assets/icons/aperture-icon.png')}
           size={size}
           onPress={() => navigation.navigate(routes.MY_REELS)}
         />
         <IconButton
           style={styles.iconButton}
-          image={require('../assets/tab-navigation-icons/share-icon.png')}
+          image={require('../assets/icons/share-icon.png')}
           size={size}
           onPress={() => navigation.navigate(routes.MESSAGES_NAVIGATOR)}
         />
         <IconButton
           style={styles.iconButton}
-          image={require('../assets/tab-navigation-icons/user-icon.png')}
+          image={require('../assets/icons/user-icon.png')}
           size={size}
           onPress={() =>
             navigation.navigate(routes.USER_PROFILE, {

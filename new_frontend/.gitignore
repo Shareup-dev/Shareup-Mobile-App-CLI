@@ -1,0 +1,22 @@
+# React Native
+node_modules/
+android/build/
+ios/build/
+*.keystore
+
+# Bundles and caches
+*.bundle
+.gradle/
+.jest-cache/
+.cache/
+
+# Editor
+.vscode/
+.idea/
+
+# Logs
+logs/
+*.log
+
+# macOS
+.DS_Store

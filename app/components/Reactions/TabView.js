@@ -11,7 +11,7 @@ import React, {useState} from 'react';
 import {Texts} from '../../Materials/Text';
 import colors from '../../config/colors';
 import BetterImage from '../betterImage/BetterImage';
-import {findEmoji} from '../../Constants/reactions';
+import {findEmoji} from '../../Constants/reactions.constants';
 
 // const {width} = Dimensions.get('window');
 

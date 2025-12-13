@@ -2,7 +2,7 @@
 import {/* ColorValue, */ StyleSheet, View /* , ViewStyle */} from 'react-native';
 import React, {useEffect, useState} from 'react';
 import {Texts} from '../../Materials/Text';
-import {findEmoji} from '../../Constants/reactions';
+import {findEmoji} from '../../Constants/reactions.constants';
 import Icon from '../Icon';
 import {TouchableOpacity} from 'react-native';
 import routes from '../../navigation/routes';
