@@ -1,0 +1,21 @@
+default_platform(:android)
+
+platform :android do
+  desc "Build Android release via Gradle"
+  lane :build_release do
+    gradle(task: 'assembleRelease')
+  end
+
+  desc "Run Android unit tests"
+  lane :test do
+    gradle(task: 'test')
+  end
+end
+
+platform :ios do
+  desc "iOS placeholder lane — configure codesigning and provisioning"
+  lane :build_simulator do
+    cocoapods
+    build_app(scheme: "shareup", export_method: "development", workspace: "ios/shareup.xcworkspace")
+  end
+end
