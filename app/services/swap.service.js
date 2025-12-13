@@ -17,6 +17,6 @@ class SwapService {
   getSavedPost = uid => AuthAxios.get(`${uid}/getSavedSwaps`);
   // Accept a swap offer - backend endpoint may be `swaps/accept/:sid/:uid`
   acceptSwap = (sid, uid, data) =>
-    AuthAxios({ url: `swaps/accept/${sid}/${uid}`, method: 'put', params: data });
+    AuthAxios({url: `swaps/accept/${sid}/${uid}`, method: 'put', params: data});
 }
 export default new SwapService();
