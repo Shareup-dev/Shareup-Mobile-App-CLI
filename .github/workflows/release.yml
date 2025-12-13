@@ -1,0 +1,61 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  release-build:
+    name: Build & Publish Release Artifacts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+      - name: Run lint and tests
+        run: |
+          yarn lint
+          yarn test --ci --runInBand
+      - name: Build Android release (unsigned)
+        run: |
+          cd android
+          ./gradlew assembleRelease -x lint
+        continue-on-error: true
+      - name: Upload APK
+        if: success() && (exists('android/app/build/outputs/apk/release/app-release.apk'))
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v1
+        with:
+          tag_name: ${{ github.ref }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  ios-artifacts:
+    name: iOS Build (macOS, optional signing)
+    runs-on: macos-latest
+    needs: release-build
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install dependencies
+        run: |
+          yarn install --frozen-lockfile
+          cd ios
+          pod install --repo-update
+      - name: Build iOS (simulator)
+        run: |
+          cd ios
+          xcodebuild -workspace shareup.xcworkspace -scheme shareup -sdk iphonesimulator -destination 'platform=iOS Simulator,name=iPhone 14' build
+        continue-on-error: true
