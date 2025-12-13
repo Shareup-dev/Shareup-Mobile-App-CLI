@@ -18,6 +18,14 @@ jobs:
           node-version: '20'
       - name: Install dependencies
         run: yarn install --frozen-lockfile
+      - name: Patch react-native jest mock (CI workaround)
+        run: |
+          if [ -f node_modules/react-native/jest/mock.js ]; then
+            echo "Patching react-native/jest/mock.js with repo mock to avoid Flow parse issues"
+            cp __mocks__/react-native_jest_mock.js node_modules/react-native/jest/mock.js || true
+          else
+            echo "No react-native jest mock found in node_modules; skipping patch"
+          fi
       - name: Run Prettier check
         run: npx prettier --check "app/**/*.{js,jsx,ts,tsx,md,json}"
       - name: Run ESLint
