@@ -25,7 +25,7 @@ export default function ProfileTop({
   setUserStatus,
   loading,
 }) {
-  console.log(user);
+  // user object available for debugging when needed
 
   const tabes = [
     {name: 'Friends'},

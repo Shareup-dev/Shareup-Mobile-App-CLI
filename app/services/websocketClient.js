@@ -59,16 +59,17 @@ const connect = async (token, opts = {}) => {
         reconnection: false,
       });
 
+
       socket.on('connect', () => {
         emitLocal('connect', {id: socket.id});
         if (process.env.NODE_ENV === 'development')
-          console.log('[ws] connected', socket.id);
+          console.debug('[ws] connected', socket.id);
       });
 
       socket.on('disconnect', reason => {
         emitLocal('disconnect', reason);
         if (process.env.NODE_ENV === 'development')
-          console.log('[ws] disconnect', reason);
+          console.debug('[ws] disconnect', reason);
       });
 
       socket.on('notification', data => emitLocal('notification', data));
@@ -94,7 +95,7 @@ const connect = async (token, opts = {}) => {
       attempt += 1;
       const backoff = Math.min(1000 * 2 ** attempt, 8000);
       if (process.env.NODE_ENV === 'development')
-        console.log(`[ws] retry attempt ${attempt}, backoff ${backoff}ms`);
+        console.debug(`[ws] retry attempt ${attempt}, backoff ${backoff}ms`);
       await wait(backoff);
     } catch (e) {
       // swallow and retry

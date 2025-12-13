@@ -47,9 +47,7 @@ const PostActions = ({
 
   useEffect(() => {
     if (postData?.feelings) {
-      console.log(postData.feelings);
       const item = feelings.filter(item => postData.feelings === item.name);
-      console.log(postData.feelings, item[0]);
       setFeel(item[0]);
     } else if (postData?.activity) {
       const activityItem = activities.filter(
