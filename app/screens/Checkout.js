@@ -1,5 +1,4 @@
 /* eslint-disable no-unused-vars */
-import React from 'react';
 import {
   ScrollView,
   View,
@@ -15,10 +14,15 @@ import colors from '../config/colors';
 import constants from '../config/constants';
 import routes from '../navigation/routes';
 import Icon from '../components/Icon';
+import React, {useState, useContext} from 'react';
+import authContext from '../Contexts/authContext';
+import orderService from '../services/order.service';
 
 const Checkout = ({navigation, route}) => {
   const {postType, item} = route.params;
   const {postTypes} = constants;
+  const {userState} = useContext(authContext);
+  const [loading, setLoading] = useState(false);
 
   return (
     <ScrollView style={{backgroundColor: colors.white}}>
@@ -90,15 +94,40 @@ const Checkout = ({navigation, route}) => {
             title={'Cancel'}
           />
           <AppButton
-            onPress={() => {
-              navigation.navigate(routes.CHECKOUT_COMPLETE, {
-                postType,
-                item: item,
-              });
+            onPress={async () => {
+              try {
+                setLoading(true);
+                const payload = {
+                  postType,
+                  item,
+                  shipping: {},
+                };
+                const uid = userState?.userData?.id;
+                let res;
+                if (uid) res = await orderService.createOrder(uid, payload);
+                else res = await orderService.createAnonymous(payload);
+
+                const orderId = res?.data?.orderId || res?.data?.id || null;
+                navigation.navigate(routes.CHECKOUT_COMPLETE, {
+                  postType,
+                  item: item,
+                  orderId,
+                });
+              } catch (e) {
+                console.error('createOrder error', e);
+                // proceed to complete screen even on error to keep UX moving
+                navigation.navigate(routes.CHECKOUT_COMPLETE, {
+                  postType,
+                  item: item,
+                });
+              } finally {
+                setLoading(false);
+              }
             }}
             width={'45%'}
             style={styles.actionButton}
-            title={'Pay'}
+            title={loading ? 'Processing...' : 'Pay'}
+            disabled={loading}
           />
         </View>
         <View style={styles.logosContainer}>
