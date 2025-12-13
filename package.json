@@ -9,6 +9,7 @@
     "test": "jest",
     "lint": "eslint app/ --ext .js,.jsx,.ts,.tsx",
     "lint:md": "markdownlint -c .markdownlint.json -i .markdownlintignore '**/*.md' || true",
+    "check-routes": "node scripts/check-routes.js",
     "android:clean": "cd android && ./gradlew clean",
     "android:build": "cd android && ./gradlew assembleRelease",
     "android:bundle": "cd android && ./gradlew bundleRelease",
