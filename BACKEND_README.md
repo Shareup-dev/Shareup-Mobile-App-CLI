@@ -8,7 +8,7 @@ ShareUpTime Mobile App is a comprehensive React Native application integrated wi
 
 ### Backend Infrastructure
 
-- **Base URL**: `https://shareuptime.com/api`
+- **Base URL**: `<https://shareuptime.com/api`>
 - **Authentication**: JWT Token-based authentication
 - **Real-time Communication**: WebSocket integration
 - **Deep Links**: `shareuptime://` protocol support
@@ -31,14 +31,15 @@ ShareUpTime Mobile App is a comprehensive React Native application integrated wi
 
 ### Auth Endpoints
 
-```
+```http
 POST /auth/login
 POST /auth/register
 POST /auth/refresh
 POST /auth/logout
 GET  /auth/profile
 PUT  /auth/profile
-```
+
+```http
 
 ## API Services
 
@@ -62,17 +63,18 @@ PUT  /auth/profile
 ```javascript
 const API_CONFIG = {
   development: {
-    baseURL: 'https://shareuptime.com/api',
+    baseURL: '<https://shareuptime.com/api',>
     timeout: 30000,
     websocketURL: 'wss://shareuptime.com/ws'
   },
   production: {
-    baseURL: 'https://shareuptime.com/api',
+    baseURL: '<https://shareuptime.com/api',>
     timeout: 30000,
     websocketURL: 'wss://shareuptime.com/ws'
   }
 };
-```
+
+```text
 
 ## Real-time Features
 
@@ -134,7 +136,8 @@ const API_CONFIG = {
     <category android:name="android.intent.category.BROWSABLE" />
     <data android:scheme="shareuptime" />
 </intent-filter>
-```
+
+```text
 
 ### Supported Deep Links
 
@@ -174,12 +177,13 @@ const API_CONFIG = {
 ```javascript
 // app/config/settings.js
 export const API_SETTINGS = {
-  BASE_URL: 'https://shareuptime.com/api',
+  BASE_URL: '<https://shareuptime.com/api',>
   WS_URL: 'wss://shareuptime.com/ws',
   TIMEOUT: 30000,
   RETRY_ATTEMPTS: 3
 };
-```
+
+```text
 
 ### Key Dependencies
 

@@ -4,19 +4,22 @@
 
 ```bash
 npm ci
-```
 
-2. Start Metro
+```text
+
+1. Start Metro
 
 ```bash
 npm start
-```
 
-3. Run on device/emulator
+```text
+
+1. Run on device/emulator
 
 ```bash
 npm run android
 npm run ios
-```
+
+```text
 
 Notes: Use Node 20 (recommended) — the project contains packages that expect Node >= 20.

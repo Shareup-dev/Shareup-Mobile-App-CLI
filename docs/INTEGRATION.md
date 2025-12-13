@@ -8,24 +8,27 @@ Files
 How to run
 1. Copy `.env.example` to `.env` and set these environment variables:
 
-```
-API_URL=https://www.shareuptime.com
-TEST_EMAIL=you@example.com
+```text
+API_URL=<https://www.shareuptime.com>
+TEST_EMAIL=<y<ou@example.co>m>
 TEST_PASSWORD=secret
-```
 
-2. Install dependencies if you haven't already:
+```text
+
+1. Install dependencies if you haven't already:
 
 ```bash
 npm ci
 npm install dotenv axios --no-save
-```
 
-3. Run the script:
+```text
+
+1. Run the script:
 
 ```bash
 node scripts/integration/auth_profile_smoke.js
-```
+
+```text
 
 Security and safety
 - Use a dedicated test account when running this script. Do not run it with admin credentials or production user accounts with sensitive data.
@@ -38,7 +41,7 @@ Backend reference
 
 This frontend is intended to work with the ShareUpTime backend documented at:
 
-https://github.com/Shareup-dev/shareuptime-social-media/blob/main/backend/README.md
+<https://github.com/Shareup-dev/shareuptime-social-media/blob/main/backend/README.md>
 
 Status note: the modernization work integrating the frontend with the backend has been merged into the `dev` branch. Use `dev` for the latest integration-ready code.
 

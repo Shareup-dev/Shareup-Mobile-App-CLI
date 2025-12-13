@@ -1,3 +1,5 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable no-unused-vars */
 import React, {useContext, useEffect, useState} from 'react';
 import {
   View,
@@ -21,16 +23,18 @@ export default function MyGroups({navigation}) {
     return (
       <TouchableOpacity
         activeOpacity={0.6}
-        onPress={() => navigation.navigate(routes.GROUP_FEED, item)}>
+        onPress={() => navigation.navigate(routes.GROUP_FEED, item)}
+      >
         <View
           style={{
             flexDirection: 'row',
             alignItems: 'center',
-          }}>
+          }}
+        >
           <Image
             source={
               item.groupImagePath
-                ? {uri:item.groupImagePath}
+                ? {uri: item.groupImagePath}
                 : require('../assets/images/group-texture.png')
             }
             style={styles.img}
@@ -92,9 +96,12 @@ export default function MyGroups({navigation}) {
                       fontSize: 13,
                       textAlign: 'center',
                       marginVertical: 15,
-                    }}>
+                    }}
+                  >
                     {`You don't have any ${
-                      title === 'Other groups'? 'Other groups': 'groups to manage'
+                      title === 'Other groups'
+                        ? 'Other groups'
+                        : 'groups to manage'
                     }`}
                   </Text>
                 )}

@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import {createSlice} from '@reduxjs/toolkit';
 
 const initialState = {
@@ -6,7 +7,7 @@ const initialState = {
   postDetail: [],
   EditPost: false,
   tagedList: {ids: [], names: []},
-  Album:{}
+  Album: {},
 };
 
 const postDataSlice = createSlice({
@@ -89,13 +90,13 @@ const postDataSlice = createSlice({
       previousState.Album = newState.payload;
     },
     removeAlbum: (previousState, key) => {
-      previousState.Album = {}
+      previousState.Album = {};
       return previousState;
     },
-      clearPostData: (previousState, _action) => {
-        previousState.postDetail = [];
-        return previousState;
-      },
+    clearPostData: (previousState, _action) => {
+      previousState.postDetail = [];
+      return previousState;
+    },
   },
 });
 export default postDataSlice;

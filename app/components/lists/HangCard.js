@@ -1,11 +1,11 @@
-import React from "react";
-import { View, StyleSheet, Text, TouchableWithoutFeedback } from "react-native";
+import React from 'react';
+import {View, StyleSheet, Text, TouchableWithoutFeedback} from 'react-native';
 
-import colors from "../../config/colors";
-import Icon from "../Icon";
-import defaultStyles from "../../config/GlobalStyles";
+import colors from '../../config/colors';
+import Icon from '../Icon';
+import defaultStyles from '../../config/GlobalStyles';
 
-export default function HangCard({ title, image, onPress }) {
+export default function HangCard({title, image, onPress}) {
   return (
     <TouchableWithoutFeedback onPress={onPress}>
       <View style={[styles.container, defaultStyles.lightShadow]}>
@@ -18,13 +18,13 @@ export default function HangCard({ title, image, onPress }) {
 
 const styles = StyleSheet.create({
   container: {
-    alignItems: "center",
+    alignItems: 'center',
     backgroundColor: colors.white,
     borderColor: colors.lighterGray,
     borderRadius: 5,
     borderWidth: 1,
     height: 100,
-    justifyContent: "center",
+    justifyContent: 'center',
     margin: 10,
     width: 100,
   },

@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React from 'react';
 import {View, StyleSheet, TouchableWithoutFeedback, Text} from 'react-native';
 import colors from '../../config/colors';

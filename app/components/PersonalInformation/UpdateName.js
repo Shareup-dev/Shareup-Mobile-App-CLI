@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import {Formik} from 'formik';
 import React, {useContext, useState} from 'react';
 import {
@@ -7,7 +8,7 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
-  TouchableWithoutFeedback,
+  // TouchableWithoutFeedback,
   Keyboard,
 } from 'react-native';
 import AuthContext from '../../Contexts/authContext';
@@ -32,7 +33,6 @@ export default function UpdateName({navigation}) {
       .editProfile(username, values)
       .then(({status, data}) => {
         if (status === 200) {
-
           authActions.updateUserInfo(data);
           setLoading(false);
           navigation.goBack();
@@ -54,13 +54,15 @@ export default function UpdateName({navigation}) {
       />
       {loading && <Loading text="Saving.." modal />}
       <TouchableOpacity
-      activeOpacity={1}
+        activeOpacity={1}
         style={{flex: 1}}
-        onPress={_ => Keyboard.dismiss()}>
+        onPress={_ => Keyboard.dismiss()}
+      >
         <Formik
           initialValues={userData}
           onSubmit={handleSubmit}
-          validationSchema={validation}>
+          validationSchema={validation}
+        >
           {({values, handleChange, handleSubmit, handleBlur, errors}) => (
             <View style={styles.card}>
               <Text style={styles.label}>First Name</Text>
@@ -68,13 +70,19 @@ export default function UpdateName({navigation}) {
                 value={values['firstName']}
                 onBlur={handleBlur('firstName')}
                 onChangeText={handleChange('firstName')}
-                style={[styles.input,{borderColor: errors['firstName'] ? "crimson":"#cacaca" }]}
+                style={[
+                  styles.input,
+                  {borderColor: errors['firstName'] ? 'crimson' : '#cacaca'},
+                ]}
               />
               {/* <Text style={styles.error}>{errors['firstName']}</Text> */}
 
               <Text style={styles.label}>Last Name</Text>
               <TextInput
-                style={[styles.input,{borderColor: errors['lastName'] ? "crimson":"#cacaca" }]}
+                style={[
+                  styles.input,
+                  {borderColor: errors['lastName'] ? 'crimson' : '#cacaca'},
+                ]}
                 value={values['lastName']}
                 onBlur={handleBlur('lastName')}
                 onChangeText={handleChange('lastName')}

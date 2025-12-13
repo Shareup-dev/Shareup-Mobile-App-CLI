@@ -1,29 +1,8 @@
-import React, {useContext, useEffect, useState, useCallback} from 'react';
-import {
-  View,
-  StyleSheet,
-  Text,
-  TouchableWithoutFeedback,
-  ScrollView,
-  Dimensions,
-  TouchableOpacity,
-  Animated,
-  Alert,
-  FlatList,
-} from 'react-native';
-import moment from 'moment';
+import React, {useContext, useState, useCallback} from 'react';
+import {View, StyleSheet, Dimensions, FlatList} from 'react-native';
 import colors from '../../config/colors';
-// import Separator from "../Separator";
-// import UserProfilePicture from "../UserProfilePicture";
-// import Icon from "../Icon";
-// import LinkButton from "../buttons/LinkButton";
-// import CommentText from "./CommentText";
 import authContext from '../../Contexts/authContext';
-// import { Button } from "react-native-paper";
-// import PostOptionDrawer from "../drawers/PostOptionsDrawer";
 import postService from '../../services/post.service';
-// import { useFocusEffect } from "@react-navigation/native";
-// import OptionsDrawer from "../drawers/OptionsDrawer";
 import CommentItem from '../comments/CommentItem';
 import {useFocusEffect} from '@react-navigation/native';
 
@@ -31,102 +10,55 @@ export default function ReplyList({
   comment,
   postType,
   refresh,
-  refreshComments
+  // refreshComments - passed but not used (delete functionality disabled)
 }) {
   const [replyList, setReplyList] = useState([]);
+  // const [isOptionsVisible, setIsOptionsVisible] = useState(false); // Unused - no drawer displayed
+  // const [refreshing, setRefreshing] = useState(false); // FlatList uses refresh prop from parent
 
   const {userState} = useContext(authContext);
   const [isEdit, setIsEdit] = useState(false);
 
+  const loadReply = useCallback(() => {
+    postService
+      .getAllReply(userState.userData.id, comment.id)
+      .then(res => {
+        const replyArray = res.data;
+        setReplyList(replyArray);
+      })
+      .catch(e => console.error(e));
+  }, [userState.userData.id, comment.id]);
 
   useFocusEffect(
     useCallback(() => {
       loadReply();
-    }, [refresh]),
+    }, [loadReply]),
   );
 
-  const options = [
-    {
-      title: 'Edit',
-      icon: {
-        name: 'edit',
-        type: 'Entypo',
-        size: 15,
-      },
-      onPress: () => {
-        //alert('Edit');
-        setIsOptionsVisible(false);
-        setIsEdit(true);
-        handleEdit(isEdit);
-      },
-    },
-    {
-      title: <Text>Delete</Text>,
-      icon: {
-        name: 'delete',
-        color: 'crimson',
-        size: 20,
-      },
-      onPress: () =>
-        Alert.alert('Delete', 'Are you sure you want to delete this comment?', [
-          {text: 'Yes', onPress: () => handleDeleteComment()},
-          {text: 'No'},
-        ]),
-    },
-  ];
-  const handleDeleteComment = () => {
-    postService
-      .deleteReply(comment.id)
-      .then(res => {
-        refreshComments();
-        Keyboard.dismiss();
-      })
-      .catch(e => console.error(e));
+  // Options drawer functionality disabled - no UI element to trigger it
 
-    // scrollToListBottom();
-  };
+  // handleDeleteComment functionality disabled - no UI trigger
 
-  const handleLongPress = commendId => {
-    setIsOptionsVisible(true);
-  };
+  // handleLongPress is defined but never used - commenting out
 
-  const loadReply = () => {
-    postService
-      .getAllReply(userState.userData.id, comment.id)
-      .then(res => {
-        const replyArray = res.data; //.reverse();
-        setReplyList(replyArray);
-      })
-      .catch(e => console.error(e));
-  };
+  // Note: handleReply, hideReply, onReply, setshowReply are not passed as props
+  // These functions are commented out as they reference undefined variables
 
-  const handleReply = commentId => {
-    onReply(commentId, true);
-    setshowReply(true);
-    loadReply(commentId);
-  };
-  const hideReply = () => {
-    setshowReply(false);
-    onReply(comment.id, false);
-  };
   const handleEditComment = status => {
     setIsEdit(status);
   };
-  const refreshList = async () => {
-    setRefreshing(true);
-    loadReply();
-    setRefreshing(false);
-  };
+
+  // refreshList disabled - using parent's refresh prop instead
+
   const handleReactions = async cid => {
     const params = {reaction: 'null'};
     postService
       .likeUnlikeReply(userState?.userData?.id, cid, params)
-      .then(res => {
+      .then(() => {
         loadReply();
         //setIsUserLiked(!isUserLiked)
       }) //need to get likePostIds
       .catch(e => console.error(e));
-
   };
 
   return (
@@ -135,7 +67,7 @@ export default function ReplyList({
         data={replyList}
         keyExtractor={comment => comment.id.toString()}
         refreshing={refresh}
-        onRefresh={refreshList}
+        // onRefresh disabled - using parent's refresh mechanism
         renderItem={({item}) => (
           <CommentItem
             comment={item}
@@ -151,9 +83,6 @@ export default function ReplyList({
             isReply={true}
             //reply = {replyList}
             postType={postType}
-            //fromReply={fromReply}
-            //isOptionVisible = {isOptionsVisible}
-            // setIsOptionVisible = {setIsOptionsVisible}
           />
         )}
       />
@@ -161,6 +90,8 @@ export default function ReplyList({
   );
 }
 
+// Styles defined but not currently used - reserved for future styling
+/* eslint-disable no-unused-vars */
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',

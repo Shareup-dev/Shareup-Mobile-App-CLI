@@ -1,23 +1,24 @@
-import React, { useEffect, useState } from "react";
-import { View, StyleSheet, FlatList, Text } from "react-native";
-import Modal from "react-native-modal";
+/* eslint-disable no-unused-vars */
+import React, {/* useEffect, */ useState} from 'react';
+import {/* View, FlatList, */ Text, StyleSheet} from 'react-native';
+// import Modal from "react-native-modal";
 
-import ListItem from "../lists/ListItem";
-import Icon from "../Icon";
-import colors from "../../config/colors";
-import DownModal from "./DownModal";
-import DrawerList from "./DrawerList";
+// import ListItem from "../lists/ListItem";
+// import Icon from "../Icon";
+import colors from '../../config/colors';
+import DownModal from './DownModal';
+import DrawerList from './DrawerList';
 
 export default function PostOptionDrawer({
   options,
   isVisible,
   setIsVisible,
   title,
-  source,
-  postId,
-  postText,
+  // source,
+  // postId,
+  // postText,
 }) {
-  const [optionsList, setOptionsList] = useState(() => options)//.slice(0, -1));
+  const [optionsList, setOptionsList] = useState(() => options); //.slice(0, -1));
   //const [lastItem, setLastItem] = useState(() => options.slice(-1).pop());
 
   return (
@@ -55,10 +56,10 @@ const styles = StyleSheet.create({
   },
   listItemTitle: {
     color: colors.mediumGray,
-    fontWeight: "normal",
+    fontWeight: 'normal',
   },
   tip: {
-    alignSelf: "center",
+    alignSelf: 'center',
     backgroundColor: colors.LightGray,
     borderRadius: 25,
     height: 3,

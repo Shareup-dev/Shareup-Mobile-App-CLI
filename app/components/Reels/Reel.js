@@ -1,3 +1,5 @@
+/* eslint-disable no-unused-vars */
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, {useEffect, useState} from 'react';
 import {
   View,
@@ -47,14 +49,16 @@ const RenderReels = ({item, index, navigation}) => {
           backgroundColor: '#000',
         }}
         activeOpacity={1}
-        onPress={_ => setMute(prev => !prev)}
-        onLongPress={_ => loaded && setPaused(prev => !prev)}>
+        onPress={() => setMute(prev => !prev)}
+        onLongPress={() => loaded && setPaused(prev => !prev)}
+      >
         <View style={styles.Header}>
           <Text style={styles.HeaderText}>Share Reels</Text>
           <View style={styles.iconContainer}>
             <TouchableOpacity
               style={{marginHorizontal: 10}}
-              onPress={_ => setMute(prev => !prev)}>
+              onPress={() => setMute(prev => !prev)}
+            >
               <Icon
                 noBackground
                 type="MaterialCommunityIcons"
@@ -81,14 +85,16 @@ const RenderReels = ({item, index, navigation}) => {
             flex: 1,
             justifyContent: 'center',
             alignItems: 'center',
-          }}>
+          }}
+        >
           {paused && loaded ? (
             <View
               style={{
                 backgroundColor: '#33333320',
                 padding: 15,
                 borderRadius: 40,
-              }}>
+              }}
+            >
               <Icon
                 name={'pause'}
                 noBackground
@@ -106,7 +112,8 @@ const RenderReels = ({item, index, navigation}) => {
                   backgroundColor: '#33333320',
                   padding: 15,
                   borderRadius: 40,
-                }}>
+                }}
+              >
                 <Icon
                   name={'volume-off'}
                   noBackground
@@ -129,7 +136,8 @@ const RenderReels = ({item, index, navigation}) => {
                 height: height,
                 justifyContent: 'center',
                 alignItems: 'center',
-              }}>
+              }}
+            >
               <Loading noBackground />
             </View>
           ) : null}

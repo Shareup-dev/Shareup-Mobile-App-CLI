@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React from 'react';
 import {View, StyleSheet} from 'react-native';
 import {RadioButton, Text} from 'react-native-paper';
@@ -33,7 +34,11 @@ export default function ChoosePrivacyDrawer({
             backgroundColor={colors.white}
           />
         }
-  middle={<HeaderTitle><Text>Group Privacy</Text></HeaderTitle>}
+        middle={
+          <HeaderTitle>
+            <Text>Group Privacy</Text>
+          </HeaderTitle>
+        }
         backgroundColor={colors.white}
         right={
           <HeaderButton onPress={handleAddGroup} title="Done" isActive={true} />
@@ -45,7 +50,8 @@ export default function ChoosePrivacyDrawer({
           setValue(newValue);
           setPrivacy(newValue);
         }}
-        value={value}>
+        value={value}
+      >
         <View style={styles.radioGroupWrapper}>
           <View style={styles.radioButtonItemWrapper}>
             <Icon
@@ -62,7 +68,7 @@ export default function ChoosePrivacyDrawer({
               labelStyle={styles.RadioLabelStyle}
             />
             <Text style={styles.radioButtonDescription}>
-              Anyone on or off Shareup
+              Anyone on or off ShareUpTime
             </Text>
           </View>
           <View style={styles.separator} />

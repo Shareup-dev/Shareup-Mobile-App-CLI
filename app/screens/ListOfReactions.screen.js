@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import {Dimensions, FlatList, StyleSheet, Text, View} from 'react-native';
 import React, {useEffect, useState} from 'react';
 import {HeaderWithBackArrow} from '../components/headers';

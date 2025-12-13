@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, {useEffect, useState} from 'react';
 import {
   StyleSheet,
@@ -8,6 +9,7 @@ import {
 } from 'react-native';
 import Video from 'react-native-video';
 import {MaterialCommunityIcons} from 'react-native-vector-icons';
+import * as ImagePicker from 'react-native-image-picker';
 
 import colors from '../config/colors';
 import Icon from './Icon';
@@ -21,7 +23,7 @@ export default function ImageInput({imageUri, onChangeImage, isSwap}) {
   //   const {granted} = await ImagePicker.requestCameraPermissionsAsync();
   //   if (!granted) alert('You need to enable permission to access the library');
   // };
-  
+
   const onPress = () => {
     if (!imageUri) selectImage();
     else
@@ -44,10 +46,9 @@ export default function ImageInput({imageUri, onChangeImage, isSwap}) {
       console.error('Error reading an image', error);
     }
   };
-  
+
   const type = imageUri?.split('.').pop();
-  
-  
+
   return (
     <View style={styles.container}>
       {imageUri ? (
@@ -62,18 +63,18 @@ export default function ImageInput({imageUri, onChangeImage, isSwap}) {
             size={25}
             onPress={onPress}
           />
-          { type === "image" || type === "jpg"
-          ?<Image source={{uri: imageUri}} style={styles.Image} />
-          :<Video
-          resizeMode={'contain'}
-          style={[styles.Image]}
-          source={{
-            uri: imageUri,
-          }}
-          repeat={true}
-        />
-
-          }
+          {type === 'image' || type === 'jpg' ? (
+            <Image source={{uri: imageUri}} style={styles.Image} />
+          ) : (
+            <Video
+              resizeMode={'contain'}
+              style={[styles.Image]}
+              source={{
+                uri: imageUri,
+              }}
+              repeat={true}
+            />
+          )}
         </>
       ) : (
         isSwap && (
@@ -84,7 +85,7 @@ export default function ImageInput({imageUri, onChangeImage, isSwap}) {
             />
           </TouchableWithoutFeedback>
         )
-      )} 
+      )}
     </View>
   );
 }
@@ -115,6 +116,6 @@ const styles = StyleSheet.create({
     zIndex: -10,
     width: '100%',
     height: '100%',
-    backgroundColor:'#333'
+    backgroundColor: '#333',
   },
 });

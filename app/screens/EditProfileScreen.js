@@ -1,3 +1,5 @@
+/* eslint-disable no-unused-vars */
+/* eslint-disable react-hooks/exhaustive-deps */
 import {
   StyleSheet,
   Text,
@@ -5,7 +7,7 @@ import {
   View,
   TextInput,
   KeyboardAvoidingView,
-  ScrollView
+  ScrollView,
 } from 'react-native';
 
 import {Header, HeaderTitle} from '../components/headers';
@@ -23,8 +25,8 @@ import LoadingComponent from '../components/Loading';
 import Icon from '../components/Icon';
 import {launchImageLibrary} from 'react-native-image-picker';
 import routes from '../navigation/routes';
-import { postRefreshAction } from '../redux/postRefreshSlice';
-import { useDispatch } from 'react-redux';
+import {postRefreshAction} from '../redux/postRefreshSlice';
+import {useDispatch} from 'react-redux';
 
 export default function EditProfileScreen({navigation}) {
   const {
@@ -64,7 +66,6 @@ export default function EditProfileScreen({navigation}) {
       uri: profileImage.uri,
     });
 
-
     userService
       .uploadProfilePicture(username, image)
       .then(({data}) => {
@@ -79,7 +80,7 @@ export default function EditProfileScreen({navigation}) {
     userService
       .editProfile(username, {...values, interests: hobbies?.toString()})
       .then(({status, data}) => {
-        dispatch(postRefreshAction.setPostRefresh(true))
+        dispatch(postRefreshAction.setPostRefresh(true));
         if (status === 200) {
           authActions.updateUserInfo(data);
           setLoading(false);
@@ -110,8 +111,6 @@ export default function EditProfileScreen({navigation}) {
     })
       .then(({assets, didCancel}) => !didCancel && setProfileImage(assets[0]))
       .catch(e => console.error(e));
-
-
   };
 
   return (
@@ -122,7 +121,8 @@ export default function EditProfileScreen({navigation}) {
         <Formik
           initialValues={initValues}
           enableReinitialize={true}
-          onSubmit={handleSubmit}>
+          onSubmit={handleSubmit}
+        >
           {({handleSubmit, values, handleChange, handleBlur}) => (
             <>
               {/** Header */}
@@ -131,7 +131,8 @@ export default function EditProfileScreen({navigation}) {
                   <TouchableOpacity
                     activeOpacity={0.8}
                     onPress={_ => navigation.goBack()}
-                    style={styles.leftAndRight}>
+                    style={styles.leftAndRight}
+                  >
                     <Text style={styles.headerActionBtn}>Cancel</Text>
                   </TouchableOpacity>
                 }
@@ -144,7 +145,8 @@ export default function EditProfileScreen({navigation}) {
                   <TouchableOpacity
                     activeOpacity={0.8}
                     onPress={handleSubmit}
-                    style={styles.leftAndRight}>
+                    style={styles.leftAndRight}
+                  >
                     <Text style={styles.headerActionBtn}>Done</Text>
                   </TouchableOpacity>
                 }
@@ -154,16 +156,19 @@ export default function EditProfileScreen({navigation}) {
 
               <ScrollView
                 showsVerticalScrollIndicator={false}
-                keyboardShouldPersistTaps="always">
+                keyboardShouldPersistTaps="always"
+              >
                 <View style={styles.content}>
                   {/** Section 1 */}
                   <Section
                     title="Edit Profile"
                     btnTitle="Upload"
-                    onAdd={changeProfileImage}>
+                    onAdd={changeProfileImage}
+                  >
                     <TouchableOpacity
                       style={{alignItems: 'center'}}
-                      onPress={imgPicker}>
+                      onPress={imgPicker}
+                    >
                       <Image
                         style={{
                           backgroundColor: '#cacaca30',
@@ -176,11 +181,10 @@ export default function EditProfileScreen({navigation}) {
                           profileImage
                             ? {uri: profileImage.uri}
                             : userData.profilePicture
-                            ? {
-                                uri:
-                                  userData.profilePicturePath,
-                              }
-                            : require('../assets/default-profile-picture.png')
+                              ? {
+                                  uri: userData.profilePicturePath,
+                                }
+                              : require('../assets/default-profile-picture.png')
                         }
                       />
                     </TouchableOpacity>
@@ -234,7 +238,8 @@ export default function EditProfileScreen({navigation}) {
                         flexDirection: 'row',
                         justifyContent: 'space-between',
                         alignItems: 'center',
-                      }}>
+                      }}
+                    >
                       <TextInput
                         placeholder="Add your hobbies..."
                         placeholderTextColor={colors.mediumGray}
@@ -243,13 +248,15 @@ export default function EditProfileScreen({navigation}) {
                       />
                       <TouchableOpacity
                         onPress={addHobbiesHandler}
-                        activeOpacity={0.4}>
+                        activeOpacity={0.4}
+                      >
                         <Text
                           style={{
                             color: colors.iondigoDye,
                             fontSize: 18,
                             fontWeight: '700',
-                          }}>
+                          }}
+                        >
                           Add
                         </Text>
                       </TouchableOpacity>
@@ -260,7 +267,8 @@ export default function EditProfileScreen({navigation}) {
                       flexDirection: 'row',
                       flexWrap: 'wrap',
                       marginHorizontal: 5,
-                    }}>
+                    }}
+                  >
                     {hobbies?.map((item, i) => {
                       return (
                         <View
@@ -271,10 +279,12 @@ export default function EditProfileScreen({navigation}) {
                             paddingVertical: 3,
                             paddingHorizontal: 10,
                             borderRadius: 5,
-                          }}>
+                          }}
+                        >
                           <TouchableOpacity
                             onPress={() => removeHobbiesHandler(item)}
-                            style={{flexDirection: 'row'}}>
+                            style={{flexDirection: 'row'}}
+                          >
                             <Text style={{color: '#fff', marginHorizontal: 5}}>
                               {item}
                             </Text>
@@ -321,7 +331,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     marginBottom: 25,
-    backgroundColor:'#fff'
+    backgroundColor: '#fff',
   },
   headerActionBtn: {
     color: colors.iondigoDye,

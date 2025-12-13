@@ -58,7 +58,8 @@ function CustomImageSlider({media = [], height, postType}) {
         {media.map((image, index) => (
           <TouchableOpacity
             key={index}
-            onPress={() => setImageSlider({state: true, index: index})}>
+            onPress={() => setImageSlider({state: true, index: index})}
+          >
             {/* {image.mediaPath ? (
               image.mediaPath.split('.').pop() === 'mp4' ||
               image.mediaPath.split('.').pop() === 'mov' ? (

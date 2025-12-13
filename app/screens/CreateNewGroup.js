@@ -1,5 +1,6 @@
+/* eslint-disable no-unused-vars */
 import React, {useContext, useState} from 'react';
-import {ScrollView,View, Text, StyleSheet, TextInput} from 'react-native';
+import {ScrollView, View, Text, StyleSheet, TextInput} from 'react-native';
 
 import Screen from '../components/Screen';
 import AppButton from '../components/buttons/Button';
@@ -44,7 +45,11 @@ export default function CreateNewGroup({navigation}) {
     <Screen>
       <Header
         left={<HeaderCloseIcon onPress={() => navigation.goBack()} />}
-  middle={<HeaderTitle><Text>Create Group</Text></HeaderTitle>}
+        middle={
+          <HeaderTitle>
+            <Text>Create Group</Text>
+          </HeaderTitle>
+        }
       />
       <View style={styles.container}>
         <ScrollView>
@@ -55,7 +60,8 @@ export default function CreateNewGroup({navigation}) {
               privacySetting: '',
             }}
             validationSchema={validationSchema}
-            onSubmit={handleSubmit}>
+            onSubmit={handleSubmit}
+          >
             {({setFieldValue, handleSubmit, handleBlur, errors, values}) => {
               return (
                 <>
@@ -91,7 +97,8 @@ export default function CreateNewGroup({navigation}) {
                         color: 'crimson',
                         textAlign: 'right',
                         paddingHorizontal: 30,
-                      }}>
+                      }}
+                    >
                       {errors['description']}
                     </Text>
                   </View>
@@ -99,7 +106,8 @@ export default function CreateNewGroup({navigation}) {
                     onTouchEnd={() => {
                       setIsPrivacyDrawerVisible(!isPrivacyDrawerVisible);
                     }}
-                    style={styles.input}>
+                    style={styles.input}
+                  >
                     <Text style={styles.title}>Privacy</Text>
                     <Text style={styles.subTitle}>
                       Choose the privacy setting of group
@@ -108,7 +116,8 @@ export default function CreateNewGroup({navigation}) {
                       style={[
                         styles.privacySelector,
                         {width: '88%', marginHorizontal: 30},
-                      ]}>
+                      ]}
+                    >
                       <View style={defaultStyles.row}>
                         <Icon
                           type={!privacy ? 'Entypo' : 'Ionicons'}

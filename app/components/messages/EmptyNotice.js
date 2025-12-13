@@ -1,11 +1,11 @@
-import React from "react";
-import { View, StyleSheet, Text } from "react-native";
+import React from 'react';
+import {View, StyleSheet, Text} from 'react-native';
 
-import colors from "../../config/colors";
-import routes from "../../navigation/routes";
-import Tab from "../buttons/Tab";
+import colors from '../../config/colors';
+import routes from '../../navigation/routes';
+import Tab from '../buttons/Tab';
 
-export default function EmptyNotice({ navigation }) {
+export default function EmptyNotice({navigation}) {
   return (
     <View style={styles.container}>
       <Text style={styles.bold}>Add Friends and message them directly</Text>
@@ -28,29 +28,29 @@ export default function EmptyNotice({ navigation }) {
 
 const styles = StyleSheet.create({
   addFriendsButton: {
-    alignSelf: "center",
+    alignSelf: 'center',
     backgroundColor: colors.lighterGray,
     borderRadius: 10,
     marginTop: 25,
   },
   bold: {
-    alignSelf: "center",
+    alignSelf: 'center',
     fontSize: 16,
-    fontWeight: "bold",
+    fontWeight: 'bold',
   },
   buttonTitle: {
     fontSize: 14,
-    fontWeight: "500",
+    fontWeight: '500',
   },
   container: {
     marginTop: 50,
   },
   smallGray: {
-    alignSelf: "center",
+    alignSelf: 'center',
     color: colors.mediumGray,
     fontSize: 12,
     marginTop: 10,
-    textAlign: "center",
-    width: "60%",
+    textAlign: 'center',
+    width: '60%',
   },
 });

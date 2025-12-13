@@ -1,6 +1,5 @@
-import React from "react";
-import { StyleSheet } from "react-native";
-import { Formik } from "formik"; // for making forms easily "installed formik@2.1.4"
+import React from 'react';
+import {Formik} from 'formik'; // for making forms easily "installed formik@2.1.4"
 
 export default function AppForm({
   initialValues,
@@ -18,5 +17,3 @@ export default function AppForm({
     </Formik>
   );
 }
-
-const styles = StyleSheet.create({});

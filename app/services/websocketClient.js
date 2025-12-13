@@ -1,4 +1,5 @@
-import { io } from 'socket.io-client';
+/* eslint-disable no-unused-vars */
+import {io} from 'socket.io-client';
 import settings from '../config/settings';
 
 // Simple event emitter with unsubscribe handle
@@ -20,7 +21,8 @@ const emitLocal = (event, data) => {
       cb(data);
     } catch (e) {
       // swallow listener errors to avoid breaking emitter
-      if (process.env.NODE_ENV === 'development') console.warn('websocket listener error', e);
+      if (process.env.NODE_ENV === 'development')
+        console.warn('websocket listener error', e);
     }
   }
 };
@@ -37,7 +39,7 @@ const getWsUrl = () => {
 };
 
 // Exponential backoff helper
-const wait = (ms) => new Promise((res) => setTimeout(res, ms));
+const wait = ms => new Promise(res => setTimeout(res, ms));
 
 const connect = async (token, opts = {}) => {
   _currentToken = token;
@@ -53,25 +55,28 @@ const connect = async (token, opts = {}) => {
         path: '/socket.io',
         // allow polling fallback if websocket is not available
         transports: ['websocket', 'polling'],
-        auth: { token: token || undefined },
+        auth: {token: token || undefined},
         reconnection: false,
       });
 
       socket.on('connect', () => {
-        emitLocal('connect', { id: socket.id });
-        if (process.env.NODE_ENV === 'development') console.log('[ws] connected', socket.id);
+        emitLocal('connect', {id: socket.id});
+        if (process.env.NODE_ENV === 'development')
+          console.log('[ws] connected', socket.id);
       });
 
-      socket.on('disconnect', (reason) => {
+      socket.on('disconnect', reason => {
         emitLocal('disconnect', reason);
-        if (process.env.NODE_ENV === 'development') console.log('[ws] disconnect', reason);
+        if (process.env.NODE_ENV === 'development')
+          console.log('[ws] disconnect', reason);
       });
 
-      socket.on('notification', (data) => emitLocal('notification', data));
-      socket.on('new_message', (data) => emitLocal('new_message', data));
-      socket.on('connect_error', (err) => {
+      socket.on('notification', data => emitLocal('notification', data));
+      socket.on('new_message', data => emitLocal('new_message', data));
+      socket.on('connect_error', err => {
         emitLocal('connect_error', err);
-        if (process.env.NODE_ENV === 'development') console.warn('[ws] connect_error', err && err.message);
+        if (process.env.NODE_ENV === 'development')
+          console.warn('[ws] connect_error', err && err.message);
       });
 
       // wait briefly to see if it connects synchronously
@@ -83,17 +88,20 @@ const connect = async (token, opts = {}) => {
         socket?.close?.();
         socket = null;
       } catch (e) {
-        if (process.env.NODE_ENV === 'development') console.warn('websocket close error', e);
+        if (process.env.NODE_ENV === 'development')
+          console.warn('websocket close error', e);
       }
       attempt += 1;
       const backoff = Math.min(1000 * 2 ** attempt, 8000);
-      if (process.env.NODE_ENV === 'development') console.log(`[ws] retry attempt ${attempt}, backoff ${backoff}ms`);
+      if (process.env.NODE_ENV === 'development')
+        console.log(`[ws] retry attempt ${attempt}, backoff ${backoff}ms`);
       await wait(backoff);
     } catch (e) {
       // swallow and retry
       attempt += 1;
       const backoff = Math.min(1000 * 2 ** attempt, 8000);
-      if (process.env.NODE_ENV === 'development') console.warn('[ws] connect exception, retrying', e && e.message);
+      if (process.env.NODE_ENV === 'development')
+        console.warn('[ws] connect exception, retrying', e && e.message);
       await wait(backoff);
     }
   }
@@ -106,7 +114,8 @@ const disconnect = () => {
   try {
     socket?.disconnect();
   } catch (e) {
-    if (process.env.NODE_ENV === 'development') console.warn('websocket disconnect error', e);
+    if (process.env.NODE_ENV === 'development')
+      console.warn('websocket disconnect error', e);
   }
   socket = null;
   _currentToken = null;

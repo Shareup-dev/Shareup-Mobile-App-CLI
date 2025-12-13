@@ -1,3 +1,5 @@
+/* eslint-disable no-unused-vars */
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, {useContext, useEffect, useState} from 'react';
 import {
   View,
@@ -20,14 +22,17 @@ import Screen from '../components/Screen';
 import colors from '../../app/config/colors';
 import routes from '../navigation/routes';
 import FriendCard from '../components/lists/FriendCard';
-import { Texts } from '../Materials/Text';
-import { postRefreshAction } from '../redux/postRefreshSlice';
-import { useDispatch } from 'react-redux';
+import {Texts} from '../Materials/Text';
+import {postRefreshAction} from '../redux/postRefreshSlice';
+import {useDispatch} from 'react-redux';
 
 export default function AllFriendsScreen({navigation}) {
   const [friends, setFriends] = useState([]);
   const [removed, setremoved] = useState([]);
-  const {userState:{userData: loggedInUser},authActions} = useContext(authContext);
+  const {
+    userState: {userData: loggedInUser},
+    authActions,
+  } = useContext(authContext);
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -50,7 +55,10 @@ export default function AllFriendsScreen({navigation}) {
             // })
             UserService.deleteFriend(loggedInUser.id, friend.id).then(
               removeResp => {
-                authActions.updateUserInfo({...loggedInUser,numberOfFriends: loggedInUser.numberOfFriends - 1})
+                authActions.updateUserInfo({
+                  ...loggedInUser,
+                  numberOfFriends: loggedInUser.numberOfFriends - 1,
+                });
                 setFriends(previousFriends => {
                   return previousFriends.filter(
                     dost => dost.email !== friend.email,
@@ -72,13 +80,16 @@ export default function AllFriendsScreen({navigation}) {
     if (friends.length === 0) {
       return (
         <View style={styles.noFriendsContainer}>
-          <Texts style={styles.noFriendsText} size={15}>No Friends Found</Texts>
+          <Texts style={styles.noFriendsText} size={15}>
+            No Friends Found
+          </Texts>
           <TouchableOpacity
             style={styles.addFriendsButton}
             color={colors.LightGray}
             onPress={() => {
               navigation.navigate(routes.Add_NEW_FRIEND);
-            }}>
+            }}
+          >
             <Texts size={15}>Add Friends</Texts>
           </TouchableOpacity>
         </View>
@@ -128,7 +139,11 @@ export default function AllFriendsScreen({navigation}) {
             />
           </TouchableWithoutFeedback>
         }
-  middle={<HeaderTitle><Text>All Friends</Text></HeaderTitle>}
+        middle={
+          <HeaderTitle>
+            <Text>All Friends</Text>
+          </HeaderTitle>
+        }
       />
       {renderFriendsList()}
     </Screen>

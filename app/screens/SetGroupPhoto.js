@@ -1,4 +1,6 @@
-import React, { useState} from 'react';
+/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable no-unused-vars */
+import React, {useState} from 'react';
 import {
   View,
   Text,
@@ -31,7 +33,6 @@ const SetGroupPhoto = ({navigation, route}) => {
   React.useEffect(
     () =>
       navigation.addListener('beforeRemove', e => {
-   
         e.preventDefault();
         if (e.data?.action?.type === 'POP_TO_TOP') {
           navigation.dispatch(e.data?.action);
@@ -70,7 +71,7 @@ const SetGroupPhoto = ({navigation, route}) => {
         uri: file[0].uri,
       });
     }
-    
+
     groupService
       .addGroupImage(groupData.id, groupFormData)
       .then(resp => {
@@ -105,12 +106,17 @@ const SetGroupPhoto = ({navigation, route}) => {
             />
           </TouchableWithoutFeedback>
         }
-  middle={<HeaderTitle><Text>Add Group Photo</Text></HeaderTitle>}
+        middle={
+          <HeaderTitle>
+            <Text>Add Group Photo</Text>
+          </HeaderTitle>
+        }
         right={
           <TouchableOpacity
             onPress={() =>
               navigation.navigate(routes.INVITE_GROUP_MEMBERS, groupData)
-            }>
+            }
+          >
             <Text>Skip</Text>
           </TouchableOpacity>
         }
@@ -123,7 +129,8 @@ const SetGroupPhoto = ({navigation, route}) => {
         {!file[0]?.uri && (
           <TouchableOpacity
             style={[defautlStyles.row, styles.uploadButton]}
-            onPress={pickImage}>
+            onPress={pickImage}
+          >
             <Icon
               type={'FontAwesome'}
               size={50}
@@ -145,7 +152,8 @@ const SetGroupPhoto = ({navigation, route}) => {
         </Text>
       )}
       <View
-        style={[defautlStyles.row, {justifyContent: 'center', padding: 30}]}>
+        style={[defautlStyles.row, {justifyContent: 'center', padding: 30}]}
+      >
         <AppButton
           disabled={loading ? true : false}
           title={'Proceed'}

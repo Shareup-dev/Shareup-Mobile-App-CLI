@@ -40,7 +40,8 @@ export default function HomeNavigator() {
     <Stack.Navigator
       screenOptions={{
         headerShown: false,
-      }}>
+      }}
+    >
       <Stack.Screen name={routes.APP_NAVIGATOR} component={AppNavigator} />
       <Stack.Screen name={routes.CHAT_SCREEN} component={ChatScreen} />
       <Stack.Screen name={routes.POST_BY_ID} component={PostById} />
@@ -112,7 +113,10 @@ export default function HomeNavigator() {
 
       <Stack.Screen name={routes.CREATE_ALBUM} component={CreateAlbumScreen} />
       <Stack.Screen name={routes.SHARE_LIST} component={ShareListScreen} />
-      <Stack.Screen name={routes.LIST_FRIENDS_FOLLOWERS} component={ListOfFriendsAndFollowers} />
+      <Stack.Screen
+        name={routes.LIST_FRIENDS_FOLLOWERS}
+        component={ListOfFriendsAndFollowers}
+      />
     </Stack.Navigator>
   );
 }

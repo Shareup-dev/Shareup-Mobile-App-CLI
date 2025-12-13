@@ -1,19 +1,20 @@
-import {Formik} from 'formik';
+// import {Formik} from 'formik';
+/* eslint-disable no-unused-vars */
 import React, {useContext, useState} from 'react';
 import {
   View,
   StyleSheet,
   KeyboardAvoidingView,
   Text,
-  TextInput,
+  // TextInput,
   TouchableOpacity,
-  TouchableWithoutFeedback,
+  // TouchableWithoutFeedback,
   Keyboard,
 } from 'react-native';
 import AuthContext from '../../Contexts/authContext';
 import {HeaderWithBackArrow} from '../../components/headers';
 import colors from '../../config/colors';
-import * as Yup from 'yup';
+// import * as Yup from 'yup';
 import Loading from '../../components/Loading';
 import userService from '../../services/user.service';
 import {RadioButton} from 'react-native-paper';
@@ -57,7 +58,8 @@ export default function UpdateGender({navigation}) {
           <Text style={styles.label}>Gender</Text>
           <TouchableOpacity
             onPress={() => setChecked('Male')}
-            style={{flexDirection: 'row', alignItems: 'center'}}>
+            style={{flexDirection: 'row', alignItems: 'center'}}
+          >
             <RadioButton
               value="Male"
               onPress={() => setChecked('Male')}
@@ -68,7 +70,8 @@ export default function UpdateGender({navigation}) {
           </TouchableOpacity>
           <TouchableOpacity
             onPress={() => setChecked('Female')}
-            style={{flexDirection: 'row', alignItems: 'center'}}>
+            style={{flexDirection: 'row', alignItems: 'center'}}
+          >
             <RadioButton
               value="Female"
               onPress={() => setChecked('Female')}

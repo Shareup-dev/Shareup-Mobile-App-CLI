@@ -1,13 +1,18 @@
-import { StyleSheet, Text, TouchableWithoutFeedback } from "react-native";
+import {StyleSheet, Text, TouchableWithoutFeedback} from 'react-native';
 
-import React from "react";
-import colors from "../../config/colors";
-import { Texts } from "../../Materials/Text";
+import React from 'react';
+import colors from '../../config/colors';
 
-export default function LinkButton({ title, fontSize = 20, style, onPress, ...rest }) {
+export default function LinkButton({
+  title,
+  fontSize = 20,
+  style,
+  onPress,
+  ...rest
+}) {
   return (
     <TouchableWithoutFeedback onPress={onPress} {...rest}>
-      <Text style={[styles.text, { fontSize: fontSize }, style]}>{title}</Text>
+      <Text style={[styles.text, {fontSize: fontSize}, style]}>{title}</Text>
     </TouchableWithoutFeedback>
   );
 }
