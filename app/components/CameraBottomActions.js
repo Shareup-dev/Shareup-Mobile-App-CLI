@@ -128,7 +128,8 @@ export default function CameraBottomActions({
 
         <TouchableOpacity
           style={styles.captureButtonContainer}
-          onPress={onCapture}>
+          onPress={onCapture}
+        >
           <View style={styles.captureButton} />
         </TouchableOpacity>
 
@@ -161,24 +162,28 @@ export default function CameraBottomActions({
           <View style={styles.modeContainer}>
             <TouchableOpacity
               style={styles.bottomBtn}
-              onPress={() => setMode('image')}>
+              onPress={() => setMode('image')}
+            >
               <Icon
                 style={styles.icon}
                 name={'camera'}
                 noBackground
                 color={mode === 'image' ? 'crimson' : '#fff'}
-                type="Entypo"></Icon>
+                type="Entypo"
+              ></Icon>
               <Text
                 style={[
                   styles.modeText,
                   {color: mode === 'image' ? 'crimson' : '#fff'},
-                ]}>
+                ]}
+              >
                 Photo
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
               onPress={() => setMode('video')}
-              style={styles.bottomBtn}>
+              style={styles.bottomBtn}
+            >
               <Icon
                 style={styles.icon}
                 name={'video-camera'}
@@ -190,7 +195,8 @@ export default function CameraBottomActions({
                 style={[
                   styles.modeText,
                   {color: mode === 'video' ? 'crimson' : '#fff'},
-                ]}>
+                ]}
+              >
                 Video
               </Text>
             </TouchableOpacity>

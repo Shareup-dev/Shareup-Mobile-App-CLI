@@ -1,17 +1,12 @@
 /* eslint-disable no-unused-vars */
-import React, { useState } from "react";
-import {
-  StyleSheet,
-  View,
-  Image,
-  TouchableWithoutFeedback,
-} from "react-native";
+import React, {useState} from 'react';
+import {StyleSheet, View, Image, TouchableWithoutFeedback} from 'react-native';
 
-import colors from "../../config/colors";
-import AppText from "../Text";
-import Icon from "../Icon";
-import defaultStyle from "../../config/GlobalStyles";
-import IconButton from "../buttons/IconButton";
+import colors from '../../config/colors';
+import AppText from '../Text';
+import Icon from '../Icon';
+import defaultStyle from '../../config/GlobalStyles';
+import IconButton from '../buttons/IconButton';
 
 export default function ListItemEnhanced({
   item,
@@ -22,12 +17,10 @@ export default function ListItemEnhanced({
   IconComponent,
   onPress,
   style,
-}) 
-{
- 
+}) {
   return (
     <>
-      <TouchableWithoutFeedback onPress={()=>{}}>
+      <TouchableWithoutFeedback onPress={() => {}}>
         <View style={[styles.listItem, defaultStyle.lightShadow, style]}>
           {IconComponent}
           {image && <Image source={image} style={styles.image} />}
@@ -49,7 +42,7 @@ export default function ListItemEnhanced({
 
           <View style={styles.leftContainer}>
             <IconButton
-              onPress={()=> onPress(item)}
+              onPress={() => onPress(item)}
               IconComponent={
                 <Icon
                   name="plussquare"
@@ -67,19 +60,19 @@ export default function ListItemEnhanced({
 }
 
 const styles = StyleSheet.create({
-  detailsContainer: { flex: 1, marginLeft: 10 },
-  image: { borderRadius: 10, height: 60, width: 75 },
+  detailsContainer: {flex: 1, marginLeft: 10},
+  image: {borderRadius: 10, height: 60, width: 75},
   leftContainer: {
-    alignItems: "center",
-    flexDirection: "row",
+    alignItems: 'center',
+    flexDirection: 'row',
     marginRight: 15,
   },
   listItem: {
-    alignItems: "center",
+    alignItems: 'center',
     backgroundColor: colors.white,
     borderRadius: 10,
 
-    flexDirection: "row",
+    flexDirection: 'row',
     margin: 2,
     marginVertical: 3,
     padding: 5,
@@ -88,7 +81,7 @@ const styles = StyleSheet.create({
     color: colors.dark,
     fontSize: 12,
   },
-  subTitle: { color: colors.dimGray, fontSize: 12 },
+  subTitle: {color: colors.dimGray, fontSize: 12},
   tab: {
     borderRadius: 7,
     marginRight: 6,
@@ -97,6 +90,6 @@ const styles = StyleSheet.create({
   title: {
     color: colors.dark,
     fontSize: 15,
-    fontWeight: "500",
+    fontWeight: '500',
   },
 });

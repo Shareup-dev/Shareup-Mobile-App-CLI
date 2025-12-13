@@ -7,7 +7,6 @@ import colors from '../config/colors';
 import routes from './routes';
 import authContext from '../Contexts/authContext';
 
-
 export default function CustomHeaderBar({navigation}) {
   const {userData} = useContext(authContext).userState;
 
@@ -71,6 +70,5 @@ const styles = StyleSheet.create({
   },
   iconButton: {
     marginLeft: 10,
-    
   },
 });

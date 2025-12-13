@@ -169,7 +169,8 @@ export default function CommentCard(props) {
 
         <TouchableOpacity
           style={styles.contentContainer}
-          onLongPress={() => openModalHandler()}>
+          onLongPress={() => openModalHandler()}
+        >
           <Title color={'#585858'} size={15}>
             {comment.user.firstName}
           </Title>
@@ -197,7 +198,8 @@ export default function CommentCard(props) {
                     maxWidth: width / 1.6,
                     flexDirection: 'row',
                     justifyContent: 'flex-end',
-                  }}>
+                  }}
+                >
                   <LinkButton
                     onPress={editCommentHandler}
                     title={'Update'}
@@ -288,7 +290,8 @@ export default function CommentCard(props) {
             onPress={() => {
               setEditable(true);
               setOpenModal(false);
-            }}>
+            }}
+          >
             <View>
               <Text style={styles.menuText}>Edit</Text>
               <Text>Edit the Comment</Text>

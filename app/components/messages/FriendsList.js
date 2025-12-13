@@ -32,7 +32,8 @@ export default function FriendsList({navigation, friends, loading, refresh}) {
         ListEmptyComponent={<EmptyNotice navigation={navigation} />}
         renderItem={({item}) => (
           <TouchableOpacity
-            onPress={() => navigation.navigate(routes.CHAT_SCREEN)}>
+            onPress={() => navigation.navigate(routes.CHAT_SCREEN)}
+          >
             <ListItem
               style={[defaultStyles.listItemStyle, defaultStyles.lightShadow]}
               title={item.firstName}

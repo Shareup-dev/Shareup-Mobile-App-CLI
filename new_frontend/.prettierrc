@@ -1,8 +1,0 @@
-{
-  "bracketSpacing": false,
-  "jsxBracketSameLine": false,
-  "singleQuote": true,
-  "trailingComma": "all",
-  "arrowParens": "always",
-  "printWidth": 100
-}

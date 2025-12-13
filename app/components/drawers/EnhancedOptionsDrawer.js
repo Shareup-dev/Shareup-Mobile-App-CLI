@@ -9,7 +9,11 @@ import colors from '../../config/colors';
 
 const height = Dimensions.get('window').height;
 
-export default function EnhancedOptionsDrawer({options, forwardedRef,snap=[140, 100, 200, 320]}) {
+export default function EnhancedOptionsDrawer({
+  options,
+  forwardedRef,
+  snap = [140, 100, 200, 320],
+}) {
   const renderHeader = () => (
     <View style={styles.header}>
       <View style={defaultStyle.tip} />
@@ -24,7 +28,7 @@ export default function EnhancedOptionsDrawer({options, forwardedRef,snap=[140, 
 
   return (
     <BottomSheet
-      ref={forwardedRef}    
+      ref={forwardedRef}
       snapPoints={snap}
       enabledBottomClamp
       enabledBottomInitialAnimation

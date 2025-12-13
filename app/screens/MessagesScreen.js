@@ -14,8 +14,8 @@ import ChatsList from '../components/messages/ChatsList';
 import FriendsList from '../components/messages/FriendsList';
 import userService from '../services/user.service';
 import chatService from '../services/chat.service';
-import { useFocusEffect } from '@react-navigation/native';
-import { Texts } from '../Materials/Text';
+import {useFocusEffect} from '@react-navigation/native';
+import {Texts} from '../Materials/Text';
 
 const tabes = [
   {name: 'Chat'},
@@ -51,8 +51,8 @@ export default function MessagesScreen({navigation}) {
   useFocusEffect(
     useCallback(() => {
       if (currentTab === 'Chat') {
-      fetchChats();
-    }
+        fetchChats();
+      }
     }, [currentTab]),
   );
 

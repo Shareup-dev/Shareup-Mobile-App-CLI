@@ -1,6 +1,11 @@
 import React, {useState} from 'react';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
-import {StyleSheet, TouchableWithoutFeedback, View, SafeAreaView} from 'react-native';
+import {
+  StyleSheet,
+  TouchableWithoutFeedback,
+  View,
+  SafeAreaView,
+} from 'react-native';
 
 import AddPostButton from './AddPostButton';
 import AddPostScreen from '../screens/AddPostScreen';
@@ -46,12 +51,13 @@ export default function AppNavigator() {
   };
   return (
     <>
-    <SafeAreaView></SafeAreaView>
+      <SafeAreaView></SafeAreaView>
       <Tab.Navigator
         screenOptions={{
           tabBarShowLabel: false,
           tabBarHideOnKeyboard: true,
-        }}>
+        }}
+      >
         <Tab.Screen
           name="NewsFeedNavigator"
           component={NewsFeedNavigator}
@@ -97,15 +103,13 @@ export default function AppNavigator() {
                 onPress={() => {
                   if (isReelScreen) {
                     navigation.navigate(routes.ADD_NEW_REEL);
-                  // } else if (isGroupScreen){
-                  //   navigation.navigate(routes.ADD_POST, {
-                  //     postType: postTypes.GROUP_POST,
-                  //   });
-                  }
-                  else {
-                    
+                    // } else if (isGroupScreen){
+                    //   navigation.navigate(routes.ADD_POST, {
+                    //     postType: postTypes.GROUP_POST,
+                    //   });
+                  } else {
                     navigation.navigate(routes.ADD_POST, {
-                       postType: postTypes.CREATE_POST,
+                      postType: postTypes.CREATE_POST,
                     });
                   }
                 }}

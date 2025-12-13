@@ -58,7 +58,8 @@ export default function UpdateGender({navigation}) {
           <Text style={styles.label}>Gender</Text>
           <TouchableOpacity
             onPress={() => setChecked('Male')}
-            style={{flexDirection: 'row', alignItems: 'center'}}>
+            style={{flexDirection: 'row', alignItems: 'center'}}
+          >
             <RadioButton
               value="Male"
               onPress={() => setChecked('Male')}
@@ -69,7 +70,8 @@ export default function UpdateGender({navigation}) {
           </TouchableOpacity>
           <TouchableOpacity
             onPress={() => setChecked('Female')}
-            style={{flexDirection: 'row', alignItems: 'center'}}>
+            style={{flexDirection: 'row', alignItems: 'center'}}
+          >
             <RadioButton
               value="Female"
               onPress={() => setChecked('Female')}

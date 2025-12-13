@@ -19,7 +19,6 @@ export default function MessageTextField({
 
   const onChangeText = text => {
     setMessage(text);
-
   };
 
   const handelSendMessage = async () => {

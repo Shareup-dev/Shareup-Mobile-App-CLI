@@ -15,7 +15,7 @@ class FriendService {
     try {
       const response = await AuthAxios.post('/friends/request', {
         fromUserId,
-        toUserId
+        toUserId,
       });
       return response.data;
     } catch (error) {
@@ -26,7 +26,9 @@ class FriendService {
 
   async acceptFriendRequest(requestId) {
     try {
-      const response = await AuthAxios.put(`/friends/request/${requestId}/accept`);
+      const response = await AuthAxios.put(
+        `/friends/request/${requestId}/accept`,
+      );
       return response.data;
     } catch (error) {
       console.error('Error accepting friend request:', error);
@@ -36,7 +38,9 @@ class FriendService {
 
   async rejectFriendRequest(requestId) {
     try {
-      const response = await AuthAxios.put(`/friends/request/${requestId}/reject`);
+      const response = await AuthAxios.put(
+        `/friends/request/${requestId}/reject`,
+      );
       return response.data;
     } catch (error) {
       console.error('Error rejecting friend request:', error);
@@ -56,7 +60,9 @@ class FriendService {
 
   async getPendingRequests(userId) {
     try {
-      const response = await AuthAxios.get(`/friends/requests/${userId}/pending`);
+      const response = await AuthAxios.get(
+        `/friends/requests/${userId}/pending`,
+      );
       return response.data;
     } catch (error) {
       console.error('Error fetching pending requests:', error);

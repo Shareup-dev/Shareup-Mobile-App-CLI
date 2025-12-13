@@ -1,10 +1,5 @@
 import React, {useContext, useState, useCallback} from 'react';
-import {
-  View,
-  StyleSheet,
-  Dimensions,
-  FlatList,
-} from 'react-native';
+import {View, StyleSheet, Dimensions, FlatList} from 'react-native';
 import colors from '../../config/colors';
 import authContext from '../../Contexts/authContext';
 import postService from '../../services/post.service';
@@ -41,20 +36,20 @@ export default function ReplyList({
   );
 
   // Options drawer functionality disabled - no UI element to trigger it
-  
+
   // handleDeleteComment functionality disabled - no UI trigger
 
   // handleLongPress is defined but never used - commenting out
 
   // Note: handleReply, hideReply, onReply, setshowReply are not passed as props
   // These functions are commented out as they reference undefined variables
-  
+
   const handleEditComment = status => {
     setIsEdit(status);
   };
-  
+
   // refreshList disabled - using parent's refresh prop instead
-  
+
   const handleReactions = async cid => {
     const params = {reaction: 'null'};
     postService
@@ -64,7 +59,6 @@ export default function ReplyList({
         //setIsUserLiked(!isUserLiked)
       }) //need to get likePostIds
       .catch(e => console.error(e));
-
   };
 
   return (

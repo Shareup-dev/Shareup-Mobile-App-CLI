@@ -8,10 +8,10 @@ import Separator from '../components/Separator';
 import LinkButton from '../components/buttons/LinkButton';
 import colors from '../config/colors';
 import Screen from '../components/Screen';
-import {launchImageLibrary,launchCamera} from 'react-native-image-picker';
+import {launchImageLibrary, launchCamera} from 'react-native-image-picker';
 import routes from '../navigation/routes';
 import constants from '../config/constants';
-import { postDataSliceAction } from '../redux/postDataSlice';
+import {postDataSliceAction} from '../redux/postDataSlice';
 import {useDispatch, useSelector} from 'react-redux';
 
 export default function SwapScreen({navigation, route}) {
@@ -28,35 +28,29 @@ export default function SwapScreen({navigation, route}) {
         const uris = assets.map(item => {
           return item.uri;
         });
-       
-        dispatch(postDataSliceAction.setImages(uris)),
-      
-       
-        navigation.navigate(routes.ADD_POST,{
-           postType:constants.postTypes.SWAP
-        });
+
+        (dispatch(postDataSliceAction.setImages(uris)),
+          navigation.navigate(routes.ADD_POST, {
+            postType: constants.postTypes.SWAP,
+          }));
       }
     });
   };
   const imageCaptureHandler = () => {
     launchCamera({
       quality: 0.5,
-      cameraType:'back',
-      mediaType:'photo',
-
-      
+      cameraType: 'back',
+      mediaType: 'photo',
     }).then(({didCancel, assets}) => {
       if (!didCancel) {
         const uris = assets.map(item => {
           return item.uri;
         });
-        
-        dispatch(postDataSliceAction.setImages(uris)),
-       
-        
-        navigation.navigate(routes.ADD_POST,{
-           postType:constants.postTypes.SWAP
-        });
+
+        (dispatch(postDataSliceAction.setImages(uris)),
+          navigation.navigate(routes.ADD_POST, {
+            postType: constants.postTypes.SWAP,
+          }));
       }
     });
   };
