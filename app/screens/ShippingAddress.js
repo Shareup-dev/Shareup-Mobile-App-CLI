@@ -27,17 +27,27 @@ const ShippingAddress = ({navigation, route}) => {
   const postData = route.params;
   const {userState} = useContext(authContext);
   const [showMessageScreen, setShowMessageScreen] = useState(true);
+  const [loading, setLoading] = useState(false);
   const acceptHang = () => {
     const data = {
       latitude: location.latitude,
       longitude: location.longitude,
       phone_number: 1234567890,
     };
+    setLoading(true);
     hangShareService
       .acceptHang(postData.id, userState.userData.id, data)
       .then(res => res.data)
       .catch(e => {
-        console.error(e);
+        console.error('acceptHang error', e);
+      })
+      .finally(() => {
+        setLoading(false);
+        // After accepting hang, continue to Checkout so user can complete flow
+        navigation.navigate(routes.CHECKOUT, {
+          postType: postData.allPostsType || 0,
+          item: postData,
+        });
       });
   };
   return (
