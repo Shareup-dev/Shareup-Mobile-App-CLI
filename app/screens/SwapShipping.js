@@ -1,6 +1,12 @@
- 
 import React, {useState, useContext} from 'react';
-import {View, Text, StyleSheet, Image, TextInput, Pressable} from 'react-native';
+import {
+  View,
+  Text,
+  StyleSheet,
+  Image,
+  TextInput,
+  Pressable,
+} from 'react-native';
 import AppButton from '../components/buttons/Button';
 import {Header, HeaderCloseIcon, HeaderTitle} from '../components/headers';
 import Screen from '../components/Screen';
@@ -60,7 +66,9 @@ const SwapShipping = ({navigation, route}) => {
         <View style={styles.imageContainer}>
           <Image source={require('../assets/icons/googleMapsIcon.png')} />
         </View>
-        <Pressable onPress={() => navigation.navigate(routes.MAP_VIEW, postData)}>
+        <Pressable
+          onPress={() => navigation.navigate(routes.MAP_VIEW, postData)}
+        >
           <Text style={styles.subTitle}>select Location on Map</Text>
         </Pressable>
         <View style={styles.phoneNumberContainer}>
@@ -75,7 +83,7 @@ const SwapShipping = ({navigation, route}) => {
         <AppButton
           onPress={proceedToCheckout}
           style={styles.payButton}
-          title={"Proceed to Pay"}
+          title={'Proceed to Pay'}
           width={'70%'}
           disabled={loading}
         />
