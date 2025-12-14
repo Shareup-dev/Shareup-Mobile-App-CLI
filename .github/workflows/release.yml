@@ -21,7 +21,7 @@ jobs:
         with:
           tag: ${{ github.ref }}
           name: ${{ github.ref }}
-          body_path: release_notes.md
+          bodyFile: release_notes.md
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
