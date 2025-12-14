@@ -11,8 +11,11 @@ module.exports = {
   moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'json', 'node'],
   moduleNameMapper: {
     '\\.(jpg|jpeg|png|gif|svg|ttf|woff|woff2)$': '<rootDir>/__mocks__/fileMock.js',
+    '^react-native/jest/mock$': '<rootDir>/__mocks__/react-native_jest_mock.js',
+    '^react-native/jest/mock\\.js$': '<rootDir>/__mocks__/react-native_jest_mock.js',
     '^react-native/jest/mock(.js)?$': '<rootDir>/__mocks__/react-native_jest_mock.js',
     '^react-native/jest/(.*)$': '<rootDir>/__mocks__/react-native_jest_mock.js',
+    '^react-native-vector-icons/(.*)$': '<rootDir>/__mocks__/react-native-vector-icons.js',
     // Skip problematic Flow-typed modules in react-native
     '^react-native/(.*)$': 'react-native/$1',
   },

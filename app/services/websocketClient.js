@@ -59,7 +59,6 @@ const connect = async (token, opts = {}) => {
         reconnection: false,
       });
 
-
       socket.on('connect', () => {
         emitLocal('connect', {id: socket.id});
         if (process.env.NODE_ENV === 'development')
