@@ -22,23 +22,18 @@ jobs:
         run: |
           if [ -d node_modules/react-native/jest ]; then
             echo "Writing safer mock to node_modules/react-native/jest/mock.js to avoid resolver errors"
-            cat > node_modules/react-native/jest/mock.js <<'JS'
-// Auto-generated CI-friendly mock for react-native/jest/mock
-// Avoid calling jest.mock on internal 'm#...' module names which the
-// Jest resolver cannot resolve in this environment.
-module.exports = function mock(moduleRef) {
-  try {
-    if (typeof moduleRef === 'string' && moduleRef.startsWith('m#')) {
-      // no-op for internal react-native mappings
-      return;
-    }
-    // delegate to jest.mock for regular module names
-    return jest.mock(moduleRef);
-  } catch (e) {
-    // swallow errors to keep CI moving; specific tests can provide mocks
-  }
-};
-JS
+            cat > node_modules/react-native/jest/mock.js << 'EOF'
+          module.exports = function mock(moduleRef) {
+            try {
+              if (typeof moduleRef === 'string' && moduleRef.startsWith('m#')) {
+                return;
+              }
+              return jest.mock(moduleRef);
+            } catch (e) {
+              // swallow errors
+            }
+          };
+          EOF
           else
             echo "react-native/jest folder not present; skipping patch"
           fi
