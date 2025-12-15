@@ -79,3 +79,27 @@ function replaceInReactNativeLibs(globDir, regex, replacement, description) {
 // Some react-native library files include Flow/TS-like inline annotations that break Metro parsing in this environment.
 // Apply conservative replacements to normalize common patterns.
 replaceInReactNativeLibs('Libraries', /:\s*component\(/g, ' = (', 'react-native/Libraries :component( -> = ( replacement');
+
+// Remove inline Flow/TypeScript parameter type annotations like "...props: Type" -> "...props"
+replaceInReactNativeLibs(
+  'Libraries',
+  /\.\.\.([a-zA-Z0-9_$]+)\s*:\s*[A-Za-z0-9_<>,\s\[\]\.|?]+/g,
+  '...$1',
+  'react-native/Libraries rest param type removal',
+);
+
+// Remove simple typed parameters in function signatures: "arg: Type" -> "arg"
+replaceInReactNativeLibs(
+  'Libraries',
+  /([\(,]\s*[a-zA-Z0-9_$]+)\s*:\s*[A-Za-z0-9_<>,\s\[\]\.|?]+/g,
+  (m) => m.replace(/\s*:\s*[A-Za-z0-9_<>,\s\[\]\.|?]+/, ''),
+  'react-native/Libraries param type removal',
+);
+
+// Strip TypeScript/Flow generic type arguments in identifiers: e.g. HostComponent<empty> -> HostComponent
+replaceInReactNativeLibs(
+  'Libraries',
+  /<\s*[A-Za-z0-9_,\s<>]+\s*>/g,
+  '',
+  'react-native/Libraries generic angle-brackets removal',
+);
