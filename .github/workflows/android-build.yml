@@ -85,10 +85,14 @@ jobs:
 
       - name: Remove problematic native modules (temporary)
         run: |
-          # Some native modules are incompatible with Gradle 9 in CI; remove them to allow build
-          rm -rf node_modules/react-native-flipper || true
-          rm -rf node_modules/react-native-camera || true
-          ls -la node_modules | sed -n '1,200p' || true
+          if [ -f "scripts/ci/remove-problematic-modules.sh" ]; then
+            bash scripts/ci/remove-problematic-modules.sh || true
+          else
+            echo "fallback: removing common problematic modules"
+            rm -rf node_modules/react-native-flipper || true
+            rm -rf node_modules/react-native-camera || true
+            ls -la node_modules | sed -n '1,200p' || true
+          fi
 
       - name: Make gradlew executable
         run: chmod +x android/gradlew
