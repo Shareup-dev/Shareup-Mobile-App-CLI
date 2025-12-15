@@ -1,5 +1,7 @@
 // Short-circuit plugin/autolinking in CI to avoid compiling react-native gradle plugin
 if (System.getenv('CI') == 'true' || System.getenv('GITHUB_ACTIONS') == 'true') {
+	// Ensure local react-native Gradle plugin is available in CI
+	includeBuild('../node_modules/@react-native/gradle-plugin')
 	rootProject.name = 'Shareup-Mobile-App-CLI'
 	include ':app'
 } else {
@@ -10,7 +12,7 @@ if (System.getenv('CI') == 'true' || System.getenv('GITHUB_ACTIONS') == 'true') 
 			mavenCentral()
 			google()
 		}
-		// Prefer the local react-native gradle plugin from node_modules during CI
+		// Prefer the local react-native gradle plugin from node_modules
 		includeBuild('../node_modules/@react-native/gradle-plugin')
 
 		plugins {
