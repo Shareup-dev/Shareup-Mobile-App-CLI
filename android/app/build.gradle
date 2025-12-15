@@ -1,6 +1,11 @@
 apply plugin: "com.android.application"
 apply plugin: "org.jetbrains.kotlin.android"
-apply plugin: "com.facebook.react"
+def isCi = System.getenv('CI') == 'true' || System.getenv('GITHUB_ACTIONS') == 'true'
+if (!isCi) {
+    apply plugin: "com.facebook.react"
+} else {
+    // In CI we skip applying react-native Gradle plugin (we short-circuit in settings.gradle)
+}
 
 // Provide explicit paths for native modules to avoid Node resolution during Gradle
 ext {
@@ -81,7 +86,7 @@ def jscFlavor = 'io.github.react-native-community:jsc-android:2026004.+'
 android {
     ndkVersion rootProject.ext.ndkVersion
     buildToolsVersion rootProject.ext.buildToolsVersion
-    compileSdk rootProject.ext.compileSdkVersion
+    compileSdkVersion rootProject.ext.compileSdkVersion
 
     namespace "com.temprnproject"
     defaultConfig {
