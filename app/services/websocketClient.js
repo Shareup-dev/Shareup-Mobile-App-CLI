@@ -31,6 +31,10 @@ let socket = null;
 // currentToken may be useful for future reconnection logic; keep as underscore-prefixed to avoid linter
 let _currentToken = null;
 
+// declare connect/disconnect so we can assign mock or real implementations
+let connect;
+let disconnect;
+
 const getWsUrl = () => {
   const api = settings.apiUrl || '';
   if (api.startsWith('https://')) return api.replace('https://', 'wss:');
@@ -42,20 +46,14 @@ const getWsUrl = () => {
 if (!settings.apiUrl || settings.mockMode) {
   if (process.env.NODE_ENV === 'development')
     console.info('websocketClient: running in mock mode (no remote socket)');
-  const connect = async () => null;
-  const disconnect = () => {};
-  export default {
-    connect,
-    disconnect,
-    on,
-    emitLocal,
-  };
+  connect = async () => null;
+  disconnect = () => {};
 }
 
 // Exponential backoff helper
 const wait = ms => new Promise(res => setTimeout(res, ms));
 
-const connect = async (token, opts = {}) => {
+connect = async (token, opts = {}) => {
   _currentToken = token;
   if (socket && socket.connected) return socket;
 
@@ -124,7 +122,7 @@ const connect = async (token, opts = {}) => {
   return socket;
 };
 
-const disconnect = () => {
+disconnect = () => {
   try {
     socket?.disconnect();
   } catch (e) {
