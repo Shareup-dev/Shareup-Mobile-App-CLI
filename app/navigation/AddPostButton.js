@@ -9,11 +9,9 @@ export default function AddPostButton({onPress}) {
     <TouchableOpacity onPress={onPress}>
       <View style={styles.container}>
         <Icon
-          image={
-            isReelScreen
-              ? require('../assets/icons/aperture-icon.png')
-              : require('../assets/icons/add-icon.png')
-          }
+          image={null}
+          name={isReelScreen ? 'video-plus' : 'plus'}
+          type="MaterialCommunityIcons"
           backgroundColor={null}
           backgroundSizeRatio={1}
           size={56}

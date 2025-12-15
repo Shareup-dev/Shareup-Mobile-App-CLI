@@ -81,7 +81,7 @@ export default function AppNavigator() {
             headerShown: false,
             tabBarIcon: () => (
               <Icon
-                image={require('../assets/icons/groups-icon.png')}
+                image={require('../assets/icons/gray-share-groups-icon.png')}
                 backgroundSizeRatio={1}
                 size={30}
               />
@@ -141,7 +141,7 @@ export default function AppNavigator() {
             headerShown: false,
             tabBarIcon: () => (
               <Icon
-                image={require('../assets/icons/bell-icon.png')}
+                image={require('../assets/icons/message.png')}
                 backgroundSizeRatio={1}
                 size={24}
               />
