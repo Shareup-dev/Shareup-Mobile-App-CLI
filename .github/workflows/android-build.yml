@@ -2,7 +2,8 @@ name: Android CI - Build Debug APK
 
 on:
   push:
-    branches: [dev]
+    branches: [dev, 'ci/**']
+  workflow_dispatch: {}
 
 jobs:
   build:
