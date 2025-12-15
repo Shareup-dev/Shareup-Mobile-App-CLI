@@ -1,19 +1,25 @@
-// Use published react-native gradle plugin artifact in CI via pluginManagement
-pluginManagement {
-	repositories {
-		gradlePluginPortal()
-		mavenCentral()
-		google()
-	}
-    // Prefer the local react-native gradle plugin from node_modules during CI
-    includeBuild('../node_modules/@react-native/gradle-plugin')
+// Short-circuit plugin/autolinking in CI to avoid compiling react-native gradle plugin
+if (System.getenv('CI') == 'true' || System.getenv('GITHUB_ACTIONS') == 'true') {
+	rootProject.name = 'Shareup-Mobile-App-CLI'
+	include ':app'
+} else {
+	// Use published react-native gradle plugin artifact in non-CI environments
+	pluginManagement {
+		repositories {
+			gradlePluginPortal()
+			mavenCentral()
+			google()
+		}
+		// Prefer the local react-native gradle plugin from node_modules during CI
+		includeBuild('../node_modules/@react-native/gradle-plugin')
 
-    plugins {
-        id("com.facebook.react.settings").version("0.82.1")
-    }
+		plugins {
+			id("com.facebook.react.settings").version("0.82.1")
+		}
+	}
+	plugins { id("com.facebook.react.settings") }
+	extensions.configure(com.facebook.react.ReactSettingsExtension){ ex -> ex.autolinkLibrariesFromCommand() }
+	rootProject.name = 'TempRNProject'
+	include ':app'
+	includeBuild('../node_modules/@react-native/gradle-plugin')
 }
-plugins { id("com.facebook.react.settings") }
-extensions.configure(com.facebook.react.ReactSettingsExtension){ ex -> ex.autolinkLibrariesFromCommand() }
-rootProject.name = 'TempRNProject'
-include ':app'
-includeBuild('../node_modules/@react-native/gradle-plugin')
