@@ -54,6 +54,14 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x android/gradlew
 
+      - name: Patch jcenter() references in Gradle files
+        run: |
+          git status --porcelain
+          # Replace jcenter() with explicit Maven URL to avoid missing jcenter() in newer Gradle
+          find . -type f -name '*.gradle' -print0 | xargs -0 sed -i "s/jcenter()/maven { url 'https:\/\/jcenter.bintray.com\/' }/g" || true
+          # show modified files for debugging
+          git --no-pager diff --name-only || true
+
       - name: Build Debug APK
         working-directory: android
         env:
