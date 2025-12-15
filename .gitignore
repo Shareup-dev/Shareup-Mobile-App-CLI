@@ -67,3 +67,6 @@ security/
 .project
 .settings/
 bin/
+# Ignore keystores and build bundles
+android/app/*.keystore
+android/app/src/main/assets/*.bundle
