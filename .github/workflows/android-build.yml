@@ -52,6 +52,14 @@ jobs:
       - name: Install dependencies
         run: npm ci --legacy-peer-deps
 
+      - name: Run RN gradle-plugin patch script
+        run: |
+          if [ -f "scripts/ci/patch-gradle-plugin.sh" ]; then
+            bash scripts/ci/patch-gradle-plugin.sh || true
+          else
+            echo "No patch script found, skipping"
+          fi
+
       - name: Patch React Native gradle plugin (disable Foojay toolchain plugin)
         run: |
           RN_PLUGIN=settings.gradle.kts
