@@ -52,6 +52,19 @@ jobs:
       - name: Install dependencies
         run: npm ci --legacy-peer-deps
 
+      - name: Patch React Native gradle plugin (disable Foojay toolchain plugin)
+        run: |
+          RN_PLUGIN=settings.gradle.kts
+          RN_PATH=node_modules/@react-native/gradle-plugin/$RN_PLUGIN
+          if [ -f "$RN_PATH" ]; then
+            echo "Patching $RN_PATH to comment out Foojay toolchains plugin"
+            sed -i 's/plugins { id("org.gradle.toolchains.foojay-resolver-convention").version("0.5.0") }/\/\/ plugins { id("org.gradle.toolchains.foojay-resolver-convention").version("0.5.0") }/' "$RN_PATH" || true
+            echo "--- patched file preview ---"
+            sed -n '1,120p' "$RN_PATH" || true
+          else
+            echo "$RN_PATH not found; skipping patch"
+          fi
+
       - name: Remove problematic native modules (temporary)
         run: |
           # Some native modules are incompatible with Gradle 9 in CI; remove them to allow build
