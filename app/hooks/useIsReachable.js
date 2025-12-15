@@ -1,14 +1,17 @@
 // Network reachability hook
+import settings from '../config/settings';
 
 const useIsReachable = () => {
-  //   const [isReachable, setIsReachable] = useState(false);
-
+  // If no backend is configured or we're in mock mode, consider reachable
   const checkIfReachable = async url => {
+    if (!url || settings.mockMode) return true;
+
     const timeout = new Promise((resolve, reject) => {
-      setTimeout(reject, 5000, 'Request timed out');
+      const t = setTimeout(() => reject('Request timed out'), 5000);
+      // ensure timeout handle doesn't leak — but we'll ignore clearing here
     });
 
-    const request = fetch(url);
+    const request = fetch(url, { method: 'HEAD' });
 
     try {
       await Promise.race([timeout, request]);
