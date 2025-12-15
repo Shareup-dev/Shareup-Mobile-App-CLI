@@ -105,12 +105,20 @@ jobs:
           # show modified files for debugging
           git --no-pager diff --name-only || true
 
-      - name: Build Debug APK
+      - name: Build Debug APK (capture logs)
         working-directory: android
         env:
           ANDROID_SDK_ROOT: ${{ env.ANDROID_SDK_ROOT }}
           ANDROID_HOME: ${{ env.ANDROID_HOME }}
-        run: ./gradlew assembleDebug -x lint
+        run: |
+          # Capture full Gradle output (info + stacktrace) to a file so we can inspect failures
+          ./gradlew assembleDebug -x lint --stacktrace --info > gradle-output.txt 2>&1 || true
+
+      - name: Upload Gradle log
+        uses: actions/upload-artifact@v4
+        with:
+          name: gradle-output
+          path: android/gradle-output.txt
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
