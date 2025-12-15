@@ -1,3 +1,5 @@
+includeBuild('../node_modules/@react-native/gradle-plugin')
+
 pluginManagement {
   repositories {
     gradlePluginPortal()
@@ -9,8 +11,5 @@ pluginManagement {
 plugins {
   id "com.facebook.react.settings" version "0.82.1"
 }
-
-includeBuild('../node_modules/@react-native/gradle-plugin')
-
 rootProject.name = 'Shareup-Mobile-App-CLI'
 include ':app'
