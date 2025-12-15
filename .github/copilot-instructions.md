@@ -414,3 +414,71 @@ If you need more specific examples:
 - **Real-time features**: Look at how `NotificationsContext` and `MessagesContext` work with `websocketClient`
 - **Navigation structure**: Start with `app/navigation/AppNavigator.js` and follow the tree
 - **Testing examples**: See `__tests__/App-test.js` and corresponding mocks in `__mocks__/`
+
+### 13) AI Agent System
+
+The project includes an automated AI agent system for code quality and security:
+
+**Core Components:**
+- `scripts/ai-agent/auto-fix.js` - Main agent that runs all checks and fixes
+- `scripts/ai-agent/code-reviewer.js` - OpenAI-powered code review (optional)
+- `.github/workflows/ai-agent.yml` - CI/CD automation
+- `.husky/pre-commit` - Pre-commit hooks with lint-staged
+
+**Key Commands:**
+```bash
+npm run ai:agent              # Run all automated checks and fixes
+npm run ai:review <file>      # AI-powered review of specific file
+npm run prepare               # Setup Husky pre-commit hooks
+```
+
+**What the AI Agent Does:**
+1. **ESLint Auto-Fix**: Automatically fixes linting issues (`npm run lint -- --fix`)
+2. **TypeScript Check**: Validates type safety (`npx tsc --noEmit`)
+3. **Security Audit**: Scans for vulnerabilities (`npm audit` + auto-fix)
+4. **Dead Code Detection**: Identifies unused/commented code
+5. **Dependency Updates**: Checks for outdated packages (`npm outdated`)
+6. **Test Execution**: Runs functional and runtime test suites
+7. **JSON Reporting**: Generates `ai-agent-report.json` with detailed results
+
+**Code Quality Standards Enforced:**
+- React Native 0.82.1 best practices
+- Redux Toolkit 2.11.1 patterns (use builder callback for extraReducers)
+- React Navigation 7.x standards (prefer useNavigation hook)
+- Axios 1.13.2 usage (always use authAxios service)
+- Security: No eval(), dangerouslySetInnerHTML, or XSS vulnerabilities
+- Performance: FlatList keyExtractor, StyleSheet.create() over inline styles
+- Error handling: Always use try/catch with async operations
+
+**Pre-commit Hook Behavior:**
+- Automatically runs on every `git commit`
+- Uses lint-staged to fix only staged files
+- Runs TypeScript checks (warnings only)
+- Performs security audit
+- Can be bypassed with `git commit --no-verify` (not recommended)
+
+**CI/CD Integration:**
+- Runs automatically on push and pull requests
+- Generates artifact with ai-agent-report.json
+- Auto-commits fixes on push (with [skip ci] tag)
+- Comments on PRs when warnings/errors found
+
+**OpenAI Code Reviewer (Optional):**
+- Requires OPENAI_API_KEY environment variable
+- Uses GPT-4 for deep code analysis
+- Falls back to static analysis if API key not available
+- Checks: best practices, security, performance, maintainability
+
+**When Adding/Modifying Code:**
+1. Run `npm run ai:agent` before committing large changes
+2. Address all critical issues (failed checks)
+3. Review warnings and fix when appropriate
+4. Use `npm run ai:review <file>` for detailed analysis of specific files
+5. Pre-commit hook will catch most issues automatically
+
+**Troubleshooting:**
+- If pre-commit hook fails: Fix issues or use `--no-verify` (emergency only)
+- If CI fails: Check ai-agent-report.json artifact for details
+- If OpenAI review fails: Works without API key (static analysis only)
+- To skip AI agent in CI: Add `[skip ci]` to commit message
+

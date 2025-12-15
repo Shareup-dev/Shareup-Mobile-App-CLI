@@ -1,0 +1,25 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# ShareUp Pre-commit Hook
+# Runs automatic code quality checks before each commit
+
+echo "🤖 Running AI Agent pre-commit checks..."
+
+# Run lint-staged for staged files
+npx lint-staged
+
+# Run TypeScript check
+echo "📘 Checking TypeScript types..."
+npx tsc --noEmit || {
+  echo "⚠️  TypeScript errors found. Review and fix before committing."
+  exit 0
+}
+
+# Run security audit (non-blocking)
+echo "🔒 Running security audit..."
+npm audit --audit-level=high || {
+  echo "⚠️  Security vulnerabilities detected. Consider running 'npm audit fix'."
+}
+
+echo "✅ Pre-commit checks completed!"

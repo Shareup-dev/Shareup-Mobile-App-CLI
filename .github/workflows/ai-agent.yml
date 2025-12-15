@@ -1,0 +1,114 @@
+name: AI Agent
+
+on:
+  push:
+    branches: [ main, dev ]
+  pull_request:
+    branches: [ main, dev ]
+
+jobs:
+  ai-agent-check:
+    name: AI Agent Code Quality Check
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      
+      - name: Install dependencies
+        run: npm ci
+      
+      - name: Run ESLint with auto-fix
+        run: npm run lint -- --fix
+        continue-on-error: true
+      
+      - name: Run TypeScript check
+        run: npx tsc --noEmit
+        continue-on-error: true
+      
+      - name: Run Security Audit
+        run: npm audit
+        continue-on-error: true
+      
+      - name: Attempt Security Auto-fix
+        run: npm audit fix
+        continue-on-error: true
+      
+      - name: Run Structure Tests
+        run: node scripts/functional-tests.js
+        continue-on-error: true
+      
+      - name: Run Runtime Tests
+        run: node scripts/runtime-tests.js
+        continue-on-error: true
+      
+      - name: Run AI Agent
+        run: npm run ai:agent
+        continue-on-error: true
+      
+      - name: Upload AI Agent Report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-agent-report
+          path: ai-agent-report.json
+          retention-days: 30
+      
+      - name: Commit fixes (if any)
+        if: github.event_name == 'push'
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add -A
+          git diff --staged --quiet || git commit -m "chore: AI Agent auto-fixes [skip ci]"
+        continue-on-error: true
+      
+      - name: Push changes
+        if: github.event_name == 'push'
+        uses: ad-m/github-push-action@master
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          branch: ${{ github.ref }}
+        continue-on-error: true
+      
+      - name: Comment on PR (if warnings found)
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            try {
+              const report = JSON.parse(fs.readFileSync('ai-agent-report.json', 'utf8'));
+              
+              if (report.summary.warnings > 0 || report.summary.failed > 0) {
+                const body = `## 🤖 AI Agent Report
+                
+**Summary:**
+- ✅ Passed: ${report.summary.passed}
+- ⚠️ Warnings: ${report.summary.warnings}
+- ❌ Failed: ${report.summary.failed}
+- 🔧 Fixes Applied: ${report.summary.fixesApplied}
+
+${report.summary.warnings > 0 ? '⚠️ Some checks require attention. Review the full report in the artifacts.' : ''}
+${report.summary.failed > 0 ? '❌ Critical issues detected. Please fix before merging.' : ''}
+`;
+                
+                github.rest.issues.createComment({
+                  issue_number: context.issue.number,
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  body: body
+                });
+              }
+            } catch (err) {
+              console.log('Could not read report file:', err.message);
+            }
+        continue-on-error: true

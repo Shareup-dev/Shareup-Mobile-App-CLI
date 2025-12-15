@@ -1,0 +1,132 @@
+{
+  "timestamp": "2025-12-15T10:21:52.184Z",
+  "summary": {
+    "totalChecks": 8,
+    "passed": 3,
+    "failed": 0,
+    "warnings": 5,
+    "fixesApplied": 0
+  },
+  "checks": [
+    {
+      "name": "ESLint Auto-Fix",
+      "status": "warning",
+      "timestamp": "2025-12-15T10:21:52.791Z",
+      "message": "Some issues require manual fixing",
+      "details": "\n> shareuptime@1.0.0 lint\n> eslint app/ --ext .js,.jsx,.ts,.tsx --fix\n\n"
+    },
+    {
+      "name": "TypeScript Check",
+      "status": "warning",
+      "timestamp": "2025-12-15T10:21:57.939Z",
+      "message": "Found 5 type errors",
+      "errorCount": 5,
+      "details": "app/hooks/useFetch.ts(1,35): error TS2307: Cannot find module 'react' or its corresponding type declarations.\napp/hooks/usePagination.ts(1,35): error TS2307: Cannot find module 'react' or its corresponding type declarations.\napp/services/websocketClient.js(47,3): error TS1258: A default export must be at the top level of a file or module declaration.\napp/services/websocketClient.js(47,3): error TS2528: A module cannot have multiple default exports.\napp/services/websocketClient.js(138,1): error TS2528: A module cannot have multiple default exports.\n"
+    },
+    {
+      "name": "Security Audit",
+      "status": "passed",
+      "timestamp": "2025-12-15T10:21:59.147Z",
+      "message": "No vulnerabilities detected",
+      "vulnerabilities": {}
+    },
+    {
+      "name": "Dead Code Detection",
+      "status": "warning",
+      "timestamp": "2025-12-15T10:21:59.170Z",
+      "message": "Found 2 potential issues",
+      "issues": [
+        {
+          "file": "app/components/lists/JoinGroupList.js",
+          "line": 15,
+          "type": "large-comment-block",
+          "size": 14
+        },
+        {
+          "file": "app/config/colors.js",
+          "line": 0,
+          "type": "large-comment-block",
+          "size": 12
+        }
+      ]
+    },
+    {
+      "name": "Dependency Check",
+      "status": "warning",
+      "timestamp": "2025-12-15T10:22:00.811Z",
+      "message": "60 packages can be updated",
+      "outdatedCount": 60,
+      "packages": [
+        {
+          "name": "@react-native-async-storage/async-storage",
+          "wanted": "2.2.0",
+          "latest": "2.2.0"
+        },
+        {
+          "name": "@react-native-community/datetimepicker",
+          "wanted": "8.5.1",
+          "latest": "8.5.1"
+        },
+        {
+          "name": "@react-native-community/geolocation",
+          "wanted": "3.4.0",
+          "latest": "3.4.0"
+        },
+        {
+          "name": "@react-native-community/netinfo",
+          "wanted": "11.4.1",
+          "latest": "11.4.1"
+        },
+        {
+          "name": "@react-navigation/bottom-tabs",
+          "wanted": "7.8.12",
+          "latest": "7.8.12"
+        },
+        {
+          "name": "@react-navigation/native",
+          "wanted": "7.1.25",
+          "latest": "7.1.25"
+        },
+        {
+          "name": "@react-navigation/native-stack",
+          "wanted": "7.8.6",
+          "latest": "7.8.6"
+        },
+        {
+          "name": "@react-navigation/stack",
+          "wanted": "7.6.12",
+          "latest": "7.6.12"
+        },
+        {
+          "name": "@reduxjs/toolkit",
+          "wanted": "2.11.2",
+          "latest": "2.11.2"
+        },
+        {
+          "name": "@types/react",
+          "wanted": "18.3.27",
+          "latest": "19.2.7"
+        }
+      ]
+    },
+    {
+      "name": "Structure Validation",
+      "status": "passed",
+      "timestamp": "2025-12-15T10:22:00.811Z",
+      "message": "All required directories and files present"
+    },
+    {
+      "name": "Functional Tests",
+      "status": "warning",
+      "timestamp": "2025-12-15T10:22:00.866Z",
+      "message": "Some tests failed",
+      "details": "\u001b[36m\n🚀 ShareUpTime Social Network - Functional Test Suite\u001b[0m\n\u001b[34mTesting 3-4 year project structure and integration\n\u001b[0m\n\n============================================================\n\u001b[36mTEST 1: File Structure & Critical Files\u001b[0m\n============================================================\n\u001b[32m✅ app/util/ShareupAuthentication.js\u001b[0m\n\u001b[32m✅ app/services/authAxios.js\u001b[0m\n\u001b[32m✅ app/services/websocketClient.js\u001b[0m\n\u001b[32m✅ app/services/post.service.js\u001b[0m\n\u001b[32m✅ app/services/user.service.js\u001b[0"
+    },
+    {
+      "name": "Runtime Tests",
+      "status": "passed",
+      "timestamp": "2025-12-15T10:22:00.919Z",
+      "message": "All runtime tests passed"
+    }
+  ]
+}
