@@ -46,3 +46,36 @@ applyFix(
 );
 
 // Additional future fixes can be added here
+
+// Recursive replacement helper for react-native library files
+function replaceInReactNativeLibs(globDir, regex, replacement, description) {
+  const walk = (dir) => {
+    const entries = fs.readdirSync(dir, { withFileTypes: true });
+    for (const entry of entries) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(full);
+      } else if (entry.isFile() && full.endsWith('.js')) {
+        try {
+          const content = fs.readFileSync(full, 'utf8');
+          if (regex.test(content)) {
+            const fixed = content.replace(regex, replacement);
+            fs.writeFileSync(full, fixed, 'utf8');
+            console.log(`Patched ${description}: ${full}`);
+          }
+        } catch (err) {
+          // ignore individual file errors
+        }
+      }
+    }
+  };
+
+  const dir = path.join(root, 'node_modules', 'react-native', globDir);
+  if (fs.existsSync(dir)) {
+    walk(dir);
+  }
+}
+
+// Some react-native library files include Flow/TS-like inline annotations that break Metro parsing in this environment.
+// Apply conservative replacements to normalize common patterns.
+replaceInReactNativeLibs('Libraries', /:\s*component\(/g, ' = (', 'react-native/Libraries :component( -> = ( replacement');
