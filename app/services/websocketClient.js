@@ -38,6 +38,20 @@ const getWsUrl = () => {
   return api;
 };
 
+// If mockMode is enabled (frontend-only), don't attempt socket.io connections.
+if (!settings.apiUrl || settings.mockMode) {
+  if (process.env.NODE_ENV === 'development')
+    console.info('websocketClient: running in mock mode (no remote socket)');
+  const connect = async () => null;
+  const disconnect = () => {};
+  export default {
+    connect,
+    disconnect,
+    on,
+    emitLocal,
+  };
+}
+
 // Exponential backoff helper
 const wait = ms => new Promise(res => setTimeout(res, ms));
 
