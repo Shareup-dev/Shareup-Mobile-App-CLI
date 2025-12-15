@@ -58,7 +58,7 @@ jobs:
           RN_PATH=node_modules/@react-native/gradle-plugin/$RN_PLUGIN
           if [ -f "$RN_PATH" ]; then
             echo "Patching $RN_PATH to comment out Foojay toolchains plugin"
-            sed -i 's/plugins { id("org.gradle.toolchains.foojay-resolver-convention").version("0.5.0") }/\/\/ plugins { id("org.gradle.toolchains.foojay-resolver-convention").version("0.5.0") }/' "$RN_PATH" || true
+            sed -i '/foojay-resolver-convention/ s/^/\/\/ /' "$RN_PATH" || true
             echo "--- patched file preview ---"
             sed -n '1,120p' "$RN_PATH" || true
           else
