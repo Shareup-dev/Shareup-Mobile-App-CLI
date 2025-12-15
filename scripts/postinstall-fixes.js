@@ -1,22 +1,48 @@
 const fs = require('fs');
 const path = require('path');
 
-const target = path.join(__dirname, '..', 'node_modules', 'react-native', 'jest', 'mock.js');
-
-try {
-  if (fs.existsSync(target)) {
-    const original = fs.readFileSync(target, 'utf8');
-    const fixed = original.replace(/\(ref as string\)/g, 'String(ref)');
-    if (fixed !== original) {
-      fs.writeFileSync(target, fixed, 'utf8');
-      console.log('Applied postinstall fix to react-native/jest/mock.js');
+function applyFix(filePath, replacer, description) {
+  try {
+    if (fs.existsSync(filePath)) {
+      const original = fs.readFileSync(filePath, 'utf8');
+      let fixed;
+      if (typeof replacer === 'function') {
+        fixed = replacer(original);
+      } else {
+        fixed = original.replace(replacer, '');
+      }
+      if (fixed !== original) {
+        fs.writeFileSync(filePath, fixed, 'utf8');
+        console.log(`Applied postinstall fix to ${description}`);
+      } else {
+        console.log(`No changes required for ${description}`);
+      }
     } else {
-      console.log('No changes required for react-native/jest/mock.js');
+      console.log('Target file not found, skipping:', filePath);
     }
-  } else {
-    console.log('Target file not found, skipping postinstall fixes:', target);
+  } catch (err) {
+    console.error(`Error applying postinstall fix to ${description}:`, err.message || err);
   }
-} catch (err) {
-  console.error('Error applying postinstall fixes:', err);
-  process.exit(0);
 }
+
+const root = path.join(__dirname, '..');
+
+// Fix jest mock issue: (ref as string) -> String(ref)
+applyFix(
+  path.join(root, 'node_modules', 'react-native', 'jest', 'mock.js'),
+  function (original) {
+    return original.replace(/\(ref as string\)/g, 'String(ref)');
+  },
+  'react-native/jest/mock.js',
+);
+
+// Fix Flow/TS assertion in react-native index which breaks Metro/Babel parsing
+applyFix(
+  path.join(root, 'node_modules', 'react-native', 'index.js'),
+  function (original) {
+    return original.replace(/\}\s+as\s+ReactNativePublicAPI;/g, '};');
+  },
+  'react-native/index.js',
+);
+
+// Additional future fixes can be added here
