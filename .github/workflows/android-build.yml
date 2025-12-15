@@ -51,6 +51,13 @@ jobs:
       - name: Install dependencies
         run: npm ci --legacy-peer-deps
 
+      - name: Remove problematic native modules (temporary)
+        run: |
+          # Some native modules are incompatible with Gradle 9 in CI; remove them to allow build
+          rm -rf node_modules/react-native-flipper || true
+          rm -rf node_modules/react-native-camera || true
+          ls -la node_modules | sed -n '1,200p' || true
+
       - name: Make gradlew executable
         run: chmod +x android/gradlew
 
