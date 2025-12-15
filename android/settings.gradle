@@ -8,15 +8,13 @@ pluginManagement {
   // `com.facebook.react.settings` plugin can be resolved from patched
   // `node_modules/@react-native/gradle-plugin` in CI. Do NOT commit
   // node_modules; this is CI-only behavior driven by patch scripts.
-  includeBuild('../node_modules/@react-native/gradle-plugin')
+  // NOTE: avoid including local plugin composite build here to prevent
+  // compiling the gradle-plugin from source in CI. Let Gradle resolve the
+  // published plugin from the configured repositories instead.
 }
 
 plugins {
   id "com.facebook.react.settings" version "0.82.1"
 }
-// Restoring local gradle-plugin includeBuild so CI can build the plugin from
-// patched node_modules. The CI pipeline applies temporary patches to
-// `node_modules/@react-native/gradle-plugin` (do NOT commit node_modules).
-includeBuild('../node_modules/@react-native/gradle-plugin')
 rootProject.name = 'Shareup-Mobile-App-CLI'
 include ':app'
