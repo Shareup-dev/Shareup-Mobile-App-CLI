@@ -4,6 +4,11 @@ pluginManagement {
     mavenCentral()
     google()
   }
+  // Include the local react-native gradle-plugin as a composite build so the
+  // `com.facebook.react.settings` plugin can be resolved from patched
+  // `node_modules/@react-native/gradle-plugin` in CI. Do NOT commit
+  // node_modules; this is CI-only behavior driven by patch scripts.
+  includeBuild('../node_modules/@react-native/gradle-plugin')
 }
 
 plugins {
