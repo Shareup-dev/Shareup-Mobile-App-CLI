@@ -6,10 +6,10 @@ pluginManagement {
   }
 }
 
-// NOTE: `includeBuild('../node_modules/@react-native/gradle-plugin')` removed temporarily
-// by CI agent to avoid building the plugin from node_modules which causes Kotlin
-// compile errors in the CI environment. If you have a hosted plugin artifact,
-// prefer restoring plugin resolution via repositories or a published plugin.
+// Restoring local gradle-plugin includeBuild so CI can build the plugin from
+// patched node_modules. The CI pipeline applies temporary patches to
+// `node_modules/@react-native/gradle-plugin` (do NOT commit node_modules).
+includeBuild('../node_modules/@react-native/gradle-plugin')
 
 plugins {
   id "com.facebook.react.settings" version "0.82.1"
