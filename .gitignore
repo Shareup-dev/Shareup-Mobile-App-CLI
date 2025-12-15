@@ -67,3 +67,6 @@ security/
 .project
 .settings/
 bin/
+
+# AI Agent Reports
+ai-agent-report.json
