@@ -22,7 +22,9 @@ export default function CustomHeaderBar({navigation}) {
       <View style={styles.headerRight}>
         <IconButton
           style={styles.iconButton}
-          image={require('../assets/icons/aperture-icon.png')}
+          IconComponent={
+            <Icon name="video" type="MaterialCommunityIcons" size={size} />
+          }
           size={size}
           onPress={() => navigation.navigate(routes.MY_REELS)}
         />
