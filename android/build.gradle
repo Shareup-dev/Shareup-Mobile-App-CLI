@@ -21,4 +21,9 @@ buildscript {
     }
 }
 
-apply plugin: "com.facebook.react.rootproject"
+def isCi = System.getenv('CI') == 'true' || System.getenv('GITHUB_ACTIONS') == 'true'
+if (!isCi) {
+    apply plugin: "com.facebook.react.rootproject"
+} else {
+    // In CI we skip applying react-native rootproject plugin (plugin classes unavailable)
+}
