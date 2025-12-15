@@ -68,10 +68,11 @@ jobs:
       - name: Patch any Foojay/toolchains references in node_modules
         run: |
           echo "Searching for 'foojay' or 'toolchains' in node_modules and commenting lines"
-          find node_modules -type f \( -name "*.gradle" -o -name "*.kts" \) -print0 | xargs -0 grep -Il "foojay\|toolchains" | while read -r f; do
+          find node_modules -type f \( -name "*.gradle" -o -name "*.kts" \) -print0 | xargs -0 grep -Il "foojay\|toolchains\|jvmToolchain" | while read -r f; do
             echo "Patching $f"
             sed -i '/foojay/ s/^/\/\/ /g' "$f" || true
             sed -i '/toolchains/ s/^/\/\/ /g' "$f" || true
+            sed -i '/jvmToolchain/ s/^/\/\/ /g' "$f" || true
           done || true
 
       - name: Remove problematic native modules (temporary)
