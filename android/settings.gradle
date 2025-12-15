@@ -6,13 +6,12 @@ pluginManagement {
   }
 }
 
+plugins {
+  id "com.facebook.react.settings" version "0.82.1"
+}
 // Restoring local gradle-plugin includeBuild so CI can build the plugin from
 // patched node_modules. The CI pipeline applies temporary patches to
 // `node_modules/@react-native/gradle-plugin` (do NOT commit node_modules).
 includeBuild('../node_modules/@react-native/gradle-plugin')
-
-plugins {
-  id "com.facebook.react.settings" version "0.82.1"
-}
 rootProject.name = 'Shareup-Mobile-App-CLI'
 include ':app'
