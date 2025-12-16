@@ -5,7 +5,7 @@ buildscript {
         compileSdkVersion = 36
         targetSdkVersion = 36
         ndkVersion = "27.1.12297006"
-        kotlinVersion = "1.9.22"
+        kotlinVersion = "2.1.20"
         // Explicit React Native artifact version for CI builds when the
         // React Native Gradle plugin is skipped. Keep in sync with package.json
         // React Native version if you upgrade RN.
@@ -46,10 +46,16 @@ subprojects {
         resolutionStrategy.force(
             "androidx.appcompat:appcompat:1.6.1",
             "androidx.appcompat:appcompat-resources:1.6.1",
-            "androidx.core:core-ktx:1.11.0",
-            "androidx.core:core:1.11.0",
-            "androidx.annotation:annotation-experimental:1.2.0"
+                "androidx.core:core-ktx:1.10.1",
+                "androidx.core:core:1.10.1"
         )
+    }
+    // Ensure Kotlin JVM target matches Java compilation (17) so Kotlin
+    // and Java compile tasks are compatible when using Java 17 toolchain.
+    tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+        kotlinOptions {
+            jvmTarget = "17"
+        }
     }
 }
 

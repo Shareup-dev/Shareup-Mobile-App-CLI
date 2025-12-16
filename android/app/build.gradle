@@ -1,13 +1,6 @@
 apply plugin: "com.android.application"
 apply plugin: "org.jetbrains.kotlin.android"
-def isCi = System.getenv('CI') == 'true' || System.getenv('GITHUB_ACTIONS') == 'true'
-
-// Only apply the React Native Gradle plugin when not running in CI. In CI we
-// prefer resolving the published artifacts and skipping plugin autolinking
-// to avoid AGP/API incompatibilities during plugin application.
-if (!isCi) {
-    apply plugin: "com.facebook.react"
-}
+apply plugin: "com.facebook.react"
 
 // Provide explicit paths for native modules to avoid Node resolution during Gradle
 ext {
@@ -20,13 +13,14 @@ ext {
  * In CI we skip the React Native Gradle plugin and autolinking, so avoid
  * executing the `react {}` DSL when running inside CI (plugin classes absent).
  */
-if (!isCi) {
+try {
     react {
         /* Autolinking */
         autolinkLibrariesWithApp()
     }
-} else {
-    // CI: react plugin/artifact is not applied; autolinking is skipped.
+} catch (Exception e) {
+    // Autolinking failed (missing plugin/node_modules). Continue build and
+    // require explicit module includes or published artifacts instead.
 }
 
 /**
@@ -52,9 +46,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdkVersion rootProject.ext.compileSdkVersion
 
-    namespace "com.temprnproject"
+    namespace "com.shareup"
     defaultConfig {
-        applicationId "com.temprnproject"
+        applicationId "com.shareup"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
