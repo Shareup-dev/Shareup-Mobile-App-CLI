@@ -5,30 +5,64 @@ buildscript {
         compileSdkVersion = 36
         targetSdkVersion = 36
         ndkVersion = "27.1.12297006"
-        kotlinVersion = "1.9.22"
+        kotlinVersion = "2.1.20"
+        // Explicit React Native artifact version for CI builds when the
+        // React Native Gradle plugin is skipped. Keep in sync with package.json
+        // React Native version if you upgrade RN.
+        reactNativeVersion = "0.82.1"
     }
     repositories {
+        mavenLocal()
         google()
         mavenCentral()
     }
     dependencies {
-        classpath("com.android.tools.build:gradle:7.4.2")
-        // Only add the published react-native Gradle plugin in non-CI environments.
-        if (!(System.getenv('CI') == 'true' || System.getenv('GITHUB_ACTIONS') == 'true')) {
-            classpath("com.facebook.react:react-native-gradle-plugin:0.82.1")
-        }
+        // Use a newer Android Gradle Plugin compatible with compileSdk 36
+        classpath("com.android.tools.build:gradle:8.1.1")
+        // Ensure the React Native Gradle plugin is available via repositories (mavenLocal/mavenCentral).
+        // In CI we may install the plugin into mavenLocal before running the Android build,
+        // so add the classpath unconditionally so Gradle can resolve it from mavenLocal.
+        classpath("com.facebook.react:react-native-gradle-plugin:0.82.1")
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:${rootProject.ext.kotlinVersion}")
     }
 }
 
 allprojects {
     repositories {
+        mavenLocal()
         google()
         mavenCentral()
-        maven { url "https://jitpack.io" }
+        maven { url = uri("https://jitpack.io") }
         // fallback for older plugins
-        maven { url 'https://jcenter.bintray.com/' }
+        maven { url = uri('https://jcenter.bintray.com/') }
     }
 }
 
-apply plugin: "com.facebook.react.rootproject"
+// Force compatible AndroidX versions when running with older AGP to avoid
+// AAR metadata requiring a higher compileSdkVersion. These are conservative
+// pins for CI/debug builds; review before applying to release flows.
+subprojects {
+    configurations.all {
+        resolutionStrategy.force(
+            "androidx.appcompat:appcompat:1.6.1",
+            "androidx.appcompat:appcompat-resources:1.6.1",
+                "androidx.core:core-ktx:1.10.1",
+                "androidx.core:core:1.10.1"
+        )
+    }
+    // Ensure Kotlin JVM target matches Java compilation (17) so Kotlin
+    // and Java compile tasks are compatible when using Java 17 toolchain.
+    tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+        kotlinOptions {
+            jvmTarget = "17"
+        }
+    }
+}
+
+// Only apply the rootproject plugin when not running in CI to avoid calling
+// plugin code that may rely on newer AGP APIs during CI builds. CI builds
+// will rely on published artifacts and explicit dependency declarations.
+def isCi = System.getenv('CI') == 'true' || System.getenv('GITHUB_ACTIONS') == 'true'
+if (!isCi) {
+    apply plugin: "com.facebook.react.rootproject"
+}
