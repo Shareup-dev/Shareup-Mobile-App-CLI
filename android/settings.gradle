@@ -14,14 +14,10 @@ pluginManagement {
   // For local builds and CI with patched node_modules we include the local
   // gradle-plugin composite build so the `com.facebook.react.settings` plugin
   // can be resolved from `node_modules/@react-native/gradle-plugin` if present.
-  // If the local react-native gradle-plugin exists (e.g. after npm install or CI
-  // patching), include it as a composite build so the `com.facebook.react.settings`
-  // plugin can be resolved locally. This must be done inside `pluginManagement` so
-  // plugin resolution can consult the composite build when present.
-  def localRnPlugin = file('../node_modules/@react-native/gradle-plugin')
-  if (localRnPlugin.exists()) {
-    includeBuild(localRnPlugin)
-  }
+  // NOTE: Composite includeBuild removed to avoid compiling the local
+  // `@react-native/gradle-plugin` from source during CI/local builds. If you
+  // need to test a patched plugin locally, restore the includeBuild logic
+  // manually on a dev branch or in your local environment.
 }
 
 // NOTE: The `com.facebook.react.settings` plugin caused resolution errors in
