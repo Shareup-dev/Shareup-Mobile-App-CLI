@@ -24,8 +24,11 @@ pluginManagement {
   }
 }
 
-plugins {
-  id "com.facebook.react.settings" version "0.82.1"
-}
+// NOTE: The `com.facebook.react.settings` plugin caused resolution errors in
+// some environments (CI/local without node_modules). Removing the `plugins {}`
+// block avoids plugin resolution failures. The project will instead rely on the
+// local composite `node_modules/@react-native/gradle-plugin` when present or the
+// published plugin available from the repositories. Re-add this block only if
+// you are sure the plugin artifact is resolvable in your environment.
 rootProject.name = 'Shareup-Mobile-App-CLI'
 include ':app'
