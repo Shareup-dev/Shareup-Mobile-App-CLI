@@ -1,7 +1,13 @@
 apply plugin: "com.android.application"
 apply plugin: "org.jetbrains.kotlin.android"
 def isCi = System.getenv('CI') == 'true' || System.getenv('GITHUB_ACTIONS') == 'true'
-apply plugin: "com.facebook.react"
+
+// Only apply the React Native Gradle plugin when not running in CI. In CI we
+// prefer resolving the published artifacts and skipping plugin autolinking
+// to avoid AGP/API incompatibilities during plugin application.
+if (!isCi) {
+    apply plugin: "com.facebook.react"
+}
 
 // Provide explicit paths for native modules to avoid Node resolution during Gradle
 ext {
