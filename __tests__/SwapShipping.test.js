@@ -30,7 +30,10 @@ describe('SwapShipping minimal behavior', () => {
     const navigation = {navigate: jest.fn()};
     const route = {params: {id: 42}};
 
-    const tree = renderer.create(React.createElement(TestSwapWrapper, {navigation, route}));
+    let tree;
+    await act(async () => {
+      tree = renderer.create(React.createElement(TestSwapWrapper, {navigation, route}));
+    });
     const button = tree.root.findByType('button');
 
     await act(async () => {
