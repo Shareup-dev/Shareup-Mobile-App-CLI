@@ -1,0 +1,15 @@
+{
+  "reactNativeVersion": "0.82.1",
+  "dependencies": {},
+  "project": {
+    "android": {
+      "sourceDir": "android/app",
+      "appName": "Shareup-Mobile-App-CLI",
+      "packageName": "com.temprnproject",
+      "applicationId": "com.temprnproject",
+      "mainActivity": "MainActivity",
+      "watchModeCommandParams": [],
+      "dependencyConfiguration": null
+    }
+  }
+}
