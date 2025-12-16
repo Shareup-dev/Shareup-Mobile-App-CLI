@@ -1,0 +1,42 @@
+{
+  "buildFiles": [
+    "/workspaces/Shareup-Mobile-App-CLI/node_modules/react-native/ReactAndroid/cmake-utils/default-app-setup/CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "/home/codespace/android-sdk/cmake/3.22.1/bin/ninja",
+      "-C",
+      "/workspaces/Shareup-Mobile-App-CLI/android/app/.cxx/Debug/4x5p2c2b/armeabi-v7a",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "/home/codespace/android-sdk/cmake/3.22.1/bin/ninja",
+    "-C",
+    "/workspaces/Shareup-Mobile-App-CLI/android/app/.cxx/Debug/4x5p2c2b/armeabi-v7a",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {
+    "appmodules::@6890427a1f51a3e7e1df": {
+      "toolchain": "toolchain",
+      "abi": "armeabi-v7a",
+      "artifactName": "appmodules",
+      "output": "/workspaces/Shareup-Mobile-App-CLI/android/app/build/intermediates/cxx/Debug/4x5p2c2b/obj/armeabi-v7a/libappmodules.so",
+      "runtimeFiles": [
+        "/home/codespace/.gradle/caches/8.13/transforms/0fcfa53165c27a1d67c9fc7cf4361966/transformed/fbjni-0.7.0/prefab/modules/fbjni/libs/android.armeabi-v7a/libfbjni.so",
+        "/home/codespace/.gradle/caches/8.13/transforms/3d73df4fbb26c022be9d0639a011e2c5/transformed/react-android-0.82.1-debug/prefab/modules/jsi/libs/android.armeabi-v7a/libjsi.so",
+        "/home/codespace/.gradle/caches/8.13/transforms/3d73df4fbb26c022be9d0639a011e2c5/transformed/react-android-0.82.1-debug/prefab/modules/reactnative/libs/android.armeabi-v7a/libreactnative.so"
+      ]
+    }
+  },
+  "toolchains": {
+    "toolchain": {
+      "cCompilerExecutable": "/home/codespace/android-sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/linux-x86_64/bin/clang.lld",
+      "cppCompilerExecutable": "/home/codespace/android-sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++.lld"
+    }
+  },
+  "cFileExtensions": [],
+  "cppFileExtensions": [
+    "cpp"
+  ]
+}

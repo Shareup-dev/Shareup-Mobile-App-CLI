@@ -1,0 +1,11 @@
+# ninja log v5
+5177	5439	1765889478261694233	/workspaces/Shareup-Mobile-App-CLI/android/app/build/intermediates/cxx/Debug/4x5p2c2b/obj/armeabi-v7a/libappmodules.so	d7375c40423f311f
+0	5176	1765889477972694228	CMakeFiles/appmodules.dir/OnLoad.cpp.o	6c32bd8ddd2e4ffe
+3	32	0	/workspaces/Shareup-Mobile-App-CLI/android/app/.cxx/Debug/4x5p2c2b/armeabi-v7a/CMakeFiles/cmake.verify_globs	f90410fd5ae4cd77
+0	16	0	clean	e90b4e32024f220
+0	5052	1765889477852694226	CMakeFiles/appmodules.dir/workspaces/Shareup-Mobile-App-CLI/android/app/build/generated/autolinking/src/main/jni/autolinking.cpp.o	fa631efefa686fd7
+32	1140	1765889667605697643	build.ninja	f1be8fd44f07825
+1	10	0	/workspaces/Shareup-Mobile-App-CLI/android/app/.cxx/Debug/4x5p2c2b/armeabi-v7a/CMakeFiles/cmake.verify_globs	f90410fd5ae4cd77
+17	5772	1765889673390697747	CMakeFiles/appmodules.dir/workspaces/Shareup-Mobile-App-CLI/android/app/build/generated/autolinking/src/main/jni/autolinking.cpp.o	fa631efefa686fd7
+20	6089	1765889673712697753	CMakeFiles/appmodules.dir/OnLoad.cpp.o	6c32bd8ddd2e4ffe
+6089	6427	1765889674068697759	/workspaces/Shareup-Mobile-App-CLI/android/app/build/intermediates/cxx/Debug/4x5p2c2b/obj/armeabi-v7a/libappmodules.so	d7375c40423f311f
