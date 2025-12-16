@@ -8,21 +8,23 @@ buildscript {
         kotlinVersion = "1.9.22"
     }
     repositories {
+        mavenLocal()
         google()
         mavenCentral()
     }
     dependencies {
         classpath("com.android.tools.build:gradle:7.4.2")
-        // Only add the published react-native Gradle plugin in non-CI environments.
-        if (!(System.getenv('CI') == 'true' || System.getenv('GITHUB_ACTIONS') == 'true')) {
-            classpath("com.facebook.react:react-native-gradle-plugin:0.82.1")
-        }
+        // Ensure the React Native Gradle plugin is available via repositories (mavenLocal/mavenCentral).
+        // In CI we may install the plugin into mavenLocal before running the Android build,
+        // so add the classpath unconditionally so Gradle can resolve it from mavenLocal.
+        classpath("com.facebook.react:react-native-gradle-plugin:0.82.1")
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:${rootProject.ext.kotlinVersion}")
     }
 }
 
 allprojects {
     repositories {
+        mavenLocal()
         google()
         mavenCentral()
         maven { url "https://jitpack.io" }
@@ -31,4 +33,10 @@ allprojects {
     }
 }
 
-apply plugin: "com.facebook.react.rootproject"
+// Only apply the rootproject plugin when not running in CI to avoid calling
+// plugin code that may rely on newer AGP APIs during CI builds. CI builds
+// will rely on published artifacts and explicit dependency declarations.
+def isCi = System.getenv('CI') == 'true' || System.getenv('GITHUB_ACTIONS') == 'true'
+if (!isCi) {
+    apply plugin: "com.facebook.react.rootproject"
+}
