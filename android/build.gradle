@@ -32,9 +32,9 @@ allprojects {
         mavenLocal()
         google()
         mavenCentral()
-        maven { url "https://jitpack.io" }
+        maven { url = uri("https://jitpack.io") }
         // fallback for older plugins
-        maven { url 'https://jcenter.bintray.com/' }
+        maven { url = uri('https://jcenter.bintray.com/') }
     }
 }
 
