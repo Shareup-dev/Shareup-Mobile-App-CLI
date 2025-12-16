@@ -1,5 +1,6 @@
 pluginManagement {
   repositories {
+    mavenLocal()
     gradlePluginPortal()
     mavenCentral()
     google()
@@ -19,7 +20,14 @@ pluginManagement {
   // plugin can be resolved locally. This must be done inside `pluginManagement` so
   // plugin resolution can consult the composite build when present.
   def localRnPlugin = file('../node_modules/@react-native/gradle-plugin')
-  if (localRnPlugin.exists()) {
+  // Disabled composite include by default to avoid compiling the gradle-plugin from
+  // source during CI/local builds which can trigger Java toolchain vs compatibility
+  // conflicts. Enable by setting an explicit environment flag if you really need it.
+  // Only include the local react-native gradle-plugin when explicitly requested
+  // (e.g. CI jobs that intentionally patch `node_modules`). Prefer resolving
+  // the published plugin from repositories (mavenLocal / mavenCentral / google)
+  // to avoid compiling the plugin from source and triggering toolchain conflicts.
+  if (localRnPlugin.exists() && System.getenv("USE_LOCAL_RNGP") == "true") {
     includeBuild(localRnPlugin)
   }
 }
