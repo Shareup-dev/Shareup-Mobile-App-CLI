@@ -6,6 +6,10 @@ buildscript {
         targetSdkVersion = 36
         ndkVersion = "27.1.12297006"
         kotlinVersion = "1.9.22"
+        // Explicit React Native artifact version for CI builds when the
+        // React Native Gradle plugin is skipped. Keep in sync with package.json
+        // React Native version if you upgrade RN.
+        reactNativeVersion = "0.82.1"
     }
     repositories {
         mavenLocal()
@@ -13,7 +17,8 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath("com.android.tools.build:gradle:7.4.2")
+        // Use a newer Android Gradle Plugin compatible with compileSdk 36
+        classpath("com.android.tools.build:gradle:8.1.1")
         // Ensure the React Native Gradle plugin is available via repositories (mavenLocal/mavenCentral).
         // In CI we may install the plugin into mavenLocal before running the Android build,
         // so add the classpath unconditionally so Gradle can resolve it from mavenLocal.
@@ -30,6 +35,21 @@ allprojects {
         maven { url "https://jitpack.io" }
         // fallback for older plugins
         maven { url 'https://jcenter.bintray.com/' }
+    }
+}
+
+// Force compatible AndroidX versions when running with older AGP to avoid
+// AAR metadata requiring a higher compileSdkVersion. These are conservative
+// pins for CI/debug builds; review before applying to release flows.
+subprojects {
+    configurations.all {
+        resolutionStrategy.force(
+            "androidx.appcompat:appcompat:1.6.1",
+            "androidx.appcompat:appcompat-resources:1.6.1",
+            "androidx.core:core-ktx:1.11.0",
+            "androidx.core:core:1.11.0",
+            "androidx.annotation:annotation-experimental:1.2.0"
+        )
     }
 }
 

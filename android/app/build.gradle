@@ -59,6 +59,8 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
+        // Provide manifest placeholders required by merged manifests
+        manifestPlaceholders = [ usesCleartextTraffic: "true" ]
     }
     signingConfigs {
         debug {
@@ -84,10 +86,12 @@ android {
 
 dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
-    implementation("com.facebook.react:react-android")
+    // When the RN Gradle plugin is skipped (CI), fall back to an explicit
+    // artifact version supplied via `rootProject.ext.reactNativeVersion`.
+    implementation("com.facebook.react:react-android:${rootProject.ext.reactNativeVersion}")
 
     if (hermesEnabled.toBoolean()) {
-        implementation("com.facebook.react:hermes-android")
+        implementation("com.facebook.react:hermes-android:${rootProject.ext.reactNativeVersion}")
     } else {
         implementation jscFlavor
     }
