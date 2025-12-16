@@ -1,9 +1,0 @@
-{
-  "enabled": true,
-  "prefabPath": "/home/codespace/.gradle/caches/modules-2/files-2.1/com.google.prefab/cli/2.1.0/aa32fec809c44fa531f01dcfb739b5b3304d3050/cli-2.1.0-all.jar",
-  "packages": [
-    "/home/codespace/.gradle/caches/8.13/transforms/3d73df4fbb26c022be9d0639a011e2c5/transformed/react-android-0.82.1-debug/prefab",
-    "/home/codespace/.gradle/caches/8.13/transforms/19591b49ec7c8b3c589162bf95a75652/transformed/hermes-android-0.82.1-debug/prefab",
-    "/home/codespace/.gradle/caches/8.13/transforms/0fcfa53165c27a1d67c9fc7cf4361966/transformed/fbjni-0.7.0/prefab"
-  ]
-}
