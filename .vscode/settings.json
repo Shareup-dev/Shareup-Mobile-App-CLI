@@ -54,5 +54,6 @@
   
   // Disable Java language server for node_modules
   "java.configuration.checkProjectSettingsExclusions": false,
-  "java.sharedIndexes.enabled": "auto"
+  "java.sharedIndexes.enabled": "auto",
+  "remote.autoForwardPortsFallback": 0
 }
