@@ -61,6 +61,7 @@ module.exports.overrides.push(
   },
   {
     test: /node_modules\/react-native\/.*/,
+    presets: ['@babel/preset-typescript'],
     plugins: ['@babel/plugin-transform-flow-strip-types'],
   },
 );
