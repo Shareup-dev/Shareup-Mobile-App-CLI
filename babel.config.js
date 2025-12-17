@@ -36,8 +36,10 @@ module.exports.overrides.push(
   {
     test: /node_modules\/react-native\/.*/,
     // Ensure node_modules react-native files with Flow/TypeScript mixes are
-    // transformed correctly during tests.
-    presets: ['@babel/preset-typescript'],
-    plugins: ['@babel/plugin-transform-flow-strip-types', '@babel/plugin-transform-typescript'],
+    // transformed correctly during tests. Include the metro preset so React
+    // Native internals (Flow syntax) are parsed, and also include the
+    // TypeScript preset to accept any TS-specific syntax used in some files.
+    presets: ['module:metro-react-native-babel-preset', '@babel/preset-typescript'],
+    plugins: ['@babel/plugin-transform-flow-strip-types'],
   }
 );
