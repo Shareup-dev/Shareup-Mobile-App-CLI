@@ -21,18 +21,30 @@ function transformFile(srcPath, destPath) {
   const code = fs.readFileSync(srcPath, 'utf8');
   try {
     if (!babel) throw new Error('babel not available');
-    const result = babel.transformSync(code, {
+    const ext = path.extname(srcPath).toLowerCase();
+    // Use TypeScript preset only for .ts/.tsx files; use metro preset + flow-strip for .js/.jsx
+    const isTs = ext === '.ts' || ext === '.tsx';
+    const opts = {
       filename: srcPath,
-      presets: [require('metro-react-native-babel-preset'), require('@babel/preset-typescript')],
-      plugins: [require('@babel/plugin-transform-flow-strip-types')],
       sourceMaps: false,
       ast: false,
       babelrc: false,
       configFile: false,
-    });
+    };
+    if (isTs) {
+      opts.presets = [require('@babel/preset-typescript'), require('metro-react-native-babel-preset')];
+      // parser can handle TS via preset
+    } else {
+      opts.presets = [require('metro-react-native-babel-preset')];
+      opts.plugins = [require('@babel/plugin-transform-flow-strip-types')];
+      // ensure parser accepts Flow syntax
+      opts.parserOpts = { plugins: ['flow', 'jsx', 'classProperties', 'optionalChaining', 'nullishCoalescingOperator'] };
+    }
+    const result = babel.transformSync(code, opts);
     fs.writeFileSync(destPath, result.code, 'utf8');
   } catch (err) {
-    // If transform fails (or babel missing), copy original to keep build moving
+    // If transform fails (or babel missing), log and copy original to keep build moving
+    console.error('Transform failed for', srcPath, '-', err && err.message ? err.message : err);
     try {
       fs.writeFileSync(destPath, code, 'utf8');
     } catch (werr) {
