@@ -94,6 +94,7 @@
     "@babel/plugin-transform-typescript": "^7.28.5",
     "@babel/preset-react": "^7.28.5",
     "@babel/preset-typescript": "^7.28.5",
+    "@babel/cli": "^7.28.5",
     "@babel/runtime": "^7.26.0",
     "@react-native-community/cli": "^20.0.2",
     "@react-native-community/cli-platform-android": "^20.0.2",
@@ -114,6 +115,9 @@
     "prettier": "^3.7.4",
     "react-test-renderer": "^18.2.0",
     "typescript": "^5.7.2"
+  },
+  "scripts": {
+    "ci:transpile-rn": "babel node_modules/react-native --presets module:metro-react-native-babel-preset,@babel/preset-typescript --plugins @babel/plugin-transform-flow-strip-types --extensions .js,.jsx,.ts,.tsx --out-dir node_modules/react-native.transpiled"
   },
   "overrides": {
     "glob": ">=11.1.0"

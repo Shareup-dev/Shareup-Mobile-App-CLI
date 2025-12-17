@@ -46,6 +46,10 @@ jobs:
         run: |
           chmod +x scripts/apply-local-patches.sh
           ./scripts/apply-local-patches.sh
+      - name: Transpile react-native internals (CI)
+        run: |
+          echo "Running CI transpile script for react-native..."
+          npm run ci:transpile-rn || echo "ci:transpile-rn failed, continuing"
       - name: Ensure gradlew is executable
         run: chmod +x android/gradlew
 
