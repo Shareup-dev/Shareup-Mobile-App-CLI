@@ -198,6 +198,32 @@ npm run ios:clean
 - **State Management**: Redux Toolkit 2.11.1 (latest) + React Context
 - **Networking**: Axios 1.13.2 (latest), Socket.IO Client 4.8.1 (latest)
 - **Backend**: ShareUpTime.com (production ready)
+
+## 🧪 Emulator / Offline Test (Frontend-only)
+
+This repository includes a frontend-only `mockMode` to run the app on emulators without a backend.
+
+- Install the debug APK (from Release or `artifacts/app-debug.apk`):
+
+```bash
+adb install -r artifacts/app-debug.apk
+# if signature conflict: adb uninstall <package.name> && adb install artifacts/app-debug.apk
+```
+
+- Verify APK SHA256 (to confirm integrity):
+
+```bash
+sha256sum artifacts/app-debug.apk
+# expected: 28c2c78dfdce30eef410d76d5eeab74b047127055eac5c1dfd01e9adb6fe121d
+```
+
+- Direct download (GitHub Release):
+
+https://github.com/Shareup-dev/Shareup-Mobile-App-CLI/releases/download/untagged-ca676413603bcf13c3cb/app-debug.apk
+
+Notes:
+- `mockMode` makes the app safe to run without a backend; network-dependent features are stubbed.
+- APK is also stored in the repository at `artifacts/app-debug.apk` for convenience — consider using Releases, Git LFS or external storage for large artifacts.
 - **TypeScript**: 5.7.2 (type checking)
 - **Build Tools**: Babel 7.26.12, Metro 0.82.3, Gradle 8.9
 - **Dependencies**: 27 packages updated, 0 security vulnerabilities
