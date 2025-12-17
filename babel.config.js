@@ -1,11 +1,6 @@
 module.exports = {
-  presets: [
-    'module:metro-react-native-babel-preset',
-    '@babel/preset-typescript',
-  ],
+  presets: ['module:metro-react-native-babel-preset'],
   plugins: [
-    // Keep general language plugins here. Flow/type stripping is applied
-    // selectively via overrides to avoid parser conflicts with TypeScript.
     '@babel/plugin-transform-export-namespace-from',
     '@babel/plugin-proposal-class-properties',
     '@babel/plugin-proposal-private-methods',
@@ -14,30 +9,11 @@ module.exports = {
   ],
   env: {
     production: {
-      plugins: [
-        '@babel/plugin-transform-flow-strip-types',
-        '@babel/plugin-transform-export-namespace-from',
-        '@babel/plugin-proposal-class-properties',
-        '@babel/plugin-proposal-private-methods',
-        '@babel/plugin-proposal-optional-chaining',
-        '@babel/plugin-proposal-nullish-coalescing-operator',
-        // Reanimated plugin commented out to avoid test issues
-        // 'react-native-reanimated/plugin',
-      ],
+      plugins: ['@babel/plugin-transform-flow-strip-types'],
     },
     test: {
-      presets: [
-        'module:metro-react-native-babel-preset',
-        '@babel/preset-typescript',
-      ],
-      plugins: [
-        '@babel/plugin-transform-flow-strip-types',
-        '@babel/plugin-transform-export-namespace-from',
-        '@babel/plugin-proposal-class-properties',
-        '@babel/plugin-proposal-private-methods',
-        '@babel/plugin-proposal-optional-chaining',
-        '@babel/plugin-proposal-nullish-coalescing-operator',
-      ],
+      presets: ['module:metro-react-native-babel-preset'],
+      plugins: ['@babel/plugin-transform-flow-strip-types'],
     },
   },
 };
@@ -50,9 +26,7 @@ module.exports.overrides = [
   },
 ];
 
-// Additional overrides:
-// - Apply Flow stripping to project JS/JSX files (exclude node_modules)
-// - Apply TypeScript preset to files inside react-native package so bundler can parse TS `as` assertions
+// Ensure Flow types are stripped for project JS and for react-native package
 module.exports.overrides.push(
   {
     test: /\.(js|jsx)$/,
@@ -62,6 +36,5 @@ module.exports.overrides.push(
   {
     test: /node_modules\/react-native\/.*/,
     plugins: ['@babel/plugin-transform-flow-strip-types'],
-  },
+  }
 );
-
