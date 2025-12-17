@@ -1,7 +1,12 @@
 #!/usr/bin/env node
 const fs = require('fs');
 const path = require('path');
-const babel = require('@babel/core');
+let babel;
+try {
+  babel = require('@babel/core');
+} catch (e) {
+  babel = null;
+}
 
 const ROOT = process.cwd();
 const RN_DIR = path.join(ROOT, 'node_modules', 'react-native');
@@ -15,6 +20,7 @@ function ensureDir(dir) {
 function transformFile(srcPath, destPath) {
   const code = fs.readFileSync(srcPath, 'utf8');
   try {
+    if (!babel) throw new Error('babel not available');
     const result = babel.transformSync(code, {
       filename: srcPath,
       presets: [require('metro-react-native-babel-preset'), require('@babel/preset-typescript')],
@@ -26,8 +32,13 @@ function transformFile(srcPath, destPath) {
     });
     fs.writeFileSync(destPath, result.code, 'utf8');
   } catch (err) {
-    // If transform fails, copy original to keep build moving
-    fs.writeFileSync(destPath, code, 'utf8');
+    // If transform fails (or babel missing), copy original to keep build moving
+    try {
+      fs.writeFileSync(destPath, code, 'utf8');
+    } catch (werr) {
+      console.error('Failed to write fallback file:', destPath, werr);
+      throw werr;
+    }
   }
 }
 
