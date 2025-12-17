@@ -61,7 +61,8 @@ module.exports.overrides.push(
   },
   {
     test: /node_modules\/react-native\/.*/,
-    presets: ['@babel/preset-typescript'],
+    // For react-native package files, only strip Flow types. Applying the
+    // TypeScript preset here caused parser conflicts for some shipped files.
     plugins: ['@babel/plugin-transform-flow-strip-types'],
   },
 );
