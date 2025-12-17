@@ -33,15 +33,16 @@ fi
 RN_DIR="$ROOT/node_modules/react-native"
 if [ -d "$RN_DIR" ]; then
   echo "Transpiling react-native internals to plain JS (fallback)..."
-  npx -y @babel/cli --presets module:metro-react-native-babel-preset,@babel/preset-typescript \
-    --plugins @babel/plugin-transform-flow-strip-types \
-    --extensions ".js,.jsx,.ts,.tsx" \
-    --ignore "**/*.map" \
-    --out-dir "$RN_DIR.tmp" "$RN_DIR" || true
-  if [ -d "$RN_DIR.tmp" ]; then
+  # Use project-local node script to transpile (avoids adding @babel/cli to deps)
+  if command -v npm >/dev/null 2>&1; then
+    npm run ci:transpile-rn || true
+  else
+    echo "npm not available; skipping transpile"
+  fi
+  if [ -d "$RN_DIR.transpiled" ]; then
     rm -rf "$RN_DIR.bak" || true
     mv "$RN_DIR" "$RN_DIR.bak" || true
-    mv "$RN_DIR.tmp" "$RN_DIR"
+    mv "$RN_DIR.transpiled" "$RN_DIR"
     echo "Replaced react-native with transpiled copy; original saved as $RN_DIR.bak"
   else
     echo "Transpile step did not produce output; skipping replacement"
