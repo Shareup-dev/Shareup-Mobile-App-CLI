@@ -34,8 +34,21 @@ jobs:
             ~/.gradle/wrapper
           key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', 'android/gradle/*') }}
 
+      - name: Remove package-lock (avoid local tarball pins)
+        run: |
+          if [ -f package-lock.json ]; then
+            echo "Removing package-lock.json to avoid local tarball pins"
+            rm package-lock.json
+          fi
+
       - name: Install dependencies
         run: npm ci --legacy-peer-deps
+
+      - name: Show Node/npm info
+        run: |
+          node --version
+          npm --version
+          echo "Disk usage (top dirs):" && du -sh * | sort -h | head -n 20 || true
 
       - name: Apply patches
         run: |
@@ -49,7 +62,15 @@ jobs:
       - name: Transpile react-native internals (CI)
         run: |
           echo "Running CI transpile script for react-native..."
-          npm run ci:transpile-rn || echo "ci:transpile-rn failed, continuing"
+          set -x
+          npm run ci:transpile-rn || echo "ci:transpile-rn exited with non-zero code"
+          set +x
+
+      - name: Debug react-native files
+        run: |
+          RN_INDEX=node_modules/react-native/Libraries/Components/ActivityIndicator/ActivityIndicator.js
+          echo "ActivityIndicator exists:" $(test -f "$RN_INDEX" && echo yes || echo no)
+          if [ -f "$RN_INDEX" ]; then echo "--- head of ActivityIndicator.js ---"; head -n 120 "$RN_INDEX"; fi || true
       - name: Ensure gradlew is executable
         run: chmod +x android/gradlew
 
