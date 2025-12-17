@@ -13,6 +13,12 @@ function walk(dir, cb) {
 const root = path.join(__dirname, '..');
 const rnLib = path.join(root, 'node_modules', 'react-native', 'Libraries');
 
+// Safety guard: require explicit consent to mutate node_modules
+if (process.env.ALLOW_RN_MUTATION !== '1') {
+  console.log('fix_rn_libs: RN mutation disabled. Set ALLOW_RN_MUTATION=1 to run.');
+  process.exit(0);
+}
+
 if (!fs.existsSync(rnLib)) {
   console.error('react-native Libraries not found at', rnLib);
   process.exit(1);
