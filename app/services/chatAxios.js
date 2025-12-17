@@ -4,12 +4,12 @@ import settings from '../config/settings';
 const isMock = !settings.apiUrl || settings.mockMode;
 
 const makeMockClient = () => ({
-  interceptors: { request: { use: () => {} }, response: { use: () => {} } },
-  get: async () => Promise.resolve({ data: null }),
-  post: async () => Promise.resolve({ data: null }),
-  put: async () => Promise.resolve({ data: null }),
-  delete: async () => Promise.resolve({ data: null }),
-  request: async () => Promise.resolve({ data: null }),
+  interceptors: {request: {use: () => {}}, response: {use: () => {}}},
+  get: async () => Promise.resolve({data: null}),
+  post: async () => Promise.resolve({data: null}),
+  put: async () => Promise.resolve({data: null}),
+  delete: async () => Promise.resolve({data: null}),
+  request: async () => Promise.resolve({data: null}),
 });
 
 let ChatAxios;

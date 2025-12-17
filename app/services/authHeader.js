@@ -3,7 +3,12 @@ import ChatAxios from './chatAxios';
 
 const safeSetHeader = (client, header, value) => {
   try {
-    if (client && client.defaults && client.defaults.headers && client.defaults.headers.common) {
+    if (
+      client &&
+      client.defaults &&
+      client.defaults.headers &&
+      client.defaults.headers.common
+    ) {
       client.defaults.headers.common[header] = value;
       return;
     }
@@ -14,7 +19,8 @@ const safeSetHeader = (client, header, value) => {
     }
   } catch (e) {
     // swallow errors to avoid breaking the app UI when backend is mocked
-    if (process.env.NODE_ENV === 'development') console.warn('safeSetHeader failed', e);
+    if (process.env.NODE_ENV === 'development')
+      console.warn('safeSetHeader failed', e);
   }
 };
 
