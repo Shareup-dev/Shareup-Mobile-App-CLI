@@ -35,13 +35,17 @@ jobs:
           key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', 'android/gradle/*') }}
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --legacy-peer-deps
+
+      - name: Apply patches
+        run: |
+          # Apply any repository patches (no-op if none)
+          npx patch-package || true
 
       - name: Apply local patches (shim)
         run: |
           chmod +x scripts/apply-local-patches.sh
           ./scripts/apply-local-patches.sh
-
       - name: Ensure gradlew is executable
         run: chmod +x android/gradlew
 
