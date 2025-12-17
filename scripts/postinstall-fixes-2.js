@@ -1,4 +1,9 @@
 #!/usr/bin/env node
+// Safety guard: require explicit consent to mutate node_modules
+if (process.env.ALLOW_RN_MUTATION !== '1') {
+  console.log('postinstall-fixes-2: RN mutation disabled. Set ALLOW_RN_MUTATION=1 to run.');
+  process.exit(0);
+}
 const fs = require('fs');
 const path = require('path');
 
