@@ -25,3 +25,25 @@ if [ -f "$RN_INDEX" ]; then
   sed -E -i.bak 's/\}\s+as\s+[A-Za-z0-9_<>:, \t]*;/\};/g' "$RN_INDEX" || true
   echo "Backup of original saved as $RN_INDEX.bak"
 fi
+
+# As a fallback, transpile react-native internals to plain JS so Metro won't
+# choke on Flow/TypeScript syntax. This uses Babel (via npx) and replaces the
+# package with a transpiled copy. It's a heavier operation but keeps the
+# repository source unchanged and is executed only during CI where needed.
+RN_DIR="$ROOT/node_modules/react-native"
+if [ -d "$RN_DIR" ]; then
+  echo "Transpiling react-native internals to plain JS (fallback)..."
+  npx -y @babel/cli --presets module:metro-react-native-babel-preset,@babel/preset-typescript \
+    --plugins @babel/plugin-transform-flow-strip-types \
+    --extensions ".js,.jsx,.ts,.tsx" \
+    --ignore "**/*.map" \
+    --out-dir "$RN_DIR.tmp" "$RN_DIR" || true
+  if [ -d "$RN_DIR.tmp" ]; then
+    rm -rf "$RN_DIR.bak" || true
+    mv "$RN_DIR" "$RN_DIR.bak" || true
+    mv "$RN_DIR.tmp" "$RN_DIR"
+    echo "Replaced react-native with transpiled copy; original saved as $RN_DIR.bak"
+  else
+    echo "Transpile step did not produce output; skipping replacement"
+  fi
+fi
