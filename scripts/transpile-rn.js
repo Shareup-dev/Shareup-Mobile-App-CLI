@@ -33,12 +33,26 @@ function transformFile(srcPath, destPath) {
     };
     if (isTs) {
       opts.presets = [require('@babel/preset-typescript'), require('metro-react-native-babel-preset')];
-      // parser can handle TS via preset
+      opts.plugins = [
+        require('@babel/plugin-proposal-class-properties'),
+        require('@babel/plugin-proposal-private-methods'),
+        require('@babel/plugin-transform-private-methods'),
+        require('@babel/plugin-transform-export-namespace-from'),
+        require('@babel/plugin-transform-export-default-from'),
+      ];
+      opts.parserOpts = { plugins: ['typescript', 'jsx', 'classPrivateMethods', 'classPrivateProperties', 'decorators-legacy', 'optionalChaining', 'nullishCoalescingOperator'] };
     } else {
       opts.presets = [require('metro-react-native-babel-preset')];
-      opts.plugins = [require('@babel/plugin-transform-flow-strip-types')];
-      // ensure parser accepts Flow syntax
-      opts.parserOpts = { plugins: ['flow', 'jsx', 'classProperties', 'optionalChaining', 'nullishCoalescingOperator'] };
+      opts.plugins = [
+        require('@babel/plugin-transform-flow-strip-types'),
+        require('@babel/plugin-proposal-class-properties'),
+        require('@babel/plugin-proposal-private-methods'),
+        require('@babel/plugin-transform-private-methods'),
+        require('@babel/plugin-transform-export-namespace-from'),
+        require('@babel/plugin-transform-export-default-from'),
+      ];
+      // ensure parser accepts Flow and modern JS syntax used in RN
+      opts.parserOpts = { plugins: ['flow', 'flowComments', 'jsx', 'classPrivateMethods', 'classPrivateProperties', 'decorators-legacy', 'exportNamespaceFrom', 'exportDefaultFrom', 'optionalChaining', 'nullishCoalescingOperator', 'dynamicImport', 'numericSeparator', 'topLevelAwait'] };
     }
     const result = babel.transformSync(code, opts);
     fs.writeFileSync(destPath, result.code, 'utf8');
@@ -63,6 +77,14 @@ function copyRecursive(src, dest) {
     }
   } else if (stat.isFile()) {
     const ext = path.extname(src);
+    // Skip TypeScript declaration files and some RN internal folders that shouldn't be transformed
+    const rel = path.relative(RN_DIR, src).replace(/\\/g, '/');
+    if (src.endsWith('.d.ts') || rel.includes('/jest/') || rel.includes('/types_generated/') || rel.includes('/node_modules/') || rel.includes('/__tests__/') || rel.includes('/types/') || rel.includes('/src/')) {
+      ensureDir(path.dirname(dest));
+      fs.copyFileSync(src, dest);
+      return;
+    }
+
     if (exts.has(ext)) {
       transformFile(src, dest);
     } else {
