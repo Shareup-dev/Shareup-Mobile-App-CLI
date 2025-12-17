@@ -55,6 +55,11 @@ jobs:
       - name: Build Android Release
         working-directory: android
         run: |
+          # Ensure autolinking JSON exists where the RN Gradle plugin expects it
+          mkdir -p build/generated/autolinking
+          if [ -f autolinking.json ]; then
+            cp autolinking.json build/generated/autolinking/autolinking.json
+          fi
           ./gradlew assembleRelease --no-daemon
 
       - name: Upload APK artifact
