@@ -7,6 +7,13 @@ try {
 }
 // jest.setup.js - Jest initialization and React Native mocks
 
+// Ensure react-native's internal jest helpers are mocked with our safe implementation
+try {
+  jest.doMock('react-native/jest/mock', () => require('./__mocks__/react-native_jest_mock.js'));
+} catch (e) {
+  // do nothing if jest isn't available at runtime
+}
+
 // Basic React Native test environment globals
 global.__DEV__ = true;
 
