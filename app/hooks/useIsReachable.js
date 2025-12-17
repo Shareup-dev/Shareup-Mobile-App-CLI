@@ -7,8 +7,9 @@ const useIsReachable = () => {
     if (!url || settings.mockMode) return true;
 
     const timeout = new Promise((resolve, reject) => {
-      const t = setTimeout(() => reject('Request timed out'), 5000);
+      const _t = setTimeout(() => reject('Request timed out'), 5000);
       // ensure timeout handle doesn't leak — but we'll ignore clearing here
+      void _t;
     });
 
     const request = fetch(url, { method: 'HEAD' });
