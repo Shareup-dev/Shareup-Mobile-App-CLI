@@ -21,6 +21,7 @@ module.exports = {
     '^react-native/jest/setup$': '<rootDir>/__mocks__/react-native_jest_mock.js',
     // Skip problematic Flow-typed modules in react-native
   },
+  setupFiles: ['<rootDir>/jest.setup.js'],
   setupFilesAfterEnv: ['<rootDir>/jest.setup.js'],
   testMatch: ['**/__tests__/**/*.js', '**/?(*.)+(spec|test).js'],
   testPathIgnorePatterns: [
