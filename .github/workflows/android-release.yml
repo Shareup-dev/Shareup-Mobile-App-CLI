@@ -37,6 +37,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Apply local patches (shim)
+        run: |
+          chmod +x scripts/apply-local-patches.sh
+          ./scripts/apply-local-patches.sh
+
       - name: Ensure gradlew is executable
         run: chmod +x android/gradlew
 
