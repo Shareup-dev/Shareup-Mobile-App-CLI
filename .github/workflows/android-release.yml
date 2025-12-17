@@ -40,6 +40,9 @@ jobs:
       - name: Ensure gradlew is executable
         run: chmod +x android/gradlew
 
+      - name: Apply patches
+        run: npx patch-package
+
       - name: Build Android Release
         working-directory: android
         run: |
