@@ -35,6 +35,9 @@ module.exports.overrides.push(
   },
   {
     test: /node_modules\/react-native\/.*/,
-    plugins: ['@babel/plugin-transform-flow-strip-types'],
+    // Ensure node_modules react-native files with Flow/TypeScript mixes are
+    // transformed correctly during tests.
+    presets: ['@babel/preset-typescript'],
+    plugins: ['@babel/plugin-transform-flow-strip-types', '@babel/plugin-transform-typescript'],
   }
 );
