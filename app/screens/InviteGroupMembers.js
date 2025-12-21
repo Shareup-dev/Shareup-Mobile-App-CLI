@@ -15,7 +15,7 @@ import defaultStyles from '../config/GlobalStyles';
 import ListHeader from '../components/lists/ListHeader';
 import colors from '../config/colors';
 import routes from '../navigation/routes';
-import authContext from '../Contexts/authContext';
+import authContext from '../contexts/authContext';
 import UserService from '../services/user.service';
 import GroupService from '../services/group.service';
 import Icon from '../components/Icon';

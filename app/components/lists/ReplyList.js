@@ -1,7 +1,7 @@
 import React, {useContext, useState, useCallback} from 'react';
 import {View, StyleSheet, Dimensions, FlatList} from 'react-native';
 import colors from '../../config/colors';
-import authContext from '../../Contexts/authContext';
+import authContext from '../../contexts/authContext';
 import postService from '../../services/post.service';
 import CommentItem from '../comments/CommentItem';
 import {useFocusEffect} from '@react-navigation/native';

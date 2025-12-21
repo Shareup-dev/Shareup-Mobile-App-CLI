@@ -11,7 +11,7 @@ import {
   // TouchableWithoutFeedback,
   Keyboard,
 } from 'react-native';
-import AuthContext from '../../Contexts/authContext';
+import AuthContext from '../../contexts/authContext';
 import {HeaderWithBackArrow} from '../../components/headers';
 import colors from '../../config/colors';
 // import * as Yup from 'yup';

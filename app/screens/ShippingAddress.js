@@ -17,7 +17,7 @@ import colors from '../config/colors';
 import routes from '../navigation/routes';
 import store from '../redux/store';
 import {swapedImagesAction} from '../redux/swapedImages';
-import authContext from '../Contexts/authContext';
+import authContext from '../contexts/authContext';
 import hangShareService from '../services/hangShare.service';
 import {useSelector} from 'react-redux';
 

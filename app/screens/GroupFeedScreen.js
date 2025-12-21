@@ -23,7 +23,7 @@ import store from '../redux/store';
 import {HeaderWithBackArrow} from '../components/headers';
 import Tab from '../components/buttons/Tab';
 
-import AuthContext from '../Contexts/authContext';
+import AuthContext from '../contexts/authContext';
 import DownModal from '../components/drawers/DownModal';
 import groupScreenDetector from '../redux/groupScreenDetector';
 import {useDispatch} from 'react-redux';

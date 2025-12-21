@@ -13,7 +13,7 @@ import Screen from '../components/Screen';
 import colors from '../config/colors';
 import routes from '../navigation/routes';
 import {useSelector} from 'react-redux';
-import authContext from '../Contexts/authContext';
+import authContext from '../contexts/authContext';
 import swapService from '../services/swap.service';
 import constants from '../config/constants';
 

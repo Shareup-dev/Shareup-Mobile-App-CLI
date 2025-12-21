@@ -5,7 +5,7 @@ import Icon from '../components/Icon';
 import colors from '../config/colors';
 
 import routes from './routes';
-import authContext from '../Contexts/authContext';
+import authContext from '../contexts/authContext';
 
 export default function CustomHeaderBar({navigation}) {
   const {userData} = useContext(authContext).userState;

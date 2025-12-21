@@ -11,7 +11,7 @@ import Separator from '../components/Separator';
 import colors from '../config/colors';
 import routes from '../navigation/routes';
 import postService from '../services/post.service';
-import authContext from '../Contexts/authContext';
+import authContext from '../contexts/authContext';
 import {postDataSliceAction} from '../redux/postDataSlice';
 import {useDispatch, useSelector} from 'react-redux';
 import {Checkbox} from 'react-native-paper';
