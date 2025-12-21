@@ -1,0 +1,3 @@
+/workspaces/Shareup-Mobile-App-CLI/android/app/.cxx/Debug/4x5p2c2b/armeabi-v7a/CMakeFiles/appmodules.dir
+/workspaces/Shareup-Mobile-App-CLI/android/app/.cxx/Debug/4x5p2c2b/armeabi-v7a/CMakeFiles/edit_cache.dir
+/workspaces/Shareup-Mobile-App-CLI/android/app/.cxx/Debug/4x5p2c2b/armeabi-v7a/CMakeFiles/rebuild_cache.dir
