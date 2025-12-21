@@ -6,6 +6,7 @@ module.exports = {
     '@babel/plugin-proposal-private-methods',
     '@babel/plugin-proposal-optional-chaining',
     '@babel/plugin-proposal-nullish-coalescing-operator',
+    'react-native-reanimated/plugin',
   ],
   env: {
     production: {
