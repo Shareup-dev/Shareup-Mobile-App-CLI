@@ -7,7 +7,6 @@ import Icon from '../Icon';
 
 export default function MessageTextField({
   style,
-  forwardRef,
   contactId,
   onSend,
   ...otherProps
@@ -20,7 +19,6 @@ export default function MessageTextField({
 
   const onChangeText = text => {
     setMessage(text);
-
   };
 
   const handelSendMessage = async () => {
@@ -94,19 +92,19 @@ export default function MessageTextField({
 
 const styles = StyleSheet.create({
   container: {
-    width: '100%',
-    flexDirection: 'row',
-    backgroundColor: colors.lighterGray,
-    height: 45,
     alignItems: 'center',
+    backgroundColor: colors.lighterGray,
+    borderRadius: 20,
+    flexDirection: 'row',
+    height: 45,
     paddingLeft: 15,
     paddingRight: 6,
-    borderRadius: 20,
-  },
-  textInput: {
-    flex: 1,
+    width: '100%',
   },
   icon: {
     marginLeft: 5,
+  },
+  textInput: {
+    flex: 1,
   },
 });

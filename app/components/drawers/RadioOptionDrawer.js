@@ -1,12 +1,12 @@
-import React, { useEffect, useState } from "react";
-import { View, StyleSheet, Text,FlatList } from "react-native";
-import DownModal from "./DownModal";
-import { HeaderButton } from "../headers";
-import defaultStyles from "../../config/GlobalStyles";
-import colors from "../../config/colors";
-import Separator from "../Separator";
-import { RadioButton } from "react-native-paper";
-import RadioItem from "./RadioItem";
+import React, {useEffect, useState} from 'react';
+import {View, StyleSheet, Text, FlatList} from 'react-native';
+import DownModal from './DownModal';
+import {HeaderButton} from '../headers';
+import defaultStyles from '../../config/GlobalStyles';
+import colors from '../../config/colors';
+import Separator from '../Separator';
+import {RadioButton} from 'react-native-paper';
+import RadioItem from './RadioItem';
 
 export default function RadioOptionDrawer({
   isVisible,
@@ -20,7 +20,7 @@ export default function RadioOptionDrawer({
   const [value, setValue] = useState(initialValue);
   const [allowSubmit, setAllowSubmit] = useState(false);
 
-  const handleOnValueChange = (newValue) => {
+  const handleOnValueChange = newValue => {
     setValue(newValue);
     setAllowSubmit(true);
   };
@@ -28,8 +28,6 @@ export default function RadioOptionDrawer({
   useEffect(() => {
     setAllowSubmit(false);
   }, []);
-
-
 
   return (
     <DownModal isVisible={isVisible} setIsVisible={setIsVisible}>
@@ -52,8 +50,8 @@ export default function RadioOptionDrawer({
         <RadioButton.Group onValueChange={handleOnValueChange} value={value}>
           <FlatList
             data={options}
-            keyExtractor={(item) => item.value}
-            renderItem={({ item }) => <RadioItem item={item} />}
+            keyExtractor={item => item.value}
+            renderItem={({item}) => <RadioItem item={item} />}
           />
         </RadioButton.Group>
       </View>
@@ -65,13 +63,13 @@ const styles = StyleSheet.create({
   container: {
     padding: 10,
   },
-  title: {
-    fontSize: 18,
+  headerButton: {
+    alignSelf: 'flex-end',
   },
   subTitle: {
     color: colors.mediumGray,
   },
-  headerButton: {
-    alignSelf: "flex-end",
+  title: {
+    fontSize: 18,
   },
 });

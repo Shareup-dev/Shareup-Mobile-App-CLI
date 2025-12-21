@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React from 'react';
 import {View, StyleSheet, StatusBar} from 'react-native';
 
 import {useNetInfo} from '@react-native-community/netinfo';
@@ -9,7 +9,6 @@ import Text from './Text';
 export default function OfflineNotice() {
   const {type, isInternetReachable} = useNetInfo();
 
- 
   if (type !== 'unknown' && isInternetReachable === false)
     return (
       <View style={styles.container}>

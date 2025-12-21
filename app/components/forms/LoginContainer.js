@@ -28,12 +28,11 @@ const styles = StyleSheet.create({
   innerContainer: {
     alignItems: 'center',
     paddingHorizontal: 20,
-
   },
   logo: {
     alignSelf: 'center',
+    height: LOGO_Hight,
     marginBottom: 20,
     width: '100%',
-    height: LOGO_Hight,
   },
 });

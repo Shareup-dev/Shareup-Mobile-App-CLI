@@ -14,14 +14,17 @@ import {feelings} from '../Data/activitiesAndFeelings';
 export default function ListOfFeelings(props) {
   const dispatch = useDispatch();
 
-  const FeelingCard = ({name, img, type}) => {
+  const FeelingCard = ({name, img}) => {
     return (
       <TouchableOpacity
         activeOpacity={0.6}
         onPress={() => {
-          dispatch(postFeelingsActions.setFeel({feeling: name, img, type:'Feeling'}));
+          dispatch(
+            postFeelingsActions.setFeel({feeling: name, img, type: 'Feeling'}),
+          );
           props.navigation.goBack();
-        }}>
+        }}
+      >
         <View style={styles.card}>
           <BetterImage noBackground source={img} style={styles.img} />
           <Text style={styles.cardText}>{name}</Text>

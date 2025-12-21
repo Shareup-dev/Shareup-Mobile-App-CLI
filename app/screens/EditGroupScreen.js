@@ -1,5 +1,12 @@
 import React, {useState} from 'react';
-import {View, Text, StyleSheet, TextInput, ScrollView, TouchableOpacity} from 'react-native';
+import {
+  View,
+  Text,
+  StyleSheet,
+  TextInput,
+  ScrollView,
+  TouchableOpacity,
+} from 'react-native';
 
 import Screen from '../components/Screen';
 import Icon from '../components/Icon';
@@ -19,25 +26,23 @@ export default function EditGroup({navigation, route}) {
   const [privacy, setPrivacy] = useState(groupData?.privacySetting);
   const [isPrivacyDrawerVisible, setIsPrivacyDrawerVisible] = useState(false);
 
-
-
   const validationSchema = Yup.object().shape({
     name: Yup.string().required().label('Name'),
     description: Yup.string().required().min(3).label('Description'),
     // privacySetting: Yup.string().required().label('Privacy option'),
   });
 
-  const handleEdit =  values => {
+  const handleEdit = values => {
     GroupService.editGroup(groupData.id, {
       ...values,
       privacySetting: privacy,
     })
-      .then( async res => {
+      .then(async res => {
         if (res.status === 200) {
           navigation.navigate({
             name: routes.GROUP_FEED,
             params: res.data,
-            merge:true
+            merge: true,
           });
         }
       })
@@ -52,14 +57,19 @@ export default function EditGroup({navigation, route}) {
         privacySetting: '',
       }}
       validationSchema={validationSchema}
-      onSubmit={handleEdit}>
+      onSubmit={handleEdit}
+    >
       {({setFieldValue, handleSubmit, handleBlur, errors, values}) => {
         return (
           <>
             <Screen>
               <Header
                 left={<HeaderCloseIcon onPress={() => navigation.goBack()} />}
-                middle={<HeaderTitle>Edit Group</HeaderTitle>}
+                middle={
+                  <HeaderTitle>
+                    <Text>Edit Group</Text>
+                  </HeaderTitle>
+                }
                 right={
                   <TouchableOpacity onPress={handleSubmit}>
                     <Text>Save</Text>
@@ -100,7 +110,8 @@ export default function EditGroup({navigation, route}) {
                         color: 'crimson',
                         textAlign: 'right',
                         paddingHorizontal: 30,
-                      }}>
+                      }}
+                    >
                       {errors['description']}
                     </Text>
                   </View>
@@ -108,7 +119,8 @@ export default function EditGroup({navigation, route}) {
                     onTouchEnd={() => {
                       setIsPrivacyDrawerVisible(!isPrivacyDrawerVisible);
                     }}
-                    style={styles.input}>
+                    style={styles.input}
+                  >
                     <Text style={styles.title}>Privacy</Text>
                     <Text style={styles.subTitle}>
                       Choose the privacy setting of group
@@ -117,7 +129,8 @@ export default function EditGroup({navigation, route}) {
                       style={[
                         styles.privacySelector,
                         {width: '88%', marginHorizontal: 30},
-                      ]}>
+                      ]}
+                    >
                       <View style={defaultStyles.row}>
                         <Icon
                           type={!privacy ? 'Entypo' : 'Ionicons'}
@@ -146,48 +159,37 @@ export default function EditGroup({navigation, route}) {
 
 const styles = StyleSheet.create({
   container: {
+    backgroundColor: 'white',
     flex: 1,
     padding: 10,
-    backgroundColor: 'white',
   },
-  inputField: {
-    borderWidth: 1,
-    width: '100%',
-    height: 50,
-    borderRadius: 8,
-    color: 'black',
-    paddingHorizontal: 15,
-    fontSize: 18,
-    borderColor: colors.grayX11Gray,
+  groupDescription: {
+    height: 150,
+    marginHorizontal: 30,
+    paddingTop: 10,
+    textAlignVertical: 'top',
+    width: '88%',
   },
 
   icon: {
     marginRight: 15,
   },
-  title: {
-    fontSize: 20,
-    fontWeight: '800',
-    paddingHorizontal: 30,
-  },
-  subTitle: {
-    paddingHorizontal: 30,
-    color: colors.mediumGray,
+  inputField: {
+    borderColor: colors.grayX11Gray,
+    borderRadius: 8,
+    borderWidth: 1,
+    color: 'black',
     fontSize: 18,
-    marginBottom: 15,
-  },
-  groupDescription: {
-    width: '88%',
-    marginHorizontal: 30,
-    textAlignVertical: 'top',
-    height: 150,
-    paddingTop: 10,
+    height: 50,
+    paddingHorizontal: 15,
+    width: '100%',
   },
   privacySelector: {
+    borderColor: colors.grayX11Gray,
+    borderRadius: 8,
     borderWidth: 1,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    borderRadius: 8,
-    borderColor: colors.grayX11Gray,
   },
   privacySheet: {
     // backgroundColor: colors.lighterGray,
@@ -201,5 +203,16 @@ const styles = StyleSheet.create({
     height: 120,
     justifyContent: 'space-between',
     // elevation:1
+  },
+  subTitle: {
+    color: colors.mediumGray,
+    fontSize: 18,
+    marginBottom: 15,
+    paddingHorizontal: 30,
+  },
+  title: {
+    fontSize: 20,
+    fontWeight: '800',
+    paddingHorizontal: 30,
   },
 });

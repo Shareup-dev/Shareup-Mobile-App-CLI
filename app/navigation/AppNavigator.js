@@ -1,6 +1,11 @@
 import React, {useState} from 'react';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
-import {SafeAreaViewBase, SafeAreaViewComponent, StyleSheet, TouchableWithoutFeedback, View,SafeAreaView} from 'react-native';
+import {
+  StyleSheet,
+  TouchableWithoutFeedback,
+  View,
+  SafeAreaView,
+} from 'react-native';
 
 import AddPostButton from './AddPostButton';
 import AddPostScreen from '../screens/AddPostScreen';
@@ -16,7 +21,7 @@ import ActivityNavigator from './ActivityNavigator';
 import NewsFeedNavigator from './NewsFeedNavigator';
 import GroupNavigator from './GroupNavigator';
 import {useSelector} from 'react-redux';
-import CustomHeaderBar from './CustomHeaderBar';
+// CustomHeaderBar not used here
 // import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 const {postTypes} = constants;
@@ -38,7 +43,7 @@ const Tab = createBottomTabNavigator();
 export default function AppNavigator() {
   // useNotifications();
   let isReelScreen = useSelector(state => state.reelScreenDetector);
-  let isGroupScreen = useSelector(state => state.groupScreenDetector);
+  // groupScreenDetector read removed — not used currently
   const [isVisible, setIsVisible] = useState(false);
 
   const handleAddPost = () => {
@@ -46,23 +51,24 @@ export default function AppNavigator() {
   };
   return (
     <>
-    <SafeAreaView></SafeAreaView>
+      <SafeAreaView></SafeAreaView>
       <Tab.Navigator
         screenOptions={{
           tabBarShowLabel: false,
           tabBarHideOnKeyboard: true,
-        }}>
+        }}
+      >
         <Tab.Screen
           name="NewsFeedNavigator"
           component={NewsFeedNavigator}
           options={{
             headerShown: false,
             // header: () => <CustomHeaderBar />,
-            tabBarIcon: ({size, color}) => (
+            tabBarIcon: () => (
               <Icon
-                image={require('../assets/tab-navigation-icons/home-icon.png')}
+                image={require('../assets/icons/home-icon.png')}
                 backgroundSizeRatio={1}
-                size={size}
+                size={24}
               />
             ),
           }}
@@ -73,9 +79,9 @@ export default function AppNavigator() {
           component={GroupNavigator}
           options={{
             headerShown: false,
-            tabBarIcon: ({size, color}) => (
+            tabBarIcon: () => (
               <Icon
-                image={require('../assets/tab-navigation-icons/groups-icon.png')}
+                image={require('../assets/icons/gray-share-groups-icon.png')}
                 backgroundSizeRatio={1}
                 size={30}
               />
@@ -97,15 +103,13 @@ export default function AppNavigator() {
                 onPress={() => {
                   if (isReelScreen) {
                     navigation.navigate(routes.ADD_NEW_REEL);
-                  // } else if (isGroupScreen){
-                  //   navigation.navigate(routes.ADD_POST, {
-                  //     postType: postTypes.GROUP_POST,
-                  //   });
-                  }
-                  else {
-                    
+                    // } else if (isGroupScreen){
+                    //   navigation.navigate(routes.ADD_POST, {
+                    //     postType: postTypes.GROUP_POST,
+                    //   });
+                  } else {
                     navigation.navigate(routes.ADD_POST, {
-                       postType: postTypes.CREATE_POST,
+                      postType: postTypes.CREATE_POST,
                     });
                   }
                 }}
@@ -135,11 +139,11 @@ export default function AppNavigator() {
           component={ActivityNavigator}
           options={{
             headerShown: false,
-            tabBarIcon: ({size, color}) => (
+            tabBarIcon: () => (
               <Icon
-                image={require('../assets/tab-navigation-icons/bell-icon.png')}
+                image={require('../assets/icons/message.png')}
                 backgroundSizeRatio={1}
-                size={size}
+                size={24}
               />
             ),
           }}

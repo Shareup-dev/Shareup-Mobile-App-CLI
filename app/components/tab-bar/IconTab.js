@@ -1,10 +1,10 @@
-import React from "react";
-import { StyleSheet, View } from "react-native";
+import React from 'react';
+import {StyleSheet, View} from 'react-native';
 
-import colors from "../../config/colors";
-import TabButton from "../buttons/Tab";
+import colors from '../../config/colors';
+import TabButton from '../buttons/Tab';
 
-export default function IconTab({ icon, onPress, tabbed, showSeparator }) {
+export default function IconTab({icon, onPress, tabbed, showSeparator}) {
   return (
     <>
       <TabButton
@@ -23,36 +23,36 @@ export default function IconTab({ icon, onPress, tabbed, showSeparator }) {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    margin: 5,
-  },
   active: {
     backgroundColor: colors.LightGray,
   },
+  container: {
+    margin: 5,
+  },
   inactive: {
-    backgroundColor: "transparent",
-  },
-
-  underLine: {
-    width: 35,
-    height: 4,
-    backgroundColor: "#4485F2",
-    alignSelf: "center",
-    borderRadius: 15,
-    marginTop: 3,
-  },
-
-  tabButton: {
-    height: 25,
-    width: 70,
-    borderRadius: 5,
-    justifyContent: "center",
-    alignItems: "center",
+    backgroundColor: 'transparent',
   },
 
   separator: {
-    height: "90%",
-    width: 2,
     backgroundColor: colors.dark,
+    height: '90%',
+    width: 2,
+  },
+
+  tabButton: {
+    alignItems: 'center',
+    borderRadius: 5,
+    height: 25,
+    justifyContent: 'center',
+    width: 70,
+  },
+
+  underLine: {
+    alignSelf: 'center',
+    backgroundColor: '#4485F2',
+    borderRadius: 15,
+    height: 4,
+    marginTop: 3,
+    width: 35,
   },
 });

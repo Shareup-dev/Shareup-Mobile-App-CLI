@@ -1,6 +1,6 @@
 import React from 'react';
 
-function PostCardWrapper(Component) {
+function PostCardWrapper() {
   return <div>PostCardWrapper</div>;
 }
 

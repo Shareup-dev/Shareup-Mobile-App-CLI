@@ -1,16 +1,12 @@
-import React, { useState } from "react";
-import {
-  StyleSheet,
-  View,
-  Image,
-  TouchableWithoutFeedback,
-} from "react-native";
+/* eslint-disable no-unused-vars */
+import React, {useState} from 'react';
+import {StyleSheet, View, Image, TouchableWithoutFeedback} from 'react-native';
 
-import colors from "../../config/colors";
-import AppText from "../Text";
-import Icon from "../Icon";
-import defaultStyle from "../../config/GlobalStyles";
-import IconButton from "../buttons/IconButton";
+import colors from '../../config/colors';
+import AppText from '../Text';
+import Icon from '../Icon';
+import defaultStyle from '../../config/GlobalStyles';
+import IconButton from '../buttons/IconButton';
 
 export default function ListItemEnhanced({
   item,
@@ -21,12 +17,10 @@ export default function ListItemEnhanced({
   IconComponent,
   onPress,
   style,
-}) 
-{
- 
+}) {
   return (
     <>
-      <TouchableWithoutFeedback onPress={()=>{}}>
+      <TouchableWithoutFeedback onPress={() => {}}>
         <View style={[styles.listItem, defaultStyle.lightShadow, style]}>
           {IconComponent}
           {image && <Image source={image} style={styles.image} />}
@@ -48,7 +42,7 @@ export default function ListItemEnhanced({
 
           <View style={styles.leftContainer}>
             <IconButton
-              onPress={()=> onPress(item)}
+              onPress={() => onPress(item)}
               IconComponent={
                 <Icon
                   name="plussquare"
@@ -66,36 +60,36 @@ export default function ListItemEnhanced({
 }
 
 const styles = StyleSheet.create({
-  listItem: {
-    flexDirection: "row",
-    alignItems: "center",
-    padding: 5,
-
-    backgroundColor: colors.white,
-    margin: 2,
-    marginVertical: 3,
-    borderRadius: 10,
-  },
-  detailsContainer: { marginLeft: 10, flex: 1 },
-  image: { height: 60, width: 75, borderRadius: 10 },
-  title: {
-    fontSize: 15,
-    color: colors.dark,
-    fontWeight: "500",
-  },
-  subTitle: { fontSize: 12, color: colors.dimGray },
+  detailsContainer: {flex: 1, marginLeft: 10},
+  image: {borderRadius: 10, height: 60, width: 75},
   leftContainer: {
-    flexDirection: "row",
-    alignItems: "center",
+    alignItems: 'center',
+    flexDirection: 'row',
     marginRight: 15,
   },
-  subSubTitle: {
-    fontSize: 12,
-    color: colors.dark,
+  listItem: {
+    alignItems: 'center',
+    backgroundColor: colors.white,
+    borderRadius: 10,
+
+    flexDirection: 'row',
+    margin: 2,
+    marginVertical: 3,
+    padding: 5,
   },
+  subSubTitle: {
+    color: colors.dark,
+    fontSize: 12,
+  },
+  subTitle: {color: colors.dimGray, fontSize: 12},
   tab: {
     borderRadius: 7,
-    paddingHorizontal: 5,
     marginRight: 6,
+    paddingHorizontal: 5,
+  },
+  title: {
+    color: colors.dark,
+    fontSize: 15,
+    fontWeight: '500',
   },
 });

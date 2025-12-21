@@ -1,11 +1,12 @@
-import React, {useState, useContext} from 'react';
+/* eslint-disable no-unused-vars */
+import React, {useState} from 'react';
 import * as Yup from 'yup';
 import {ErrorMessage, Form, FormField, SubmitButton} from '../components/forms';
 import Toast from 'react-native-toast-message';
 
 import {StyleSheet, TouchableOpacity, View} from 'react-native';
 import Text from '../components/Text';
-import AuthService from '../services/auth.service';
+import {authService as AuthService} from '../services';
 import Icon from '../components/Icon';
 import FormRadio from '../components/forms/FormRadio';
 
@@ -19,17 +20,23 @@ const SignupStepTwo = ({navigation, route}) => {
   const prevStepValues = route?.params;
 
   const [agreed, setagreed] = useState(false);
-  const [verified, setVerified] = useState(false);
   const [registerFailed, setRegisterFailed] = useState(false);
   const [registerError, setRegisterError] = useState('');
   const [loading, setLoading] = useState(false);
 
   const {isReachable, checkIfReachable} = useIsReachable();
-  const strongRegex = new RegExp("^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#\$%\^&\*])(?=.{8,})");
+  const strongRegex = new RegExp(
+    '^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*])(?=.{8,})',
+  );
   const validationSchema = Yup.object().shape({
-    
     gender: Yup.string().required(),
-    password: Yup.string().required().matches(strongRegex,'password must contain minimum 8 characters,including upper case lower case number and special character').label('Password'),
+    password: Yup.string()
+      .required()
+      .matches(
+        strongRegex,
+        'password must contain minimum 8 characters,including upper case lower case number and special character',
+      )
+      .label('Password'),
     confirmPassword: Yup.string()
       .required()
       .label('Re-Enter Password')
@@ -98,7 +105,8 @@ const SignupStepTwo = ({navigation, route}) => {
             gender: '',
           }}
           validationSchema={validationSchema}
-          onSubmit={handleSubmit}>
+          onSubmit={handleSubmit}
+        >
           <FormRadio
             name="gender"
             style={[styles.formField, styles.formRadio]}
@@ -124,7 +132,8 @@ const SignupStepTwo = ({navigation, route}) => {
           <View style={{flexDirection: 'row', alignItems: 'center'}}>
             <TouchableOpacity
               style={styles.agree}
-              onPress={() => setagreed(!agreed)}>
+              onPress={() => setagreed(!agreed)}
+            >
               <Icon
                 name={agreed ? 'check-box' : 'check-box-outline-blank'}
                 type={'MaterialIcons'}
@@ -150,28 +159,28 @@ const SignupStepTwo = ({navigation, route}) => {
 };
 
 const styles = StyleSheet.create({
-  submitButton: {
-    alignSelf: 'center',
-    width: '60%',
-    justifyContent: 'center',
-    marginVertical: 20,
-  },
   agree: {
-    flexDirection: 'row',
     alignItems: 'center',
+    flexDirection: 'row',
     justifyContent: 'space-between',
     marginTop: 10,
   },
+  formField: {
+    marginBottom: 5,
+    width: '90%',
+  },
 
+  formRadio: {
+    marginBottom: 20,
+  },
   registerError: {
     alignItems: 'center',
   },
-  formField: {
-    width: '90%',
-    marginBottom: 5,
-  },
-  formRadio: {
-    marginBottom: 20,
+  submitButton: {
+    alignSelf: 'center',
+    justifyContent: 'center',
+    marginVertical: 20,
+    width: '60%',
   },
 });
 export default SignupStepTwo;

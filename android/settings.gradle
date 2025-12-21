@@ -1,9 +1,80 @@
-rootProject.name = 'shareup'
-include ':react-native-maps'
-project(':react-native-maps').projectDir = new File(rootProject.projectDir, '../node_modules/react-native-maps/android')
-include ':react-native-video'
-project(':react-native-video').projectDir = new File(rootProject.projectDir, '../node_modules/react-native-video/android-exoplayer')
-apply from: file("../node_modules/@react-native-community/cli-platform-android/native_modules.gradle"); applyNativeModulesSettingsGradle(settings)
+pluginManagement {
+  repositories {
+    mavenLocal()
+    gradlePluginPortal()
+    mavenCentral()
+    google()
+  }
+  // Include the local react-native gradle-plugin as a composite build so the
+  // `com.facebook.react.settings` plugin can be resolved from patched
+  // `node_modules/@react-native/gradle-plugin` in CI. Do NOT commit
+  // node_modules; this is CI-only behavior driven by patch scripts.
+  // NOTE: avoid including local plugin composite build here to prevent
+  // compiling the gradle-plugin from source in CI. Let Gradle resolve the
+  // published plugin from the configured repositories instead.
+  // For local builds and CI with patched node_modules we include the local
+  // gradle-plugin composite build so the `com.facebook.react.settings` plugin
+  // can be resolved from `node_modules/@react-native/gradle-plugin` if present.
+  // If the local react-native gradle-plugin exists (e.g. after npm install or CI
+  // patching), include it as a composite build so the `com.facebook.react.settings`
+  // plugin can be resolved locally. This must be done inside `pluginManagement` so
+  // plugin resolution can consult the composite build when present.
+  def localRnPlugin = file('../node_modules/@react-native/gradle-plugin')
+  // If a local react-native gradle-plugin is present in node_modules, include it
+  // as a composite build so the `com.facebook.react.settings` plugin is
+  // resolvable and can perform autolinking (adds missing project includes).
+  // Prefer resolving the published plugin from repositories, but when
+  // node_modules is present we enable the local composite to allow autolink to
+  // function correctly in patched/CI environments.
+  if (localRnPlugin.exists()) {
+    includeBuild(localRnPlugin)
+    // Apply the settings plugin so it can add native module includes into
+    // this settings.gradle. This is required for autolinking to work when the
+    // `react { autolinkLibrariesWithApp() }` DSL is invoked in app/build.gradle.
+    try {
+      apply plugin: 'com.facebook.react.settings'
+    } catch (Exception e) {
+      // If the plugin cannot be applied for any reason, continue without failing
+      // — this keeps behavior safe for environments where the plugin cannot be
+      // resolved. Build errors will surface later when autolinking is attempted.
+      println "Warning: failed to apply com.facebook.react.settings plugin: ${e.message}"
+    }
+  }
+}
+
+// NOTE: The `com.facebook.react.settings` plugin caused resolution errors in
+// some environments (CI/local without node_modules). Removing the `plugins {}`
+// block avoids plugin resolution failures. The project will instead rely on the
+// local composite `node_modules/@react-native/gradle-plugin` when present or the
+// published plugin available from the repositories. Re-add this block only if
+// you are sure the plugin artifact is resolvable in your environment.
+rootProject.name = 'Shareup-Mobile-App-CLI'
 include ':app'
 
+// Apply the React Native settings plugin so autolinking can include native
+// modules into the Gradle build. This will resolve from the local composite
+// build when `USE_LOCAL_RNGP=true` or from repositories when available.
+try {
+  apply plugin: 'com.facebook.react.settings'
+} catch(Exception e) {
+  // If the plugin cannot be resolved in this environment, autolinking will
+  // be skipped and native modules must be included explicitly in settings.
+}
 
+// If a local autolinking config file is present (created for CI), use it
+// to populate the autolinking model. This avoids running `npx @react-native-community/cli config`
+// which may not be available or may produce incomplete output in some CI images.
+def autolinkConfigFile = file('autolinking.json')
+if (autolinkConfigFile.exists()) {
+  // Only attempt to call the extension if it was registered by the plugin.
+  if (settings.extensions.findByName('reactSettings') != null) {
+    try {
+      def rs = settings.extensions.getByName('reactSettings')
+      rs.autolinkLibrariesFromConfigFile(autolinkConfigFile)
+    } catch(Exception e) {
+      println "Warning: failed to autolink from config file: ${e.message}"
+    }
+  } else {
+    println "Info: reactSettings extension not available; skipping autolink from autolinking.json"
+  }
+}

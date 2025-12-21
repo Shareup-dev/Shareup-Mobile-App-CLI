@@ -1,5 +1,6 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, {useEffect, useRef} from 'react';
-import {Animated, StyleSheet, View} from 'react-native';
+import {Animated, View, StyleSheet} from 'react-native';
 
 export default React.memo(function EmptyPostCard({count = 3}) {
   const array = Array(count).fill(0, 0, count);

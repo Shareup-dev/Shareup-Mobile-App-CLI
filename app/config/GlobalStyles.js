@@ -92,7 +92,7 @@ export default {
     borderRadius: 10,
     backgroundColor: colors.white,
   },
-  row: {
+  rowSimple: {
     flexDirection: 'row',
     alignItems: 'center',
   },

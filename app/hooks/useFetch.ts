@@ -1,7 +1,7 @@
-import React, {useEffect, useState} from 'react';
+import {useEffect, useState} from 'react';
 
-const useFetch = (serviceFunction: Function) => {
-  const [records, setRecords] = useState<Array<{}>>([]);
+const useFetch = (serviceFunction: () => Promise<{data: unknown[]}>) => {
+  const [records, setRecords] = useState<unknown[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string>('');
 
@@ -11,13 +11,13 @@ const useFetch = (serviceFunction: Function) => {
         const {data} = await serviceFunction();
         setRecords(data);
       } catch (e) {
-        setError(e.message);
+        setError(e instanceof Error ? e.message : String(e));
       }
       setLoading(false);
     };
 
     fetchData();
-  }, []);
+  }, [serviceFunction]);
 
   return [records, loading, setRecords, error];
 };

@@ -1,8 +1,13 @@
-import React from "react";
-import { TouchableOpacity,View, StyleSheet, Text, FlatList } from "react-native";
-import colors from "../../config/colors";
+import React from 'react';
+import {
+  TouchableOpacity,
+  View,
+  StyleSheet,
+  Text /*, FlatList */,
+} from 'react-native';
+import colors from '../../config/colors';
 
-export default function EmojiTab({ emoji }) {
+export default function EmojiTab({emoji}) {
   return (
     <TouchableOpacity>
       <View style={styles.container}>
@@ -14,13 +19,13 @@ export default function EmojiTab({ emoji }) {
 
 const styles = StyleSheet.create({
   container: {
-    width: 65,
-    height: 30,
+    alignItems: 'center',
     backgroundColor: colors.mediumGray,
-    justifyContent: "center",
-    alignItems: "center",
     borderRadius: 50,
+    height: 30,
+    justifyContent: 'center',
     marginHorizontal: 5,
+    width: 65,
   },
   emoji: {
     fontSize: 25,

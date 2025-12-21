@@ -1,3 +1,5 @@
+/* eslint-disable no-unused-vars */
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, {useEffect, useState, useContext} from 'react';
 import {
   View,
@@ -25,7 +27,7 @@ import {useDispatch} from 'react-redux';
 import {feedPostsAction} from '../../redux/feedPostsSlice';
 import {postDataSliceAction} from '../../redux/postDataSlice';
 import postService from '../../services/post.service';
-import {postRefreshSlice} from '../../redux/postRefreshSlice'
+import {postRefreshSlice} from '../../redux/postRefreshSlice';
 
 const SwapCard = ({
   item,
@@ -63,12 +65,11 @@ const SwapCard = ({
   };
 
   useEffect(() => {
-    
     loadImages();
     checkIfLiked();
   }, []);
 
-  const {userData: user} = useContext(AuthContext)?.userState;
+  const {userData: user} = useContext(AuthContext)?.userState || {};
   const loadImages = () => {
     if (item.media.length !== 0) {
       setImages(item.media.map(image => image.mediaPath));
@@ -118,7 +119,7 @@ const SwapCard = ({
       },
       onPress: () => {
         //dispatch(postDataSliceAction.setPostData(item));
-        dispatch(postRefreshSlice.setPostRefresh(true))
+        dispatch(postRefreshSlice.setPostRefresh(true));
         navigation.navigate(routes.ADD_POST, {
           postType: constants.postTypes.SHARE_POST,
           // postData,
@@ -135,27 +136,9 @@ const SwapCard = ({
         onShareHandler(item);
       },
     },
-    // {
-    //   title: 'Unfollow',
-    //   icon: {
-    //     image: require('../../assets/post-options-icons/unfollow-icon.png'),
-    //   },
-    //   onPress: () => {
-    //     alert('Unfollow');
-    //   },
-    // },
-    // {
-    //   title: 'Report',
-    //   icon: {
-    //     image: require('../../assets/post-options-icons/report-icon.png'),
-    //   },
-    //   onPress: () => {
-    //     alert('Report');
-    //   },
-    // },
     {
       title:
-        userState?.userData?.id !== userId? (
+        userState?.userData?.id !== userId ? (
           <Text style={{color: colors.dark}}>Report</Text>
         ) : (
           <Text style={{color: colors.red}}>Delete</Text>
@@ -191,23 +174,20 @@ const SwapCard = ({
       .deletePost(item.id)
       .then(res => {
         if (res.status === 200) {
-          alert(res.data)
+          alert(res.data);
           dispatch(feedPostsAction.removeFeedPost(item.id));
           navigation.navigate(routes.FEED);
         }
       })
       .catch(e => alert(e));
-
-   
   };
   const savePost = itemId => {
     postService.savePost(userState?.userData?.id, itemId).then(res => {
-      if (res.status === 200){
+      if (res.status === 200) {
         alert('Post saved...');
-      }else if (res.status === 201){
+      } else if (res.status === 201) {
         alert('Removed...');
       }
-      
     });
   };
   const onLayout = e => {
@@ -217,18 +197,12 @@ const SwapCard = ({
     navigation.navigate(routes.SHIPPING_ADDRESS, item);
   };
   const acceptSwap = () => {
-    navigation.navigate(routes.CHECKOUT, {postType: item.allPostsType});
+    navigation.navigate(routes.SWAP_SHIPPING, item);
   };
 
   const {width} = Dimensions.get('window');
 
-  const checkIfLiked = () => {
-    // if (postData.likedType === 'false') {
-    //   return setIsUserLiked(false);
-    // } else {
-    //   return setIsUserLiked(true);
-    // }
-  };
+  const checkIfLiked = () => {};
   const handleReactions = async () => {
     postService
       .likePost(user.id, item.id, 'star')
@@ -253,7 +227,6 @@ const SwapCard = ({
           />
         )}
 
-        {/** Post Image */}
         <View style={styles.imageContainer} onLayout={onLayout}>
           {images.length !== 0 && (
             <CustomImageSlider
@@ -298,7 +271,8 @@ const SwapCard = ({
             style={styles.menuButton}
             onPress={() => {
               setIsOptionsVisible(true);
-            }}></TouchableOpacity>
+            }}
+          ></TouchableOpacity>
 
           <PostOptionDrawer
             source={'newfeed'}

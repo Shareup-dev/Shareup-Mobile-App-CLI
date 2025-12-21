@@ -1,61 +1,60 @@
-import React from "react";
-import { View, StyleSheet, FlatList } from "react-native";
+import React from 'react';
+import {View, StyleSheet, FlatList} from 'react-native';
 
-import EmojiTab from "./EmojiTab";
-import colors from "../../config/colors";
+import EmojiTab from './EmojiTab';
+import colors from '../../config/colors';
 
 const emojisList = [
   {
     id: 1,
-    emoji: "😀",
+    emoji: '😀',
   },
   {
     id: 2,
-    emoji: "😂",
+    emoji: '😂',
   },
   {
     id: 3,
-    emoji: "🥰",
+    emoji: '🥰',
   },
   {
     id: 4,
-    emoji: "😍",
+    emoji: '😍',
   },
   {
     id: 5,
-    emoji: "🤩",
+    emoji: '🤩',
   },
   {
     id: 6,
-    emoji: "😜",
+    emoji: '😜',
   },
   {
     id: 7,
-    emoji: "😢",
+    emoji: '😢',
   },
   {
     id: 8,
-    emoji: "😤",
+    emoji: '😤',
   },
   {
     id: 9,
-    emoji: "😣",
+    emoji: '😣',
   },
   {
     id: 10,
-    emoji: "😡",
+    emoji: '😡',
   },
 ];
 
-export default function EmojiesBar(props) {
+export default function EmojiesBar() {
   return (
     <View style={styles.container}>
       <FlatList
-        // contentContainerStyle={styles.container}
         horizontal
         data={emojisList}
-        keyExtractor={(emoji) => emoji.id.toString()}
-        renderItem={({ item }) => <EmojiTab emoji={item.emoji} />}
+        keyExtractor={emoji => emoji.id.toString()}
+        renderItem={({item}) => <EmojiTab emoji={item.emoji} />}
       />
     </View>
   );
@@ -63,10 +62,10 @@ export default function EmojiesBar(props) {
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: "row",
-    alignItems: "center",
-    width: "100%",
-    height: 45,
+    alignItems: 'center',
     backgroundColor: colors.lighterGray,
+    flexDirection: 'row',
+    height: 45,
+    width: '100%',
   },
 });

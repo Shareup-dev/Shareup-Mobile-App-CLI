@@ -1,3 +1,5 @@
+/* eslint-disable no-unused-vars */
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, {useContext, useEffect, useState} from 'react';
 import {
   View,
@@ -8,13 +10,14 @@ import {
 } from 'react-native';
 import moment from 'moment';
 import colors from '../config/colors';
+import constants from '../config/constants';
 import Tab from './buttons/Tab';
 import Icon from './Icon';
 import routes from '../navigation/routes';
 
 import AuthContext from '../Contexts/authContext';
 import {Title, Texts} from '../Materials/Text';
-import {feelings,activities} from '../components/Data/activitiesAndFeelings';
+import {feelings, activities} from '../components/Data/activitiesAndFeelings';
 import {ReactionBar, TopReactions} from './Reactions';
 import BetterImage from './betterImage/BetterImage';
 
@@ -32,8 +35,8 @@ const PostActions = ({
   navigateToShare,
 }) => {
   const fromReply = false;
-  const actionsTabSizeRatio = 0.5;
-  const [feel,setFeel] = useState({})
+  // const actionsTabSizeRatio = 0.5; // Unused - removed
+  const [feel, setFeel] = useState({});
   const {
     userState: {userData},
   } = useContext(AuthContext);
@@ -42,19 +45,19 @@ const PostActions = ({
     // null
   );
 
-  useEffect(()=>{
-    
-    if (postData?.feelings){
-      console.log(postData.feelings,);
-      const item = feelings.filter(item => postData.feelings === item.name)
-      console.log(postData.feelings,item[0]);
-      setFeel(item[0])
-    }else if (postData?.activity){
-      if (activities.filter(item => postData.activity === item.name)){
-        setFeel(item)
+  useEffect(() => {
+    if (postData?.feelings) {
+      const item = feelings.filter(item => postData.feelings === item.name);
+      setFeel(item[0]);
+    } else if (postData?.activity) {
+      const activityItem = activities.filter(
+        item => postData.activity === item.name,
+      );
+      if (activityItem && activityItem.length > 0) {
+        setFeel(activityItem[0]);
       }
     }
-  },[])
+  }, []);
 
   const [listOfReactions, setListOfReactions] = useState(
     postData.countOfEachReaction,
@@ -88,7 +91,8 @@ const PostActions = ({
                   : navigation.navigate(routes.FRIEND_PROFILE, {
                       user: postData.userdata,
                     })
-              }>
+              }
+            >
               <Image
                 source={{
                   uri: postData?.userdata?.profilePicturePath,
@@ -99,7 +103,8 @@ const PostActions = ({
             <TouchableOpacity
               onPress={_ =>
                 navigation.navigate(routes.GROUP_FEED, postData.group)
-              }>
+              }
+            >
               <Image
                 source={{
                   uri: postData.group?.groupImagePath,
@@ -129,11 +134,13 @@ const PostActions = ({
                   flexDirection: 'row',
                   alignItems: 'center',
                   justifyContent: 'flex-start',
-                }}>
+                }}
+              >
                 <TouchableOpacity
                   onPress={_ =>
                     navigation.navigate(routes.GROUP_FEED, postData.group)
-                  }>
+                  }
+                >
                   <Texts light style={styles.bold}>
                     {postData.group?.name}
                   </Texts>
@@ -159,7 +166,8 @@ const PostActions = ({
 
             <TouchableOpacity
               style={styles.actionTab}
-              onPress={navigateToComments}>
+              onPress={navigateToComments}
+            >
               <Icon
                 noBackground
                 color="#fff"
@@ -174,7 +182,8 @@ const PostActions = ({
             </TouchableOpacity>
             <TouchableOpacity
               style={styles.actionTab}
-              onPress={navigateToShare}>
+              onPress={navigateToShare}
+            >
               <BetterImage
                 style={{width: 10, height: 10, marginHorizontal: 2}}
                 noBackground
@@ -233,7 +242,8 @@ const PostActions = ({
                   swapId,
                   fromReply,
                 })
-              }>
+              }
+            >
               <>
                 <ReactionBar
                   contentId={postId}
@@ -249,44 +259,62 @@ const PostActions = ({
           <View style={styles.commentsShares}>
             <TouchableOpacity onPress={navigateToComments}>
               <Texts
-                style={styles.bold}>{`${numberOfComments} Comments  `}</Texts>
+                style={styles.bold}
+              >{`${numberOfComments} Comments  `}</Texts>
             </TouchableOpacity>
             <TouchableOpacity onPress={showShareList}>
               <Texts
-                style={
-                  styles.bold
-                }>{`${postData.numberOfshares} Shares`}</Texts>
+                style={styles.bold}
+              >{`${postData.numberOfshares} Shares`}</Texts>
             </TouchableOpacity>
           </View>
         </View>
       )}
 
-
-        {/********************************* Post Feelings and tags ****************************************/}
-        <View style={{ flexDirection: "row", alignItems: 'center', flexWrap: 'wrap' }}>
+      {/********************************* Post Feelings and tags ****************************************/}
+      <View
+        style={{flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap'}}
+      >
         {postData?.feelings && (
-        <View style={styles.row}>
-          <BetterImage
-            noBackground
-            source={feel.img}
-            style={styles.feelImg}
-          />
-          <Texts size={13} color={'#333'} style={{fontWeight:'bold'}}>{feel.name}</Texts>
-        </View>)}
+          <View style={styles.row}>
+            <BetterImage
+              noBackground
+              source={feel.img}
+              style={styles.feelImg}
+            />
+            <Texts size={13} color={'#333'} style={{fontWeight: 'bold'}}>
+              {feel.name}
+            </Texts>
+          </View>
+        )}
         {postData?.activity && (
-        <View style={styles.row}>
-          <Icon name={feel.icon} color={feel.color} />
-          <Texts size={13} color={'#333'} style={{fontWeight:'bold'}}>{feel.name}</Texts>
-          </View>)}
+          <View style={styles.row}>
+            <Icon name={feel.icon} color={feel.color} />
+            <Texts size={13} color={'#333'} style={{fontWeight: 'bold'}}>
+              {feel.name}
+            </Texts>
+          </View>
+        )}
         {postData?.taggedList.length !== 0 && (
-          <View style={{ flexDirection: 'row' }}>
-            <Texts size={14} color={colors.dimGray}  > with </Texts>
-            <TouchableOpacity onPress={()=> showShareList(constants.constant.SHOW_TAGLIST)}>
-              <Texts size={14} color={'#333'} style={{fontWeight:'bold'}} > 
-              {postData.taggedList[0]?.firstName}{postData.taggedList[0]?.lastName} and {(postData.taggedList.length - 1 === 1) ? postData.taggedList[1]?.firstName + postData.taggedList[1]?.lastName : `${postData.taggedList.length - 1} others`} 
+          <View style={{flexDirection: 'row'}}>
+            <Texts size={14} color={colors.dimGray}>
+              {' '}
+              with{' '}
+            </Texts>
+            <TouchableOpacity
+              onPress={() => showShareList(constants.constant.SHOW_TAGLIST)}
+            >
+              <Texts size={14} color={'#333'} style={{fontWeight: 'bold'}}>
+                {postData.taggedList[0]?.firstName}
+                {postData.taggedList[0]?.lastName} and{' '}
+                {postData.taggedList.length - 1 === 1
+                  ? postData.taggedList[1]?.firstName +
+                    postData.taggedList[1]?.lastName
+                  : `${postData.taggedList.length - 1} others`}
               </Texts>
-              </TouchableOpacity>
-          </View>)}
+            </TouchableOpacity>
+          </View>
+        )}
       </View>
 
       {postData.content !== '' && (
@@ -299,7 +327,8 @@ const PostActions = ({
           style={styles.menuButton}
           onPress={() => {
             setIsOptionsVisible(true);
-          }}>
+          }}
+        >
           <Icon
             name="options"
             type="SimpleLineIcons"
@@ -313,7 +342,7 @@ const PostActions = ({
   );
 };
 
-const borderRadius = 10;
+// const borderRadius = 10; // Unused - removed
 const styles = StyleSheet.create({
   imgSize: {
     width: 50,

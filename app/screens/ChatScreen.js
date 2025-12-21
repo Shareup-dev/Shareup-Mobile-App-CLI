@@ -1,3 +1,5 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable no-unused-vars */
 import React, {memo, useContext, useEffect, useRef, useState} from 'react';
 import {
   View,
@@ -125,7 +127,8 @@ function ChatScreen({navigation, route}) {
       <View
         style={{
           alignSelf: right ? 'flex-end' : 'flex-start',
-        }}>
+        }}
+      >
         <View
           style={{
             backgroundColor: right ? '#9FB7C4' : '#fff',
@@ -135,14 +138,16 @@ function ChatScreen({navigation, route}) {
             paddingVertical: 10,
             borderRadius: 10,
             maxWidth: '70%',
-          }}>
+          }}
+        >
           <Text
             style={{
               marginVertical: 3,
               fontSize: 14,
               fontWeight: '600',
               color: '#333',
-            }}>
+            }}
+          >
             {item.message}
           </Text>
         </View>
@@ -151,7 +156,8 @@ function ChatScreen({navigation, route}) {
             textAlign: right ? 'right' : 'left',
             marginHorizontal: 15,
             fontSize: 12,
-          }}>
+          }}
+        >
           {displayMessageTime(item.creationTime)}
         </Text>
       </View>
@@ -192,13 +198,15 @@ function ChatScreen({navigation, route}) {
           animationOut={'slideOutRight'}
           onSwipeComplete={() => setOpenModal(false)}
           onBackdropPress={() => setOpenModal(false)}
-          backdropOpacity={0.1}>
+          backdropOpacity={0.1}
+        >
           <View
             style={{
               backgroundColor: '#fff',
               maxHeight: 200,
               paddingVertical: 10,
-            }}>
+            }}
+          >
             <TouchableOpacity style={styles.menu} onPress={viewProfileHandler}>
               <Text style={styles.menuText}>View Profile</Text>
             </TouchableOpacity>
@@ -234,14 +242,15 @@ function ChatScreen({navigation, route}) {
         <View
           style={{
             position: 'absolute',
-            bottom:0,
+            bottom: 0,
             flexDirection: 'row',
             alignItems: 'center',
             paddingHorizontal: 10,
             paddingVertical: 10,
             justifyContent: 'space-between',
             width: width,
-          }}>
+          }}
+        >
           <TextInput
             style={styles.message}
             value={message}
@@ -254,7 +263,8 @@ function ChatScreen({navigation, route}) {
               padding: 5,
               borderRadius: 25,
             }}
-            onPress={() => onSendMessage(message)}>
+            onPress={() => onSendMessage(message)}
+          >
             <Icon
               noBackground
               name={'send'}

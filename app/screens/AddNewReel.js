@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, {useContext, useState} from 'react';
 import {
   StyleSheet,
@@ -24,7 +25,7 @@ import {createThumbnail} from 'react-native-create-thumbnail';
 
 export default function AddReelScreen({navigation}) {
   let cameraRef;
-  const {userData} = useContext(AuthContext)?.userState;
+  const {userData} = useContext(AuthContext)?.userState || {};
 
   const [isUploading, setIsUploading] = useState(false);
   const [screen, setScreen] = useState('capture');
@@ -40,14 +41,6 @@ export default function AddReelScreen({navigation}) {
     // stopInterval();
     await cameraRef.stopRecording();
   }
-
-  // const startInterval = _ =>
-  //   setInterval(() => {
-  //     if(timer === 30) {
-  //       return StopRecording();
-  //     }
-  //     setTimer(prev => prev + 1);
-  //   }, 1000);
 
   // const stopInterval = _ => clearInterval(startInterval);
 
@@ -71,12 +64,6 @@ export default function AddReelScreen({navigation}) {
       });
   }
 
-  // useEffect(() => {
-  //   return () => {
-  //     stopInterval();
-  //   };
-  // }, []);
-
   const videoPickHandler = () => {
     launchImageLibrary({
       quality: 0.8,
@@ -99,7 +86,7 @@ export default function AddReelScreen({navigation}) {
         }
       })
       .catch(e => {
-        console.error('Error reading an image', error.message);
+        console.error('Error reading an image', e.message);
       });
   };
 
@@ -164,7 +151,8 @@ export default function AddReelScreen({navigation}) {
           ref={ref => {
             cameraRef = ref;
           }}
-          type={cameraType}>
+          type={cameraType}
+        >
           <CameraBottomActions
             onlyVideo={true}
             title="Reels"
@@ -175,29 +163,6 @@ export default function AddReelScreen({navigation}) {
             mode={'video'}
             capturing={capturing}
           />
-          {/* <Animated.View
-            style={{
-              backgroundColor: 'crimson',
-              position: 'absolute',
-              bottom: 0,
-             
-              width: 1,
-              height: 6,
-            }}
-          /> */}
-          {/* <View style={{alignItems: 'flex-start', margin: 10}}>
-            <View
-              style={{
-                backgroundColor: 'crimson',
-                paddingHorizontal: 10,
-                paddingVertical: 5,
-                borderRadius: 10,
-              }}>
-              <Text style={{color: '#fff', fontWeight: '700'}}>
-                {timeConvert(timer)}
-              </Text>
-            </View>
-          </View> */}
         </RNCamera>
       ) : (
         <View style={styles.reelImgViewer}>
@@ -217,7 +182,8 @@ export default function AddReelScreen({navigation}) {
             <TouchableOpacity
               activeOpacity={0.6}
               disabled={isUploading}
-              onPress={addReelHandler}>
+              onPress={addReelHandler}
+            >
               <Icon
                 type={'AntDesign'}
                 color={'#333'}
@@ -251,10 +217,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
     backgroundColor: colors.white,
     borderRadius: 30,
-    justifyContent:'center',
+    justifyContent: 'center',
     fontSize: 18,
     maxHeight: 100,
-    height:'100%',
+    height: '100%',
     width: '85%',
   },
   backgroundVideo: {

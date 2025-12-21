@@ -1,4 +1,4 @@
-import React, {useRef, useState} from 'react';
+import React, {useState} from 'react';
 import {
   View,
   StyleSheet,
@@ -22,16 +22,18 @@ export default function CommentText({children}) {
           const {lines} = event.nativeEvent;
           setIsTruncatedText(lines?.length > numberOfLines);
         }}
-        numberOfLines={numberOfLines}>
+        numberOfLines={numberOfLines}
+      >
         {children}
       </Text>
       {isTruncatedText && (
         <TouchableOpacity
           style={{marginVertical: 5}}
-          onPress={_ => {
+          onPress={() => {
             setTextCollapse(prev => !prev);
             setNumberOfLines(prev => (prev ? null : 2));
-          }}>
+          }}
+        >
           <Text style={{color: colors.iondigoDye, fontSize: 12}}>
             {textCollapse ? `Read Less..` : `Read more..`}{' '}
           </Text>

@@ -7,12 +7,17 @@ export default function useApi(apiFunc) {
 
   const request = async (...args) => {
     setLoading(true);
-    const response = await apiFunc(...args);
-    setLoading(false);
-
-    setError(!response.ok);
-    setData(response.data);
-    return response;
+    try {
+      const response = await apiFunc(...args);
+      setError(!response?.ok);
+      setData(response?.data);
+      return response;
+    } catch (e) {
+      setError(true);
+      return {ok: false, data: null, error: e};
+    } finally {
+      setLoading(false);
+    }
   };
 
   return {data, error, loading, request};

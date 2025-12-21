@@ -1,10 +1,10 @@
-import React from "react";
-import { View, StyleSheet } from "react-native";
+import React from 'react';
+import {View, StyleSheet} from 'react-native';
 
-import Icon from "../Icon";
-import colors from "../../config/colors";
+import Icon from '../Icon';
+import colors from '../../config/colors';
 
-export default function FancyAddButton({ style, sizeRatio = 1 }) {
+export default function FancyAddButton({style, sizeRatio = 1}) {
   return (
     <View
       style={[
@@ -24,7 +24,7 @@ export default function FancyAddButton({ style, sizeRatio = 1 }) {
             borderRadius: 15 * sizeRatio,
           },
         ]}
-      ></View>
+      />
       <View
         style={[
           styles.backShade,
@@ -51,19 +51,19 @@ export default function FancyAddButton({ style, sizeRatio = 1 }) {
 }
 
 const styles = StyleSheet.create({
+  addIcon: {
+    position: 'absolute',
+  },
   backShade: {
+    alignItems: 'center',
     backgroundColor: colors.lighterGray,
-    position: "absolute",
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    position: 'absolute',
   },
   frontShade: {
-    justifyContent: "center",
-    alignItems: "center",
+    alignItems: 'center',
     backgroundColor: colors.LightGray,
-    position: "absolute",
-  },
-  addIcon: {
-    position: "absolute",
+    justifyContent: 'center',
+    position: 'absolute',
   },
 });

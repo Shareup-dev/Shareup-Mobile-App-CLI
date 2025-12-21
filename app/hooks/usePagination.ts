@@ -3,12 +3,15 @@ import {useEffect, useState} from 'react';
 const usePagination = (
   pageSize: number,
   initPageNumber: number,
-  paginationService: Function,
+  paginationService: (
+    pageNo: number,
+    pageSize: number,
+  ) => Promise<{data: unknown[]}>,
 ) => {
   const [loading, setLoading] = useState<boolean>(true);
   const [pageNo, setPageNo] = useState<number>(initPageNumber);
   const [endReached, setEndReached] = useState<boolean>(false);
-  const [data, setData] = useState<Array<{}>>([]);
+  const [data, setData] = useState<unknown[]>([]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -19,14 +22,16 @@ const usePagination = (
         if (data.length < pageSize) setEndReached(true);
         else if (endReached) setEndReached(false);
       } catch (e) {
-        console.log(e);
+        console.error(e);
       }
 
       setLoading(false);
     };
 
     fetchData();
-  }, [pageNo]);
+    // Note: if `paginationService` is re-created frequently by a parent component,
+    // consider wrapping that function in useCallback to avoid refetch loops.
+  }, [pageNo, pageSize, endReached, paginationService]);
 
   const onBeforeReachEnd = () => {
     if (endReached) return;
@@ -45,10 +50,10 @@ const usePagination = (
 };
 
 export type paginationType = {
-  data: Array<{}>;
+  data: unknown[];
   endReached: boolean;
   loading: boolean;
-  onBeforeReachEnd: Function;
+  onBeforeReachEnd: () => void;
   pageNo: number;
 };
 

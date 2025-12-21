@@ -1,8 +1,8 @@
 import React from 'react';
-import {Text, View, StyleSheet} from 'react-native';
+import {View, StyleSheet} from 'react-native';
 import {MaterialCommunityIcons} from 'react-native-vector-icons';
 import MaskedView from '@react-native-masked-view/masked-view';
-import colors from '../config/colors';
+// import colors from '../config/colors'; // Unused
 
 const size = 40;
 
@@ -17,7 +17,8 @@ export function GradientColorsIcon({...rest}) {
               backgroundColor: 'transparent',
               justifyContent: 'center',
               alignItems: 'center',
-            }}>
+            }}
+          >
             <MaterialCommunityIcons
               name="power"
               size={size}
@@ -25,7 +26,8 @@ export function GradientColorsIcon({...rest}) {
               style={styles.shadow}
             />
           </View>
-        }>
+        }
+      >
         {/* <LinearGradient
           colors={[colors.linearGradientIndex0, colors.linearGradientIndex1]}
           style={{flex: 1, width: size, height: size}}
@@ -38,11 +40,11 @@ export function GradientColorsIcon({...rest}) {
 const styles = StyleSheet.create({
   shadow: {
     shadowColor: 'black',
-    shadowOpacity: 0.5,
-    shadowRadius: 5,
     shadowOffset: {
       width: 0,
       height: 1,
     },
+    shadowOpacity: 0.5,
+    shadowRadius: 5,
   },
 });

@@ -1,4 +1,6 @@
-import React, { useContext, useState, useCallback } from 'react';
+/* eslint-disable no-unused-vars */
+/* eslint-disable react-hooks/exhaustive-deps */
+import React, {useContext, useState, useCallback} from 'react';
 import {
   StyleSheet,
   TouchableWithoutFeedback,
@@ -9,28 +11,26 @@ import {
   ScrollView,
   SafeAreaView,
 } from 'react-native';
-//import Text from "../components/Text";
 import Tab from '../components/buttons/Tab';
 import Screen from '../components/Screen';
-import { Header } from '../components/headers';
+import {Header} from '../components/headers';
 import colors from '../config/colors';
 import Icon from '../components/Icon';
 import routes from '../navigation/routes';
-import { useFocusEffect } from '@react-navigation/native';
+import {useFocusEffect} from '@react-navigation/native';
 import authContext from '../Contexts/authContext';
 import postService from '../services/post.service';
 import CommentsScreen from './CommentsScreen';
 import ImageView from 'react-native-image-viewing';
-import { SliderBox } from 'react-native-image-slider-box';
+import {SliderBox} from 'react-native-image-slider-box';
 import Separator from '../components/Separator';
 import PostOptionDrawer from '../components/drawers/PostOptionsDrawer';
 import SwapActionContainer from '../components/posts/SwapActionContainer';
 import constants from '../config/constants';
 
-
-export default function PostDetailScreen({ navigation, route }) {
-  const { postData } = route.params;
-  const { userState } = useContext(authContext);
+export default function PostDetailScreen({navigation, route}) {
+  const {postData} = route.params;
+  const {userState} = useContext(authContext);
   const [images, setImages] = useState([]);
   const [currentImage, setCurrentImage] = useState();
   const [imageViewerVisible, setImageViewerVisible] = useState(false);
@@ -67,7 +67,7 @@ export default function PostDetailScreen({ navigation, route }) {
         firstName: 'Steve',
         id: 1649759197093,
         lastName: 'Jobs',
-        profilePicture: 'profile-image-lokeesan@shareup.qa-1650259496598.jpg',
+        profilePicture: 'profile-image-steve-jobs-shareuptime.jpg',
         profilePicturePath: '/src/main/default.png',
       },
       views: 0,
@@ -109,7 +109,7 @@ export default function PostDetailScreen({ navigation, route }) {
     navigation.navigate(routes.SHIPPING_ADDRESS, postData);
   };
   const acceptSwap = () => {
-    navigation.navigate(routes.CHECKOUT, { postType: postData.allPostsType });
+    navigation.navigate(routes.CHECKOUT, {postType: postData.allPostsType});
   };
   const handleReactions = async () => {
     postService
@@ -126,10 +126,9 @@ export default function PostDetailScreen({ navigation, route }) {
       <Header
         backgroundColor={colors.white}
         left={
-          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-            <TouchableWithoutFeedback onPress={() => navigation.goBack()} >
-              <View style={{ marginRight: 15 }}  >
-
+          <View style={{flexDirection: 'row', alignItems: 'center'}}>
+            <TouchableWithoutFeedback onPress={() => navigation.goBack()}>
+              <View style={{marginRight: 15}}>
                 <Icon
                   name="chevron-back"
                   type="Ionicons"
@@ -141,11 +140,13 @@ export default function PostDetailScreen({ navigation, route }) {
             <View style={styles.userNameContainer}>
               <View>
                 <Image
-                  source={{ uri: postData.userdata.profilePicturePath }}
+                  source={{uri: postData.userdata.profilePicturePath}}
                   style={styles.profilePicture}
                 />
                 <TouchableOpacity
-                  onPress={_ => navigation.navigate(routes.GROUP_FEED, postData.group)}
+                  onPress={_ =>
+                    navigation.navigate(routes.GROUP_FEED, postData.group)
+                  }
                 >
                   <Image
                     source={{
@@ -155,15 +156,15 @@ export default function PostDetailScreen({ navigation, route }) {
                       borderRadius: 15,
                       width: 25,
                       height: 25,
-                       zIndex: 1,
-                       position: 'absolute',
+                      zIndex: 1,
+                      position: 'absolute',
                       marginBottom: 10,
                       marginLeft: 1,
-                       top: -16,
-                       left: 25,
-
+                      top: -16,
+                      left: 25,
                     }}
-                  /></TouchableOpacity>
+                  />
+                </TouchableOpacity>
               </View>
               <TouchableOpacity
                 onPress={() =>
@@ -171,17 +172,25 @@ export default function PostDetailScreen({ navigation, route }) {
                     routes.USER_PROFILE,
                     postData.userdata.email,
                   )
-                }>
+                }
+              >
                 <Text style={styles.userName}>
                   {postData.userdata.firstName}
                 </Text>
-                {postData.group ?
-                  <View style={{ flexDirection: "row", alignItems: 'center', justifyContent: 'flex-start' }}>
-                    
-                  </View> : <></>}
+                {postData.group ? (
+                  <View
+                    style={{
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      justifyContent: 'flex-start',
+                    }}
+                  ></View>
+                ) : (
+                  <></>
+                )}
                 <View style={styles.postDateContainer}>
                   <Text style={styles.postDate}>{postData.published}</Text>
-                  <Text style={{ fontWeight: 'bold' }}> .</Text>
+                  <Text style={{fontWeight: 'bold'}}> .</Text>
                   <Icon
                     image={require('../assets/post-privacy-options-icons/public-icon.png')}
                     type="FontAwesome5"
@@ -191,14 +200,21 @@ export default function PostDetailScreen({ navigation, route }) {
                     style={styles.privacy}
                   />
                 </View>
-                <View style = {{flexDirection: "row", alignItems: 'center', justifyContent: 'flex-start' }}>
-                
+                <View
+                  style={{
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'flex-start',
+                  }}
+                >
                   <TouchableOpacity
-                      onPress={_ => navigation.navigate(routes.GROUP_FEED, postData.group)}
-                    >
-                      <Text style={styles.group}>{postData.group?.name}</Text>
-                    </TouchableOpacity>
-                  </View>
+                    onPress={_ =>
+                      navigation.navigate(routes.GROUP_FEED, postData.group)
+                    }
+                  >
+                    <Text style={styles.group}>{postData.group?.name}</Text>
+                  </TouchableOpacity>
+                </View>
               </TouchableOpacity>
             </View>
           </View>
@@ -208,7 +224,8 @@ export default function PostDetailScreen({ navigation, route }) {
             style={styles.menuButton}
             onPress={() => {
               setIsOptionsVisible(true);
-            }}>
+            }}
+          >
             <Icon
               name="options"
               type="SimpleLineIcons"
@@ -226,15 +243,13 @@ export default function PostDetailScreen({ navigation, route }) {
         {currentImage && (
           <ImageView
             visible={imageViewerVisible}
-            images={[{ uri: currentImage }]}
+            images={[{uri: currentImage}]}
             imageIndex={0}
             onRequestClose={() => {
               setImageViewerVisible(false);
             }}
           />
         )}
-
-        {/** Post Image */}
 
         {images?.length !== 0 && (
           <SliderBox
@@ -250,16 +265,17 @@ export default function PostDetailScreen({ navigation, route }) {
 
           // <Image source={{ uri: images[0] }} style={styles.image} />
         )}
-        {((postData.allPostsType === constants.postTypes.SWAP) || (postData.allPostsType === constants.postTypes.HANG_SHARE)) && (
+        {(postData.allPostsType === constants.postTypes.SWAP ||
+          postData.allPostsType === constants.postTypes.HANG_SHARE) && (
           <SwapActionContainer
-
             item={postData}
             onPress={
               postData.allPostsType === constants.postTypes.SWAP
                 ? acceptSwap
                 : acceptHang
             }
-          />)}
+          />
+        )}
 
         <Separator style={styles.separator} />
         <View style={styles.actionsContainer}>
@@ -387,7 +403,6 @@ const styles = StyleSheet.create({
   },
   actionsContainer: {
     flexDirection: 'row',
-    marginTop: 10,
     backgroundColor: colors.white,
     marginHorizontal: 15,
     marginTop: 15,
@@ -401,7 +416,7 @@ const styles = StyleSheet.create({
     resizeMode: 'cover',
     marginTop: 20,
   },
-  separator: {
+  separatorAlt: {
     marginTop: 10,
     width: '100%',
   },
@@ -421,6 +436,6 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     fontSize: 13,
     //marginTop:10,
-    color:colors.dimGray
+    color: colors.dimGray,
   },
 });

@@ -1,7 +1,7 @@
-import React from "react";
-import { View, StyleSheet } from "react-native";
-import colors from "../../config/colors";
-import IconTab from "./IconTab";
+import React from 'react';
+import {View, StyleSheet} from 'react-native';
+import colors from '../../config/colors';
+import IconTab from './IconTab';
 
 /**
  *
@@ -13,7 +13,7 @@ import IconTab from "./IconTab";
  *  icon : {name, type} || { image },
  * }
  */
-export default function IconBar({ tabs, onTab, currentTab }) {
+export default function IconBar({tabs, onTab, currentTab}) {
   return (
     <View style={styles.container}>
       {tabs.map((tab, index) => (
@@ -33,10 +33,10 @@ export default function IconBar({ tabs, onTab, currentTab }) {
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
+    alignItems: 'center',
     backgroundColor: colors.lighterGray,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
     paddingHorizontal: 20,
     paddingVertical: 5,
   },

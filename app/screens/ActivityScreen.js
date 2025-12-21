@@ -1,10 +1,7 @@
+/* eslint-disable no-unused-vars */
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, {useContext, useEffect, useState, useCallback} from 'react';
-import {
-  StyleSheet,
-  View,
-  FlatList,
-  TouchableOpacity
-} from 'react-native';
+import {StyleSheet, View, FlatList, TouchableOpacity} from 'react-native';
 
 import Screen from '../components/Screen';
 import TextField from '../components/TextField';
@@ -110,13 +107,6 @@ export default function ActivityScreen({navigation}) {
       return;
     }
     if (sentto.filter(user => user.email === recievedUser.email)[0]) {
-      // Toast.show({
-      //   position: 'bottom',
-      //   visibilityTime: 5000,
-      //   type: 'error',
-      //   text1: 'Error',
-      //   text2: 'Already sent to this user',
-      // });
       alreadySentTo = alreadySentTo.filter(
         dost => dost.email !== recievedUser.email,
       );
@@ -147,7 +137,8 @@ export default function ActivityScreen({navigation}) {
         rightComponent={
           <TouchableOpacity
             onPress={_ => navigation.navigate(routes.USER_PROFILE)}
-            activeOpacity={0.8}>
+            activeOpacity={0.8}
+          >
             <UserProfilePicture size={35} />
           </TouchableOpacity>
         }
@@ -210,7 +201,7 @@ export default function ActivityScreen({navigation}) {
         data={!isSearch ? users : searchResult}
         keyExtractor={item => item.id.toString()}
         renderItem={({item}) => (
-          <ListItem 
+          <ListItem
             email={item.email}
             user={item}
             image={item.profilePicturePath}
@@ -248,7 +239,6 @@ const styles = StyleSheet.create({
   searchContainer: {
     // paddingTop:5,
     paddingHorizontal: 10,
-    
   },
   tabs: {
     marginVertical: 15,

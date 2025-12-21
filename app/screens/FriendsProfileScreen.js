@@ -1,3 +1,5 @@
+/* eslint-disable no-unused-vars */
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, {useContext, useState, useEffect} from 'react';
 import {
   View,
@@ -110,7 +112,7 @@ export default function UserProfileScreen({navigation, route}) {
   );
 
   const PostsItem = ({item}) =>
-    item.hasOwnProperty('swaped') ? (
+    Object.prototype.hasOwnProperty.call(item, 'swaped') ? (
       /**
        * The Swap Should from backend as instance of post
        */
@@ -123,7 +125,8 @@ export default function UserProfileScreen({navigation, route}) {
   const {width} = Dimensions.get('window');
   const ImagesAndVideosItem = ({item, index}) => (
     <TouchableOpacity
-      onPress={_ => setImageSlider({state: true, index: index})}>
+      onPress={_ => setImageSlider({state: true, index: index})}
+    >
       <Image
         source={{uri: item.mediaPath}}
         style={{
@@ -181,10 +184,8 @@ export default function UserProfileScreen({navigation, route}) {
               <>
                 <ActivityIndicator size={30} />
                 <Text
-                  style={[
-                    styles.listEmptyText,
-                    {marginVertical: 5},
-                  ]}>{`Loading..`}</Text>
+                  style={[styles.listEmptyText, {marginVertical: 5}]}
+                >{`Loading..`}</Text>
               </>
             )
           }

@@ -1,16 +1,16 @@
-import React from "react";
-import { View, StyleSheet } from "react-native";
-import Modal from "react-native-modal";
+import React from 'react';
+import {View, StyleSheet} from 'react-native';
+import Modal from 'react-native-modal';
 
-import defaultStyle from "../../config/GlobalStyles";
-import colors from "../../config/colors";
+import defaultStyle from '../../config/GlobalStyles';
+import colors from '../../config/colors';
 
-export default function DownModal({ isVisible, setIsVisible, children }) {
+export default function DownModal({isVisible, setIsVisible, children}) {
   return (
     <Modal
       style={styles.modal}
       isVisible={isVisible}
-      swipeDirection={["down"]}
+      swipeDirection={['down']}
       onSwipeComplete={() => setIsVisible(false)}
       onBackdropPress={() => setIsVisible(false)}
       backdropOpacity={0.2}
@@ -21,19 +21,19 @@ export default function DownModal({ isVisible, setIsVisible, children }) {
 }
 
 const styles = StyleSheet.create({
-  modal: {
-    flex: 1,
-    padding: 0,
-    margin: 0,
-  },
   container: {
-    position: "absolute",
-    bottom: 0,
+    backgroundColor: colors.white,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
-    overflow: "hidden",
+    bottom: 0,
+    overflow: 'hidden',
     padding: 10,
-    backgroundColor: colors.white,
-    width: "100%",
+    position: 'absolute',
+    width: '100%',
+  },
+  modal: {
+    flex: 1,
+    margin: 0,
+    padding: 0,
   },
 });

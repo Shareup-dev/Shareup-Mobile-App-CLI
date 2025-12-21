@@ -1,12 +1,11 @@
 import React, {useContext} from 'react';
-import {View, StyleSheet, StatusBar} from 'react-native';
+import {View, StyleSheet} from 'react-native';
 import IconButton from '../components/buttons/IconButton';
 import Icon from '../components/Icon';
 import colors from '../config/colors';
 
 import routes from './routes';
 import authContext from '../Contexts/authContext';
-
 
 export default function CustomHeaderBar({navigation}) {
   const {userData} = useContext(authContext).userState;
@@ -23,19 +22,21 @@ export default function CustomHeaderBar({navigation}) {
       <View style={styles.headerRight}>
         <IconButton
           style={styles.iconButton}
-          image={require('../assets/tab-navigation-icons/aperture-icon.png')}
+          IconComponent={
+            <Icon name="video" type="MaterialCommunityIcons" size={size} />
+          }
           size={size}
           onPress={() => navigation.navigate(routes.MY_REELS)}
         />
         <IconButton
           style={styles.iconButton}
-          image={require('../assets/tab-navigation-icons/share-icon.png')}
+          image={require('../assets/icons/share-icon.png')}
           size={size}
           onPress={() => navigation.navigate(routes.MESSAGES_NAVIGATOR)}
         />
         <IconButton
           style={styles.iconButton}
-          image={require('../assets/tab-navigation-icons/user-icon.png')}
+          image={require('../assets/icons/user-icon.png')}
           size={size}
           onPress={() =>
             navigation.navigate(routes.USER_PROFILE, {
@@ -66,11 +67,10 @@ const styles = StyleSheet.create({
     shadowRadius: 2.22,
   },
   headerRight: {
-    flexDirection: 'row',
     alignItems: 'center',
+    flexDirection: 'row',
   },
   iconButton: {
     marginLeft: 10,
-    
   },
 });

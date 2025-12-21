@@ -83,11 +83,11 @@ export default function AppPicker({
 }
 
 const styles = StyleSheet.create({
-  text: {
-    flex: 1,
-  },
   placeholder: {
     color: defaultStyles.colors.medium,
+    flex: 1,
+  },
+  text: {
     flex: 1,
   },
 });

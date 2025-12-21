@@ -1,7 +1,7 @@
-import React from "react";
-import { Text, StyleSheet } from "react-native";
+import React from 'react';
+import {Text, StyleSheet} from 'react-native';
 
-import colors from "../../config/colors";
+import colors from '../../config/colors';
 
 export default function ButtonText({
   children,
@@ -11,11 +11,7 @@ export default function ButtonText({
 }) {
   return (
     <Text
-      style={[
-        styles.text,
-        { fontSize: fontSize, color: fontColor ? fontColor : colors.white },
-        style,
-      ]}
+      style={[styles.text, {fontSize, color: fontColor || colors.white}, style]}
     >
       {children}
     </Text>
@@ -26,8 +22,7 @@ const styles = StyleSheet.create({
   text: {
     color: colors.white,
     fontSize: 18,
-    fontWeight: "bold",
-    textTransform: "capitalize",
-    
+    fontWeight: 'bold',
+    textTransform: 'capitalize',
   },
 });

@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, {useContext, useEffect, useState} from 'react';
 import {
   View,
@@ -21,6 +22,7 @@ import constants from '../../config/constants';
 
 import onShareHandler from '../Share';
 import {postDataSliceAction} from '../../redux/postDataSlice';
+import {feedPostsAction} from '../../redux/feedPostsSlice';
 
 import {useDispatch} from 'react-redux';
 
@@ -28,11 +30,12 @@ import SwapCard from './SwapCard';
 import {Texts, Title} from '../../Materials/Text';
 import Tab from '../buttons/Tab';
 import {ReactionBar, TopReactions} from '../Reactions';
+import BetterImage from '../betterImage/BetterImage';
 
 export default function SharedPostCard(props) {
   const {postData, navigation, user, ...rest} = props;
   const dispatch = useDispatch();
-  const [feel,setFeel] = useState(postData.feelings)
+  const [feel, setFeel] = useState(postData.feelings);
   const [isOptionsVisible, setIsOptionsVisible] = useState(false);
   const [listOfReactions, setListOfReactions] = useState(
     postData.countOfEachReaction,
@@ -55,6 +58,20 @@ export default function SharedPostCard(props) {
       postType: constants.postTypes.SHARE_POST,
       // postData,
     });
+  };
+
+  const savePost = async postId => {
+    try {
+      const res = await postService.savePost(userData.id, postId);
+      if (res.status === 200) {
+        alert('Post saved successfully!');
+      } else if (res.status === 201) {
+        alert('Post removed from saved!');
+      }
+    } catch (error) {
+      console.error('Error saving post:', error);
+      alert('Failed to save post');
+    }
   };
 
   const options = [
@@ -82,11 +99,6 @@ export default function SharedPostCard(props) {
       onPress: () => {
         dispatch(postDataSliceAction.setEditPost(true));
         dispatch(postDataSliceAction.setPostData(postData));
-        // dispatch(
-        //   postDataSliceAction.setImages(
-        //     postData.media?.map(image => image.mediaPath),
-        //   ),
-        // );
         navigation.navigate(routes.ADD_POST, {
           postType: constants.postTypes.SHARE_POST,
         });
@@ -161,7 +173,7 @@ export default function SharedPostCard(props) {
     });
   const deletePost = async () => {
     postService
-      .deletePost(item.id)
+      .deletePost(postData.id)
       .then(res => {
         if (res.status === 200) {
           dispatch(feedPostsAction.removeFeedPost(postData.id));
@@ -185,7 +197,8 @@ export default function SharedPostCard(props) {
             flexDirection: 'row',
             justifyContent: 'space-between',
             alignItems: 'center',
-          }}>
+          }}
+        >
           <View style={styles.userInfo}>
             <TouchableOpacity
               onPress={() =>
@@ -196,7 +209,8 @@ export default function SharedPostCard(props) {
                   : navigation.navigate(routes.FRIEND_PROFILE, {
                       user: postData.userdata,
                     })
-              }>
+              }
+            >
               <Image
                 source={{
                   uri: postData.userdata.profilePicturePath,
@@ -284,20 +298,7 @@ export default function SharedPostCard(props) {
             // route={route}
             item={item.post}
             userId={item.post.userdata.id}
-            // onPress={() => {
-            //   navigation.navigate(routes.POST_DETAILS_SCREEN, {
-            //     postData: item.post,
-            //   });
-            // }}
           />
-          // <HangFeedCard //style={styles.listItem}
-          //   user={item.userdata}
-          //   postData={item}
-          //   navigation={navigation}
-          //   reloadPosts={loadNews}
-          //   postType={item.allPostsType}
-          //   onPress={() => { navigation.navigate(routes.POST_DETAILS_SCREEN, { postData: item }) }}
-          // />
         );
       default:
         return (
@@ -343,33 +344,51 @@ export default function SharedPostCard(props) {
           </View>
         </View>
 
-        {/********************************* Post Feelings and tags ****************************************/}
-      <View style={{ flexDirection: "row", alignItems: 'center', flexWrap: 'wrap' }}>
-        {postData?.feelings && (
-        <View style={styles.row}>
-          <BetterImage
-            noBackground
-            source={feel.img}
-            style={styles.feelImg}
-          />
-          <Texts size={13} color={'#333'} style={{fontWeight:'bold'}}>{feel.name}</Texts>
-        </View>)}
-        {postData?.activity && (
-        <View style={styles.row}>
-          <Icon name={feel.icon} color={feel.color} />
-          <Texts size={13} color={'#333'} style={{fontWeight:'bold'}}>{feel.name}</Texts>
-          </View>)}
-        {postData?.taggedList.length !== 0 && (
-          <View style={{ flexDirection: 'row' }}>
-            <Texts size={14} color={colors.dimGray}  > -with </Texts>
-            <TouchableOpacity onPress={()=> showShareList(constants.constant.SHOW_TAGLIST)}>
-              <Texts size={14} color={'#333'} style={{fontWeight:'bold'}} > 
-              {postData.taggedList[0]?.firstName}{postData.taggedList[0]?.lastName} and {(postData.taggedList.length - 1 === 1) ? postData.taggedList[1]?.firstName + postData.taggedList[1]?.lastName : `${postData.taggedList.length - 1} others`} 
+        <View
+          style={{flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap'}}
+        >
+          {postData?.feelings && (
+            <View style={styles.row}>
+              <BetterImage
+                noBackground
+                source={feel.img}
+                style={styles.feelImg}
+              />
+              <Texts size={13} color={'#333'} style={{fontWeight: 'bold'}}>
+                {feel.name}
               </Texts>
+            </View>
+          )}
+          {postData?.activity && (
+            <View style={styles.row}>
+              <Icon name={feel.icon} color={feel.color} />
+              <Texts size={13} color={'#333'} style={{fontWeight: 'bold'}}>
+                {feel.name}
+              </Texts>
+            </View>
+          )}
+          {postData?.taggedList.length !== 0 && (
+            <View style={{flexDirection: 'row'}}>
+              <Texts size={14} color={colors.dimGray}>
+                {' '}
+                -with{' '}
+              </Texts>
+              <TouchableOpacity
+                onPress={() => showShareList(constants.constant.SHOW_TAGLIST)}
+              >
+                <Texts size={14} color={'#333'} style={{fontWeight: 'bold'}}>
+                  {postData.taggedList[0]?.firstName}
+                  {postData.taggedList[0]?.lastName} and{' '}
+                  {postData.taggedList.length - 1 === 1
+                    ? postData.taggedList[1]?.firstName +
+                      postData.taggedList[1]?.lastName
+                    : `${postData.taggedList.length - 1} others`}
+                </Texts>
               </TouchableOpacity>
-          </View>)}
-      </View>
-      
+            </View>
+          )}
+        </View>
+
         {postData.content !== '' && (
           <Texts truncate style={{marginTop: 10}} color={'#333'}>
             {postData.content}
@@ -379,7 +398,8 @@ export default function SharedPostCard(props) {
           style={styles.menuButton}
           onPress={() => {
             setIsOptionsVisible(true);
-          }}>
+          }}
+        >
           <Icon
             name="options"
             type="SimpleLineIcons"
@@ -421,8 +441,7 @@ const styles = StyleSheet.create({
     marginRight: 5,
   },
   userNameContainer: {
-    
-     alignItems: 'flex-start', 
+    alignItems: 'flex-start',
   },
   actionsContainer: {
     flexDirection: 'row',
@@ -464,7 +483,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
   },
-  actionsBar: {
+  actionsBarSecondary: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginTop: 4,

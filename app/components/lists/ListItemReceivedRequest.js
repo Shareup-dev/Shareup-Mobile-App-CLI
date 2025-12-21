@@ -5,16 +5,14 @@ import {
   Image,
   TouchableWithoutFeedback,
   Text,
-TouchableOpacity
+  TouchableOpacity,
 } from 'react-native';
 
 import colors from '../../config/colors';
 import Tab from '../buttons/Tab';
 import Icon from '../Icon';
 import defaultStyles from '../../config/GlobalStyles';
-
 export default function ListItemReceivedRequest({
-  email,
   title,
   tabTitle = 'Send Request',
   titleStyle,
@@ -25,7 +23,6 @@ export default function ListItemReceivedRequest({
   color,
   IconComponent,
   onPress,
-  onPressProfile,
   style,
   secondBtnAction,
   secondBtnTitle,
@@ -34,62 +31,51 @@ export default function ListItemReceivedRequest({
   showCloseButton = true,
   fullWidth,
   handleClose,
-  displayFirstButton = true,
-  isBottomSheet = false,
-
 }) {
-  
-
   return (
-    <TouchableWithoutFeedback onPress={onPress} >
+    <TouchableWithoutFeedback onPress={onPress}>
       <View style={[styles.listItem, style]}>
-      
         {IconComponent}
-        {image && (
-          <Image
-            style={styles.image}
-            source={{ uri: image }}
-          />
-        )}
+        {image && <Image style={styles.image} source={{uri: image}} />}
         <View style={styles.detailsContainer}>
-        {displayLeft && (
-          <View style={styles.leftContainer}>
-            <Tab
-              title={tabTitle}
-              titleStyle={styles.buttonTitle}
-              style={[styles.tab, { width: fullWidth ? 200 : 100 }]}
-              height={30}
-              user={user}
-              color={color}
-              fontColor={fontColor}
-              onPress={onPress}
-            />
-            {secondBtn && (
+          {displayLeft && (
+            <View style={styles.leftContainer}>
               <Tab
-                title={secondBtnTitle}
+                title={tabTitle}
                 titleStyle={styles.buttonTitle}
-                style={[styles.tab, { width: fullWidth ? 200 : 100 }]}
-                // fullWidth={false}
+                style={[styles.tab, {width: fullWidth ? 200 : 100}]}
                 height={30}
                 user={user}
-                onPress={secondBtnAction}
-                color={colors.iondigoDye}
-                fontColor={colors.white}
+                color={color}
+                fontColor={fontColor}
+                onPress={onPress}
               />
-            )}
-            {!secondBtn && showCloseButton && (
-              <TouchableOpacity onPress={handleClose}>
-              <Icon
-                name="close"
-                type="AntDesign"
-                backgroundSizeRatio={0.5}
-                size={30}
-              />
-              </TouchableOpacity>
-            )}
-          </View>
-        )}
-        <Text
+              {secondBtn && (
+                <Tab
+                  title={secondBtnTitle}
+                  titleStyle={styles.buttonTitle}
+                  style={[styles.tab, {width: fullWidth ? 200 : 100}]}
+                  // fullWidth={false}
+                  height={30}
+                  user={user}
+                  onPress={secondBtnAction}
+                  color={colors.iondigoDye}
+                  fontColor={colors.white}
+                />
+              )}
+              {!secondBtn && showCloseButton && (
+                <TouchableOpacity onPress={handleClose}>
+                  <Icon
+                    name="close"
+                    type="AntDesign"
+                    backgroundSizeRatio={0.5}
+                    size={30}
+                  />
+                </TouchableOpacity>
+              )}
+            </View>
+          )}
+          <Text
             numberOfLines={1}
             style={[styles.title, defaultStyles.fontWeightMedium, titleStyle]}
           >
@@ -106,33 +92,32 @@ export default function ListItemReceivedRequest({
               {subTitle}
             </Text>
           )}
-         </View>
-        
+        </View>
       </View>
-      </TouchableWithoutFeedback>
-      
+    </TouchableWithoutFeedback>
   );
-  
 }
 
 const styles = StyleSheet.create({
   listItem: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     padding: 10,
     paddingVertical: 10,
   },
-  detailsContainer: { marginLeft: 5, flex: 1 },
-  image: { height: 70, width: 70, borderRadius: 35 },
-  title: {fontSize: 15,
+  detailsContainer: {marginLeft: 5, flex: 1},
+  image: {height: 70, width: 70, borderRadius: 35},
+  title: {
+    fontSize: 15,
     marginBottom: 3,
     color: colors.dark,
     textTransform: 'capitalize',
-    marginLeft:10,
-  marginTop:10},
+    marginLeft: 10,
+    marginTop: 10,
+  },
   leftContainer: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   tab: {
     borderRadius: 7,

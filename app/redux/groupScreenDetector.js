@@ -1,15 +1,12 @@
-import { createSlice } from "@reduxjs/toolkit";
+import {createSlice} from '@reduxjs/toolkit';
 
 const groupScreenDetector = createSlice({
-  name: "groupScreenDetector",
+  name: 'groupScreenDetector',
   initialState: false,
   reducers: {
-    setGroupScreen: (state) => {
-      return (state = true);
-    },
-    unSetGroupScreen: (state) => {
-      return (state = false);
-    },
+    setGroupScreen: () => true,
+    unSetGroupScreen: () => false,
   },
 });
+
 export default groupScreenDetector;

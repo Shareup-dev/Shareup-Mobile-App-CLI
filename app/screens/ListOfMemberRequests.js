@@ -1,4 +1,6 @@
-import React, { useEffect, useState} from 'react';
+/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable no-unused-vars */
+import React, {useEffect, useState} from 'react';
 import {
   View,
   StyleSheet,
@@ -17,14 +19,13 @@ export default function MemberRequest({navigation, route}) {
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(0);
 
-
   useEffect(() => {
     const fetchMemberRequests = async () => {
       setLoading(1);
       groupService
         .listOfRequests(groupData.id)
         .then(({data}) => {
-          setRequests(data)
+          setRequests(data);
         })
         .catch(e => console.error(e.message))
         .finally(_ => setLoading(2));
@@ -63,16 +64,18 @@ export default function MemberRequest({navigation, route}) {
           alignContent: 'center',
           borderBottomColor: '#cacaca60',
           borderBottomWidth: 1,
-        }}>
+        }}
+      >
         <View
           style={{
             flexDirection: 'row',
             alignItems: 'center',
-          }}>
+          }}
+        >
           <Image
             source={
               item?.userdata?.profilePicturePath
-                ? {uri:item?.userdata?.profilePicturePath}
+                ? {uri: item?.userdata?.profilePicturePath}
                 : require('../assets/images/group-texture.png')
             }
             style={styles.img}
@@ -86,13 +89,15 @@ export default function MemberRequest({navigation, route}) {
           <TouchableOpacity
             onPress={() => acceptMemberRequest(item.id)}
             activeOpacity={0.6}
-            style={[styles.btn, {backgroundColor: colors.iondigoDye}]}>
+            style={[styles.btn, {backgroundColor: colors.iondigoDye}]}
+          >
             <Text style={{color: '#fff'}}>Accept</Text>
           </TouchableOpacity>
           <TouchableOpacity
             onPress={() => rejectMemberRequest(item.id)}
             activeOpacity={0.6}
-            style={styles.btn}>
+            style={styles.btn}
+          >
             <Text>Reject</Text>
           </TouchableOpacity>
         </View>
@@ -117,7 +122,8 @@ export default function MemberRequest({navigation, route}) {
             marginHorizontal: 5,
             fontSize: 16,
             textAlign: 'center',
-          }}>
+          }}
+        >
           There is no requests to display
         </Text>
       ) : (
@@ -128,7 +134,8 @@ export default function MemberRequest({navigation, route}) {
               marginHorizontal: 5,
               fontSize: 16,
               textAlign: 'center',
-            }}>
+            }}
+          >
             New requests
           </Text>
 
@@ -146,41 +153,41 @@ export default function MemberRequest({navigation, route}) {
 
 const styles = StyleSheet.create({
   btn: {
-    paddingHorizontal: 15,
-    paddingVertical: 8,
     backgroundColor: '#cacaca',
     borderRadius: 5,
     marginHorizontal: 4,
+    paddingHorizontal: 15,
+    paddingVertical: 8,
   },
   btnTxt: {
     color: '#333',
   },
-  img: {
-    backgroundColor: '#33333360',
-    width: 50,
-    borderRadius: 10,
-    resizeMode: 'cover',
-    height: 50,
-  },
   container: {
     backgroundColor: '#fff',
   },
-  listContainer: {
-    paddingHorizontal: 10,
-    backgroundColor: '#fff',
-    marginTop: 10,
-    marginBottom: 60,
-  },
-  item: {
-    paddingHorizontal: 10,
-    marginVertical: 8,
-    justifyContent: 'center',
-  },
   header: {
-    marginTop: 15,
-    marginBottom: 5,
     fontSize: 20,
     fontWeight: '600',
+    marginBottom: 5,
+    marginTop: 15,
+  },
+  img: {
+    backgroundColor: '#33333360',
+    borderRadius: 10,
+    height: 50,
+    resizeMode: 'cover',
+    width: 50,
+  },
+  item: {
+    justifyContent: 'center',
+    marginVertical: 8,
+    paddingHorizontal: 10,
+  },
+  listContainer: {
+    backgroundColor: '#fff',
+    marginBottom: 60,
+    marginTop: 10,
+    paddingHorizontal: 10,
   },
   title: {
     fontSize: 15,

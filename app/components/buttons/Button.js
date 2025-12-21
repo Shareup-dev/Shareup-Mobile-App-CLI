@@ -1,5 +1,5 @@
 import React from 'react';
-import {StyleSheet, TouchableOpacity, Dimensions} from 'react-native';
+import {StyleSheet, TouchableOpacity} from 'react-native';
 
 import colors from '../../config/colors';
 import ButtonText from './ButtonText';
@@ -18,9 +18,10 @@ export default function AppButton({
   return (
     <TouchableOpacity
       disabled={disabled}
-      style={[styles.button, {backgroundColor: color, width}, style]} //wrap the button inside a container to modify the width: ;
-      onPress={onPress}>
-      {icon && icon}
+      style={[styles.button, {backgroundColor: color, width}, style]}
+      onPress={onPress}
+    >
+      {icon}
       <ButtonText fontSize={fontSize} fontColor={fontColor}>
         {title}
       </ButtonText>
@@ -30,17 +31,17 @@ export default function AppButton({
 
 const styles = StyleSheet.create({
   button: {
-    borderRadius: 25,
-    justifyContent: 'center',
     alignItems: 'center',
-    padding: 15,
-    marginVertical: 10,
+    borderRadius: 25,
     elevation: 6,
+    height: 50,
+    justifyContent: 'center',
+    marginVertical: 10,
+    padding: 15,
+    paddingHorizontal: 40,
     shadowColor: 'rgba(0, 0, 0, 0.1)',
+    shadowOffset: {width: 1, height: 13},
     shadowOpacity: 0.8,
     shadowRadius: 15,
-    shadowOffset: {width: 1, height: 13},
-    paddingHorizontal: 40,
-    height: 50,
   },
 });

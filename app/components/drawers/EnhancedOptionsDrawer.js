@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React from 'react';
 import {View, StyleSheet, Dimensions, Text} from 'react-native';
 
@@ -8,9 +9,13 @@ import colors from '../../config/colors';
 
 const height = Dimensions.get('window').height;
 
-export default function EnhancedOptionsDrawer({options, forwardedRef,snap=[140, 100, 200, 320]}) {
+export default function EnhancedOptionsDrawer({
+  options,
+  forwardedRef,
+  snap = [140, 100, 200, 320],
+}) {
   const renderHeader = () => (
-    <View style={[styles.header]}>
+    <View style={styles.header}>
       <View style={defaultStyle.tip} />
     </View>
   );
@@ -23,7 +28,7 @@ export default function EnhancedOptionsDrawer({options, forwardedRef,snap=[140, 
 
   return (
     <BottomSheet
-      ref={forwardedRef}    
+      ref={forwardedRef}
       snapPoints={snap}
       enabledBottomClamp
       enabledBottomInitialAnimation
@@ -37,13 +42,13 @@ const styles = StyleSheet.create({
   container: {backgroundColor: colors.white},
   contentContainer: {alignItems: 'center', backgroundColor: colors.white},
   header: {
-    padding: 10,
     backgroundColor: colors.white,
-    borderTopRightRadius: 15,
-    borderTopLeftRadius: 15,
-    borderTopWidth: 2.5,
-    borderRightWidth: 2.5,
-    borderLeftWidth: 2.5,
     borderColor: colors.lighterGray,
+    borderLeftWidth: 2.5,
+    borderRightWidth: 2.5,
+    borderTopLeftRadius: 15,
+    borderTopRightRadius: 15,
+    borderTopWidth: 2.5,
+    padding: 10,
   },
 });

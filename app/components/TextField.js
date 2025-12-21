@@ -15,7 +15,7 @@ export default React.forwardRef(function AppTextField({
   iconImage,
   width = '100%',
   height = 40,
-  centerText = false,
+  // centerText = false, // unused prop
   backgroundColor = colors.lighterGray,
   isCenterTextAlign = false,
   style,
@@ -45,16 +45,16 @@ export default React.forwardRef(function AppTextField({
       {endComponent}
     </View>
   );
-})
+});
 
 const styles = StyleSheet.create({
-  text: {
-    width: '75%',
-    color: colors.dark,
-  },
   container: {
-    flexDirection: 'row',
     alignItems: 'center',
     borderRadius: 25,
+    flexDirection: 'row',
+  },
+  text: {
+    color: colors.dark,
+    width: '75%',
   },
 });

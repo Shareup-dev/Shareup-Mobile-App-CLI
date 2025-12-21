@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import AuthAxios from './authAxios';
 
 class PostService {
@@ -6,7 +7,8 @@ class PostService {
   newsFeedWithPagination = (email, pageNo, pageSize = 5) =>
     AuthAxios.get(`newsFeed_pagination/${email}/${pageNo}/${pageSize}`);
 
-  createPost = (uid, data, onUploadProgress, onDownloadProgress) =>
+  // _onUploadProgress and _onDownloadProgress are intentionally unused here
+  createPost = (uid, data, _onUploadProgress, _onDownloadProgress) =>
     AuthAxios({
       method: 'post',
       url: `new_post/${uid}`,
@@ -17,15 +19,12 @@ class PostService {
   getPostByUserID = (uid, config) => AuthAxios.get(`user/posts/${uid}`, config);
   getPostByPostId = pid => AuthAxios.get(`posts/post-by-id/${pid}`);
   getSavedPost = uid => AuthAxios.get(`${uid}/getSavedPosts`);
-  deletePost = postId => AuthAxios.delete(`posts/${postId}`);
   editPost = (postId, data) => AuthAxios.put(`posts/${postId}`, data);
   getPosts = () => AuthAxios.get(`posts`);
-  likePost = (uid, pid, emoji) =>
-    AuthAxios.put(`${uid}/like-unlike/${pid}`, {emoji: emoji});
   listOfReactions = postid => AuthAxios.get(`reactions/${postid}`);
   sharePost = (uid, pid, data) => AuthAxios.post(`share/${uid}/${pid}`, data);
   getSharedPostById = id => AuthAxios.get(`share/${id}`);
-  getShareList = (pid) => AuthAxios.get(`who_shared/${pid}`)
+  getShareList = pid => AuthAxios.get(`who_shared/${pid}`);
 
   /*********************** COMMON FOR ALL POST ************************/
 
@@ -72,22 +71,15 @@ class PostService {
     AuthAxios.get(`comment/${uid}/get_replies/${cid}`);
 
   /******************** ALBUM *******************/
-  createAlbum = (name,privacy, uid) =>
+  createAlbum = (name, privacy, uid) =>
     AuthAxios({
       method: 'POST',
       url: `album/createAlbum/${uid}`,
-      params: {album_name: name,privacy:privacy},
+      params: {album_name: name, privacy: privacy},
     });
   getAlbums = uid => AuthAxios.get(`album/all/${uid}`);
   getAlbumContents = aid => AuthAxios.get(`album/${aid}`);
 }
-const config = {
-  onUploadProgress: progressEvent => {
-    progress = (progressEvent.loaded / progressEvent.total) * 50;
-  },
-  onDownloadProgress: progressEvent => {
-    progress = 50 + (progressEvent.loaded / progressEvent.total) * 50;
-  },
-};
+// Note: upload/download progress handlers are intentionally omitted here.
 
 export default new PostService();

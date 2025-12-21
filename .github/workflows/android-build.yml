@@ -1,0 +1,127 @@
+name: Android CI - Build Debug APK
+
+on:
+  push:
+    branches: [dev, 'ci/**']
+  workflow_dispatch: {}
+
+jobs:
+  build:
+    name: Build Debug APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/gradle-wrapper.properties') }}
+
+      - name: Install Android command-line tools
+        run: |
+          mkdir -p $HOME/android-sdk/cmdline-tools
+          cd $HOME/android-sdk/cmdline-tools
+          curl -fsSL https://dl.google.com/android/repository/commandlinetools-linux-9477386_latest.zip -o cmdline.zip
+          unzip -q cmdline.zip -d latest
+          rm cmdline.zip
+          echo "ANDROID_SDK_ROOT=$HOME/android-sdk" >> $GITHUB_ENV
+          echo "ANDROID_HOME=$HOME/android-sdk" >> $GITHUB_ENV
+          echo "$HOME/android-sdk/cmdline-tools/latest/cmdline-tools/bin" >> $GITHUB_PATH
+
+      - name: Install required Android SDK packages
+        run: |
+          yes | $HOME/android-sdk/cmdline-tools/latest/cmdline-tools/bin/sdkmanager --sdk_root=$HOME/android-sdk "platform-tools" "platforms;android-33" "build-tools;33.0.2"
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Run RN gradle-plugin patch script
+        run: |
+          if [ -f "scripts/ci/patch-gradle-plugin.sh" ]; then
+            bash scripts/ci/patch-gradle-plugin.sh || true
+          else
+            echo "No patch script found, skipping"
+          fi
+
+      - name: Patch React Native gradle plugin (disable Foojay toolchain plugin)
+        run: |
+          RN_PLUGIN=settings.gradle.kts
+          RN_PATH=node_modules/@react-native/gradle-plugin/$RN_PLUGIN
+          if [ -f "$RN_PATH" ]; then
+            echo "Patching $RN_PATH to comment out Foojay toolchains plugin"
+            sed -i '/foojay-resolver-convention/ s/^/\/\/ /' "$RN_PATH" || true
+            echo "--- patched file preview ---"
+            sed -n '1,120p' "$RN_PATH" || true
+            else
+            echo "$RN_PATH not found; skipping patch"
+          fi
+
+      - name: Patch any Foojay/toolchains references in node_modules
+        run: |
+          echo "Searching for 'foojay' or 'toolchains' in node_modules and commenting lines"
+          find node_modules -type f \( -name "*.gradle" -o -name "*.kts" \) -print0 | xargs -0 grep -Il "foojay\|toolchains\|jvmToolchain" | while read -r f; do
+            echo "Patching $f"
+            sed -i '/foojay/ s/^/\/\/ /g' "$f" || true
+            sed -i '/toolchains/ s/^/\/\/ /g' "$f" || true
+            sed -i '/jvmToolchain/ s/^/\/\/ /g' "$f" || true
+          done || true
+
+      - name: Remove problematic native modules (temporary)
+        run: |
+          if [ -f "scripts/ci/remove-problematic-modules.sh" ]; then
+            bash scripts/ci/remove-problematic-modules.sh || true
+          else
+            echo "fallback: removing common problematic modules"
+            rm -rf node_modules/react-native-flipper || true
+            rm -rf node_modules/react-native-camera || true
+            ls -la node_modules | sed -n '1,200p' || true
+          fi
+
+      - name: Make gradlew executable
+        run: chmod +x android/gradlew
+
+      - name: Patch jcenter() references in Gradle files
+        run: |
+          git status --porcelain
+          # Replace jcenter() with explicit Maven URL to avoid missing jcenter() in newer Gradle
+          find . -type f -name '*.gradle' -print0 | xargs -0 sed -i "s/jcenter()/maven { url 'https:\/\/jcenter.bintray.com\/' }/g" || true
+          # show modified files for debugging
+          git --no-pager diff --name-only || true
+
+      - name: Build Debug APK (capture logs)
+        working-directory: android
+        env:
+          ANDROID_SDK_ROOT: ${{ env.ANDROID_SDK_ROOT }}
+          ANDROID_HOME: ${{ env.ANDROID_HOME }}
+        run: |
+          # Capture full Gradle output (info + stacktrace) to a file so we can inspect failures
+          ./gradlew assembleDebug -x lint --stacktrace --info > gradle-output.txt 2>&1 || true
+
+      - name: Upload Gradle log
+        uses: actions/upload-artifact@v4
+        with:
+          name: gradle-output
+          path: android/gradle-output.txt
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk

@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, {useState} from 'react';
 import {StyleSheet, Text, Alert, TouchableOpacity} from 'react-native';
 import * as Yup from 'yup';
@@ -8,7 +9,7 @@ import routes from '../navigation/routes';
 import defaultStyles from '../config/GlobalStyles';
 import RegistrationContainer from '../components/forms/RegistrationContainer';
 import colors from '../config/colors';
-import authService from '../services/auth.service';
+import {authService as authService} from '../services';
 
 const validationSchema = Yup.object().shape({
   otp: Yup.string('Invalid Code')
@@ -18,10 +19,10 @@ const validationSchema = Yup.object().shape({
 });
 
 export default function PasswordResetOTP({navigation, route}) {
-  const {email: username} = route?.params;
+  const {email: username} = route?.params || {};
 
   const [message, setMessage] = useState({
-    text: 'Shareup has sent you a verification code to the email',
+    text: 'ShareUpTime has sent you a verification code to the email',
     type: 'default',
     isSending: false,
   });
@@ -80,7 +81,7 @@ export default function PasswordResetOTP({navigation, route}) {
         res.status === 200
           ? setMessage({
               isSending: false,
-              text: 'Shareup has re-sent your verification code',
+              text: 'ShareUpTime has re-sent your verification code',
               type: 'success',
             })
           : null,
@@ -101,13 +102,15 @@ export default function PasswordResetOTP({navigation, route}) {
           otp: '',
         }}
         onSubmit={handleSubmit}
-        validationSchema={validationSchema}>
+        validationSchema={validationSchema}
+      >
         <Text
           style={
             message.type === 'success'
               ? {color: 'green'}
               : message.type === 'error' && 'crimson'
-          }>
+          }
+        >
           {message.text}
         </Text>
         <FormField
@@ -129,10 +132,12 @@ export default function PasswordResetOTP({navigation, route}) {
             paddingVertical: 6,
             borderRadius: 30,
           }}
-          disabled={message.isSending}>
+          disabled={message.isSending}
+        >
           <Text
             style={{color: colors.iondigoDye, fontWeight: '700'}}
-            onPress={resendOTP}>
+            onPress={resendOTP}
+          >
             {message.isSending ? 'Sending..' : 'Re-send'}
           </Text>
         </TouchableOpacity>
@@ -154,7 +159,7 @@ const styles = StyleSheet.create({
   },
   submitButton: {
     alignSelf: 'center',
-    width: '60%',
     paddingTop: '10%',
+    width: '60%',
   },
 });

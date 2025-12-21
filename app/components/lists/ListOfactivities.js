@@ -15,16 +15,22 @@ export default function ListOfActivities(props) {
   const dispatch = useDispatch();
 
   const ActivityCard = ({activity}) => {
-    const {name, icon, color, type} = activity;
+    const {name, icon, color} = activity;
     return (
       <TouchableOpacity
         activeOpacity={0.6}
         onPress={() => {
           dispatch(
-            postFeelingsActions.setFeel({feeling: name, icon, color, type:'Activity'}),
+            postFeelingsActions.setFeel({
+              feeling: name,
+              icon,
+              color,
+              type: 'Activity',
+            }),
           );
           props.navigation.goBack();
-        }}>
+        }}
+      >
         <View style={styles.card}>
           {/* <Image source={img} style={styles.img} /> */}
           <Icon name={icon} color={color} />

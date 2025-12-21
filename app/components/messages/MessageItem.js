@@ -39,7 +39,8 @@ export default function MessageItem({item, profilePicture}) {
               opacity: showTime ? 0.8 : 1,
             },
             styles.sentStyle,
-          ]}>
+          ]}
+        >
           <Text style={[styles.text, styles.sentText]}>{item.messageData}</Text>
         </View>
       </TouchableWithoutFeedback>
@@ -69,7 +70,8 @@ export default function MessageItem({item, profilePicture}) {
                 opacity: showTime ? 0.5 : 1,
               },
               styles.receivedStyle,
-            ]}>
+            ]}
+          >
             <Text style={[styles.text, styles.receivedText]}>
               {item.messageData}
             </Text>
@@ -96,37 +98,37 @@ const styles = StyleSheet.create({
     marginHorizontal: 20,
   },
   contentContainer: {
+    alignSelf: 'flex-end',
     backgroundColor: colors.iondigoDye,
+    borderRadius: 50,
+    flexDirection: 'column',
     paddingHorizontal: 15,
     paddingVertical: 10,
-    borderRadius: 50,
-    alignSelf: 'flex-end',
-    flexDirection: 'column',
   },
-  sentStyle: {
-    alignSelf: 'flex-end',
-    backgroundColor: colors.iondigoDye,
+  profilePicture: {
+    marginRight: 5,
   },
   receivedStyle: {
     alignSelf: 'flex-start',
     backgroundColor: colors.lighterGray,
   },
-  text: {
-    fontSize: 17,
+  receivedText: {
+    color: colors.dark,
+  },
+  sentStyle: {
+    alignSelf: 'flex-end',
+    backgroundColor: colors.iondigoDye,
   },
   sentText: {
     color: colors.white,
   },
-  receivedText: {
-    color: colors.dark,
+  text: {
+    fontSize: 17,
   },
   time: {
-    fontSize: 12,
-    marginTop: 5,
-    marginRight: 10,
     color: colors.dark,
-  },
-  profilePicture: {
-    marginRight: 5,
+    fontSize: 12,
+    marginRight: 10,
+    marginTop: 5,
   },
 });

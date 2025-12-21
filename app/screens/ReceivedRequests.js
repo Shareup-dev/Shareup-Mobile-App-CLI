@@ -1,3 +1,5 @@
+/* eslint-disable no-unused-vars */
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, {useContext, useEffect, useState} from 'react';
 import {
   View,
@@ -6,11 +8,11 @@ import {
   StyleSheet,
   TouchableWithoutFeedback,
   ListViewBase,
-  TouchableOpacity
+  TouchableOpacity,
 } from 'react-native';
 
 import Screen from '../components/Screen';
-import {Header, HeaderTitle,HeaderWithBackArrow} from '../components/headers';
+import {Header, HeaderTitle} from '../components/headers';
 import Icon from '../components/Icon';
 import UserService from '../services/user.service';
 import routes from '../navigation/routes';
@@ -20,36 +22,36 @@ import defaultStyles from '../config/GlobalStyles';
 import ListHeader from '../components/lists/ListHeader';
 import colors from '../config/colors';
 import FriendCard from '../components/lists/FriendCard';
-import { Texts } from '../Materials/Text';
-import { postRefreshAction } from '../redux/postRefreshSlice';
-import { useDispatch } from 'react-redux';
+import {Texts} from '../Materials/Text';
+import {useDispatch} from 'react-redux';
 
 export default function ReceivedRequests({navigation}) {
-  const {userState:{userData: user},authActions} = useContext(authContext);
+  const {
+    userState: {userData: user},
+    authActions,
+  } = useContext(authContext);
   const [requests, setRequests] = useState([]);
   const [acceptedFrom, setAcceptedFrom] = useState([]);
   const [rejectedFrom, setRejectedFrom] = useState([]);
   const dispatch = useDispatch();
 
   useEffect(() => {
-    let mounted = true
-    if (mounted){
-    UserService.getFriendRequestRecieved(user.email).then(resp => {
-      setRequests(resp.data);
-      requests.forEach(request => {
-   
+    let mounted = true;
+    if (mounted) {
+      UserService.getFriendRequestRecieved(user.email).then(resp => {
+        setRequests(resp.data);
+        requests.forEach(request => {});
       });
-    });
-  } 
-  return () => mounted = false
+    }
+    return () => (mounted = false);
   }, []);
 
   const acceptFriendRequest = friend => {
- 
     UserService.acceptFriendRequest(user.id, friend.id).then(resp => {
-
-authActions.updateUserInfo({...user,numberOfFriends: user.numberOfFriends + 1})
-     
+      authActions.updateUserInfo({
+        ...user,
+        numberOfFriends: user.numberOfFriends + 1,
+      });
     });
 
     setAcceptedFrom(previousState => {
@@ -58,22 +60,19 @@ authActions.updateUserInfo({...user,numberOfFriends: user.numberOfFriends + 1})
   };
 
   const rejectFriendRequest = friend => {
-
-    UserService.declineFriendRequest(user.id, friend.id).then(resp => {
-    
-    });
+    UserService.declineFriendRequest(user.id, friend.id).then(resp => {});
 
     setRejectedFrom(previousState => {
       return [...previousState, friend];
     });
   };
-  const redirectToProfile = (item) => {
+  const redirectToProfile = item => {
     navigation?.getState()?.routes[1]?.name === 'UserProfile'
       ? null
       : navigation.navigate(routes.USER_PROFILE, {
           user: item,
-        })  
-}
+        });
+  };
 
   const getTabTitle = friend => {
     if (acceptedFrom.filter(user => friend.email === user.email)[0]) {
@@ -91,7 +90,7 @@ authActions.updateUserInfo({...user,numberOfFriends: user.numberOfFriends + 1})
       return (
         <View style={styles.container}>
           <Texts style={styles.emptyText} size={15}>
-            You dont't have any received requests  !!
+            You don&apos;t have any received requests !!
           </Texts>
         </View>
       );
@@ -139,7 +138,9 @@ authActions.updateUserInfo({...user,numberOfFriends: user.numberOfFriends + 1})
                 }
                 displayLeft={true}
                 showCloseButton={false}
-                onPressProfile={()=>  navigation.navigate(routes.FRIEND_PROFILE, {user: item})}
+                onPressProfile={() =>
+                  navigation.navigate(routes.FRIEND_PROFILE, {user: item})
+                }
               />
             )}
           />
@@ -150,7 +151,6 @@ authActions.updateUserInfo({...user,numberOfFriends: user.numberOfFriends + 1})
 
   return (
     <Screen>
-      
       <Header
         backgroundColor={colors.white}
         left={

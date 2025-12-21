@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, {useContext, useState} from 'react';
 import {StyleSheet, Alert} from 'react-native';
 import * as Yup from 'yup';
@@ -23,7 +24,7 @@ const validationSchema = Yup.object().shape({
 
 export default function ResetPassword({navigation, route}) {
   const [loading, setLoading] = useState(false);
-  const {username} = route?.params;
+  const {username} = route?.params || {};
   const {authActions} = useContext(AuthContext);
 
   React.useEffect(
@@ -93,7 +94,8 @@ export default function ResetPassword({navigation, route}) {
           confirmPassword: '',
         }}
         onSubmit={handleSubmit}
-        validationSchema={validationSchema}>
+        validationSchema={validationSchema}
+      >
         <FormField
           autoCorrect={false}
           name="password"

@@ -1,9 +1,11 @@
+/* eslint-disable no-unused-vars */
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, {
   memo,
   useContext,
   useEffect,
+  useMemo,
   useReducer,
-  useRef,
   useState,
 } from 'react';
 import {
@@ -30,7 +32,7 @@ import AuthContext from '../Contexts/authContext';
 import UserProfilePicture from '../components/UserProfilePicture';
 import moment from 'moment';
 import {Texts, Title} from '../Materials/Text';
-import feelings from '../Constants/reactions';
+import feelings from '../Constants/reactions.constants';
 import Screen from '../components/Screen';
 import {storiesAction} from '../redux/stories';
 import {useDispatch} from 'react-redux';
@@ -44,9 +46,12 @@ function StoryViewScreen({navigation, route}) {
   const {
     data: {stories_List: data, firstName, lastName, id: userID},
   } = route.params;
-  const width = [];
 
-  data.map(_ => width.push(useRef(new Animated.Value(0)).current));
+  // Create refs array using useMemo to avoid recreating on every render
+  const width = useMemo(
+    () => data.map(() => new Animated.Value(0)),
+    [data.length],
+  );
 
   const {
     userState: {userData},
@@ -61,8 +66,8 @@ function StoryViewScreen({navigation, route}) {
   });
   const [modelOpen, setModelOpen] = useState(false);
   const [paused, setPaused] = useState(false);
-  const [Loaded, setLoaded] = useState(false);
   const [replying, setReplying] = useState(false);
+  const [Loaded, setLoaded] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
 
   //  ----------------------- TIMER REDUCER ----------------------------//
@@ -247,7 +252,8 @@ function StoryViewScreen({navigation, route}) {
     return (
       <TouchableOpacity
         activeOpacity={1}
-        style={[styles.viewerCard, styles.row]}>
+        style={[styles.viewerCard, styles.row]}
+      >
         <UserProfilePicture profilePicture={item.profilePicture} size={45} />
         <Title>{`${item.firstName} ${item.lastName}`}</Title>
       </TouchableOpacity>
@@ -266,7 +272,8 @@ function StoryViewScreen({navigation, route}) {
                   width: windowWidth / data.length,
                 },
                 styles.ph1,
-              ]}>
+              ]}
+            >
               <View style={styles.animBar}>
                 <Animated.View
                   style={[
@@ -295,7 +302,8 @@ function StoryViewScreen({navigation, route}) {
             <View>
               <Title
                 color={'#fff'}
-                style={[styles.textShadow]}>{`${firstName} ${lastName}`}</Title>
+                style={[styles.textShadow]}
+              >{`${firstName} ${lastName}`}</Title>
 
               <Texts style={[styles.textShadow]} color="#fff" opacity={0.6}>
                 {moment(
@@ -312,7 +320,8 @@ function StoryViewScreen({navigation, route}) {
                 onPress={() => {
                   setMenuOpen(true);
                   pauseProgress();
-                }}>
+                }}
+              >
                 <Icon
                   name={'options'}
                   type={'SimpleLineIcons'}
@@ -328,7 +337,8 @@ function StoryViewScreen({navigation, route}) {
               style={[styles.closeIcon, styles.shadow]}
               onPress={() => {
                 navigation.popToTop();
-              }}>
+              }}
+            >
               <Icon
                 name={'close'}
                 type={'AntDesign'}
@@ -355,18 +365,7 @@ function StoryViewScreen({navigation, route}) {
 
   return (
     <Screen>
-      <TouchableOpacity
-        activeOpacity={1}
-        // onPress={() => nextSlideHandler()}
-        // onPressIn={() => {
-        //   setPaused(true);
-        //   pauseProgress();
-        // }}
-        // onPressOut={() => {
-        //   setPaused(false);
-        //   startProgress();
-        // }}
-        style={styles.mediaContainer}>
+      <TouchableOpacity activeOpacity={1} style={styles.mediaContainer}>
         <PanGestureHandler onGestureEvent={panGestureEvent}>
           <Reanimated.View>
             {data[activeIndex]?.storyType === 'video' ? (
@@ -427,7 +426,8 @@ function StoryViewScreen({navigation, route}) {
             <Texts
               color={'#fff'}
               truncate
-              style={[styles.textShadow, styles.caption]}>
+              style={[styles.textShadow, styles.caption]}
+            >
               {data[activeIndex].caption}
             </Texts>
             {checkLoginUser() && (
@@ -437,7 +437,8 @@ function StoryViewScreen({navigation, route}) {
                   setPaused(true);
                   pauseProgress();
                   setModelOpen(true);
-                }}>
+                }}
+              >
                 <>
                   <Icon
                     name="eye-outline"
@@ -458,7 +459,8 @@ function StoryViewScreen({navigation, route}) {
             <ScrollView
               style={styles.forwardArrow}
               horizontal
-              showsHorizontalScrollIndicator={false}>
+              showsHorizontalScrollIndicator={false}
+            >
               <View
                 style={[
                   styles.row,
@@ -468,7 +470,8 @@ function StoryViewScreen({navigation, route}) {
                     marginHorizontal: 10,
                     paddingHorizontal: 15,
                   },
-                ]}>
+                ]}
+              >
                 <TextInput
                   onFocus={() => {
                     setPaused(true);
@@ -478,7 +481,7 @@ function StoryViewScreen({navigation, route}) {
                   onBlur={() => {
                     setPaused(true);
                     startProgress();
-                    setReplying(true);
+                    setReplying(false);
                   }}
                   placeholder="Replay"
                   multiline
@@ -491,16 +494,19 @@ function StoryViewScreen({navigation, route}) {
                   name={'send'}
                   type="FontAwesome"
                   color={colors.iondigoDye}
+                  onPress={() => {
+                    if (replying) {
+                      // Placeholder: reply send logic can be implemented here.
+                      // Keep minimal: close reply state and resume progress.
+                      setReplying(false);
+                      startProgress();
+                    }
+                  }}
                 />
               </View>
 
               {feelings.map((feeling, index) => (
                 <View key={index}>
-                  {/* <BetterImage
-                    noBackground
-                    source={feeling.img}
-                    style={styles.imgSize}
-                  /> */}
                   <Texts style={styles.emojiContainer} size={35}>
                     {feeling.emoji}
                   </Texts>

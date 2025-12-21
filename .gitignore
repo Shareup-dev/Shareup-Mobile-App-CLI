@@ -40,7 +40,6 @@ yarn-error.log
 buck-out/
 \.buckd/
 *.keystore
-!debug.keystore
 
 # fastlane
 #
@@ -58,3 +57,22 @@ buck-out/
 
 # CocoaPods
 /ios/Pods/
+
+# Security - Keystore passwords and backups
+security/
+
+# Eclipse/Java IDE files
+.classpath
+.project
+.settings/
+bin/
+# Ignore keystores and build bundles
+android/app/*.keystore
+# Ignore build/generated native outputs and cmake artifacts
+/android/app/.cxx/
+/android/app/build/
+/android/build/
+/build/
+android/app/src/main/assets/*.bundle
+# Ignore CI artifact folders
+artifacts_*/

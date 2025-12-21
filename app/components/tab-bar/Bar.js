@@ -1,6 +1,7 @@
-import React from "react";
-import { ScrollView, View, StyleSheet } from "react-native";
-import Tab from "./Tab";
+/* eslint-disable no-unused-vars */
+import React from 'react';
+import {ScrollView, View, StyleSheet} from 'react-native';
+import Tab from './Tab';
 
 export default function Bar({
   tabes,
@@ -13,7 +14,7 @@ export default function Bar({
 }) {
   return (
     <View style={styles.container}>
-      {tabes.map((tab) => (
+      {tabes.map(tab => (
         <Tab
           key={tab.name}
           text={tab.name}
@@ -31,7 +32,7 @@ export default function Bar({
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: "row",
-    justifyContent:"space-between",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
   },
 });

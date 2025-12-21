@@ -1,10 +1,10 @@
-import  Share  from "react-native-share";
+import Share from 'react-native-share';
 
-const onShareHandler = (postData) => {
+const onShareHandler = postData => {
   Share.open({
     message: postData?.content,
     title: 'Sharing Post',
-    url: `https://shareup.qa/post/${postData.id}/${postData.allPostsType}`,
+    url: `https://www.shareuptime.com/post/${postData.id}/${postData.allPostsType}`,
   })
     .then(res => res)
     .catch(err => {

@@ -1,11 +1,11 @@
-import React from "react";
-import { View, StyleSheet, Text } from "react-native";
-import { RadioButton } from "react-native-paper";
-import colors from "../../config/colors";
-import Icon from "../Icon";
-import Separator from "../Separator";
+import React from 'react';
+import {View, StyleSheet, Text} from 'react-native';
+import {RadioButton} from 'react-native-paper';
+import colors from '../../config/colors';
+import Icon from '../Icon';
+import Separator from '../Separator';
 
-export default function RadioItem({ item }) {
+export default function RadioItem({item}) {
   return (
     <>
       <View style={styles.container}>
@@ -26,21 +26,21 @@ export default function RadioItem({ item }) {
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
-  radioLabel: {
-    width: "90%",
+    alignItems: 'center',
+    flexDirection: 'row',
   },
   radioButton: {
-    flexDirection: "row",
-    width: "100%",
+    flexDirection: 'row',
+    width: '100%',
   },
   radioDescription: {
-    position: "absolute",
-    top: "65%",
-    left: "10%",
     color: colors.mediumGray,
+    left: '10%',
+    position: 'absolute',
+    top: '65%',
+  },
+  radioLabel: {
+    width: '90%',
   },
   separator: {
     marginVertical: 5,

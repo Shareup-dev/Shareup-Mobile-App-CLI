@@ -25,39 +25,39 @@ export default function StoryCard({style, navigation, data}) {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    width: 100,
-    height: 150,
-    borderWidth: 1.5,
-    borderColor: colors.lighterGray,
-    borderRadius: 15,
-    marginLeft: 2,
-    overflow: 'hidden',
-  },
-  iconWrapper: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: colors.grayX11Gray,
-    height: '60%',
-  },
-  textWrapper: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    top: -8,
-  },
-  text: {
-    fontSize: 9,
-  },
   addIcon: {
     alignSelf: 'center',
     top: -5,
   },
+  container: {
+    borderColor: colors.lighterGray,
+    borderRadius: 15,
+    borderWidth: 1.5,
+    height: 150,
+    marginLeft: 2,
+    overflow: 'hidden',
+    width: 100,
+  },
+  iconWrapper: {
+    alignItems: 'center',
+    backgroundColor: colors.grayX11Gray,
+    height: '60%',
+    justifyContent: 'center',
+  },
+  text: {
+    fontSize: 9,
+  },
+  textWrapper: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    top: -8,
+  },
   userName: {
-    fontSize: 10,
-    zIndex: 2,
-    position: 'absolute',
     bottom: 3,
-    left: 10,
     color: colors.white,
+    fontSize: 10,
+    left: 10,
+    position: 'absolute',
+    zIndex: 2,
   },
 });

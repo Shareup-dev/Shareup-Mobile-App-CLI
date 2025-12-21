@@ -1,4 +1,5 @@
-import React, { useContext, useState, useRef, useEffect, useMemo } from 'react';
+/* eslint-disable react-hooks/exhaustive-deps */
+import React, {useContext, useState, useRef, useEffect, useMemo} from 'react';
 import {
   StyleSheet,
   View,
@@ -6,11 +7,9 @@ import {
   TouchableOpacity,
   Platform,
   Dimensions,
-  FlatList,
-  Keyboard,
 } from 'react-native';
 import Icon from '../components/Icon';
-import { groupPostsActions } from '../redux/groupPosts';
+import {groupPostsActions} from '../redux/groupPosts';
 import EnhancedOptionsDrawer from '../components/drawers/EnhancedOptionsDrawer';
 import IconButton from '../components/buttons/IconButton';
 import Text from '../components/Text';
@@ -31,51 +30,44 @@ import {
 import OptionsDrawer from '../components/drawers/OptionsDrawer';
 import store from '../redux/store';
 import ImageInputList from '../components/ImageInputList';
-import { feedPostsAction } from '../redux/feedPostsSlice';
+import {feedPostsAction} from '../redux/feedPostsSlice';
 import RadioOptionDrawer from '../components/drawers/RadioOptionDrawer';
 import OptionBox from '../components/posts/OptionBox';
-import { useDispatch, useSelector } from 'react-redux';
-import { postFeelingsActions } from '../redux/postFeelings';
+import {useDispatch, useSelector} from 'react-redux';
+import {postFeelingsActions} from '../redux/postFeelings';
 import UserProfilePicture from '../components/UserProfilePicture';
 import hangShareService from '../services/hangShare.service';
 import postService from '../services/post.service';
 import common from '../config/common';
 import BetterImage from '../components/betterImage/BetterImage';
 import CustomImageSlider from '../components/ImageSlider/CustomImageSlider';
-import { postDataSliceAction } from '../redux/postDataSlice';
-import { Texts, Title } from '../Materials/Text';
-import { ProgressBar } from 'react-native-paper';
-import { usersPostActions } from '../redux/usersPostsSlice';
+import {postDataSliceAction} from '../redux/postDataSlice';
+import {Texts, Title} from '../Materials/Text';
+import {ProgressBar} from 'react-native-paper';
+import {usersPostActions} from '../redux/usersPostsSlice';
 
-export default function AddPostScreen({ navigation, route }) {
-  const { groupId, postType } = route.params;
-  const { userData: user } = useContext(authContext)?.userState;
+export default function AddPostScreen({navigation, route}) {
+  const {postType} = route.params;
+  const {userData: user} = useContext(authContext)?.userState || {};
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
-  const [tagedUserData, setTagedUserData] = useState([]);
   const [placeholder, setPlaceHolder] = useState('We Share, Do you?');
   const dispatch = useDispatch();
   const postFeel = useSelector(state => state.postFeel);
-  const { postTypes } = constants;
+  const {postTypes} = constants;
   const DEFAULT_TEXT = 'We Share, Do You ?';
   const SWAP_DEFAULT_TEXT = 'We Share, Do You ?';
   const HANG_SHARE_TEXT = 'We Share, Do You ?';
-  const isEdit = useSelector(state => state.updatePostMode);
-  //const postData = useSelector(state => state.updatePostData)
-  const groupid = useSelector(state => state.groupIdSlice);
   const postData = useSelector(state => state.postDataSlice);
   const textInputRef = useRef();
   const sharePostDrawerRef = useRef(null); // reference for the enhanced drawer.
   const createPostDrawerRef = useRef(null); // reference for the enhanced drawer.
   const privacyOptions = useMemo(() => common.privacyOptions, []);
-
-  const [error, setError] = useState('');
   const [text, setText] = useState('');
 
-  const [imageUriArray, setImageUriArray] = useState([]);
-  const [displayImage, setDisplayImage] = useState(false);
   const [isButtonActive, setIsButtonActive] = useState(false);
-  const [isAlbumActive, setIsAlbumActive] = useState(false)
+  const [isAlbumActive, setIsAlbumActive] = useState(false);
   const [isOptionsVisible, setIsOptionsVisible] = useState(false);
   const [isPrivacyOptionsVisible, setIsPrivacyOptionsVisible] = useState(false);
   const [images, setImages] = useState([]);
@@ -85,35 +77,35 @@ export default function AddPostScreen({ navigation, route }) {
     [
       {
         title: 'Share Feed',
-        icon: { image: require('../assets/icons/gray-feed-icon.png') },
+        icon: {image: require('../assets/icons/gray-feed-icon.png')},
         onPress: () => {
           alert('Share Feed');
         },
       },
       {
         title: 'Share time',
-        icon: { image: require('../assets/icons/gray-share-time-icon.png') },
+        icon: {image: require('../assets/icons/gray-share-time-icon.png')},
         onPress: () => {
           alert('Share time');
         },
       },
       {
         title: 'Share Friends',
-        icon: { image: require('../assets/icons/gray-share-friends-icon.png') },
+        icon: {image: require('../assets/icons/gray-share-friends-icon.png')},
         onPress: () => {
           alert('Share Friends');
         },
       },
       {
         title: 'Share Point',
-        icon: { image: require('../assets/icons/gray-share-point-icon.png') },
+        icon: {image: require('../assets/icons/gray-share-point-icon.png')},
         onPress: () => {
           alert('Share Point');
         },
       },
       {
         title: 'Share Groups',
-        icon: { image: require('../assets/icons/gray-share-groups-icon.png') },
+        icon: {image: require('../assets/icons/gray-share-groups-icon.png')},
         onPress: () => {
           alert('Share Groups');
         },
@@ -210,14 +202,7 @@ export default function AddPostScreen({ navigation, route }) {
   ];
 
   useEffect(() => {
-    console.log("here", postType, postData['groupId']);
-
-    // if (postType === postTypes.GROUP_POST) {
-    //   console.log("group");
-    //   dispatch(postDataSliceAction.setGroupId(groupId));
-    // }
-    if (postData.postDetail.group) {
-      console.log("group2");
+    if (postData.postDetail && postData.postDetail.group) {
       dispatch(postDataSliceAction.setGroupId(postData.postDetail.group.id));
     }
 
@@ -236,16 +221,9 @@ export default function AddPostScreen({ navigation, route }) {
   }, [postData]);
 
   const loadImages = () => {
-    const selectedImageUris = postData['postImages']?.map(image => {
-      return image['uri'];
-    });
-    setImageUriArray(selectedImageUris);
     setImages(postData['postImages']);
     handleButtonActivation(text, postData['postImages']);
-    handleAlbumActivation(postData['postImages'])
-  };
-  const setTagedUser = userData => {
-    setTagedUserData(userData);
+    handleAlbumActivation(postData['postImages']);
   };
 
   const createPostFormData = content => {
@@ -273,8 +251,8 @@ export default function AddPostScreen({ navigation, route }) {
     }
     if (content.tag) {
       content.tag.forEach(tag => {
-        formData.append(`tag`, tag)
-      })
+        formData.append(`tag`, tag);
+      });
       //formData.append('tag', content.tag);
     }
     if (content.category) {
@@ -295,8 +273,7 @@ export default function AddPostScreen({ navigation, route }) {
     if (images?.length === 0 && text === undefined) setIsButtonActive(false);
     if (postType === postTypes.SHARE_POST) setIsButtonActive(true);
   };
-  const handleAlbumActivation = (images) => {
-
+  const handleAlbumActivation = images => {
     if (images?.length > 0) setIsAlbumActive(true);
   };
 
@@ -315,17 +292,15 @@ export default function AddPostScreen({ navigation, route }) {
     dispatch(postDataSliceAction.removeImage(uri));
     setImages(updatedImages);
     handleButtonActivation(text, updatedImages);
-    handleAlbumActivation(postData['postImages'])
+    handleAlbumActivation(postData['postImages']);
     if (postType === postTypes.SWAP && updatedImages.length === 0) {
       navigation.navigate(routes.SWAP);
     }
   };
 
-  //******************* POST HANDLE METHODS *********************//
-
   //........GROUP POST................//
   const group = () => {
-    console.log("inside posting", postData['groupId']);
+    // group post flow
     if (text === '' && images.length === 0) {
       setError("Can't Create empty post");
     } else {
@@ -333,12 +308,11 @@ export default function AddPostScreen({ navigation, route }) {
         text: text,
         images: images,
         groupId: postData['groupId'],
-        feelings: postFeel.type === "Feeling" ? postFeel.feeling : null,
+        feelings: postFeel.type === 'Feeling' ? postFeel.feeling : null,
         tag: postData.tagedList.ids,
-        activity: postFeel.type === "Activity" ? postFeel.feeling : null,
+        activity: postFeel.type === 'Activity' ? postFeel.feeling : null,
       };
       const formData = createPostFormData(postContent);
-      console.log("formData", formData);
       PostService.createPost(user.id, formData)
         .then(resp => {
           let existingPosts = store.getState().groupPosts;
@@ -353,7 +327,7 @@ export default function AddPostScreen({ navigation, route }) {
         .catch(e => {
           console.error(e);
         })
-        .finally(_ => {
+        .finally(() => {
           setLoading(false);
           clearFields();
         });
@@ -365,9 +339,6 @@ export default function AddPostScreen({ navigation, route }) {
     const swapContent = {
       text: text === '' ? placeholder : text,
       images: images,
-      // feelings: postFeel.type === "Feeling" ? postFeel.feeling : null,
-      // tag: postData.tagedList.ids,
-      // activity: postFeel.type === "Activity" ? postFeel.feeling : null,
     };
 
     const formData = createPostFormData(swapContent);
@@ -382,7 +353,7 @@ export default function AddPostScreen({ navigation, route }) {
         .catch(e => {
           console.error(e);
         })
-        .finally(_ => setLoading(false));
+        .finally(() => setLoading(false));
     } else {
       swapService
         .createSwap(user.id, formData)
@@ -393,7 +364,7 @@ export default function AddPostScreen({ navigation, route }) {
         .catch(e => {
           console.error(e);
         })
-        .finally(_ => {
+        .finally(() => {
           setLoading(false);
           clearFields();
         });
@@ -406,9 +377,6 @@ export default function AddPostScreen({ navigation, route }) {
       text: text === '' ? placeholder : text,
       category: 'gifts',
       images: images,
-      // feelings: postFeel.type === "Feeling" ? postFeel.feeling : null,
-      // tag: postData.tagedList.ids,
-      // activity: postFeel.type === "Activity" ? postFeel.feeling : null,
     };
     const formData = createPostFormData(swapContent);
     if (postData['EditPost']) {
@@ -422,7 +390,7 @@ export default function AddPostScreen({ navigation, route }) {
         .catch(e => {
           console.error(e);
         })
-        .finally(_ => setLoading(false));
+        .finally(() => setLoading(false));
     } else {
       hangShareService
         .createHang(user.id, formData)
@@ -433,7 +401,7 @@ export default function AddPostScreen({ navigation, route }) {
         .catch(e => {
           console.error(e);
         })
-        .finally(_ => {
+        .finally(() => {
           setLoading(false);
           clearFields();
         });
@@ -443,9 +411,9 @@ export default function AddPostScreen({ navigation, route }) {
   const sharePost = () => {
     const postContent = {
       content: text,
-      feelings: postFeel.type === "Feeling" ? postFeel.feeling : null,
+      feelings: postFeel.type === 'Feeling' ? postFeel.feeling : null,
       tag: postData.tagedList.ids,
-      activity: postFeel.type === "Activity" ? postFeel.feeling : null,
+      activity: postFeel.type === 'Activity' ? postFeel.feeling : null,
     };
 
     const formData = createPostFormData(postContent);
@@ -458,7 +426,7 @@ export default function AddPostScreen({ navigation, route }) {
         navigation.navigate(routes.FEED);
       })
       .catch(e => console.error(e.message))
-      .finally(_ => {
+      .finally(() => {
         setLoading(false);
         clearFields();
       });
@@ -472,14 +440,13 @@ export default function AddPostScreen({ navigation, route }) {
       const postContent = {
         text: text === '' ? placeholder : text,
         images: images,
-        feelings: postFeel.type === "Feeling" ? postFeel.feeling : null,
+        feelings: postFeel.type === 'Feeling' ? postFeel.feeling : null,
         tag: postData.tagedList.ids,
-        activity: postFeel.type === "Activity" ? postFeel.feeling : null,
+        activity: postFeel.type === 'Activity' ? postFeel.feeling : null,
       };
       const formData = createPostFormData(postContent);
-      console.log(formData, postContent);
       if (postData['EditPost']) {
-        console.log(formData, postContent);
+        // editing post
         PostService.editPost(postData.postDetail.id, formData)
           .then(resp => {
             store.dispatch(feedPostsAction.updateFeedPost(resp.data));
@@ -489,7 +456,7 @@ export default function AddPostScreen({ navigation, route }) {
           .catch(e => {
             console.error(e);
           })
-          .finally(_ => {
+          .finally(() => {
             setLoading(false);
             clearFields();
           });
@@ -503,7 +470,7 @@ export default function AddPostScreen({ navigation, route }) {
           .catch(e => {
             console.error(e);
           })
-          .finally(_ => {
+          .finally(() => {
             setLoading(false);
             clearFields();
           });
@@ -545,10 +512,10 @@ export default function AddPostScreen({ navigation, route }) {
   const clearFields = () => {
     setText('');
     // setFile([]);
-    setDisplayImage(false);
+    // setDisplayImage(false);
     setImages([]);
     setIsButtonActive(false);
-    setIsAlbumActive(false)
+    setIsAlbumActive(false);
     textInputRef.current.clear();
     dispatch(postDataSliceAction.removeAllImages());
     dispatch(postDataSliceAction.removeEditPost());
@@ -566,7 +533,7 @@ export default function AddPostScreen({ navigation, route }) {
     setIsPrivacyOptionsVisible(!isPrivacyOptionsVisible);
   };
 
-  useEffect(() => { }, [postPrivacyOption]);
+  useEffect(() => {}, [postPrivacyOption]);
 
   const renderHeader = () => {
     if (postType === postTypes.HANG_SHARE && images.length === 0)
@@ -618,33 +585,36 @@ export default function AddPostScreen({ navigation, route }) {
       );
   };
 
-  const { width, height } = Dimensions.get('window');
-  const [activeIndex, setActiveIndex] = useState(0);
+  const {width} = Dimensions.get('window');
 
   return (
     <Screen>
       {renderHeader()}
       <ProgressBar
         indeterminate={loading}
-        style={{ height: 1.5 }}
+        style={{height: 1.5}}
         color={colors.iondigoDye}
       />
+      {error ? (
+        <Text style={{color: 'red', fontWeight: 'bold', margin: 10}}>
+          {error}
+        </Text>
+      ) : null}
       <View style={[styles.topContainer]}>
         <View style={styles.row}>
           <UserProfilePicture style={styles.userProfile} />
           <View style={styles.column}>
-            <View
-              style={styles.userName}>
+            <View style={styles.userName}>
               <Title size={16}>
                 {user.firstName} {user.lastName}
               </Title>
-              {/**Content */}
               {postFeel.feeling ? (
                 <TouchableOpacity
                   activeOpacity={0.5}
-                  onPress={() => navigation.navigate(routes.FEELING_ACTIVITY)}>
+                  onPress={() => navigation.navigate(routes.FEELING_ACTIVITY)}
+                >
                   <View style={styles.feelingContainer}>
-                    <Texts size={14} light style={{ fontWeight: '600' }}>
+                    <Texts size={14} light style={{fontWeight: '600'}}>
                       {' '}
                       --is
                     </Texts>
@@ -658,7 +628,7 @@ export default function AddPostScreen({ navigation, route }) {
                       <Icon name={postFeel.icon} color={postFeel.color} />
                     )}
                     <View style={styles.row}>
-                      <Texts size={14} style={{ fontWeight: '700' }}>
+                      <Texts size={14} style={{fontWeight: '700'}}>
                         {postFeel.feeling}
                       </Texts>
                       {postFeel.type === 'activity' && (
@@ -679,29 +649,27 @@ export default function AddPostScreen({ navigation, route }) {
               ) : null}
               {postData.tagedList.ids.length ? (
                 <View style={styles.row}>
-                  <Texts size={14} light style={{ fontWeight: '600' }}>
+                  <Texts size={14} light style={{fontWeight: '600'}}>
                     {' '}
                     with{' '}
                   </Texts>
-                  <TouchableOpacity onPress={() => { navigation.navigate(routes.TAG_PEOPLE); }}>
-                    <Texts size={14} color={'#333'} style={{ fontWeight: 'bold' }} > {postData.tagedList.names[0]} and {(postData.tagedList.names.length - 1 === 1) ? postData.tagedList.names[1] : `${postData.tagedList.names.length - 1} others`} </Texts>
+                  <TouchableOpacity
+                    onPress={() => {
+                      navigation.navigate(routes.TAG_PEOPLE);
+                    }}
+                  >
+                    <Texts
+                      size={14}
+                      color={'#333'}
+                      style={{fontWeight: 'bold'}}
+                    >
+                      {' '}
+                      {postData.tagedList.names[0]} and{' '}
+                      {postData.tagedList.names.length - 1 === 1
+                        ? postData.tagedList.names[1]
+                        : `${postData.tagedList.names.length - 1} others`}{' '}
+                    </Texts>
                   </TouchableOpacity>
-                  {/* <FlatList
-                    horizontal
-                    data={postData.tagedList.names}
-                    keyExtractor={item => item}
-                    renderItem={({ item }) => (
-                      <TouchableOpacity onPress={() => { }}>
-                        <Texts
-                          size={14}
-                          style={{ fontWeight: '700' }}
-                          truncate={true}>
-                          {' '}
-                          {item}
-                        </Texts>
-                      </TouchableOpacity>
-                    )}
-                  /> */}
                 </View>
               ) : null}
             </View>
@@ -713,69 +681,117 @@ export default function AddPostScreen({ navigation, route }) {
                   setIsPrivacyOptionsVisible(!isPrivacyOptionsVisible);
                 }}
               />
-              <TouchableOpacity onPress={() => { isAlbumActive ? navigation.navigate(routes.ALBUMLIST_SCREEN) : {} }}>
-
-                {postType !== postTypes.GROUP_POST && (
-                  Object.keys(postData.Album).length !== 0 ?
-                    <View style={[styles.headerTab, styles.row, { borderColor: isAlbumActive ? colors.dimGray : colors.LightGray }]}>
+              <TouchableOpacity
+                onPress={() => {
+                  isAlbumActive
+                    ? navigation.navigate(routes.ALBUMLIST_SCREEN)
+                    : {};
+                }}
+              >
+                {postType !== postTypes.GROUP_POST &&
+                  (Object.keys(postData.Album).length !== 0 ? (
+                    <View
+                      style={[
+                        styles.headerTab,
+                        styles.row,
+                        {
+                          borderColor: isAlbumActive
+                            ? colors.dimGray
+                            : colors.LightGray,
+                        },
+                      ]}
+                    >
                       <Icon
                         type="MaterialIcons"
                         name="photo-album"
                         size={15}
-                        color={isAlbumActive ? colors.dimGray : colors.LightGray}
+                        color={
+                          isAlbumActive ? colors.dimGray : colors.LightGray
+                        }
                         backgroundSizeRatio={1.1}
-                        style={{ marginLeft: 5 }}
+                        style={{marginLeft: 5}}
                       />
-                      <Texts size={13} color={isAlbumActive ? colors.dimGray : colors.LightGray} style={styles.headerTabText}>{postData.Album.albumName}</Texts>
+                      <Texts
+                        size={13}
+                        color={
+                          isAlbumActive ? colors.dimGray : colors.LightGray
+                        }
+                        style={styles.headerTabText}
+                      >
+                        {postData.Album.albumName}
+                      </Texts>
                       <Icon
                         type="Entypo"
                         name="chevron-small-down"
                         size={15}
-                        color={isAlbumActive ? colors.dimGray : colors.LightGray}
+                        color={
+                          isAlbumActive ? colors.dimGray : colors.LightGray
+                        }
                         backgroundSizeRatio={1.1}
-                        style={{ marginRight: 2 }}
+                        style={{marginRight: 2}}
                       />
                     </View>
-                    : <View style={[styles.headerTab, styles.row, { borderColor: isAlbumActive ? colors.dimGray : colors.LightGray }]}>
+                  ) : (
+                    <View
+                      style={[
+                        styles.headerTab,
+                        styles.row,
+                        {
+                          borderColor: isAlbumActive
+                            ? colors.dimGray
+                            : colors.LightGray,
+                        },
+                      ]}
+                    >
                       <Icon
                         type="Feather"
                         name="plus"
                         size={12}
-                        color={isAlbumActive ? colors.dimGray : colors.LightGray}
+                        color={
+                          isAlbumActive ? colors.dimGray : colors.LightGray
+                        }
                         backgroundSizeRatio={1}
-                        style={{ marginLeft: 5 }}
+                        style={{marginLeft: 5}}
                       />
-                      <Texts size={13} color={isAlbumActive ? colors.dimGray : colors.LightGray} style={styles.headerTabText}>Albums</Texts>
+                      <Texts
+                        size={13}
+                        color={
+                          isAlbumActive ? colors.dimGray : colors.LightGray
+                        }
+                        style={styles.headerTabText}
+                      >
+                        Albums
+                      </Texts>
                       <Icon
                         type="Entypo"
                         name="chevron-small-down"
                         size={15}
-                        color={isAlbumActive ? colors.dimGray : colors.LightGray}
+                        color={
+                          isAlbumActive ? colors.dimGray : colors.LightGray
+                        }
                         backgroundSizeRatio={1.1}
-                        style={{ marginRight: 2 }}
+                        style={{marginRight: 2}}
                       />
                     </View>
-                )}
+                  ))}
               </TouchableOpacity>
-              {/* ))} */}
-              {/*** // Todo: Create swap category! */}
             </View>
           </View>
 
           {(postType === postTypes.HANG_SHARE ||
             postType === postTypes.SHARE_UP) && (
-              <IconButton
-                onPress={() => navigation.navigate(routes.KEEP_HANG, postType)}
-                IconComponent={
-                  <Icon
-                    image={require('../assets/icons/squared-add-icon.png')}
-                    color={colors.iondigoDye}
-                    backgroundSizeRatio={0.8}
-                  />
-                }
-                style={styles.plusIcon}
-              />
-            )}
+            <IconButton
+              onPress={() => navigation.navigate(routes.KEEP_HANG, postType)}
+              IconComponent={
+                <Icon
+                  image={require('../assets/icons/squared-add-icon.png')}
+                  color={colors.iondigoDye}
+                  backgroundSizeRatio={0.8}
+                />
+              }
+              style={styles.plusIcon}
+            />
+          )}
         </View>
 
         <TextInput
@@ -801,13 +817,15 @@ export default function AddPostScreen({ navigation, route }) {
               borderColor: '#cacaca90',
               borderRadius: 5,
               paddingTop: 10,
-            }}>
+            }}
+          >
             <View
               style={{
                 flexDirection: 'row',
                 alignItems: 'center',
                 marginHorizontal: 10,
-              }}>
+              }}
+            >
               <UserProfilePicture
                 profilePicture={
                   !postData['EditPost']
@@ -816,13 +834,13 @@ export default function AddPostScreen({ navigation, route }) {
                 }
                 size={35}
               />
-              <Title size={14} style={{ marginHorizontal: 10 }}>
+              <Title size={14} style={{marginHorizontal: 10}}>
                 {!postData['EditPost']
                   ? `${postData.postDetail?.userdata?.firstName} ${postData.postDetail?.userdata?.lastName}`
                   : `${postData.postDetail?.post?.userdata?.firstName} ${postData.postDetail?.post?.userdata?.lastName}`}
               </Title>
             </View>
-            <View style={{ margin: 10 }}>
+            <View style={{margin: 10}}>
               {!postData['EditPost'] && postData.postDetail?.content !== '' && (
                 <Texts truncate>{postData.postDetail?.content}</Texts>
               )}
@@ -831,7 +849,7 @@ export default function AddPostScreen({ navigation, route }) {
                   <Texts truncate>{postData.postDetail?.post?.content}</Texts>
                 )}
             </View>
-            <View style={{ alignItems: 'center', marginBottom: 15 }}>
+            <View style={{alignItems: 'center', marginBottom: 15}}>
               <CustomImageSlider
                 width={width - 42}
                 postType={'share'}
@@ -851,22 +869,6 @@ export default function AddPostScreen({ navigation, route }) {
           isSwap={postType === postTypes.SWAP ? true : false}
           onRemoveImage={onRemoveImage}
         />
-
-        {/* {loading ? (
-          <ActivityIndicator
-            style={styles.topContainer}
-            animating={true}
-            size="large"
-            color={colors.iondigoDye}
-          />
-        ) : (
-          <ActivityIndicator
-            style={styles.activity}
-            animating={false}
-            size="large"
-            color={colors.iondigoDye}
-          />
-        )} */}
       </View>
       {postType === postTypes.CREATE_POST && (
         <EnhancedOptionsDrawer
@@ -876,7 +878,9 @@ export default function AddPostScreen({ navigation, route }) {
       )}
       {postType === postTypes.GROUP_POST && (
         <EnhancedOptionsDrawer
-          options={createPostoptions.filter(item => item.title !== 'Tag People')}
+          options={createPostoptions.filter(
+            item => item.title !== 'Tag People',
+          )}
           forwardedRef={createPostDrawerRef}
         />
       )}
@@ -992,7 +996,7 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
   },
-  textInput: { height: '15%', textAlignVertical: 'top', margin: 10, },
+  textInput: {height: '15%', textAlignVertical: 'top', margin: 10},
   image: {
     width: '100%',
     height: 250,

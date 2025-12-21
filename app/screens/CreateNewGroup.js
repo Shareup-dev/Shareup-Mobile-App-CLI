@@ -1,5 +1,6 @@
+/* eslint-disable no-unused-vars */
 import React, {useContext, useState} from 'react';
-import {ScrollView,View, Text, StyleSheet, TextInput} from 'react-native';
+import {ScrollView, View, Text, StyleSheet, TextInput} from 'react-native';
 
 import Screen from '../components/Screen';
 import AppButton from '../components/buttons/Button';
@@ -44,7 +45,11 @@ export default function CreateNewGroup({navigation}) {
     <Screen>
       <Header
         left={<HeaderCloseIcon onPress={() => navigation.goBack()} />}
-        middle={<HeaderTitle>Create Group</HeaderTitle>}
+        middle={
+          <HeaderTitle>
+            <Text>Create Group</Text>
+          </HeaderTitle>
+        }
       />
       <View style={styles.container}>
         <ScrollView>
@@ -55,7 +60,8 @@ export default function CreateNewGroup({navigation}) {
               privacySetting: '',
             }}
             validationSchema={validationSchema}
-            onSubmit={handleSubmit}>
+            onSubmit={handleSubmit}
+          >
             {({setFieldValue, handleSubmit, handleBlur, errors, values}) => {
               return (
                 <>
@@ -91,7 +97,8 @@ export default function CreateNewGroup({navigation}) {
                         color: 'crimson',
                         textAlign: 'right',
                         paddingHorizontal: 30,
-                      }}>
+                      }}
+                    >
                       {errors['description']}
                     </Text>
                   </View>
@@ -99,7 +106,8 @@ export default function CreateNewGroup({navigation}) {
                     onTouchEnd={() => {
                       setIsPrivacyDrawerVisible(!isPrivacyDrawerVisible);
                     }}
-                    style={styles.input}>
+                    style={styles.input}
+                  >
                     <Text style={styles.title}>Privacy</Text>
                     <Text style={styles.subTitle}>
                       Choose the privacy setting of group
@@ -108,7 +116,8 @@ export default function CreateNewGroup({navigation}) {
                       style={[
                         styles.privacySelector,
                         {width: '88%', marginHorizontal: 30},
-                      ]}>
+                      ]}
+                    >
                       <View style={defaultStyles.row}>
                         <Icon
                           type={!privacy ? 'Entypo' : 'Ionicons'}
@@ -169,48 +178,37 @@ export default function CreateNewGroup({navigation}) {
 
 const styles = StyleSheet.create({
   container: {
+    backgroundColor: 'white',
     flex: 1,
     padding: 10,
-    backgroundColor: 'white',
   },
-  inputField: {
-    borderWidth: 1,
-    width: '100%',
-    height: 50,
-    borderRadius: 8,
-    color: 'black',
-    paddingHorizontal: 15,
-    fontSize: 18,
-    borderColor: colors.grayX11Gray,
+  groupDescription: {
+    height: 150,
+    marginHorizontal: 30,
+    paddingTop: 10,
+    textAlignVertical: 'top',
+    width: '88%',
   },
 
   icon: {
     marginRight: 15,
   },
-  title: {
-    fontSize: 20,
-    fontWeight: '800',
-    paddingHorizontal: 30,
-  },
-  subTitle: {
-    paddingHorizontal: 30,
-    color: colors.mediumGray,
+  inputField: {
+    borderColor: colors.grayX11Gray,
+    borderRadius: 8,
+    borderWidth: 1,
+    color: 'black',
     fontSize: 18,
-    marginBottom: 15,
-  },
-  groupDescription: {
-    width: '88%',
-    marginHorizontal: 30,
-    textAlignVertical: 'top',
-    height: 150,
-    paddingTop: 10,
+    height: 50,
+    paddingHorizontal: 15,
+    width: '100%',
   },
   privacySelector: {
+    borderColor: colors.grayX11Gray,
+    borderRadius: 8,
     borderWidth: 1,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    borderRadius: 8,
-    borderColor: colors.grayX11Gray,
   },
   privacySheet: {
     // backgroundColor: colors.lighterGray,
@@ -224,5 +222,16 @@ const styles = StyleSheet.create({
     height: 120,
     justifyContent: 'space-between',
     // elevation:1
+  },
+  subTitle: {
+    color: colors.mediumGray,
+    fontSize: 18,
+    marginBottom: 15,
+    paddingHorizontal: 30,
+  },
+  title: {
+    fontSize: 20,
+    fontWeight: '800',
+    paddingHorizontal: 30,
   },
 });

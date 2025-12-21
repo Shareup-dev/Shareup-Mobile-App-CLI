@@ -15,7 +15,8 @@ class UserService {
     AuthAxios.post(`users/${email}/upload_profile_picture`, formdata);
   uploadCoverPicture = (email, formdata) =>
     AuthAxios.post(`users/${email}/upload_cover_picture`, formdata);
-  checkOptEmailVerified = (uid) => AuthAxios.get(`users/${uid}/contact_info/is_optional_email_verified`)  
+  checkOptEmailVerified = uid =>
+    AuthAxios.get(`users/${uid}/contact_info/is_optional_email_verified`);
 
   /*..............Friends..............*/
   searchFriends = (uid, keyword) =>
@@ -35,7 +36,8 @@ class UserService {
   getFriendsOfFriend = fid => AuthAxios.get(`friends/${fid}`);
   getPostOfFriend = fid => AuthAxios.get(`getpostfriends/${fid}`);
   getAllFriendRequest = email => AuthAxios.get(`friendsWithRequests/${email}`);
-  cancelFriendRequest = (uid,fid) => AuthAxios.post(`${uid}/cancel_friend_request/${fid}`)
+  cancelFriendRequest = (uid, fid) =>
+    AuthAxios.post(`${uid}/cancel_friend_request/${fid}`);
 
   /*..............Flowers..............*/
   getFollowers = email => AuthAxios.get(`${email}/followers`);
@@ -46,7 +48,6 @@ class UserService {
     AuthAxios.delete(`${email}/unfollow/${followed_id}`);
   blockUser = (uid, bid) => AuthAxios.post(`${uid}/blocks/${bid}`);
   unBlockUser = (uid, bid) => AuthAxios.post(`${uid}/unblocks/${bid}`);
-
 }
 
 export default new UserService();

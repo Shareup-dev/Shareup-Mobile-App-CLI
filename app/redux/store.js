@@ -17,8 +17,7 @@ import postDataSlice from './postDataSlice';
 import locationSlice from './locationSlice';
 import usersProfileSlice from './usersPostsSlice';
 
-const createFlipperDebugger = require('redux-flipper').default;
-
+// Production-ready store configuration
 const store = configureStore({
   reducer: {
     usersPost: usersProfileSlice,
@@ -39,7 +38,21 @@ const store = configureStore({
     locationSlice: locationSlice.reducer,
   },
   middleware: getDefaultMiddleware =>
-    getDefaultMiddleware().concat(createFlipperDebugger()),
+    getDefaultMiddleware({
+      // Performance optimizations
+      serializableCheck: {
+        ignoredActions: ['persist/PERSIST', 'persist/REHYDRATE'],
+        ignoredPaths: ['register'],
+      },
+      immutableCheck: {
+        warnAfter: 100, // Only warn for state mutations taking longer than 100ms
+      },
+    }).concat(
+      // Add Redux Flipper only in development
+      __DEV__ ? require('redux-flipper').default() : [],
+    ),
+  // Enable Redux DevTools only in development
+  devTools: __DEV__,
 });
 
 export default store;

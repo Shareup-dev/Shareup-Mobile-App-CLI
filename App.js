@@ -1,13 +1,15 @@
 import React from 'react';
-import {SafeAreaView} from 'react-native';
+import {SafeAreaView, LogBox} from 'react-native';
 import {NavigationContainer} from '@react-navigation/native';
 import OfflineNotice from './app/components/OfflineNotice';
 import Toast from 'react-native-toast-message';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import ShareupAuthentication from './app/util/ShareupAuthentication';
 
+// Disable yellow box warnings in development
+LogBox.ignoreAllLogs();
+
 export default function App() {
-  console.disableYellowBox = true;
   // deep linking for sharing post
   const config = {
     screens: {
@@ -21,7 +23,7 @@ export default function App() {
     },
   };
   const linking = {
-    prefixes: ['shareup://', 'https://shareup.qa'],
+    prefixes: ['shareup://', 'https://www.shareuptime.com'],
     config,
   };
 

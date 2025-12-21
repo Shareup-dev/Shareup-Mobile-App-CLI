@@ -9,10 +9,10 @@ const stories = createSlice({
     friendsStories: [],
   },
   reducers: {
-    reset: prev => (prev = []),
+    reset: () => [],
     setMyStories: (previousState, newStories) => {
       const allStories = {...previousState, myStories: newStories.payload};
-      return (previousState = allStories);
+      return allStories;
     },
     deleteStories: (previousState, id) => {
       const filteredStories = previousState.myStories.stories_List.filter(
@@ -22,12 +22,12 @@ const stories = createSlice({
         ...previousState,
         myStories: {...previousState.myStories, stories_List: filteredStories},
       };
-      return (previousStories = allStories);
+      return allStories;
     },
 
     setFriendsStories: (previousState, newStories) => {
       const allStories = {...previousState, friendsStories: newStories.payload};
-      return (previousState = allStories);
+      return allStories;
     },
     addNewStory: (previousStories, newStory) => {
       let allStories = {
@@ -36,11 +36,11 @@ const stories = createSlice({
           ...newStory.payload.user,
           stories_List: [
             newStory.payload,
-            ...previousStories?.myStories?.stories_List,
+            ...(previousStories?.myStories?.stories_List || []),
           ],
         },
       };
-      return (previousStories = allStories);
+      return allStories;
     },
   },
 });

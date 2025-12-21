@@ -1,3 +1,5 @@
+/* eslint-disable no-unused-vars */
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, {useContext, useEffect, useState} from 'react';
 import {
   View,
@@ -24,7 +26,6 @@ import Tab from '../components/buttons/Tab';
 import AuthContext from '../Contexts/authContext';
 import DownModal from '../components/drawers/DownModal';
 import groupScreenDetector from '../redux/groupScreenDetector';
-import {postTypeSliceAction} from '../redux/groupIdSlice';
 import {useDispatch} from 'react-redux';
 import constants from '../config/constants';
 import {Texts} from '../Materials/Text';
@@ -126,7 +127,8 @@ const GroupFeedScreen = ({navigation, route}) => {
           onPress={_ => {
             navigation.navigate(routes.EDIT_GROUP, groupData);
             setMenuOpen(false);
-          }}>
+          }}
+        >
           <Text style={styles.menuText}>Edit</Text>
           <Text>Change the name and Description</Text>
         </TouchableOpacity>
@@ -139,12 +141,14 @@ const GroupFeedScreen = ({navigation, route}) => {
           onPress={_ => {
             navigation.navigate(routes.UPDATE_GROUP_PHOTO, groupData);
             setMenuOpen(false);
-          }}>
+          }}
+        >
           <Text style={styles.menuText}>Cover image</Text>
           <Text
             style={{
               maxWidth: windowWidth / 2,
-            }}>
+            }}
+          >
             Change cover image
           </Text>
         </TouchableOpacity>
@@ -161,17 +165,18 @@ const GroupFeedScreen = ({navigation, route}) => {
         rightComponent={
           <>
             {checkOwner() && (
-              <View style={{flexDirection:"row"}}>
+              <View style={{flexDirection: 'row'}}>
                 {/* <TouchableOpacity
                 activeOpacity={0.6}
                 onPress={_ => setMenuOpen(prev => !prev)}>
                 <Icon type="MaterialIcons" name="group-add" />
               </TouchableOpacity> */}
-              <TouchableOpacity
-                activeOpacity={0.6}
-                onPress={_ => setMenuOpen(prev => !prev)}>
-                <Icon type="SimpleLineIcons" name="options" />
-              </TouchableOpacity>
+                <TouchableOpacity
+                  activeOpacity={0.6}
+                  onPress={_ => setMenuOpen(prev => !prev)}
+                >
+                  <Icon type="SimpleLineIcons" name="options" />
+                </TouchableOpacity>
               </View>
             )}
           </>
@@ -210,12 +215,14 @@ const GroupFeedScreen = ({navigation, route}) => {
                       flexDirection: 'row',
                       alignItems: 'center',
                       justifyContent: 'space-between',
-                    }}>
+                    }}
+                  >
                     <View
                       style={{
                         flexDirection: 'row',
                         alignItems: 'center',
-                      }}>
+                      }}
+                    >
                       <Icon name={group.privacySetting ? 'lock' : 'earth'} />
                       <Texts size={12} style={styles.subTitle}>
                         {group.privacySetting ? 'Private' : 'Public'} Group
@@ -226,10 +233,12 @@ const GroupFeedScreen = ({navigation, route}) => {
                       disabled={!isMember && !checkOwner()}
                       onPress={() => {
                         navigation.navigate(routes.LIST_OF_MEMBERS, groupData);
-                      }}>
+                      }}
+                    >
                       <Texts
                         size={14}
-                        style={{fontWeight: '600', fontSize: 15}}>
+                        style={{fontWeight: '600', fontSize: 15}}
+                      >
                         Members
                       </Texts>
                     </TouchableOpacity>
@@ -258,10 +267,10 @@ const GroupFeedScreen = ({navigation, route}) => {
                         loading
                           ? 'Loading'
                           : !isMember
-                          ? requested
-                            ? 'Requested'
-                            : 'Ask to Join'
-                          : 'Leave Group'
+                            ? requested
+                              ? 'Requested'
+                              : 'Ask to Join'
+                            : 'Leave Group'
                       }
                       fontColor={colors.dark}
                       style={[styles.inviteButton]}

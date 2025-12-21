@@ -1,8 +1,7 @@
 import React from 'react';
-import {StyleSheet} from 'react-native';
+// StyleSheet removed - not used in this navigator
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import routes from './routes';
-import {SafeAreaView} from 'react-native-safe-area-context';
 
 import CommentsScreen from '../screens/CommentsScreen';
 import {AppNavigator} from '.';
@@ -14,9 +13,7 @@ import ReelPlayer from '../screens/ReelPlayer';
 import AddPostScreen from '../screens/AddPostScreen';
 import TagPeople from '../screens/tagPeople';
 import FeelingAndActivity from '../screens/feelingAndActivity';
-import {getStatusBarHeight} from 'react-native-iphone-x-helper';
-import {useHeaderHeight} from '@react-navigation/stack';
-import GroupFeedScreen from '../screens/GroupFeedScreen';
+// useHeaderHeight removed — not used
 import AddCommentsOnReels from '../screens/addCommentsOnReels';
 import SavedPostsScreen from '../screens/SavedPostsScreen';
 import PostDetailScreen from '../screens/PostDetailScreen';
@@ -37,13 +34,14 @@ import ListOfReactions from '../screens/ListOfReactions.screen';
 import ListOfFriendsAndFollowers from '../screens/ListOfFriendsAndFollowers';
 
 const Stack = createNativeStackNavigator();
-const headerHeight = useHeaderHeight;
-export default function HomeNavigator(props) {
+// headerHeight not used; remove to satisfy lint
+export default function HomeNavigator() {
   return (
     <Stack.Navigator
       screenOptions={{
         headerShown: false,
-      }}>
+      }}
+    >
       <Stack.Screen name={routes.APP_NAVIGATOR} component={AppNavigator} />
       <Stack.Screen name={routes.CHAT_SCREEN} component={ChatScreen} />
       <Stack.Screen name={routes.POST_BY_ID} component={PostById} />
@@ -115,15 +113,12 @@ export default function HomeNavigator(props) {
 
       <Stack.Screen name={routes.CREATE_ALBUM} component={CreateAlbumScreen} />
       <Stack.Screen name={routes.SHARE_LIST} component={ShareListScreen} />
-      <Stack.Screen name={routes.LIST_FRIENDS_FOLLOWERS} component={ListOfFriendsAndFollowers} />
+      <Stack.Screen
+        name={routes.LIST_FRIENDS_FOLLOWERS}
+        component={ListOfFriendsAndFollowers}
+      />
     </Stack.Navigator>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {},
-  header: {
-    paddingTop: 0,
-    height: 10,
-  },
-});
+// No navigator-specific styles required

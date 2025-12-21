@@ -16,7 +16,7 @@ export default function AppButton({
   user,
   iconType,
   iconImage,
-  iconColor = '',
+  // iconColor = '', // Unused - removed
   textFontSize = 14,
   iconSize = 22 * sizeRatio,
   fontColor = colors.dark,
@@ -67,7 +67,8 @@ export default function AppButton({
         {opacity: disabled ? 0.6 : 1},
       ]} //wrap the button inside a container to modify the width: ;
       onPress={user ? () => onPress(user) : onPress}
-      disabled={disabled}>
+      disabled={disabled}
+    >
       {(iconName || iconImage) && renderIcon()}
       {title && (
         <Text
@@ -80,7 +81,8 @@ export default function AppButton({
               fontWeight: fontWeight,
             },
             titleStyle,
-          ]}>
+          ]}
+        >
           {title}
         </Text>
       )}

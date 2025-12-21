@@ -7,17 +7,17 @@ export default function AlternativeRegistrationContainer() {
   return (
     <View style={styles.container}>
       <IconButton
-        image={require("../assets/google-icon.png")}
+        image={require('../assets/google-icon.png')}
         style={styles.iconButton}
       />
 
       <IconButton
-        image={require("../assets/linkedin-icon.png")}
+        image={require('../assets/linkedin-icon.png')}
         style={styles.iconButton}
       />
 
       <IconButton
-        image={require("../assets/facebook-icon.png")}
+        image={require('../assets/facebook-icon.png')}
         style={styles.iconButton}
       />
     </View>
@@ -26,9 +26,9 @@ export default function AlternativeRegistrationContainer() {
 
 const styles = StyleSheet.create({
   container: {
+    alignContent: 'center',
     flexDirection: 'row',
     justifyContent: 'center',
-    alignContent: 'center',
     marginBottom: 20,
   },
   iconButton: {

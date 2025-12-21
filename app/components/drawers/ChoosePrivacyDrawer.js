@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React from 'react';
 import {View, StyleSheet} from 'react-native';
 import {RadioButton, Text} from 'react-native-paper';
@@ -33,7 +34,11 @@ export default function ChoosePrivacyDrawer({
             backgroundColor={colors.white}
           />
         }
-        middle={<HeaderTitle>Group Privacy</HeaderTitle>}
+        middle={
+          <HeaderTitle>
+            <Text>Group Privacy</Text>
+          </HeaderTitle>
+        }
         backgroundColor={colors.white}
         right={
           <HeaderButton onPress={handleAddGroup} title="Done" isActive={true} />
@@ -45,7 +50,8 @@ export default function ChoosePrivacyDrawer({
           setValue(newValue);
           setPrivacy(newValue);
         }}
-        value={value}>
+        value={value}
+      >
         <View style={styles.radioGroupWrapper}>
           <View style={styles.radioButtonItemWrapper}>
             <Icon
@@ -62,7 +68,7 @@ export default function ChoosePrivacyDrawer({
               labelStyle={styles.RadioLabelStyle}
             />
             <Text style={styles.radioButtonDescription}>
-              Anyone on or off Shareup
+              Anyone on or off ShareUpTime
             </Text>
           </View>
           <View style={styles.separator} />
@@ -81,7 +87,7 @@ export default function ChoosePrivacyDrawer({
               labelStyle={styles.RadioLabelStyle}
             />
             <Text style={styles.radioButtonDescription}>
-              Only members can see who's in the group
+              Only members can see who&apos;s in the group
             </Text>
           </View>
         </View>
@@ -91,35 +97,35 @@ export default function ChoosePrivacyDrawer({
 }
 
 const styles = StyleSheet.create({
-  radioGroupWrapper: {
-    paddingBottom: 20,
+  RadioLabelStyle: {
+    width: '90%',
+  },
+  radioButtonDescription: {
+    color: colors.mediumGray,
+    left: '10%',
+    position: 'absolute',
+    top: '65%',
   },
   radioButtonItem: {
     flexDirection: 'row',
     height: 70,
   },
-  RadioLabelStyle: {
-    width: '90%',
+  radioButtonItemWrapper: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    marginHorizontal: 20,
   },
   radioButtonText: {
     width: '90%',
   },
-  radioButtonItemWrapper: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginHorizontal: 20,
-  },
-  radioButtonDescription: {
-    position: 'absolute',
-    top: '65%',
-    left: '10%',
-    color: colors.mediumGray,
+  radioGroupWrapper: {
+    paddingBottom: 20,
   },
   separator: {
-    height: 2,
-    width: '90%',
     alignSelf: 'center',
     backgroundColor: colors.lighterGray,
+    height: 2,
     marginVertical: 10,
+    width: '90%',
   },
 });

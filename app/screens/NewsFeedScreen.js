@@ -1,9 +1,12 @@
+/* eslint-disable no-unused-vars */
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, {
   useContext,
   useState,
-  useCallback,
   useEffect,
   useRef,
+  useMemo,
+  useCallback,
 } from 'react';
 import {
   StyleSheet,
@@ -20,7 +23,6 @@ import FeedTop from '../components/FeedTop';
 import colors from '../config/colors';
 import SwapCard from '../components/lists/SwapCard';
 
-import TrendingComponent from '../components/trending/TrendingComponent';
 import postService from '../services/post.service';
 import constants from '../config/constants';
 import {useDispatch, useSelector} from 'react-redux';
@@ -54,65 +56,54 @@ export default function NewsFeedScreen({navigation, route}) {
     } else {
       dispatch(feedPostsAction.setFeedPosts(data));
     }
-  }, [data]);
+  }, [data, dispatch, pageNo]);
 
-  const renderItem = ({item}) => {
-    switch (item.allPostsType) {
-      case constants.postTypes.SWAP:
-        return (
-          <SwapCard
-            navigation={navigation}
-            route={route}
-            item={item}
-            userId={item.userdata.id}
-            // onPress={() => {
-            //   navigation.navigate(routes.POST_DETAILS_SCREEN, {postData: item});
-            // }}
-          />
-        );
-      case 'share':
-        return (
-          <SharedPostCard
-            user={item.userdata}
-            postData={item}
-            navigation={navigation}
-            // reloadPosts={loadNews}
-            postType={item.allPostsType}
-          />
-        );
-      case constants.postTypes.HANG_SHARE:
-        return (
-          <SwapCard
-            navigation={navigation}
-            route={route}
-            item={item}
-            userId={item.userdata.id}
-            // onPress={() => {
-            //   navigation.navigate(routes.POST_DETAILS_SCREEN, {postData: item});
-            // }}
-          />
-        );
+  const renderItem = useCallback(
+    ({item}) => {
+      switch (item.allPostsType) {
+        case constants.postTypes.SWAP:
+          return (
+            <SwapCard
+              navigation={navigation}
+              route={route}
+              item={item}
+              userId={item.userdata.id}
+            />
+          );
+        case 'share':
+          return (
+            <SharedPostCard
+              user={item.userdata}
+              postData={item}
+              navigation={navigation}
+              // reloadPosts={loadNews}
+              postType={item.allPostsType}
+            />
+          );
+        case constants.postTypes.HANG_SHARE:
+          return (
+            <SwapCard
+              navigation={navigation}
+              route={route}
+              item={item}
+              userId={item.userdata.id}
+            />
+          );
 
-      default:
-        return (
-          <Card
-            user={item.userdata}
-            postData={item}
-            navigation={navigation}
-            // reloadPosts={loadNews}
-            postType={item.allPostsType}
-            // onPress={() => {
-            //   navigation.navigate(routes.POST_DETAILS_SCREEN, {postData: item});
-            // }}
-          />
-        );
-    }
-  };
-
-  // const hideActivityIndicator = () => {
-  //   setRefreshing(false);
-  //   setActivityIndicator(false);
-  // };
+        default:
+          return (
+            <Card
+              user={item.userdata}
+              postData={item}
+              navigation={navigation}
+              // reloadPosts={loadNews}
+              postType={item.allPostsType}
+            />
+          );
+      }
+    },
+    [navigation, route],
+  );
 
   const ActivityIndicatorComponent = ({style}) => (
     <View style={[styles.listFooter, style]}>
@@ -130,9 +121,15 @@ export default function NewsFeedScreen({navigation, route}) {
         ref={ref}
         data={posts}
         ListHeaderComponent={ListHeader}
-        keyExtractor={(post, i) => i.toString()}
+        keyExtractor={(post, i) => post.id?.toString() || i.toString()}
         showsVerticalScrollIndicator={false}
         extraData={posts}
+        // Performance optimizations
+        removeClippedSubviews={true}
+        maxToRenderPerBatch={5}
+        updateCellsBatchingPeriod={50}
+        windowSize={10}
+        getItemLayout={undefined} // Dynamic height
         // onRefresh={handleRefresh}
         // refreshing={refreshing}
         renderItem={renderItem}
@@ -233,7 +230,7 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
   },
-  profilePicture: {
+  profilePictureLarge: {
     borderRadius: 15,
     marginRight: 10,
     width: 50,
@@ -296,11 +293,11 @@ const styles = StyleSheet.create({
   comments: {
     marginRight: 10,
   },
-  optionsIcon: {
+  optionsIconAlt: {
     alignSelf: 'flex-end',
     top: 8,
   },
-  menuButton: {
+  menuButtonAlt: {
     padding: 3,
     alignSelf: 'flex-end',
     width: 60,

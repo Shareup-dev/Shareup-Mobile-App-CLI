@@ -13,7 +13,8 @@ import Icon from '../Icon';
 export default function CameraHeader({title, style, onClosePress}) {
   return (
     <View
-      style={[styles.container, {paddingTop: StatusBar.currentHeight}, style]}>
+      style={[styles.container, {paddingTop: StatusBar.currentHeight}, style]}
+    >
       <Text style={styles.title}>{title}</Text>
       <TouchableOpacity onPress={onClosePress}>
         <Icon
@@ -30,23 +31,23 @@ export default function CameraHeader({title, style, onClosePress}) {
 
 const styles = StyleSheet.create({
   container: {
-    justifyContent: 'space-between',
-    flexDirection: 'row',
-    position: 'absolute',
-    width: '100%',
     borderBottomWidth: 2,
     borderColor: colors.white,
-    paddingHorizontal: 20,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
     paddingBottom: 5,
+    paddingHorizontal: 20,
+    position: 'absolute',
+    width: '100%',
     zIndex: 1,
-    // backgroundColor: "red",
-  },
-  title: {
-    fontSize: 32,
-    fontWeight: '500',
-    color: colors.white,
+    // ...
   },
   icon: {
     marginTop: 10,
+  },
+  title: {
+    color: colors.white,
+    fontSize: 32,
+    fontWeight: '500',
   },
 });

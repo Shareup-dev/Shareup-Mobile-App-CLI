@@ -3,10 +3,9 @@ import {Form, FormField, SubmitButton} from '../components/forms';
 import {StyleSheet, View, Text} from 'react-native';
 import Screen from '../components/Screen';
 import defaultStyles from '../config/GlobalStyles';
-import {Header, HeaderTitle, HeaderCloseIcon} from '../components/headers';
 import * as Yup from 'yup';
 import colors from '../config/colors';
-import routes from '../navigation/routes';
+// routes not used in this screen
 import ForgotPasswordHeader from '../components/ForgotPassword/Header';
 
 export default function ChangePassword({navigation}) {
@@ -34,7 +33,8 @@ export default function ChangePassword({navigation}) {
           password2: '',
         }}
         onSubmit={handleSubmit}
-        validationSchema={validationSchema}>
+        validationSchema={validationSchema}
+      >
         <View style={{marginTop: 10}}>
           <FormField
             autoCorrect={false}
@@ -61,42 +61,42 @@ export default function ChangePassword({navigation}) {
 }
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
     alignItems: 'center',
-  },
-  submitButton: {
-    alignSelf: 'center',
-    width: '60%',
-    paddingTop: 5,
-  },
-
-  leftAndRight: {
-    marginBottom: 2,
+    flex: 1,
   },
   content: {
     flex: 1,
   },
-  textField: {
-    alignSelf: 'center',
+
+  groupsList: {paddingTop: 20},
+  leftAndRight: {
+    marginBottom: 2,
   },
   linkButtons: {
     margin: 10,
   },
-  userProfilePicture: {
-    alignSelf: 'center',
-  },
-  groupsList: {paddingTop: 20},
   listItem: {
+    backgroundColor: colors.white,
+    borderRadius: 10,
     marginBottom: 13,
     marginHorizontal: 28,
-    borderRadius: 10,
-    backgroundColor: colors.white,
   },
   noteText: {
     fontSize: 12,
     fontWeight: '600',
-    marginTop: 15,
     marginHorizontal: 15,
+    marginTop: 15,
     textAlign: 'center',
+  },
+  submitButton: {
+    alignSelf: 'center',
+    paddingTop: 5,
+    width: '60%',
+  },
+  textField: {
+    alignSelf: 'center',
+  },
+  userProfilePicture: {
+    alignSelf: 'center',
   },
 });

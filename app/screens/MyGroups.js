@@ -1,3 +1,5 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable no-unused-vars */
 import React, {useContext, useEffect, useState} from 'react';
 import {
   View,
@@ -21,16 +23,18 @@ export default function MyGroups({navigation}) {
     return (
       <TouchableOpacity
         activeOpacity={0.6}
-        onPress={() => navigation.navigate(routes.GROUP_FEED, item)}>
+        onPress={() => navigation.navigate(routes.GROUP_FEED, item)}
+      >
         <View
           style={{
             flexDirection: 'row',
             alignItems: 'center',
-          }}>
+          }}
+        >
           <Image
             source={
               item.groupImagePath
-                ? {uri:item.groupImagePath}
+                ? {uri: item.groupImagePath}
                 : require('../assets/images/group-texture.png')
             }
             style={styles.img}
@@ -92,9 +96,12 @@ export default function MyGroups({navigation}) {
                       fontSize: 13,
                       textAlign: 'center',
                       marginVertical: 15,
-                    }}>
+                    }}
+                  >
                     {`You don't have any ${
-                      title === 'Other groups'? 'Other groups': 'groups to manage'
+                      title === 'Other groups'
+                        ? 'Other groups'
+                        : 'groups to manage'
                     }`}
                   </Text>
                 )}
@@ -108,32 +115,32 @@ export default function MyGroups({navigation}) {
 }
 
 const styles = StyleSheet.create({
-  img: {
-    backgroundColor: '#33333360',
-    width: 50,
-    borderRadius: 10,
-    resizeMode: 'cover',
-    height: 50,
-  },
   container: {
     backgroundColor: '#fff',
   },
-  listContainer: {
-    paddingHorizontal: 10,
-    backgroundColor: '#fff',
-    marginTop: 10,
-    marginBottom: 60,
-  },
-  item: {
-    paddingHorizontal: 10,
-    marginVertical: 8,
-    justifyContent: 'center',
-  },
   header: {
-    marginTop: 15,
-    marginBottom: 5,
     fontSize: 20,
     fontWeight: '600',
+    marginBottom: 5,
+    marginTop: 15,
+  },
+  img: {
+    backgroundColor: '#33333360',
+    borderRadius: 10,
+    height: 50,
+    resizeMode: 'cover',
+    width: 50,
+  },
+  item: {
+    justifyContent: 'center',
+    marginVertical: 8,
+    paddingHorizontal: 10,
+  },
+  listContainer: {
+    backgroundColor: '#fff',
+    marginBottom: 60,
+    marginTop: 10,
+    paddingHorizontal: 10,
   },
   title: {
     fontSize: 18,

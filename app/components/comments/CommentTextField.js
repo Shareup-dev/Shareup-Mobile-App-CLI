@@ -1,13 +1,12 @@
-import React, { useState } from 'react';
-import {View, StyleSheet, TextInput,TouchableOpacity} from 'react-native';
+import React /*, { useState }*/ from 'react';
+import {View, StyleSheet, TextInput, TouchableOpacity} from 'react-native';
 import colors from '../../config/colors';
 import Icon from '../Icon';
 
 export default React.forwardRef(function CommentTextField(
-  {onForwardPress, onChangeText, isReply,comment, ...otherProps},
+  {onForwardPress, onChangeText, isReply, /* comment, */ ...otherProps},
   ref,
 ) {
- 
   // const [value,setValue]=useState("@" + comment?.user?.firstName)
   return (
     <View style={styles.container}>

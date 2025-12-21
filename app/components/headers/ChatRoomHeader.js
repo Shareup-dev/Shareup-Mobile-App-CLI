@@ -1,14 +1,14 @@
-import React from "react";
-import { View, StyleSheet, Text, TouchableOpacity } from "react-native";
+import React from 'react';
+import {View, StyleSheet, Text, TouchableOpacity} from 'react-native';
 
-import UserProfilePicture from "../UserProfilePicture";
-import HeaderWithBackArrow from "./HeaderWithBackArrow";
+import UserProfilePicture from '../UserProfilePicture';
+import HeaderWithBackArrow from './HeaderWithBackArrow';
 
-import Icon from "../Icon";
-import defaultStyles from "../../config/GlobalStyles";
-import colors from "../../config/colors";
+import Icon from '../Icon';
+import defaultStyles from '../../config/GlobalStyles';
+import colors from '../../config/colors';
 
-export default function ChatRoomHeader({ profilePicture, title, navigation }) {
+export default function ChatRoomHeader({profilePicture, title, navigation}) {
   return (
     <HeaderWithBackArrow
       onBackButton={() => navigation.goBack()}
@@ -50,31 +50,31 @@ export default function ChatRoomHeader({ profilePicture, title, navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flexDirection: "row",
-    alignItems: "flex-end",
-    paddingLeft: 10,
-  },
-  rightWrapper: {
-    flexDirection: "row",
-    backgroundColor: colors.lighterGray,
-    height: 40,
-    width: "100%",
-    borderTopLeftRadius: 50,
-    borderBottomLeftRadius: 50,
-    marginLeft: 20,
-    alignItems: "center",
-    paddingLeft: 30,
-    justifyContent: "space-between",
-  },
-  userName: {
-    fontWeight: "bold",
+  actions: {
+    flexDirection: 'row',
+    right: 180,
   },
   callButton: {
     marginRight: 10,
   },
-  actions: {
-    flexDirection: "row",
-    right: 180,
+  container: {
+    alignItems: 'flex-end',
+    flexDirection: 'row',
+    paddingLeft: 10,
+  },
+  rightWrapper: {
+    alignItems: 'center',
+    backgroundColor: colors.lighterGray,
+    borderBottomLeftRadius: 50,
+    borderTopLeftRadius: 50,
+    flexDirection: 'row',
+    height: 40,
+    justifyContent: 'space-between',
+    marginLeft: 20,
+    paddingLeft: 30,
+    width: '100%',
+  },
+  userName: {
+    fontWeight: 'bold',
   },
 });

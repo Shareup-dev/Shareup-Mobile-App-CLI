@@ -1,3 +1,5 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable no-unused-vars */
 import {useFocusEffect} from '@react-navigation/native';
 import React, {useCallback, useEffect, useState} from 'react';
 import {View, StyleSheet, Text, Dimensions} from 'react-native';
@@ -64,15 +66,6 @@ export default function PostById({navigation, route}) {
               userId={item.userdata.id}
             />
           );
-        case constants.postTypes.SWAP:
-          return (
-            <SwapCard
-              navigation={navigation}
-              route={route}
-              item={item}
-              userId={item.userdata.id}
-            />
-          );
         case 'share':
           return (
             <SharedPostCard
@@ -106,7 +99,8 @@ export default function PostById({navigation, route}) {
               style={{
                 alignItems: 'center',
                 marginVertical: 25,
-              }}>
+              }}
+            >
               <Text>Post not found</Text>
             </View>
           );
@@ -135,7 +129,8 @@ export default function PostById({navigation, route}) {
                     flex: 1,
                     alignItems: 'center',
                     justifyContent: 'center',
-                  }}>
+                  }}
+                >
                   <Text>Post not found</Text>
                 </View>
               )}

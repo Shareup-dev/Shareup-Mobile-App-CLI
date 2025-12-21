@@ -1,14 +1,14 @@
-import React from "react";
-import { View, StyleSheet, Text,TouchableWithoutFeedback } from "react-native";
-import { useFormikContext } from "formik";
-import { RadioButton } from "react-native-paper";
+import React from 'react';
+import {View, StyleSheet, Text} from 'react-native';
+import {useFormikContext} from 'formik';
+import {RadioButton} from 'react-native-paper';
 
-import colors from "../../config/colors";
-import ErrorMessage from "./ErrorMessage";
-import defaultStyles from "../../config/GlobalStyles";
+import colors from '../../config/colors';
+import ErrorMessage from './ErrorMessage';
+import defaultStyles from '../../config/GlobalStyles';
 
-export default function FormRadio({ name, style }) {
-  const { values, handleChange, errors } = useFormikContext();
+export default function FormRadio({name, style}) {
+  const {values, handleChange, errors} = useFormikContext();
   return (
     <View style={[styles.container, style]}>
       <RadioButton.Group
@@ -41,22 +41,22 @@ export default function FormRadio({ name, style }) {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    width: "100%",
-  },
   RadioTitle: {
-    marginBottom: 10,
     fontSize: 22,
+    marginBottom: 10,
   },
-  radioItem: {
-    flexDirection: "row",
-    width: "100%",
-    padding: 0,
-    margin: 0,
-    height: 50,
+  container: {
+    width: '100%',
   },
   label: {
     fontSize: 19,
   },
-  title: { color: colors.dark, fontSize: 20 },
+  radioItem: {
+    flexDirection: 'row',
+    height: 50,
+    margin: 0,
+    padding: 0,
+    width: '100%',
+  },
+  title: {color: colors.dark, fontSize: 20},
 });

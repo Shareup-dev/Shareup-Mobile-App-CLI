@@ -1,5 +1,13 @@
+/* eslint-disable no-unused-vars */
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, {useContext, useEffect, useState} from 'react';
-import {View,TouchableOpacity, StyleSheet, Text, TextInput} from 'react-native';
+import {
+  View,
+  TouchableOpacity,
+  StyleSheet,
+  Text,
+  TextInput,
+} from 'react-native';
 import AuthContext from '../../Contexts/authContext';
 import {HeaderWithBackArrow} from '../../components/headers';
 import Loading from '../../components/Loading';
@@ -87,15 +95,14 @@ export default function ManageEmail({navigation, route}) {
                 </TouchableOpacity>
               ) : (
                 <TouchableOpacity onPress={verifyEmail} style={styles.btn}>
-                  <Text style={{color: '#fff', fontWeight: '700'}}>
-                    Verify
-                  </Text>
+                  <Text style={{color: '#fff', fontWeight: '700'}}>Verify</Text>
                 </TouchableOpacity>
               )}
 
               <TouchableOpacity
                 onPress={removeOptionalEmail}
-                style={[styles.btn, {backgroundColor: 'crimson'}]}>
+                style={[styles.btn, {backgroundColor: 'crimson'}]}
+              >
                 <Text style={{color: '#fff', fontWeight: '700'}}>Remove</Text>
               </TouchableOpacity>
             </View>
@@ -105,11 +112,12 @@ export default function ManageEmail({navigation, route}) {
           <View style={styles.body}>
             <View style={styles.card}>
               <Text style={{textAlign: 'center', marginVertical: 10}}>
-                Shareup has sent you a verification code to the email
+                ShareUpTime has sent you a verification code to the email
               </Text>
               <View style={{alignItems: 'center'}}>
                 <Text
-                  style={[styles.label, {color: error ? 'crimson' : '#333'}]}>
+                  style={[styles.label, {color: error ? 'crimson' : '#333'}]}
+                >
                   {error ? error : `Verification code`}
                 </Text>
                 <TextInput
@@ -144,10 +152,12 @@ export default function ManageEmail({navigation, route}) {
                   width: 100,
                   alignSelf: 'center',
                   alignItems: 'center',
-                }}>
+                }}
+              >
                 <Text
                   style={{color: colors.iondigoDye, fontWeight: '700'}}
-                  onPress={verifyEmail}>
+                  onPress={verifyEmail}
+                >
                   Re-send
                 </Text>
               </TouchableOpacity>
@@ -155,7 +165,8 @@ export default function ManageEmail({navigation, route}) {
               <TouchableOpacity
                 style={[styles.btn]}
                 disabled={otp.length < 6}
-                onPress={verifyOTP}>
+                onPress={verifyOTP}
+              >
                 <Text style={styles.btnText}>Verify</Text>
               </TouchableOpacity>
             </View>
