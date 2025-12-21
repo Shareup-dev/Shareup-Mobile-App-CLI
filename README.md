@@ -16,6 +16,14 @@ Production-ready social media platform fully integrated with ShareUpTime.com bac
 ✅ **Deployment** - Android & iOS ready for store submission  
 ✅ **Documentation** - Complete deployment guides available
 
+## Repository cleanup (Dec 21, 2025)
+
+- Performed repository cleanup to remove case-duplicate folders, legacy files and noisy node_modules edits.
+- Canonical contexts are in `app/contexts/`. Legacy `app/Contexts/` and `app/UserContext.js` were moved/removed.
+- A reproducible parser-safe Jest mock for `react-native/jest/mock` was added via `patches/react-native_jest_mock.js` and applied with a `postinstall` helper script. This keeps tests stable without manual node_modules edits.
+- All changes on branch `chore/cleanup-prune`. Create PR: https://github.com/Shareup-dev/Shareup-Mobile-App-CLI/pull/new/chore/cleanup-prune
+
+If you want me to further prune large unused assets or finalize a patch-package-style patch, tell me and I will proceed.
 ## 📊 Quick Facts
 
 - **Project Name**: ShareUpTime Mobile App
