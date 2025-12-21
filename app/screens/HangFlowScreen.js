@@ -16,7 +16,7 @@ import Tab from '../components/buttons/Tab';
 import Icon from '../components/Icon';
 import routes from '../navigation/routes';
 import {useFocusEffect} from '@react-navigation/native';
-import authContext from '../Contexts/authContext';
+import authContext from '../contexts/authContext';
 import IconButton from '../components/buttons/IconButton';
 import hangShareService from '../services/hangShare.service';
 import SwapCard from '../components/lists/SwapCard';

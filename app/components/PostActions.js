@@ -15,7 +15,7 @@ import Tab from './buttons/Tab';
 import Icon from './Icon';
 import routes from '../navigation/routes';
 
-import AuthContext from '../Contexts/authContext';
+import AuthContext from '../contexts/authContext';
 import {Title, Texts} from '../Materials/Text';
 import {feelings, activities} from '../components/Data/activitiesAndFeelings';
 import {ReactionBar, TopReactions} from './Reactions';

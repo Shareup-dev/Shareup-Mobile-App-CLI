@@ -7,7 +7,7 @@ import EncryptedStorage from 'react-native-encrypted-storage';
 import {setAxiosToken} from '../services/authHeader';
 import store from '../redux/store';
 import {Provider, useDispatch} from 'react-redux';
-import AuthContext from '../Contexts/authContext';
+import AuthContext from '../contexts/authContext';
 import {AuthNavigator} from '../navigation';
 import userService from '../services/user.service';
 import HomeNavigator from '../navigation/HomeNavigator';

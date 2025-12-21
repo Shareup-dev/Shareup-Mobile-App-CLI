@@ -13,7 +13,7 @@ import {useFocusEffect} from '@react-navigation/native';
 
 import colors from '../../config/colors';
 import defaultStyles from '../../config/GlobalStyles';
-import authContext from '../../Contexts/authContext';
+import authContext from '../../contexts/authContext';
 import PostService from '../../services/post.service';
 import PostOptionDrawer from '../drawers/PostOptionsDrawer';
 import PostActions from '../PostActions';
