@@ -35,6 +35,7 @@ module.exports.overrides.push(
   },
   {
     test: /node_modules\/react-native\/.*/,
+    presets: ['module:metro-react-native-babel-preset'],
     plugins: ['@babel/plugin-transform-flow-strip-types'],
   }
 );

@@ -16,7 +16,7 @@ import Icon from '../components/Icon';
 import routes from '../navigation/routes';
 import SavedListItem from '../components/lists/SavedListItem';
 import {useFocusEffect} from '@react-navigation/native';
-import authContext from '../Contexts/authContext';
+import authContext from '../contexts/authContext';
 import postService from '../services/post.service';
 import constants from '../config/constants';
 import swapService from '../services/swap.service';

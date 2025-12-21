@@ -19,7 +19,7 @@ import colors from '../config/colors';
 
 import SockJsClient from 'react-stomp';
 import settings from '../config/settings';
-import AuthContext from '../Contexts/authContext';
+import AuthContext from '../contexts/authContext';
 import chatService from '../services/chat.service';
 import routes from '../navigation/routes';
 import Screen from '../components/Screen';

@@ -14,7 +14,7 @@ import {
 import {useFocusEffect} from '@react-navigation/native';
 import colors from '../../config/colors';
 import Icon from '../Icon';
-import authContext from '../../Contexts/authContext';
+import authContext from '../../contexts/authContext';
 import PostService from '../../services/post.service';
 import PostOptionDrawer from '../drawers/PostOptionsDrawer';
 import ImageView from 'react-native-image-viewing';

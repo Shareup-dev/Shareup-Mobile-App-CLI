@@ -8,7 +8,7 @@ import {
   TextInput,
   TouchableOpacity,
 } from 'react-native';
-import AuthContext from '../Contexts/authContext';
+import AuthContext from '../contexts/authContext';
 import HeaderWithBackArrow from '../components/headers/HeaderWithBackArrow';
 import routes from '../navigation/routes';
 

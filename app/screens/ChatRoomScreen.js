@@ -19,7 +19,7 @@ import defaultStyles from '../config/GlobalStyles';
 import MessageItem from '../components/messages/MessageItem';
 import store from '../redux/store';
 import {messagesAction} from '../redux/messagesSlice';
-import authContext from '../Contexts/authContext';
+import authContext from '../contexts/authContext';
 
 export default function ChatRoomScreen({navigation, route}) {
   const {user} = useContext(authContext);
