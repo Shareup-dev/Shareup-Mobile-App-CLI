@@ -8,7 +8,7 @@ import Tab from '../buttons/Tab';
 import IconBar from '../tab-bar/IconBar';
 import routes from '../../navigation/routes';
 import Posts from './Posts';
-import AuthContext from '../../Contexts/authContext';
+import AuthContext from '../../contexts/authContext';
 import FriendService from '../../services/friends.service';
 import {Texts, Title, Header} from '../../Materials/Text';
 

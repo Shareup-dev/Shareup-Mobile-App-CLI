@@ -8,7 +8,7 @@ import {
   Text,
   TextInput,
 } from 'react-native';
-import AuthContext from '../../Contexts/authContext';
+import AuthContext from '../../contexts/authContext';
 import {HeaderWithBackArrow} from '../../components/headers';
 import Loading from '../../components/Loading';
 import colors from '../../config/colors';

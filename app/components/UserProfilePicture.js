@@ -4,7 +4,7 @@ import {View, StyleSheet} from 'react-native';
 import Icon from './Icon';
 import colors from '../config/colors';
 import BetterImage from './betterImage/BetterImage';
-import AuthContext from '../Contexts/authContext';
+import AuthContext from '../contexts/authContext';
 
 export default function UserProfilePicture(props) {
   const {

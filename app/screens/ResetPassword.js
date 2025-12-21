@@ -9,7 +9,7 @@ import routes from '../navigation/routes';
 import defaultStyles from '../config/GlobalStyles';
 import RegistrationContainer from '../components/forms/RegistrationContainer';
 import authService from '../services/auth.service';
-import AuthContext from '../Contexts/authContext';
+import AuthContext from '../contexts/authContext';
 
 const validationSchema = Yup.object().shape({
   password: Yup.string().required().min(3).label('Password'),

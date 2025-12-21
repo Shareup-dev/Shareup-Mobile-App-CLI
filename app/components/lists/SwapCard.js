@@ -17,7 +17,7 @@ import PostOptionDrawer from '../drawers/PostOptionsDrawer';
 import PostActions from '../PostActions';
 import defaultStyles from '../../config/GlobalStyles';
 import SwapActionContainer from '../posts/SwapActionContainer';
-import AuthContext from '../../Contexts/authContext';
+import AuthContext from '../../contexts/authContext';
 import swapService from '../../services/swap.service';
 import CustomImageSlider from '../ImageSlider/CustomImageSlider';
 import constants from '../../config/constants';
