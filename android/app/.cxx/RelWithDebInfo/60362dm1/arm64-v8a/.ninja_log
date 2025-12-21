@@ -1,6 +1,0 @@
-# ninja log v5
-2	14	0	/workspaces/Shareup-Mobile-App-CLI/android/app/.cxx/RelWithDebInfo/60362dm1/arm64-v8a/CMakeFiles/cmake.verify_globs	fa4a7206177aa4c4
-0	9283	1765985943321631266	CMakeFiles/appmodules.dir/workspaces/Shareup-Mobile-App-CLI/android/app/build/generated/autolinking/src/main/jni/autolinking.cpp.o	3a2ea6669998587c
-1	9627	1765985943674631283	CMakeFiles/appmodules.dir/OnLoad.cpp.o	a3e038f285044265
-9627	9744	1765985943810631289	/workspaces/Shareup-Mobile-App-CLI/android/app/build/intermediates/cxx/RelWithDebInfo/60362dm1/obj/arm64-v8a/libappmodules.so	bfe1b8b1349aebc3
-24	82	0	/workspaces/Shareup-Mobile-App-CLI/android/app/.cxx/RelWithDebInfo/60362dm1/arm64-v8a/CMakeFiles/cmake.verify_globs	fa4a7206177aa4c4

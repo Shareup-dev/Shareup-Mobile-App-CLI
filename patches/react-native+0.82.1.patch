@@ -1,4 +1,6 @@
-diff -ruN /tmp/rn_clean/react-native-0.82.1/LICENSE node_modules/react-native/LICENSE
+*** Begin Patch
+*** Add File: patches/react-native+0.82.1.patch
+*** End Patchdiff -ruN /tmp/rn_clean/react-native-0.82.1/LICENSE node_modules/react-native/LICENSE
 --- /tmp/rn_clean/react-native-0.82.1/LICENSE	1970-01-01 00:00:00.000000000 +0000
 +++ node_modules/react-native/LICENSE	2025-12-17 12:25:46.203603172 +0000
 @@ -0,0 +1,21 @@

@@ -76,3 +76,15 @@ android/app/*.keystore
 android/app/src/main/assets/*.bundle
 # Ignore CI artifact folders
 artifacts_*/
+
+# Cleanup and temporary reports (keep only core docs in root)
+CLEANUP_REPORT.md
+CLEAN_RN_*.md
+FINAL_ANALYSIS_REPORT.md
+FINAL_CLEANUP_SUMMARY.md
+FINAL_PRODUCTION_AUDIT_REPORT_*.md
+release_notes.md
+migration-report.json
+
+# Android link assets
+android/link-assets-manifest.json

@@ -1,3 +1,0 @@
-/workspaces/Shareup-Mobile-App-CLI/android/app/.cxx/RelWithDebInfo/60362dm1/x86/CMakeFiles/appmodules.dir
-/workspaces/Shareup-Mobile-App-CLI/android/app/.cxx/RelWithDebInfo/60362dm1/x86/CMakeFiles/edit_cache.dir
-/workspaces/Shareup-Mobile-App-CLI/android/app/.cxx/RelWithDebInfo/60362dm1/x86/CMakeFiles/rebuild_cache.dir
