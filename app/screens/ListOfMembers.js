@@ -10,7 +10,7 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import DownModal from '../components/drawers/DownModal';
-import AuthContext from '../Contexts/authContext';
+import AuthContext from '../contexts/authContext';
 import {HeaderWithBackArrow} from '../components/headers';
 import Icon from '../components/Icon';
 import groupService from '../services/group.service';

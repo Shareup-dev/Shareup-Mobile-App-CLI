@@ -10,7 +10,7 @@ import defaultStyles from '../config/GlobalStyles';
 import RegistrationContainer from '../components/forms/RegistrationContainer';
 import colors from '../config/colors';
 import authService from '../services/auth.service';
-import authContext from '../Contexts/authContext';
+import authContext from '../contexts/authContext';
 
 const validationSchema = Yup.object().shape({
   otp: Yup.string('Invalid Code')

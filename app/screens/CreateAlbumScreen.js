@@ -12,7 +12,7 @@ import TextField from '../components/TextField';
 import common from '../config/common';
 import RadioOptionDrawer from '../components/drawers/RadioOptionDrawer';
 import postService from '../services/post.service';
-import authContext from '../Contexts/authContext';
+import authContext from '../contexts/authContext';
 import {postDataSliceAction} from '../redux/postDataSlice';
 import {useDispatch, useSelector} from 'react-redux';
 

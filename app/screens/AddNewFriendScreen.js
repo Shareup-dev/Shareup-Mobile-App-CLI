@@ -10,7 +10,7 @@ import Icon from '../components/Icon';
 import ListItem from '../components/lists/ListItem';
 import defaultStyles from '../config/GlobalStyles';
 import UserService from '../services/user.service';
-import authContext from '../Contexts/authContext';
+import authContext from '../contexts/authContext';
 import FriendService from '../services/friends.service';
 import store from '../redux/store';
 import {sentRequestsActions} from '../redux/sentRequests';
