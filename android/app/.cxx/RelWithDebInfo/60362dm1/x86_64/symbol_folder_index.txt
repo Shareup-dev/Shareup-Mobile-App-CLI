@@ -1,0 +1,1 @@
+/workspaces/Shareup-Mobile-App-CLI/android/app/build/intermediates/cxx/RelWithDebInfo/60362dm1/obj/x86_64

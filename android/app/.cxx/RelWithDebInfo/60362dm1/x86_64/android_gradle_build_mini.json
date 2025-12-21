@@ -1,0 +1,31 @@
+{
+  "buildFiles": [
+    "/workspaces/Shareup-Mobile-App-CLI/node_modules/react-native/ReactAndroid/cmake-utils/default-app-setup/CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "/home/codespace/Android/Sdk/cmake/3.22.1/bin/ninja",
+      "-C",
+      "/workspaces/Shareup-Mobile-App-CLI/android/app/.cxx/RelWithDebInfo/60362dm1/x86_64",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "/home/codespace/Android/Sdk/cmake/3.22.1/bin/ninja",
+    "-C",
+    "/workspaces/Shareup-Mobile-App-CLI/android/app/.cxx/RelWithDebInfo/60362dm1/x86_64",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {
+    "appmodules::@6890427a1f51a3e7e1df": {
+      "artifactName": "appmodules",
+      "abi": "x86_64",
+      "output": "/workspaces/Shareup-Mobile-App-CLI/android/app/build/intermediates/cxx/RelWithDebInfo/60362dm1/obj/x86_64/libappmodules.so",
+      "runtimeFiles": [
+        "/home/codespace/.gradle/caches/8.13/transforms/0fcfa53165c27a1d67c9fc7cf4361966/transformed/fbjni-0.7.0/prefab/modules/fbjni/libs/android.x86_64/libfbjni.so",
+        "/home/codespace/.gradle/caches/8.13/transforms/266da30ed452bcf06207387afa73475c/transformed/react-android-0.82.1-release/prefab/modules/jsi/libs/android.x86_64/libjsi.so",
+        "/home/codespace/.gradle/caches/8.13/transforms/266da30ed452bcf06207387afa73475c/transformed/react-android-0.82.1-release/prefab/modules/reactnative/libs/android.x86_64/libreactnative.so"
+      ]
+    }
+  }
+}
