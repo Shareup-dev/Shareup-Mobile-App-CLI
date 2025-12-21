@@ -33,9 +33,9 @@ jobs:
         working-directory: ./
         run: |
           if [ -f yarn.lock ]; then
-            yarn --frozen-lockfile || npm ci
+            yarn --frozen-lockfile || npm ci --legacy-peer-deps
           else
-            npm ci
+            npm ci --legacy-peer-deps
           fi
 
       - name: Accept Android SDK licenses
