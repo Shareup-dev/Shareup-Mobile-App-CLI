@@ -16,7 +16,7 @@ import {
   View,
   Text,
 } from 'react-native';
-import authContext from '../Contexts/authContext';
+import authContext from '../contexts/authContext';
 import Screen from '../components/Screen';
 import Card from '../components/lists/Card';
 import FeedTop from '../components/FeedTop';

@@ -13,7 +13,7 @@ import {
 import Screen from '../components/Screen';
 import {Header, HeaderTitle} from '../components/headers';
 import Icon from '../components/Icon';
-import authContext from '../Contexts/authContext';
+import authContext from '../contexts/authContext';
 import ListItem from '../components/lists/ListItem';
 import UserService from '../services/user.service';
 import store from '../redux/store';

@@ -16,13 +16,13 @@ import {Header, HeaderCloseIcon, HeaderTitle} from '../components/headers';
 import Screen from '../components/Screen';
 import CommentTextField from '../components/comments/CommentTextField';
 import constants from '../config/constants';
-import AuthContext from '../Contexts/authContext';
+import AuthContext from '../contexts/authContext';
 
 import {useFocusEffect} from '@react-navigation/native';
 import postService from '../services/post.service';
 import SwapService from '../services/swap.service';
 import {CommentsList} from '../components/comments';
-import CommentsContext from '../Contexts/commentsContext';
+import CommentsContext from '../contexts/commentsContext';
 import colors from '../config/colors';
 import {CommentText} from '../components/comments';
 import {feedPostsAction} from '../redux/feedPostsSlice';

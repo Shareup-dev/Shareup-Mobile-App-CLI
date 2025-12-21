@@ -6,7 +6,7 @@ import GroupService from '../../services/group.service';
 
 import GroupJoinCard from './GroupJoinCard';
 import colors from '../../config/colors';
-import AuthContext from '../../Contexts/authContext';
+import AuthContext from '../../contexts/authContext';
 
 export default function JoinGroupList({props, navigation}) {
   const [allGroups, setallGroups] = useState([]);

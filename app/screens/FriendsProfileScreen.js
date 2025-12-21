@@ -16,7 +16,7 @@ import HeaderWithBackArrow from '../components/headers/HeaderWithBackArrow';
 import Icon from '../components/Icon';
 import Screen from '../components/Screen';
 import colors from '../config/colors';
-import authContext from '../Contexts/authContext';
+import authContext from '../contexts/authContext';
 import Card from '../components/lists/Card';
 import ImageView from 'react-native-image-viewing';
 

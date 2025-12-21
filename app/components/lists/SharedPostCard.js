@@ -9,7 +9,7 @@ import {
   TouchableWithoutFeedback,
   Alert,
 } from 'react-native';
-import AuthContext from '../../Contexts/authContext';
+import AuthContext from '../../contexts/authContext';
 import colors from '../../config/colors';
 import defaultStyles from '../../config/GlobalStyles';
 import routes from '../../navigation/routes';

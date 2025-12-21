@@ -12,7 +12,7 @@ import {Texts} from '../../Materials/Text';
 import {Gesture, GestureDetector} from 'react-native-gesture-handler';
 import reactions, {findEmoji} from '../../Constants/reactions.constants';
 import postService from '../../services/post.service';
-import AuthContext from '../../Contexts/authContext';
+import AuthContext from '../../contexts/authContext';
 import Icon from '../Icon';
 
 const ICON_SIZE = 50;
