@@ -3,14 +3,11 @@ const fs = require('fs');
 const path = require('path');
 
 const fixes = [
-  {
-    name: 'react-native-fast-image',
-    peerReact: '^17 || ^18 || ^19'
-  },
-  {
-    name: 'react-native-flipper',
-    peerReact: '^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0'
-  }
+  { name: 'react-native-fast-image', peerReact: '^17 || ^18 || ^19' },
+  { name: 'react-native-flipper', peerReact: '^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0' },
+  { name: 'react-native-reanimated', peerReact: '^17 || ^18 || ^19' },
+  { name: 'react-native-vector-icons', peerReact: '^17 || ^18 || ^19' },
+  { name: 'react-native-paper', peerReact: '^17 || ^18 || ^19' }
 ];
 
 let changed = false;
@@ -40,3 +37,5 @@ for (const fix of fixes) {
 if (!changed) {
   console.log('No peer-dep patches applied.');
 }
+
+// idempotent: safe to run multiple times
