@@ -56,6 +56,12 @@ android {
         // Provide manifest placeholders required by merged manifests
         manifestPlaceholders = [ usesCleartextTraffic: "true" ]
     }
+
+    externalNativeBuild {
+        cmake {
+            path "src/main/jni/CMakeLists.txt"
+        }
+    }
     signingConfigs {
         debug {
             storeFile = file('debug.keystore')
