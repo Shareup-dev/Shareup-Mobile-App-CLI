@@ -19,3 +19,10 @@ All notable changes for this repository are recorded in this file.
 ---
 
 For full details, inspect commits between the migration branch and prior `main`.
+
+## [unreleased] - 2025-12-22
+
+- Removed `react-native-image-slider-box` dependency and switched to `CustomImageSlider` (uses `react-native-image-viewing` and `react-native-video`).
+- Added a `patch-package` patch (`patches/react-native+0.81.4.patch`) to make `react-native/jest/mock.js` compatible with our Jest environment and ensure reproducible test runs.
+
+
