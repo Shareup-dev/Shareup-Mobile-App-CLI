@@ -43,3 +43,16 @@ If you run into issues, ping @repo-owner or reply here with the failing command/
 Notes for maintainers
 - Check CI caches and clear if needed.
 - Verify tags and release processes if you rely on specific tag SHAs.
+
+Additional maintainer actions (recommended)
+
+- A backup branch `backup/dev-before-purge` was created before the final purge and pushed to origin; keep it for recovery if needed.
+- Clear GitHub Actions caches for the repo (Settings → Actions → Runners → Clear caches) or rotate cache keys in workflows to ensure CI runners do a fresh build.
+- If you use self-hosted runners, remove any workspace-level `android/app/.cxx` or `.gradle` caches from the runner hosts.
+- Recommended command to ensure local clones are fully clean (reclone):
+
+```bash
+git clone https://github.com/Shareup-dev/Shareup-Mobile-App-CLI.git
+cd Shareup-Mobile-App-CLI
+git switch dev
+```

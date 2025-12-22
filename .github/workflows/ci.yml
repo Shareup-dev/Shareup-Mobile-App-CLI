@@ -12,6 +12,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Cleanup workspace
+        run: |
+          echo "Removing cached native build artifacts and cleanup folder"
+          rm -rf android/app/.cxx android/.gradle cleanup || true
       - name: Use Node.js
         uses: actions/setup-node@v4
         with:
@@ -54,6 +58,10 @@ jobs:
       JAVA_HOME: /usr/lib/jvm/java-11-openjdk-amd64
     steps:
       - uses: actions/checkout@v4
+      - name: Cleanup workspace
+        run: |
+          echo "Removing cached native build artifacts and cleanup folder"
+          rm -rf android/app/.cxx android/.gradle cleanup || true
       - name: Set up JDK
         uses: actions/setup-java@v4
         with:
@@ -81,6 +89,10 @@ jobs:
     needs: lint-and-test
     steps:
       - uses: actions/checkout@v4
+      - name: Cleanup workspace
+        run: |
+          echo "Removing cached native build artifacts and cleanup folder"
+          rm -rf android/app/.cxx android/.gradle cleanup || true
       - name: Use Node.js
         uses: actions/setup-node@v4
         with:
@@ -110,6 +122,10 @@ jobs:
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
+      - name: Cleanup workspace
+        run: |
+          echo "Removing cached native build artifacts and cleanup folder"
+          rm -rf android/app/.cxx android/.gradle cleanup || true
       - name: Use Node.js
         uses: actions/setup-node@v4
         with:
