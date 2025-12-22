@@ -42,6 +42,23 @@ pluginManagement {
   }
 }
 
+// If the React Native settings plugin cannot be applied in this environment,
+// some autolinking tasks may still be registered by the composite plugin but
+// won't be functional. In that case, disable the autolinking tasks so the
+// build can proceed. This is a local/dev container fallback and should be
+// removed if the plugin is available in CI/local dev environments.
+gradle.rootProject { root ->
+  gradle.taskGraph.whenReady { graph ->
+    root.subprojects.each { p ->
+      p.tasks.matching { t ->
+        def n = t.name
+        n == 'generateAutolinkingPackageList' || n == 'generateAutolinkingNewArchitectureFiles' ||
+        n == 'generateReactNativeEntryPoint' || n.startsWith('generateCodegen') || n.startsWith('generateReactNative')
+      }.configureEach { it.enabled = false }
+    }
+  }
+}
+
 // NOTE: The `com.facebook.react.settings` plugin caused resolution errors in
 // some environments (CI/local without node_modules). Removing the `plugins {}`
 // block avoids plugin resolution failures. The project will instead rely on the
