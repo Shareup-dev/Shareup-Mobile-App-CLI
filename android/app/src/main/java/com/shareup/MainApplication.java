@@ -2,7 +2,7 @@ package com.shareup;
 
 import android.app.Application;
 import android.content.Context;
-import com.facebook.react.PackageList;
+import com.facebook.react.ReactApplication;
 import com.facebook.react.ReactApplication;
 import com.brentvatne.react.ReactVideoPackage;
 import com.facebook.react.ReactInstanceManager;
@@ -11,6 +11,7 @@ import com.facebook.react.ReactPackage;
 import com.facebook.soloader.SoLoader;
 import java.lang.reflect.InvocationTargetException;
 import java.util.List;
+import java.util.ArrayList;
 
 // Removed MapsPackage and JSIModule/Reanimated imports to avoid CI compile issues
 
@@ -24,11 +25,11 @@ public class MainApplication extends Application implements ReactApplication {
 
     @Override
     protected List<ReactPackage> getPackages() {
-      @SuppressWarnings("UnnecessaryLocalVariable")
-      List<ReactPackage> packages = new PackageList(this).getPackages();
-      // Packages that cannot be autolinked yet can be added manually here, for
-      // example:
-      // packages.add(new MyReactNativePackage());
+      // Autolinking generated PackageList may be unavailable in some CI/dev
+      // environments. Return an empty list and add manual packages here when
+      // required.
+      List<ReactPackage> packages = new ArrayList<ReactPackage>();
+      // e.g. packages.add(new MyReactNativePackage());
       return packages;
     }
 

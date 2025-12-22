@@ -1,4 +1,12 @@
 {
+  "project": {
+    "android": {
+      "packageName": "com.shareup"
+    }
+  },
+  "dependencies": {}
+}
+{
   "reactNativeVersion": "0.82.1",
   "dependencies": {},
   "project": {
