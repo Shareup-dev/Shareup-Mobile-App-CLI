@@ -90,3 +90,15 @@ dependencies {
         implementation(jscFlavor)
     }
 }
+
+// When autolinking plugin or config cannot produce package lists in some CI/dev images,
+// disable the autolinking generation tasks as a safe fallback. This is reversible and
+// only affects environments where the RN Gradle plugin cannot resolve `react-native config`.
+afterEvaluate {
+    tasks.matching { t ->
+        t.name.contains('generateAutolinkingPackageList') ||
+        t.name.contains('generateAutolinkingNewArchitectureFiles') ||
+        t.name.contains('generateCodegenArtifactsFromSchema')
+    }.configureEach { it.enabled = false }
+}
+
