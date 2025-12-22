@@ -253,7 +253,7 @@ grep -r "from.*Contexts/authContext" app/ --include="*.js" | wc -l
 
 #### 7. **Custom Components** 🛠️
 
-- [ ] `CustomImageSlider` kullanılıyor mu? (react-native-image-slider-box yerine)
+- [x] `CustomImageSlider` kullanılıyor (react-native-image-slider-box yerine)
 - [ ] `BetterImage.tsx` optimize edilmiş mi?
 - [ ] `Materials/Text/` TypeScript componentleri kullanılıyor mu?
 

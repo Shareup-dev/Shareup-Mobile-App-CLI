@@ -214,7 +214,7 @@ Verify that all ShareUp.qa components have been fully migrated to ShareUpTime.co
 
 - ✅ `backendless` - Replaced with direct API
 - ✅ `react-native-snap-carousel` - Security fix
-- ✅ `react-native-image-slider-box` - Security fix
+- ✅ `react-native-image-slider-box` - Security fix (removed; replaced by `CustomImageSlider`)
 - ✅ `react-input-emoji` - Security fix
 
 #### Replaced With
