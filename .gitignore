@@ -58,6 +58,9 @@ buck-out/
 # CocoaPods
 /ios/Pods/
 
+# Ignore local Android SDK properties (keep template in repo)
+android/local.properties
+
 # Security - Keystore passwords and backups
 security/
 
