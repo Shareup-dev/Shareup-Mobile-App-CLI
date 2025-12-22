@@ -91,3 +91,7 @@ migration-report.json
 
 # Android link assets
 android/link-assets-manifest.json
+
+# Ignore CMake/build artifacts
+android/app/.cxx/
+cleanup/
