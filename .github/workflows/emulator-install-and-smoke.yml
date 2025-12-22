@@ -11,6 +11,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Cleanup workspace
+        run: |
+          echo "Removing cached native build artifacts and cleanup folder"
+          rm -rf android/app/.cxx android/.gradle cleanup || true
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
