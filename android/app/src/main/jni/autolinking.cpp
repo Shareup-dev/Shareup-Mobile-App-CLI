@@ -1,3 +1,9 @@
+// Minimal autolinking implementation shim
+#include "autolinking.h"
+
+extern "C" {
+  void autolinking_noop() {}
+}
 // Persistent autolinking shim implementation placed in app/src so it's available
 // for native builds even after `gradle clean`.
 #include "autolinking.h"

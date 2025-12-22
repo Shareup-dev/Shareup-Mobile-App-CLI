@@ -15,7 +15,9 @@ class MainApplication : Application(), ReactApplication {
   private val defaultHost: ReactHost by lazy {
     getDefaultReactHost(
       context = applicationContext,
-      packageList = listOf()
+      packageList = listOf<ReactPackage>(),
+      isHermesEnabled = false,
+      useDevSupport = true
     )
   }
 
@@ -25,7 +27,7 @@ class MainApplication : Application(), ReactApplication {
   // Provide the legacy ReactNativeHost expected by some APIs.
   override val reactNativeHost: ReactNativeHost = object : ReactNativeHost(this) {
     override fun getUseDeveloperSupport(): Boolean = true
-    override fun getPackages(): List<ReactPackage> = listOf()
+    override fun getPackages(): List<ReactPackage> = listOf<ReactPackage>()
     override fun getJSMainModuleName(): String = "index"
   }
 

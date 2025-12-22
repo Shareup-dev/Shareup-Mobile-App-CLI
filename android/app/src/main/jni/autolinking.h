@@ -1,3 +1,11 @@
+// Minimal autolinking shim to satisfy native includes in environments
+// where codegen/autolinking artifacts are not generated.
+#pragma once
+
+// Provide minimal declarations used by RN native code that includes <autolinking.h>
+extern "C" {
+  void autolinking_noop();
+}
 // Persistent autolinking shim placed in app/src to survive gradle clean.
 #pragma once
 
