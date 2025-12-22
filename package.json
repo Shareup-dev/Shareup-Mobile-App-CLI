@@ -117,6 +117,7 @@
     "typescript": "^5.7.2"
   },
   "overrides": {
-    "glob": ">=11.1.0"
+    "glob": ">=11.1.0",
+    "node-fetch": "2.6.7"
   }
 }
