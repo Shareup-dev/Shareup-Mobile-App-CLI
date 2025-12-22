@@ -1,0 +1,8 @@
+## Android SDK local properties template
+# Copy this file to `android/local.properties` and set the `sdk.dir` to your Android SDK path.
+# Example (Linux/macOS):
+# sdk.dir=/home/username/Android/Sdk
+# Example (Windows):
+# sdk.dir=C:\\Users\\username\\AppData\\Local\\Android\\Sdk
+
+# If you prefer environment variables, set `ANDROID_HOME` or `ANDROID_SDK_ROOT` in your shell/profile.
