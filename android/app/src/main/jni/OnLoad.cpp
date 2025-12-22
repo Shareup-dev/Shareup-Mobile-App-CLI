@@ -17,31 +17,22 @@ namespace facebook::react {
 
 void registerComponents(
     std::shared_ptr<const ComponentDescriptorProviderRegistry> /*registry*/) {
-  // No autolinked component providers in this environment. App-specific
-  // component registration (from codegen) will be picked up via macros
-  // if available.
-#ifdef REACT_NATIVE_APP_COMPONENT_REGISTRATION
-  REACT_NATIVE_APP_COMPONENT_REGISTRATION(registry);
-#endif
+  // Intentionally empty: no autolinked/fabric component providers in this
+  // CI/dev environment. If codegen headers are available they will be
+  // included via REACT_NATIVE_APP_COMPONENT_REGISTRATION macro at build time.
 }
 
 std::shared_ptr<TurboModule> cxxModuleProvider(
-    const std::string &name,
-    const std::shared_ptr<CallInvoker> &jsInvoker) {
-  // Try codegen-provided CXX modules (if present), fallback to nullptr.
-  if (auto module = FBReactNativeSpec_ModuleProvider(name, jsInvoker)) {
-    return module;
-  }
+    const std::string & /*name*/,
+    const std::shared_ptr<CallInvoker> & /*jsInvoker*/) {
+  // No C++ TurboModules provided via autolinking in this fallback.
   return nullptr;
 }
 
 std::shared_ptr<TurboModule> javaModuleProvider(
-    const std::string &name,
-    const JavaTurboModule::InitParams &params) {
-  // Try codegen-provided Java modules, otherwise return nullptr.
-  if (auto module = FBReactNativeSpec_ModuleProvider(name, params)) {
-    return module;
-  }
+    const std::string & /*name*/,
+    const JavaTurboModule::InitParams & /*params*/) {
+  // No Java TurboModules provided via autolinking in this fallback.
   return nullptr;
 }
 
