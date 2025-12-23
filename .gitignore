@@ -100,3 +100,11 @@ cleanup/
 /android/app/build/
 /android/.gradle/
 /node_modules/react-native.orig/
+
+# Local sensitive/config files
+/android/gradle.properties
+/android/gradle.properties.bak
+ios/.xcode.env
+/scripts/generate-keystore-passwords.sh
+/scripts/set-local-keystore.sh
+.env.example
