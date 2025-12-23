@@ -95,3 +95,8 @@ android/link-assets-manifest.json
 # Ignore CMake/build artifacts
 android/app/.cxx/
 cleanup/
+
+# Added by Copilot cleanup: ensure build artifacts and leftover react-native.orig ignored
+/android/app/build/
+/android/.gradle/
+/node_modules/react-native.orig/
