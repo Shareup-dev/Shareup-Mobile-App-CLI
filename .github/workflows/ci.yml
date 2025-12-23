@@ -12,12 +12,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Cleanup workspace
+        run: |
+          echo "Removing cached native build artifacts and cleanup folder"
+          rm -rf android/app/.cxx android/.gradle cleanup || true
       - name: Use Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
       - name: Install dependencies
         run: yarn install --frozen-lockfile
+      - name: Apply patch-package patches
+        run: |
+          if [ -d ./patches ]; then
+            npx patch-package || true
+          fi
       - name: Patch react-native jest mock (CI workaround)
         run: |
           if [ -d node_modules/react-native/jest ]; then
@@ -54,6 +63,10 @@ jobs:
       JAVA_HOME: /usr/lib/jvm/java-11-openjdk-amd64
     steps:
       - uses: actions/checkout@v4
+      - name: Cleanup workspace
+        run: |
+          echo "Removing cached native build artifacts and cleanup folder"
+          rm -rf android/app/.cxx android/.gradle cleanup || true
       - name: Set up JDK
         uses: actions/setup-java@v4
         with:
@@ -65,6 +78,11 @@ jobs:
           node-version: '20'
       - name: Install dependencies
         run: yarn install --frozen-lockfile
+      - name: Apply patch-package patches
+        run: |
+          if [ -d ./patches ]; then
+            npx patch-package || true
+          fi
       - name: Build Android
         run: |
           cd android
@@ -81,6 +99,10 @@ jobs:
     needs: lint-and-test
     steps:
       - uses: actions/checkout@v4
+      - name: Cleanup workspace
+        run: |
+          echo "Removing cached native build artifacts and cleanup folder"
+          rm -rf android/app/.cxx android/.gradle cleanup || true
       - name: Use Node.js
         uses: actions/setup-node@v4
         with:
@@ -93,6 +115,11 @@ jobs:
           yarn install --frozen-lockfile
           cd ios
           pod install --repo-update
+      - name: Apply patch-package patches
+        run: |
+          if [ -d ./patches ]; then
+            npx patch-package || true
+          fi
       - name: Build iOS
         run: |
           cd ios
@@ -110,6 +137,10 @@ jobs:
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
+      - name: Cleanup workspace
+        run: |
+          echo "Removing cached native build artifacts and cleanup folder"
+          rm -rf android/app/.cxx android/.gradle cleanup || true
       - name: Use Node.js
         uses: actions/setup-node@v4
         with:
@@ -121,6 +152,11 @@ jobs:
           java-version: '11'
       - name: Install dependencies
         run: yarn install --frozen-lockfile
+      - name: Apply patch-package patches
+        run: |
+          if [ -d ./patches ]; then
+            npx patch-package || true
+          fi
       - name: Build Android debug APK
         run: |
           cd android

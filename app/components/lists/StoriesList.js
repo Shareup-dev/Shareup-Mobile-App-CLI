@@ -4,7 +4,7 @@ import {useFocusEffect} from '@react-navigation/native';
 import React, {useCallback, useContext, useEffect, useState} from 'react';
 import {FlatList, View, StyleSheet} from 'react-native';
 import {useDispatch, useSelector} from 'react-redux';
-import AuthContext from '../../Contexts/authContext';
+import AuthContext from '../../contexts/authContext';
 import {storiesAction} from '../../redux/stories';
 import storiesService from '../../services/story.service';
 import CreateStoryCard from './CreateStoryCard';

@@ -16,7 +16,7 @@ import {Header, HeaderTitle} from '../components/headers';
 import Icon from '../components/Icon';
 import UserService from '../services/user.service';
 import routes from '../navigation/routes';
-import authContext from '../Contexts/authContext';
+import authContext from '../contexts/authContext';
 import defaultStyles from '../config/GlobalStyles';
 //import FriendService from '../services/FriendService';
 import ListHeader from '../components/lists/ListHeader';

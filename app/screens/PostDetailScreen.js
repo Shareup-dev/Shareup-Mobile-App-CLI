@@ -18,11 +18,12 @@ import colors from '../config/colors';
 import Icon from '../components/Icon';
 import routes from '../navigation/routes';
 import {useFocusEffect} from '@react-navigation/native';
-import authContext from '../Contexts/authContext';
+import authContext from '../contexts/authContext';
 import postService from '../services/post.service';
 import CommentsScreen from './CommentsScreen';
 import ImageView from 'react-native-image-viewing';
-import {SliderBox} from 'react-native-image-slider-box';
+import Carousel from 'react-native-reanimated-carousel';
+import {Dimensions} from 'react-native';
 import Separator from '../components/Separator';
 import PostOptionDrawer from '../components/drawers/PostOptionsDrawer';
 import SwapActionContainer from '../components/posts/SwapActionContainer';
@@ -252,18 +253,25 @@ export default function PostDetailScreen({navigation, route}) {
         )}
 
         {images?.length !== 0 && (
-          <SliderBox
-            images={images}
-            ImageComponentStyle={styles.image}
-            imageLoadingColor={colors.iondigoDye}
-            // parentWidth={sliderWidth / 1.04}
-            onCurrentImagePressed={index => {
-              setCurrentImage(images[index]);
-              setImageViewerVisible(true);
-            }}
-          />
-
-          // <Image source={{ uri: images[0] }} style={styles.image} />
+          <View style={{width: '100%', alignItems: 'center', marginTop: 20}}>
+            <Carousel
+              loop={false}
+              width={Dimensions.get('window').width * 0.99}
+              height={300}
+              data={images}
+              renderItem={({item, index}) => (
+                <TouchableOpacity
+                  key={String(index)}
+                  onPress={() => {
+                    setCurrentImage(item);
+                    setImageViewerVisible(true);
+                  }}
+                >
+                  <Image source={{uri: item}} style={styles.image} />
+                </TouchableOpacity>
+              )}
+            />
+          </View>
         )}
         {(postData.allPostsType === constants.postTypes.SWAP ||
           postData.allPostsType === constants.postTypes.HANG_SHARE) && (

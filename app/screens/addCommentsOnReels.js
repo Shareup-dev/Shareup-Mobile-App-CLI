@@ -12,7 +12,7 @@ import {
   TextInput,
   Alert,
 } from 'react-native';
-import AuthContext from '../Contexts/authContext';
+import AuthContext from '../contexts/authContext';
 import CommentTextField from '../components/comments/CommentTextField';
 import {HeaderWithBackArrow} from '../components/headers';
 import moment from 'moment';

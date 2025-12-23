@@ -9,7 +9,7 @@ import colors from '../config/colors';
 import {HeaderButton, HeaderWithBackArrow} from '../components/headers';
 import {Checkbox} from 'react-native-paper';
 import UserService from '../services/user.service';
-import authContext from '../Contexts/authContext';
+import authContext from '../contexts/authContext';
 import {postDataSliceAction} from '../redux/postDataSlice';
 import {useDispatch, useSelector} from 'react-redux';
 

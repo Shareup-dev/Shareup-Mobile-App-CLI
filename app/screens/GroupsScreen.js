@@ -18,7 +18,7 @@ import Text from '../components/Text';
 import colors from '../config/colors';
 import {HeaderWithBackArrow} from '../components/headers';
 import routes from '../navigation/routes';
-import authContext from '../Contexts/authContext';
+import authContext from '../contexts/authContext';
 import groupService from '../services/group.service';
 import {useFocusEffect} from '@react-navigation/native';
 import constants from '../config/constants';

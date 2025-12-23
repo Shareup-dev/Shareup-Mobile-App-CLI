@@ -1,12 +1,12 @@
 module.exports = {
   presets: ['module:metro-react-native-babel-preset'],
   plugins: [
+    '@babel/plugin-transform-flow-strip-types',
     '@babel/plugin-transform-export-namespace-from',
     '@babel/plugin-proposal-class-properties',
     '@babel/plugin-proposal-private-methods',
     '@babel/plugin-proposal-optional-chaining',
     '@babel/plugin-proposal-nullish-coalescing-operator',
-    'react-native-reanimated/plugin',
   ],
   env: {
     production: {
@@ -36,11 +36,7 @@ module.exports.overrides.push(
   },
   {
     test: /node_modules\/react-native\/.*/,
-    // Ensure node_modules react-native files with Flow/TypeScript mixes are
-    // transformed correctly during tests. Include the metro preset so React
-    // Native internals (Flow syntax) are parsed, and also include the
-    // TypeScript preset to accept any TS-specific syntax used in some files.
-    presets: ['module:metro-react-native-babel-preset', '@babel/preset-typescript'],
+    presets: ['module:metro-react-native-babel-preset'],
     plugins: ['@babel/plugin-transform-flow-strip-types'],
   }
 );

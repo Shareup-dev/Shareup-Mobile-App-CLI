@@ -10,7 +10,7 @@ import {
   Alert,
   FlatList,
 } from 'react-native';
-import AuthContext from '../Contexts/authContext';
+import AuthContext from '../contexts/authContext';
 import {HeaderWithBackArrow} from '../components/headers';
 import Icon from '../components/Icon';
 import routes from '../navigation/routes';

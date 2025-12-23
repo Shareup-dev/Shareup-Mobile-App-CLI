@@ -15,7 +15,7 @@ import constants from '../config/constants';
 import routes from '../navigation/routes';
 import Icon from '../components/Icon';
 import React, {useState, useContext} from 'react';
-import authContext from '../Contexts/authContext';
+import authContext from '../contexts/authContext';
 import orderService from '../services/order.service';
 
 const Checkout = ({navigation, route}) => {

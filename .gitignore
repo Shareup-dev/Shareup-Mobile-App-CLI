@@ -58,6 +58,9 @@ buck-out/
 # CocoaPods
 /ios/Pods/
 
+# Ignore local Android SDK properties (keep template in repo)
+android/local.properties
+
 # Security - Keystore passwords and backups
 security/
 
@@ -76,3 +79,32 @@ android/app/*.keystore
 android/app/src/main/assets/*.bundle
 # Ignore CI artifact folders
 artifacts_*/
+
+# Cleanup and temporary reports (keep only core docs in root)
+CLEANUP_REPORT.md
+CLEAN_RN_*.md
+FINAL_ANALYSIS_REPORT.md
+FINAL_CLEANUP_SUMMARY.md
+FINAL_PRODUCTION_AUDIT_REPORT_*.md
+release_notes.md
+migration-report.json
+
+# Android link assets
+android/link-assets-manifest.json
+
+# Ignore CMake/build artifacts
+android/app/.cxx/
+cleanup/
+
+# Added by Copilot cleanup: ensure build artifacts and leftover react-native.orig ignored
+/android/app/build/
+/android/.gradle/
+/node_modules/react-native.orig/
+
+# Local sensitive/config files
+/android/gradle.properties
+/android/gradle.properties.bak
+ios/.xcode.env
+/scripts/generate-keystore-passwords.sh
+/scripts/set-local-keystore.sh
+.env.example
