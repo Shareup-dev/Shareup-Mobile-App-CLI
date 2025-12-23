@@ -484,7 +484,7 @@ import EmptyStoryCard from '../components/EmptyCards/EmptyStoryCard';
 
 ### Kullanım
 
-`react-native-image-slider-box` yerine kullanılabilir (güvenli alternatif).
+`react-native-image-slider-box` yerine kullanılabilir (güvenli alternatif). NOTE: This repository removed `react-native-image-slider-box` and uses `CustomImageSlider` instead.
 
 **Sonuç:** Modern slider çözümü hazır! 🎨
 

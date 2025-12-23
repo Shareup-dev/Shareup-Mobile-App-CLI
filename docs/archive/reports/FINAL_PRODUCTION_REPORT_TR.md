@@ -73,7 +73,7 @@ ShareUp Mobile App, 4 yıllık geliştirme sürecinden sonra **tamamen modernize
 
 #### Sonra (0 Zafiyet) ✅
 
-- **Kaldırılan paketler**: backendless, react-native-snap-carousel, react-native-image-slider-box, react-input-emoji
+- **Kaldırılan paketler**: backendless, react-native-snap-carousel, react-native-image-slider-box (replaced by CustomImageSlider), react-input-emoji
 - **Güncellenen paketler**: 50+ package
 - **Yeni paketler**: react-native-reanimated-carousel 3.5.1
 - **Bundle size**: -1MB

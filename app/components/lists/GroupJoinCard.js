@@ -13,7 +13,7 @@ import colors from '../../config/colors';
 import defaultStyle from '../../config/GlobalStyles';
 import routes from '../../navigation/routes';
 import GroupService from '../../services/group.service';
-import AuthContext from '../../Contexts/authContext';
+import AuthContext from '../../contexts/authContext';
 
 const resizeRatio = 0.7;
 export default function GroupJoinCard({item, navigation}) {

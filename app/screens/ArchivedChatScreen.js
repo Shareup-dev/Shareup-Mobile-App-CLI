@@ -6,7 +6,7 @@ import {View, FlatList, StyleSheet, Text, TouchableOpacity} from 'react-native';
 import {HeaderWithBackArrow} from '../components/headers';
 import Icon from '../components/Icon';
 import ChatListItem from '../components/messages/ChatListItem';
-import AuthContext from '../Contexts/authContext';
+import AuthContext from '../contexts/authContext';
 import routes from '../navigation/routes';
 import chatService from '../services/chat.service';
 

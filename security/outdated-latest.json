@@ -1,9 +1,0 @@
-{
-  "react-native-modal": {
-    "current": "13.0.2",
-    "wanted": "13.0.2",
-    "latest": "14.0.0-rc.1",
-    "dependent": "Shareup-Mobile-App-CLI",
-    "location": "/workspaces/Shareup-Mobile-App-CLI/node_modules/react-native-modal"
-  }
-}

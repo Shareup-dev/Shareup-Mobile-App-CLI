@@ -12,7 +12,7 @@ import {
 } from 'react-native';
 
 import {Header, HeaderTitle} from '../components/headers';
-import authContext from '../Contexts/authContext';
+import authContext from '../contexts/authContext';
 import UserService from '../services/user.service';
 import defaultStyles from '../config/GlobalStyles';
 //import FriendService from '../services/FriendService';
