@@ -34,6 +34,11 @@ jobs:
           java-version: ${{ env.JAVA_VERSION }}
           distribution: temurin
 
+      - name: Export JAVA_HOME (ensure Java 17 is used)
+        run: |
+          echo "JAVA_HOME=$(dirname $(dirname $(readlink -f $(which java))))" >> $GITHUB_ENV
+          java -version
+
       - name: Install dependencies
         working-directory: ./
         run: |

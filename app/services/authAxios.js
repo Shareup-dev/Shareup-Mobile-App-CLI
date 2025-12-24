@@ -9,32 +9,32 @@ const isMock = !settings.apiUrl || settings.mockMode;
 const makeMockClient = () => {
   const client = {
     interceptors: {
-      request: { use: () => {} },
-      response: { use: () => {} },
+      request: {use: () => {}},
+      response: {use: () => {}},
     },
     get: async (_url, _opts) => {
       void _url;
       void _opts;
-      return Promise.resolve({ data: null });
+      return Promise.resolve({data: null});
     },
     post: async (_url, _body, _opts) => {
       void _url;
       void _body;
       void _opts;
-      return Promise.resolve({ data: null });
+      return Promise.resolve({data: null});
     },
     put: async (_url, _body, _opts) => {
       void _url;
       void _body;
       void _opts;
-      return Promise.resolve({ data: null });
+      return Promise.resolve({data: null});
     },
     delete: async (_url, _opts) => {
       void _url;
       void _opts;
-      return Promise.resolve({ data: null });
+      return Promise.resolve({data: null});
     },
-    request: async () => Promise.resolve({ data: null }),
+    request: async () => Promise.resolve({data: null}),
   };
   return client;
 };

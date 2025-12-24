@@ -41,5 +41,5 @@ export default function useAnimatedKeyboardEvent(initialValue, finalValue) {
     };
   }, [keyboardWillShow, keyboardWillHide]);
 
-  return {currentValue: currentValue.current};
+  return {getCurrentValue: () => currentValue.current};
 }

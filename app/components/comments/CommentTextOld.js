@@ -25,7 +25,7 @@ export default function CommentText({
 }) {
   const [showMoreButton, setShowMoreButton] = useState(false);
   const [textShown, setTextShown] = useState(false);
-  const [numLines, setNumLines] = useState(undefined);
+  const [numLines, setNumLines] = useState(textShown ? undefined : 3);
   const [newComment, setNewComment] = useState(comment.content);
   // const dispatch = useDispatch();
   // const updatedComment = useSelector(state => state.commentsSlice);
@@ -34,9 +34,7 @@ export default function CommentText({
     setTextShown(!textShown);
   };
 
-  useEffect(() => {
-    setNumLines(textShown ? undefined : 3);
-  }, [textShown]);
+  // numLines initialized from `textShown`; onTextLayout will adjust as needed
 
   const editCommentHandler = cid => {
     if (isReply) {

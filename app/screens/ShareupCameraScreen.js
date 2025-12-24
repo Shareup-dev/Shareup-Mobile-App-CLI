@@ -17,38 +17,36 @@ import routes from '../navigation/routes';
 import {postDataSliceAction} from '../redux/postDataSlice';
 
 export default function ShareupCameraScreen({navigation, route}) {
-  let cameraRef;
+  const cameraRef = useRef(null);
   const postType = route.params;
 
   const dispatch = useDispatch();
   const [mode, setMode] = useState('photo');
   const [cameraType, setCameraType] = useState('back');
   const [capturing] = useState(false);
+  // eslint-disable-next-line react-hooks/refs
   const scale = useRef(new Animated.Value(0)).current;
 
   // let pauseTime;
 
   async function onCapture() {
     if (mode === 'photo') {
-      await cameraRef
-        .takePictureAsync({
+      try {
+        const res = await cameraRef.current.takePictureAsync({
           skipProcessing: true,
           quality: 0.5,
-        })
-        .then(res => {
-          const uris = [res].map(item => {
-            return item.uri;
-          });
-
-          dispatch(postDataSliceAction.setImages(uris));
-
-          navigation.navigate(routes.ADD_POST, {
-            postType: postType,
-          });
-        })
-        .catch(error => {
-          console.error(error);
         });
+
+        const uris = [res].map(item => item.uri);
+
+        dispatch(postDataSliceAction.setImages(uris));
+
+        navigation.navigate(routes.ADD_POST, {
+          postType: postType,
+        });
+      } catch (error) {
+        console.error(error);
+      }
     }
   }
 
@@ -107,7 +105,7 @@ export default function ShareupCameraScreen({navigation, route}) {
         ratio={'16:9'}
         captureAudio={true}
         ref={ref => {
-          cameraRef = ref;
+          cameraRef.current = ref;
         }}
         type={cameraType}
       >

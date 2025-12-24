@@ -10,16 +10,17 @@ import hangShareService from '../../services/hangShare.service';
 // import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function GiftDrawer({isVisible, setIsVisible, onPress}) {
+  function getGifsForHang() {
+    hangShareService.getAllGiftsForHang().then(res => {
+      //setListItems(res.data)
+    });
+  }
+
   useFocusEffect(
     useCallback(() => {
       getGifsForHang();
     }, []),
   );
-  const getGifsForHang = () => {
-    hangShareService.getAllGiftsForHang().then(res => {
-      //setListItems(res.data)
-    });
-  };
   // const [listItems1, setListItems] = useState([])
   const listItems = [
     {
