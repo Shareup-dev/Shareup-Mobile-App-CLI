@@ -32,6 +32,107 @@ import Tab from '../buttons/Tab';
 import {ReactionBar, TopReactions} from '../Reactions';
 import BetterImage from '../betterImage/BetterImage';
 
+function HeaderComponentTop({
+  postData,
+  navigation,
+  userData,
+  listOfReactions,
+  date,
+  actionsTabSizeRatio,
+  styles,
+  defaultStyles,
+  navigateToShare,
+}) {
+  return (
+    <>
+      <View
+        style={{
+          paddingTop: 10,
+          paddingHorizontal: 15,
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+        }}
+      >
+        <View style={styles.userInfo}>
+          <TouchableOpacity
+            onPress={() =>
+              postData.userdata?.id === userData.id
+                ? navigation.navigate(routes.USER_PROFILE, {
+                    user: postData.userdata,
+                  })
+                : navigation.navigate(routes.FRIEND_PROFILE, {
+                    user: postData.userdata,
+                  })
+            }
+          >
+            <Image
+              source={{
+                uri: postData.userdata.profilePicturePath,
+              }}
+              style={styles.profilePicture}
+            />
+          </TouchableOpacity>
+
+          <View style={styles.userNameContainer}>
+            <TouchableOpacity>
+              <Title style={styles.userName}>{postData.userdata.firstName}</Title>
+            </TouchableOpacity>
+
+            <Texts light>{date}</Texts>
+          </View>
+        </View>
+        <View style={styles.actionsContainer}>
+          <Tab
+            textFontSize={17}
+            iconType="FontAwesome5"
+            title={
+              <TopReactions
+                reactionsList={listOfReactions}
+                emojiSize={10}
+                overlayColor={colors.mediumGray}
+                allowNagativeVal={true}
+              />
+            }
+            sizeRatio={actionsTabSizeRatio}
+            style={[styles.actionTab]}
+            color={colors.mediumGray}
+            fontColor={colors.white}
+          />
+
+          <Tab
+            title={`${postData.numberOfComments}`}
+            onPress={() =>
+              navigation.navigate(routes.COMMENTS, {
+                postId: postData.id,
+                userId: postData.userdata.id,
+                postType: postData.allPostsType,
+              })
+            }
+            iconName="comment"
+            iconType="Octicons"
+            sizeRatio={actionsTabSizeRatio}
+            style={styles.actionTab}
+            color={colors.mediumGray}
+            fontColor={colors.white}
+          />
+
+          <Tab
+            title={`${postData.numberOfshares}`}
+            iconImage={require('../../assets/icons/share-icon.png')}
+            sizeRatio={actionsTabSizeRatio}
+            style={styles.actionTab}
+            color={colors.mediumGray}
+            onPress={navigateToShare}
+            fontColor={colors.white}
+            iconSize={10}
+          />
+        </View>
+      </View>
+    </>
+  );
+}
+
 export default function SharedPostCard(props) {
   const {postData, navigation, user, ...rest} = props;
   const dispatch = useDispatch();
@@ -187,92 +288,7 @@ export default function SharedPostCard(props) {
     navigation.navigate(routes.SHARE_LIST, {
       postData,
     });
-  const HeaderComponent = () => {
-    return (
-      <>
-        <View
-          style={{
-            paddingTop: 10,
-            paddingHorizontal: 15,
-            flexDirection: 'row',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-          }}
-        >
-          <View style={styles.userInfo}>
-            <TouchableOpacity
-              onPress={() =>
-                postData.userdata?.id === userData.id
-                  ? navigation.navigate(routes.USER_PROFILE, {
-                      user: postData.userdata,
-                    })
-                  : navigation.navigate(routes.FRIEND_PROFILE, {
-                      user: postData.userdata,
-                    })
-              }
-            >
-              <Image
-                source={{
-                  uri: postData.userdata.profilePicturePath,
-                }}
-                style={styles.profilePicture}
-              />
-            </TouchableOpacity>
-
-            <View style={styles.userNameContainer}>
-              <TouchableOpacity>
-                <Title style={styles.userName}>
-                  {postData.userdata.firstName}
-                </Title>
-              </TouchableOpacity>
-
-              <Texts light>{date}</Texts>
-            </View>
-          </View>
-          <View style={styles.actionsContainer}>
-            <Tab
-              textFontSize={17}
-              iconType="FontAwesome5"
-              title={
-                <TopReactions
-                  reactionsList={listOfReactions}
-                  emojiSize={10}
-                  overlayColor={colors.mediumGray}
-                  allowNagativeVal={true}
-                />
-              }
-              sizeRatio={actionsTabSizeRatio}
-              style={[styles.actionTab]}
-              color={colors.mediumGray}
-              fontColor={colors.white}
-            />
-
-            <Tab
-              title={`${postData.numberOfComments}`}
-              onPress={navigateToComments}
-              iconName="comment"
-              iconType="Octicons"
-              sizeRatio={actionsTabSizeRatio}
-              style={styles.actionTab}
-              color={colors.mediumGray}
-              fontColor={colors.white}
-            />
-
-            <Tab
-              title={`${postData.numberOfshares}`}
-              iconImage={require('../../assets/icons/share-icon.png')}
-              sizeRatio={actionsTabSizeRatio}
-              style={styles.actionTab}
-              color={colors.mediumGray}
-              onPress={navigateToShare}
-              fontColor={colors.white}
-              iconSize={10}
-            />
-          </View>
-        </View>
-      </>
-    );
-  };
+  
 
   const renderCard = item => {
     switch (item.post.allPostsType) {
@@ -316,7 +332,18 @@ export default function SharedPostCard(props) {
 
   return (
     <View style={[styles.card, defaultStyles.cardBorder]}>
-      <HeaderComponent />
+      <HeaderComponentTop
+        postData={postData}
+        navigation={navigation}
+        userData={userData}
+        listOfReactions={listOfReactions}
+        date={date}
+        actionsTabSizeRatio={actionsTabSizeRatio}
+        styles={styles}
+        defaultStyles={defaultStyles}
+        navigateToComments={navigateToComments}
+        navigateToShare={navigateToShare}
+      />
 
       {postData.post ? (
         <View>{renderCard(postData)}</View>

@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, {useState} from 'react';
 import {View, StyleSheet, Text, FlatList} from 'react-native';
 import DownModal from './DownModal';
 import {HeaderButton} from '../headers';
@@ -25,9 +25,7 @@ export default function RadioOptionDrawer({
     setAllowSubmit(true);
   };
 
-  useEffect(() => {
-    setAllowSubmit(false);
-  }, []);
+  // allowSubmit default is false; no need to set it in an effect
 
   return (
     <DownModal isVisible={isVisible} setIsVisible={setIsVisible}>

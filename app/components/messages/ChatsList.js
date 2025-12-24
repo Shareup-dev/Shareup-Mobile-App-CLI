@@ -6,8 +6,8 @@ import ChatListItem from './ChatListItem';
 import EmptyNotice from './EmptyNotice';
 import ListWrapper from './ListWrapper';
 
-export default function ChatsList({navigation, loading, chats}) {
-  const ArchivedChatComponent = () => (
+function ArchivedChatComponent({navigation}) {
+  return (
     <TouchableOpacity
       onPress={() => navigation.navigate(routes.ARCHIVED_CHAT)}
       style={{
@@ -19,7 +19,9 @@ export default function ChatsList({navigation, loading, chats}) {
       </Text>
     </TouchableOpacity>
   );
+}
 
+export default function ChatsList({navigation, loading, chats}) {
   return (
     <ListWrapper loading={loading}>
       <FlatList
@@ -27,7 +29,7 @@ export default function ChatsList({navigation, loading, chats}) {
         keyExtractor={item => item.id.toString()}
         refreshing={loading}
         ListEmptyComponent={<EmptyNotice navigation={navigation} />}
-        ListFooterComponent={<ArchivedChatComponent />}
+        ListFooterComponent={<ArchivedChatComponent navigation={navigation} />}
         renderItem={({item}) => (
           <ChatListItem
             item={item}
