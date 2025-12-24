@@ -76,7 +76,9 @@ function HeaderComponentTop({
 
           <View style={styles.userNameContainer}>
             <TouchableOpacity>
-              <Title style={styles.userName}>{postData.userdata.firstName}</Title>
+              <Title style={styles.userName}>
+                {postData.userdata.firstName}
+              </Title>
             </TouchableOpacity>
 
             <Texts light>{date}</Texts>
@@ -288,7 +290,6 @@ export default function SharedPostCard(props) {
     navigation.navigate(routes.SHARE_LIST, {
       postData,
     });
-  
 
   const renderCard = item => {
     switch (item.post.allPostsType) {

@@ -146,8 +146,6 @@ export default function ProfileTop({
       .catch(e => console.error(e.message));
   };
 
-  
-
   return (
     <View style={styles.container}>
       <View style={styles.padding}>

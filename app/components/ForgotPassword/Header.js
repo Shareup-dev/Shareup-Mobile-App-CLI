@@ -1,8 +1,8 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import {View, Text, StyleSheet} from 'react-native';
 
 // Minimal Header stub for ForgotPassword flow
-export default function Header({ title = 'Forgot Password' }) {
+export default function Header({title = 'Forgot Password'}) {
   return (
     <View style={styles.container}>
       <Text style={styles.text}>{title}</Text>
