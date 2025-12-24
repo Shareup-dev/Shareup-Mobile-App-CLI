@@ -77,6 +77,8 @@ android/app/*.keystore
 /android/build/
 /build/
 android/app/src/main/assets/*.bundle
+android/app/src/main/assets/*.js
+android/app/src/main/assets/*.map
 # Ignore CI artifact folders
 artifacts_*/
 
