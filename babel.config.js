@@ -34,8 +34,8 @@ module.exports.overrides.push(
   },
   {
     test: /node_modules\/react-native\/.*/,
-    // Ensure TypeScript/flow code inside react-native is transpiled
-    presets: ['@babel/preset-typescript', 'module:metro-react-native-babel-preset'],
+    // Ensure react-native sources use the official React Native preset
+    presets: ['@react-native/babel-preset'],
     plugins: ['@babel/plugin-transform-flow-strip-types'],
   }
 );
