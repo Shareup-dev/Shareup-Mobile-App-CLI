@@ -1,4 +1,4 @@
-import React, {useState, useEffect, useContext} from 'react';
+import React, {useState, useContext} from 'react';
 import {
   View,
   StyleSheet,
@@ -12,15 +12,12 @@ import AuthContext from '../../contexts/authContext';
 import UserProfilePicture from '../UserProfilePicture';
 
 export default function MessageItem({item, profilePicture}) {
-  const [time, setTime] = useState();
+  const [time] = useState(moment().format('llll'));
   const [showTime, setShowTime] = useState(false);
 
   const {user} = useContext(AuthContext);
 
-  useEffect(() => {
-    const messageTime = moment().format('llll');
-    setTime(messageTime);
-  }, [time]);
+  // initialize time on mount instead of setting state in an effect
 
   const handelShowTime = () => {
     if (showTime) setShowTime(false);

@@ -14,6 +14,79 @@ import {Texts, Title, Header} from '../../Materials/Text';
 
 const profilePictureSize = 70;
 
+function ActionButtonTop({
+  userStatus,
+  sendFriendRequest,
+  acceptRequest,
+  declineRequest,
+  Unfriend,
+  styles,
+}) {
+  switch (userStatus.state) {
+    case 'Unfriend':
+      return (
+        <Tab
+          title="Send Request"
+          color={colors.LightGray}
+          style={styles.editProfileButton}
+          titleStyle={styles.editProfileButtonTitle}
+          onPress={sendFriendRequest}
+        />
+      );
+
+    case 'FriendRequested':
+      return (
+        <Tab
+          title="Cancel Request"
+          color={colors.iondigoDye}
+          style={styles.editProfileButton}
+          titleStyle={[styles.editProfileButtonTitle, {color: '#fff'}]}
+          onPress={declineRequest}
+        />
+      );
+    case 'Friend':
+      return (
+        <Tab
+          title="Unfriend"
+          color={colors.LightGray}
+          style={styles.editProfileButton}
+          titleStyle={styles.editProfileButtonTitle}
+          onPress={Unfriend}
+        />
+      );
+    case 'FriendResponse':
+      return (
+        <View style={{flexDirection: 'row'}}>
+          <Tab
+            title="Accept"
+            color={colors.iondigoDye}
+            style={styles.editProfileButton}
+            titleStyle={[styles.editProfileButtonTitle, {color: '#fff'}]}
+            onPress={Unfriend}
+          />
+          <Tab
+            title="Reject"
+            color={colors.LightGray}
+            style={styles.editProfileButton}
+            titleStyle={styles.editProfileButtonTitle}
+          />
+        </View>
+      );
+
+    default:
+      return (
+        <Tab
+          title={null}
+          disabled={true}
+          color={colors.LightGray}
+          fontColor={colors.LightGray}
+          style={styles.editProfileButton}
+          titleStyle={styles.editProfileButtonTitle}
+        />
+      );
+  }
+}
+
 export default function ProfileTop({
   navigation,
   currentTab,
@@ -73,71 +146,7 @@ export default function ProfileTop({
       .catch(e => console.error(e.message));
   };
 
-  const ActionButton = () => {
-    switch (userStatus.state) {
-      case 'Unfriend':
-        return (
-          <Tab
-            title="Send Request"
-            color={colors.LightGray}
-            style={styles.editProfileButton}
-            titleStyle={styles.editProfileButtonTitle}
-            onPress={sendFriendRequest}
-          />
-        );
-
-      case 'FriendRequested':
-        return (
-          <Tab
-            title="Cancel Request"
-            color={colors.iondigoDye}
-            style={styles.editProfileButton}
-            titleStyle={[styles.editProfileButtonTitle, {color: '#fff'}]}
-            onPress={declineRequest}
-          />
-        );
-      case 'Friend':
-        return (
-          <Tab
-            title="Unfriend"
-            color={colors.LightGray}
-            style={styles.editProfileButton}
-            titleStyle={styles.editProfileButtonTitle}
-            onPress={Unfriend}
-          />
-        );
-      case 'FriendResponse':
-        return (
-          <View style={{flexDirection: 'row'}}>
-            <Tab
-              title="Accept"
-              color={colors.iondigoDye}
-              style={styles.editProfileButton}
-              titleStyle={[styles.editProfileButtonTitle, {color: '#fff'}]}
-              onPress={Unfriend}
-            />
-            <Tab
-              title="Reject"
-              color={colors.LightGray}
-              style={styles.editProfileButton}
-              titleStyle={styles.editProfileButtonTitle}
-            />
-          </View>
-        );
-
-      default:
-        return (
-          <Tab
-            title={null}
-            disabled={true}
-            color={colors.LightGray}
-            fontColor={colors.LightGray}
-            style={styles.editProfileButton}
-            titleStyle={styles.editProfileButtonTitle}
-          />
-        );
-    }
-  };
+  
 
   return (
     <View style={styles.container}>
@@ -250,7 +259,14 @@ export default function ProfileTop({
               onPress={() => navigation.navigate(routes.EDIT_PROFILE)}
             />
           ) : (
-            <ActionButton />
+            <ActionButtonTop
+              userStatus={userStatus}
+              sendFriendRequest={sendFriendRequest}
+              acceptRequest={acceptRequest}
+              declineRequest={declineRequest}
+              Unfriend={Unfriend}
+              styles={styles}
+            />
           )}
         </View>
       </View>
