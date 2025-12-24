@@ -110,3 +110,6 @@ ios/.xcode.env
 /scripts/generate-keystore-passwords.sh
 /scripts/set-local-keystore.sh
 .env.example
+
+# Ignore stray temporary file created accidentally
+--base
