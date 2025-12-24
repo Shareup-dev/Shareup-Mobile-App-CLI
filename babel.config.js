@@ -1,5 +1,5 @@
 module.exports = {
-  presets: ['module:metro-react-native-babel-preset'],
+  presets: ['@react-native/babel-preset'],
   plugins: [
     '@babel/plugin-transform-flow-strip-types',
     '@babel/plugin-transform-export-namespace-from',
@@ -13,7 +13,7 @@ module.exports = {
       plugins: ['@babel/plugin-transform-flow-strip-types'],
     },
     test: {
-      presets: ['module:metro-react-native-babel-preset'],
+      presets: ['@react-native/babel-preset'],
       plugins: ['@babel/plugin-transform-flow-strip-types'],
     },
   },
@@ -36,7 +36,8 @@ module.exports.overrides.push(
   },
   {
     test: /node_modules\/react-native\/.*/,
-    presets: ['module:metro-react-native-babel-preset'],
+    // Ensure TypeScript/flow code inside react-native is transpiled
+    presets: ['@babel/preset-typescript', 'module:metro-react-native-babel-preset'],
     plugins: ['@babel/plugin-transform-flow-strip-types'],
   }
 );
