@@ -3,8 +3,6 @@ module.exports = {
   plugins: [
     '@babel/plugin-transform-flow-strip-types',
     '@babel/plugin-transform-export-namespace-from',
-    '@babel/plugin-proposal-class-properties',
-    '@babel/plugin-proposal-private-methods',
     '@babel/plugin-proposal-optional-chaining',
     '@babel/plugin-proposal-nullish-coalescing-operator',
   ],
