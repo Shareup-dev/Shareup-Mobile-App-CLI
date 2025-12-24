@@ -1,0 +1,101 @@
+name: Android Release APK
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    name: Build Android Release
+    runs-on: ubuntu-latest
+    env:
+      JAVA_HOME: /usr/lib/jvm/java-21-openjdk
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', 'android/gradle/*') }}
+
+      - name: Remove package-lock (avoid local tarball pins)
+        run: |
+          if [ -f package-lock.json ]; then
+            echo "Removing package-lock.json to avoid local tarball pins"
+            rm package-lock.json
+          fi
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            echo "Using package-lock.json -> npm ci"
+            npm ci --legacy-peer-deps
+          else
+            echo "No lockfile found -> npm install"
+            npm install --legacy-peer-deps
+          fi
+
+      - name: Show Node/npm info
+        run: |
+          node --version
+          npm --version
+          echo "Disk usage (top dirs):" && du -sh * | sort -h | head -n 20 || true
+
+      - name: Apply patches
+        run: |
+          # Apply any repository patches (no-op if none)
+          npx patch-package || true
+
+      - name: Apply local patches (shim)
+        run: |
+          chmod +x scripts/apply-local-patches.sh
+          ./scripts/apply-local-patches.sh
+      - name: Transpile react-native internals (CI)
+        run: |
+          echo "Running CI transpile script for react-native..."
+          set -x
+          npm run ci:transpile-rn || echo "ci:transpile-rn exited with non-zero code"
+          set +x
+
+      - name: Debug react-native files
+        run: |
+          RN_INDEX=node_modules/react-native/Libraries/Components/ActivityIndicator/ActivityIndicator.js
+          echo "ActivityIndicator exists:" $(test -f "$RN_INDEX" && echo yes || echo no)
+          if [ -f "$RN_INDEX" ]; then echo "--- head of ActivityIndicator.js ---"; head -n 120 "$RN_INDEX"; fi || true
+      - name: Ensure gradlew is executable
+        run: chmod +x android/gradlew
+
+      - name: Apply patches
+        run: npx patch-package
+
+      - name: Build Android Release
+        working-directory: android
+        run: |
+          # Ensure autolinking JSON exists where the RN Gradle plugin expects it
+          mkdir -p build/generated/autolinking
+          if [ -f autolinking.json ]; then
+            cp autolinking.json build/generated/autolinking/autolinking.json
+          fi
+          ./gradlew assembleRelease --no-daemon
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-release-apk
+          path: android/app/build/outputs/apk/release/*.apk

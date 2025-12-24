@@ -1,6 +1,6 @@
 /* eslint-disable no-unused-vars */
 import {Dimensions, FlatList, StyleSheet, Text, View} from 'react-native';
-import React, {useEffect, useState} from 'react';
+import React, {useMemo} from 'react';
 import {HeaderWithBackArrow} from '../components/headers';
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import {TabView} from '../components/Reactions';
@@ -35,13 +35,10 @@ const ListOfReactions = ({navigation, route}) => {
 
   const [data, loading] = useFetch(() => findContentType());
 
-  const [reactions, setReactions] = useState([]);
-
-  useEffect(() => {
-    setReactions(
-      Object.entries(data).filter(([key, value]) => value.length > 0),
-    );
-  }, [data]);
+  const reactions = useMemo(
+    () => Object.entries(data).filter(([key, value]) => value.length > 0),
+    [data],
+  );
 
   const goBack = () => navigation.goBack();
 

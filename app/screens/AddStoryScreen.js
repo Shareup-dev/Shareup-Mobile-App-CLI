@@ -32,7 +32,7 @@ import store from '../redux/store';
 const {width} = Dimensions.get('window');
 
 export default function AddStoryScreen({navigation}) {
-  let cameraRef;
+  const cameraRef = useRef(null);
 
   const windowWidth = Dimensions.get('screen').width;
 
@@ -44,6 +44,7 @@ export default function AddStoryScreen({navigation}) {
   const [cameraType, setCameraType] = useState('back');
   const [capturing, setCapturing] = useState(false);
   const [story, setStory] = useState({});
+  // eslint-disable-next-line react-hooks/refs
   const scale = useRef(new Animated.Value(0)).current;
 
   const [duration] = useState(10000);
@@ -62,7 +63,9 @@ export default function AddStoryScreen({navigation}) {
   // let pauseTime;
 
   async function StopRecording() {
-    await cameraRef.stopRecording();
+    if (cameraRef.current && cameraRef.current.stopRecording) {
+      await cameraRef.current.stopRecording();
+    }
     StopProgress();
     setCapturing(false);
   }
@@ -84,7 +87,7 @@ export default function AddStoryScreen({navigation}) {
 
   async function onCapture() {
     if (mode === 'image') {
-      let photo = await cameraRef.takePictureAsync({
+      let photo = await cameraRef.current.takePictureAsync({
         skipProcessing: true,
         quality: 0.5,
       });
@@ -96,7 +99,7 @@ export default function AddStoryScreen({navigation}) {
       setCapturing(true);
       startProgress();
 
-      const video = await cameraRef.recordAsync({
+      const video = await cameraRef.current.recordAsync({
         maxDuration: 10,
         quality: RNCamera.Constants.VideoQuality['288p'],
       });
@@ -178,7 +181,7 @@ export default function AddStoryScreen({navigation}) {
           ratio={'16:9'}
           captureAudio={true}
           ref={ref => {
-            cameraRef = ref;
+            cameraRef.current = ref;
           }}
           type={cameraType}
         >

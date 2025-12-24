@@ -12,7 +12,7 @@ const useIsReachable = () => {
       void _t;
     });
 
-    const request = fetch(url, { method: 'HEAD' });
+    const request = fetch(url, {method: 'HEAD'});
 
     try {
       await Promise.race([timeout, request]);
