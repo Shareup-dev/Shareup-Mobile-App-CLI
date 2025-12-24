@@ -22,6 +22,11 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Export JAVA_HOME (ensure Java 17 is used)
+        run: |
+          echo "JAVA_HOME=$(dirname $(dirname $(readlink -f $(which java))))" >> $GITHUB_ENV
+          java -version
+
       - name: Setup Android SDK (inline fallback)
         run: |
           set -euo pipefail

@@ -25,6 +25,11 @@ jobs:
           java-version: '17'
           cache: gradle
 
+      - name: Export JAVA_HOME (ensure Java 17 is used)
+        run: |
+          echo "JAVA_HOME=$(dirname $(dirname $(readlink -f $(which java))))" >> $GITHUB_ENV
+          java -version
+
       - name: Install Android SDK commandline tools
         run: |
           sudo apt-get update -y
