@@ -85,6 +85,23 @@ android {
 }
 
 dependencies {
+    // Ensure `hermesEnabled` is defined so CI or environments that skip
+    // the React Native Gradle plugin don't fail when evaluating this file.
+    // This tries several fallbacks (project ext.react, rootProject ext,
+    // or a direct project property) and defaults to `false`.
+    def hermesEnabled = false
+    try {
+        if (project.ext.has('react') && project.ext.react != null) {
+            hermesEnabled = project.ext.react.get('hermesEnabled', false)
+        } else if (rootProject.ext.has('hermesEnabled')) {
+            hermesEnabled = rootProject.ext.hermesEnabled
+        } else if (project.hasProperty('hermesEnabled')) {
+            hermesEnabled = project.getProperty('hermesEnabled').toBoolean()
+        }
+    } catch (Exception e) {
+        hermesEnabled = false
+    }
+
     // The version of react-native is set by the React Native Gradle Plugin
     // When the RN Gradle plugin is skipped (CI), fall back to an explicit
     // artifact version supplied via `rootProject.ext.reactNativeVersion`.
