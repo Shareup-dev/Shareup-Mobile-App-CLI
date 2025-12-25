@@ -1,4 +1,4 @@
-package com.temprnproject
+package com.shareup
 
 import android.app.Application
 import com.facebook.react.ReactApplication
@@ -16,15 +16,7 @@ class MainApplication : Application(), ReactApplication {
     override fun getJSMainModuleName(): String = "index"
   }
 
-  // Minimal ReactHost implementation delegating to the ReactNativeHost's
-  // ReactInstanceManager. This avoids depending on `getDefaultReactHost`
-  // signatures that can vary between React Native releases.
-  override val reactHost: ReactHost
-    get() = object : ReactHost {
-      override fun getReactInstanceManager(): ReactInstanceManager {
-        return reactNativeHost.reactInstanceManager
-      }
-    }
+  // No custom ReactHost — use the provided `reactNativeHost` implementation.
 
   override fun onCreate() {
     super.onCreate()
