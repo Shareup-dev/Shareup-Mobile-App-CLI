@@ -125,3 +125,30 @@ afterEvaluate {
     }.configureEach { it.enabled = false }
 }
 
+// Ensure a local debug keystore exists for local/release signing fallback.
+def debugKeystoreFile = file('debug.keystore')
+if (!debugKeystoreFile.exists()) {
+    tasks.register('generateDebugKeystore') {
+        doLast {
+            println 'Generating local debug.keystore for signing fallback'
+            def javaHome = System.properties['java.home']
+            def keytool = new File(javaHome, 'bin/keytool').absolutePath
+            exec {
+                commandLine keytool,
+                    '-genkeypair',
+                    '-v',
+                    '-keystore', debugKeystoreFile.absolutePath,
+                    '-storepass', 'android',
+                    '-alias', 'androiddebugkey',
+                    '-keypass', 'android',
+                    '-dname', 'CN=Android Debug,O=Android,C=US',
+                    '-keyalg', 'RSA',
+                    '-keysize', '2048',
+                    '-validity', '10000'
+            }
+        }
+    }
+    // Run generator early in the build lifecycle
+    tasks.named('preBuild').configure { dependsOn tasks.named('generateDebugKeystore') }
+}
+
