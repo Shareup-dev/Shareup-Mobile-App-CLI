@@ -15,27 +15,22 @@ module.exports = {
       plugins: ['@babel/plugin-transform-flow-strip-types'],
     },
   },
+  overrides: [
+    {
+      test: /\.(ts|tsx)$/,
+      presets: ['@babel/preset-typescript'],
+    },
+    {
+      test: /\.(js|jsx)$/,
+      exclude: /node_modules/,
+      plugins: ['@babel/plugin-transform-flow-strip-types'],
+    },
+    {
+      // Some react-native distributions contain src/ files that need transpilation
+      test: /node_modules\/(react-native|@react-native)\/.*/,
+      // Use metro preset for node_modules that contain modern syntax
+      presets: ['module:metro-react-native-babel-preset'],
+      plugins: ['@babel/plugin-transform-flow-strip-types'],
+    },
+  ],
 };
-
-// Apply TypeScript preset only to TypeScript files in the project
-module.exports.overrides = [
-  {
-    test: /\.tsx?$/,
-    presets: ['@babel/preset-typescript'],
-  },
-];
-
-// Ensure Flow types are stripped for project JS and for react-native package
-module.exports.overrides.push(
-  {
-    test: /\.(js|jsx)$/,
-    exclude: /node_modules/,
-    plugins: ['@babel/plugin-transform-flow-strip-types'],
-  },
-  {
-    test: /node_modules\/react-native\/.*/,
-    // Ensure TypeScript/flow code inside react-native is transpiled
-    presets: ['@babel/preset-typescript', 'module:metro-react-native-babel-preset'],
-    plugins: ['@babel/plugin-transform-flow-strip-types'],
-  }
-);
