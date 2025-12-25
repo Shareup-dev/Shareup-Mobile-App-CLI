@@ -16,7 +16,12 @@ const messagesSlice = createSlice({
 
       return (previousMessages = allMessages);
     },
-    // ToDO: Add remove reducer
+    removeMessage: (previousMessages, action) => {
+      const idToRemove = action.payload;
+      if (idToRemove === undefined || idToRemove === null) return previousMessages;
+      const filtered = previousMessages.filter((m) => m && m.id !== idToRemove);
+      return filtered;
+    },
   },
 });
 

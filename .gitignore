@@ -77,6 +77,8 @@ android/app/*.keystore
 /android/build/
 /build/
 android/app/src/main/assets/*.bundle
+android/app/src/main/assets/*.js
+android/app/src/main/assets/*.map
 # Ignore CI artifact folders
 artifacts_*/
 
@@ -108,3 +110,6 @@ ios/.xcode.env
 /scripts/generate-keystore-passwords.sh
 /scripts/set-local-keystore.sh
 .env.example
+
+# Ignore stray temporary file created accidentally
+--base
