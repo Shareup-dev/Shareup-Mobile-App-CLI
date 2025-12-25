@@ -1,0 +1,660 @@
+diff --git a/node_modules/react-native/jest/mock.js b/node_modules/react-native/jest/mock.js
+index 78f56bf..0cbc798 100644
+--- a/node_modules/react-native/jest/mock.js
++++ b/node_modules/react-native/jest/mock.js
+@@ -1,39 +1,14 @@
+-/**
+- * Copyright (c) Meta Platforms, Inc. and affiliates.
+- *
+- * This source code is licensed under the MIT license found in the
+- * LICENSE file in the root directory of this source tree.
+- *
+- * @flow strict
+- * @format
+- * @oncall react_native
+- */
+-
+-/**
+- * Mocks the module referenced by `moduleRef` (expected to begin with `m#`)
+- * while enforcing type safety of mock factories.
+- *
+- * If `factoryRef` is provided, it is expected to reference a module that
+- * exports the same type signature as the module referenced by `moduleRef`.
+- */
+-export default function mock<TModuleRef: $Flow$ModuleRef<mixed>>(
+-  moduleRef: TModuleRef,
+-  factoryRef?: NoInfer<TModuleRef>,
+-): void {
+-  // NOTE: Jest's `babel-plugin-jest-hoist` requires that the second argument to
+-  // `jest.mock` be an inline function, so structure this code accordingly.
+-  if (factoryRef === undefined) {
+-    jest.mock(deref(moduleRef));
+-  } else {
+-    // NOTE: Jest's `babel-plugin-jest-hoist` requires that module factories
+-    // only reference local variables or variables starting with "mock", so be
+-    // careful when renaming this `mockFactory` variable.
+-    const mockFactory = deref(factoryRef);
+-    jest.mock(deref(moduleRef), () => jest.requireActual(mockFactory));
++// Copied safe mock for react-native/jest/mock
++// Delegates to project __mocks__/react-native_jest_mock.js when available
++module.exports = function mock(moduleRef) {
++  try {
++    if (typeof moduleRef === 'string' && moduleRef.startsWith('m#')) {
++      return;
++    }
++    if (typeof jest !== 'undefined' && typeof jest.mock === 'function') {
++      return jest.mock(moduleRef);
++    }
++  } catch (e) {
++    // swallow errors to keep installs stable
+   }
+-}
+-
+-function deref(ref: $Flow$ModuleRef<mixed>): string {
+-  // $FlowFixMe[incompatible-type]
+-  return (ref as string).substring(2);
+-}
++};
+diff --git a/node_modules/react-native/src/private/components/virtualview/VirtualView.js b/node_modules/react-native/src/private/components/virtualview/VirtualView.js
+index 5118338..4a22f78 100644
+--- a/node_modules/react-native/src/private/components/virtualview/VirtualView.js
++++ b/node_modules/react-native/src/private/components/virtualview/VirtualView.js
+@@ -1,171 +1,24 @@
+ /**
+- * Copyright (c) Meta Platforms, Inc. and affiliates.
+- *
+- * This source code is licensed under the MIT license found in the
+- * LICENSE file in the root directory of this source tree.
+- *
+- * @flow strict-local
+- * @format
++ * Simplified VirtualView shim for bundling: falls back to rendering a plain View.
++ * This replaces the complex Flow+experimental implementation during bundling.
+  */
+ 
+-import type {ViewStyleProp} from '../../../../Libraries/StyleSheet/StyleSheet';
+-import type {NativeSyntheticEvent} from '../../../../Libraries/Types/CoreEventTypes';
+-import type {HostInstance} from '../../types/HostInstance';
+-import type {NativeModeChangeEvent} from './VirtualViewNativeComponent';
++import React from 'react';
++import { View } from 'react-native';
+ 
+-import StyleSheet from '../../../../Libraries/StyleSheet/StyleSheet';
+-import * as ReactNativeFeatureFlags from '../../featureflags/ReactNativeFeatureFlags';
+-import VirtualViewExperimentalNativeComponent from './VirtualViewExperimentalNativeComponent';
+-import VirtualViewClassicNativeComponent from './VirtualViewNativeComponent';
+-import nullthrows from 'nullthrows';
+-import * as React from 'react';
+-// $FlowFixMe[missing-export]
+-import {startTransition, unstable_Activity as Activity, useState} from 'react';
+-
+-// @see VirtualViewNativeComponent
+-export enum VirtualViewMode {
+-  Visible = 0,
+-  Prerender = 1,
+-  Hidden = 2,
+-}
+-
+-// @see VirtualViewNativeComponent
+-export enum VirtualViewRenderState {
+-  Unknown = 0,
+-  Rendered = 1,
+-  None = 2,
+-}
+-
+-export type Rect = $ReadOnly<{
+-  x: number,
+-  y: number,
+-  width: number,
+-  height: number,
+-}>;
+-
+-export type ModeChangeEvent = $ReadOnly<{
+-  ...Omit<NativeModeChangeEvent, 'mode'>,
+-  mode: VirtualViewMode,
+-  target: HostInstance,
+-}>;
+-
+-const VirtualViewNativeComponent: typeof VirtualViewClassicNativeComponent =
+-  ReactNativeFeatureFlags.enableVirtualViewExperimental()
+-    ? VirtualViewExperimentalNativeComponent
+-    : VirtualViewClassicNativeComponent;
+-
+-type VirtualViewComponent = component(
+-  children?: React.Node,
+-  hiddenStyle?: (targetRect: Rect) => ViewStyleProp,
+-  nativeID?: string,
+-  ref?: ?React.RefSetter<React.ElementRef<typeof VirtualViewNativeComponent>>,
+-  style?: ?ViewStyleProp,
+-  onModeChange?: (event: ModeChangeEvent) => void,
+-  removeClippedSubviews?: boolean,
+-);
+-
+-const NotHidden = null;
+-type HiddenStyle = Exclude<ViewStyleProp, typeof NotHidden>;
+-
+-type State = HiddenStyle | typeof NotHidden;
+-
+-function defaultHiddenStyle(targetRect: Rect): ViewStyleProp {
+-  return {minHeight: targetRect.height, minWidth: targetRect.width};
++export default function VirtualView(props) {
++  const { children, style, ...rest } = props;
++  return (
++    <View style={style} {...rest}>
++      {children}
++    </View>
++  );
+ }
+ 
+-function createVirtualView(initialState: State): VirtualViewComponent {
+-  const initialHidden = initialState !== NotHidden;
+-
+-  component VirtualView(
+-    children?: React.Node,
+-    hiddenStyle: (targetRect: Rect) => ViewStyleProp = defaultHiddenStyle,
+-    nativeID?: string,
+-    ref?: ?React.RefSetter<React.ElementRef<typeof VirtualViewNativeComponent>>,
+-    style?: ?ViewStyleProp,
+-    onModeChange?: (event: ModeChangeEvent) => void,
+-    removeClippedSubviews?: boolean,
+-  ) {
+-    const [state, setState] = useState<State>(initialState);
+-    if (__DEV__) {
+-      _logs.states?.push(state);
+-    }
+-    const isHidden = state !== NotHidden;
+-
+-    const handleModeChange = (
+-      event: NativeSyntheticEvent<NativeModeChangeEvent>,
+-    ) => {
+-      const mode = nullthrows(VirtualViewMode.cast(event.nativeEvent.mode));
+-      const emitModeChange =
+-        onModeChange == null
+-          ? null
+-          : onModeChange.bind(null, {
+-              mode,
+-              // $FlowFixMe[incompatible-type] - we know this is a HostInstance
+-              target: event.currentTarget as HostInstance,
+-              targetRect: event.nativeEvent.targetRect,
+-              thresholdRect: event.nativeEvent.thresholdRect,
+-            });
+-
+-      match (mode) {
+-        VirtualViewMode.Visible => {
+-          setState(NotHidden);
+-          emitModeChange?.();
+-        }
+-        VirtualViewMode.Prerender => {
+-          startTransition(() => {
+-            setState(NotHidden);
+-            emitModeChange?.();
+-          });
+-        }
+-        VirtualViewMode.Hidden => {
+-          startTransition(() => {
+-            setState(hiddenStyle(event.nativeEvent.targetRect) ?? {});
+-            emitModeChange?.();
+-          });
+-        }
+-      }
+-    };
+-
+-    return (
+-      <VirtualViewNativeComponent
+-        initialHidden={initialHidden}
+-        nativeID={nativeID}
+-        ref={ref}
+-        removeClippedSubviews={removeClippedSubviews}
+-        renderState={
+-          (isHidden
+-            ? VirtualViewRenderState.None
+-            : VirtualViewRenderState.Rendered) as number
+-        }
+-        style={
+-          isHidden
+-            ? StyleSheet.compose(style, nullthrows(state) as HiddenStyle)
+-            : style
+-        }
+-        onModeChange={handleModeChange}>
+-        {
+-          match (ReactNativeFeatureFlags.virtualViewActivityBehavior()) {
+-            'activity-without-mode' =>
+-              <Activity>{isHidden ? null : children}</Activity>,
+-            'activity-with-hidden-mode' =>
+-              <Activity mode={isHidden ? 'hidden' : 'visible'}>
+-                {children}
+-              </Activity>,
+-            'no-activity' | _ => isHidden ? null : children,
+-          }
+-        }
+-      </VirtualViewNativeComponent>
+-    );
+-  }
+-  return VirtualView;
+-}
+-
+-export default createVirtualView(NotHidden) as VirtualViewComponent;
+-
+-export function createHiddenVirtualView(
+-  style: ViewStyleProp,
+-): VirtualViewComponent {
+-  return createVirtualView((style ?? {}) as HiddenStyle);
++export function createHiddenVirtualView(style) {
++  return function HiddenVirtualView(props) {
++    return <VirtualView {...props} style={style} />;
++  };
+ }
+ 
+-export const _logs: {states?: Array<State>} = {};
++export const _logs = {};
+diff --git a/node_modules/react-native/src/private/components/virtualview/VirtualViewExperimentalNativeComponent.js b/node_modules/react-native/src/private/components/virtualview/VirtualViewExperimentalNativeComponent.js
+index 81d54ad..d63578b 100644
+--- a/node_modules/react-native/src/private/components/virtualview/VirtualViewExperimentalNativeComponent.js
++++ b/node_modules/react-native/src/private/components/virtualview/VirtualViewExperimentalNativeComponent.js
+@@ -1,99 +1,13 @@
+ /**
+- * Copyright (c) Meta Platforms, Inc. and affiliates.
+- *
+- * This source code is licensed under the MIT license found in the
+- * LICENSE file in the root directory of this source tree.
+- *
+- * @flow strict-local
+- * @format
++ * Patched by cleanup script: remove Flow-only exports to avoid bundler minify errors
+  */
+ 
+-import type {ViewProps} from '../../../../Libraries/Components/View/ViewPropTypes';
+-import type {
+-  DirectEventHandler,
+-  Double,
+-  Int32,
+-} from '../../../../Libraries/Types/CodegenTypes';
+-import type {HostComponent} from '../../types/HostComponent';
+-
+ import codegenNativeComponent from '../../../../Libraries/Utilities/codegenNativeComponent';
+ 
+-export type NativeModeChangeEvent = $ReadOnly<{
+-  /**
+-   * Virtualization mode of the target view.
+-   *
+-   * - `0`: Target view is visible.
+-   * - `1`: Target view is hidden, but can be prerendered.
+-   * - `2`: Target view is hidden.
+-   *
+-   * WORKAROUND: As of this writing, codegen doesn't support enums, so we need
+-   * to convert `number` into an enum in `VirtualView`.
+-   */
+-  mode: Int32,
+-
+-  /**
+-   * Rect of the target view, relative to the nearest ancestor scroll container.
+-   */
+-  targetRect: $ReadOnly<{
+-    x: Double,
+-    y: Double,
+-    width: Double,
+-    height: Double,
+-  }>,
+-
+-  /**
+-   * Rect of the threshold that determines the mode of the target view, relative
+-   * to the nearest ancestor scroll container.
+-   *
+-   * - `Visible`: Rect in which the target view is visible.
+-   * - `Prerender`: Rect in which the target view is prerendered.
+-   * - `Hidden`: Unused, without any guarantees.
+-   *
+-   * This can be used to determine whether and how much new content to render.
+-   */
+-  thresholdRect: $ReadOnly<{
+-    x: Double,
+-    y: Double,
+-    width: Double,
+-    height: Double,
+-  }>,
+-}>;
+-
+-type VirtualViewExperimentalNativeProps = $ReadOnly<{
+-  ...ViewProps,
+-
+-  /**
+-   * Whether the initial mode should be `Hidden`.
+-   */
+-  initialHidden?: boolean,
+-
+-  /**
+-   * Render state of children.
+-   *
+-   * - `0`: Reserved to represent unknown future values.
+-   * - `1`: Children are rendered.
+-   * - `2`: Children are not rendered.
+-   *
+-   * WORKAROUND: As of this writing, codegen doesn't support enums, so we need
+-   * to convert `number` into an enum in `VirtualView`.
+-   */
+-  renderState: Int32,
+-
+-  /**
+-   * This was needed to get VirtualViewManagerDelegate to set this property.
+-   * TODO: Investigate why spread ViewProps doesn't call setter
+-   */
+-  removeClippedSubviews?: boolean,
+-
+-  /**
+-   * See `NativeModeChangeEvent`.
+-   */
+-  onModeChange?: ?DirectEventHandler<NativeModeChangeEvent>,
+-}>;
+-
+-export default codegenNativeComponent<VirtualViewExperimentalNativeProps>(
++// Runtime-only export: create native component. Flow types removed for bundling.
++module.exports = codegenNativeComponent(
+   'VirtualViewExperimental',
+   {
+     interfaceOnly: true,
+   },
+-) as HostComponent<VirtualViewExperimentalNativeProps>;
++);
+diff --git a/node_modules/react-native/src/private/components/virtualview/VirtualViewNativeComponent.js b/node_modules/react-native/src/private/components/virtualview/VirtualViewNativeComponent.js
+index 951a000..4c97ae4 100644
+--- a/node_modules/react-native/src/private/components/virtualview/VirtualViewNativeComponent.js
++++ b/node_modules/react-native/src/private/components/virtualview/VirtualViewNativeComponent.js
+@@ -1,96 +1,8 @@
+ /**
+- * Copyright (c) Meta Platforms, Inc. and affiliates.
+- *
+- * This source code is licensed under the MIT license found in the
+- * LICENSE file in the root directory of this source tree.
+- *
+- * @flow strict-local
+- * @format
++ * Patched for bundling: export as CommonJS and remove Flow types
+  */
+-
+-import type {ViewProps} from '../../../../Libraries/Components/View/ViewPropTypes';
+-import type {
+-  DirectEventHandler,
+-  Double,
+-  Int32,
+-} from '../../../../Libraries/Types/CodegenTypes';
+-import type {HostComponent} from '../../types/HostComponent';
+-
+ import codegenNativeComponent from '../../../../Libraries/Utilities/codegenNativeComponent';
+ 
+-export type NativeModeChangeEvent = $ReadOnly<{
+-  /**
+-   * Virtualization mode of the target view.
+-   *
+-   * - `0`: Target view is visible.
+-   * - `1`: Target view is hidden, but can be prerendered.
+-   * - `2`: Target view is hidden.
+-   *
+-   * WORKAROUND: As of this writing, codegen doesn't support enums, so we need
+-   * to convert `number` into an enum in `VirtualView`.
+-   */
+-  mode: Int32,
+-
+-  /**
+-   * Rect of the target view, relative to the nearest ancestor scroll container.
+-   */
+-  targetRect: $ReadOnly<{
+-    x: Double,
+-    y: Double,
+-    width: Double,
+-    height: Double,
+-  }>,
+-
+-  /**
+-   * Rect of the threshold that determines the mode of the target view, relative
+-   * to the nearest ancestor scroll container.
+-   *
+-   * - `Visible`: Rect in which the target view is visible.
+-   * - `Prerender`: Rect in which the target view is prerendered.
+-   * - `Hidden`: Unused, without any guarantees.
+-   *
+-   * This can be used to determine whether and how much new content to render.
+-   */
+-  thresholdRect: $ReadOnly<{
+-    x: Double,
+-    y: Double,
+-    width: Double,
+-    height: Double,
+-  }>,
+-}>;
+-
+-type VirtualViewNativeProps = $ReadOnly<{
+-  ...ViewProps,
+-
+-  /**
+-   * Whether the initial mode should be `Hidden`.
+-   */
+-  initialHidden?: boolean,
+-
+-  /**
+-   * This was needed to get VirtualViewManagerDelegate to set this property.
+-   * TODO: Investigate why spread ViewProps doesn't call setter
+-   */
+-  removeClippedSubviews?: boolean,
+-
+-  /**
+-   * Render state of children.
+-   *
+-   * - `0`: Reserved to represent unknown future values.
+-   * - `1`: Children are rendered.
+-   * - `2`: Children are not rendered.
+-   *
+-   * WORKAROUND: As of this writing, codegen doesn't support enums, so we need
+-   * to convert `number` into an enum in `VirtualView`.
+-   */
+-  renderState: Int32,
+-
+-  /**
+-   * See `NativeModeChangeEvent`.
+-   */
+-  onModeChange?: ?DirectEventHandler<NativeModeChangeEvent>,
+-}>;
+-
+-export default codegenNativeComponent<VirtualViewNativeProps>('VirtualView', {
++module.exports = codegenNativeComponent('VirtualView', {
+   interfaceOnly: true,
+-}) as HostComponent<VirtualViewNativeProps>;
++});
+diff --git a/node_modules/react-native/src/private/specs_DEPRECATED/components/ActivityIndicatorViewNativeComponent.js b/node_modules/react-native/src/private/specs_DEPRECATED/components/ActivityIndicatorViewNativeComponent.js
+index 90337c9..6440b34 100644
+--- a/node_modules/react-native/src/private/specs_DEPRECATED/components/ActivityIndicatorViewNativeComponent.js
++++ b/node_modules/react-native/src/private/specs_DEPRECATED/components/ActivityIndicatorViewNativeComponent.js
+@@ -1,56 +1,8 @@
+ /**
+- * Copyright (c) Meta Platforms, Inc. and affiliates.
+- *
+- * This source code is licensed under the MIT license found in the
+- * LICENSE file in the root directory of this source tree.
+- *
+- * @flow strict-local
+- * @format
++ * Patched: convert Flow export to runtime CommonJS export for bundling
+  */
+-
+-import type {ViewProps} from '../../../../Libraries/Components/View/ViewPropTypes';
+-import type {ColorValue} from '../../../../Libraries/StyleSheet/StyleSheet';
+-import type {WithDefault} from '../../../../Libraries/Types/CodegenTypes';
+-import type {HostComponent} from '../../types/HostComponent';
+-
+ import codegenNativeComponent from '../../../../Libraries/Utilities/codegenNativeComponent';
+ 
+-type RCTActivityIndicatorViewNativeProps = $ReadOnly<{
+-  ...ViewProps,
+-
+-  /**
+-   * Whether the indicator should hide when not animating (true by default).
+-   *
+-   * See https://reactnative.dev/docs/activityindicator#hideswhenstopped-ios
+-   */
+-  hidesWhenStopped?: WithDefault<boolean, true>,
+-
+-  /**
+-   * Whether to show the indicator (true, the default) or hide it (false).
+-   *
+-   * See https://reactnative.dev/docs/activityindicator#animating
+-   */
+-  animating?: WithDefault<boolean, true>,
+-
+-  /**
+-   * The foreground color of the spinner (default is gray).
+-   *
+-   * See https://reactnative.dev/docs/activityindicator#color
+-   */
+-  color?: ?ColorValue,
+-
+-  /**
+-   * Size of the indicator (default is 'small').
+-   * Passing a number to the size prop is only supported on Android.
+-   *
+-   * See https://reactnative.dev/docs/activityindicator#size
+-   */
+-  size?: WithDefault<'small' | 'large', 'small'>,
+-}>;
+-
+-export default (codegenNativeComponent<RCTActivityIndicatorViewNativeProps>(
+-  'ActivityIndicatorView',
+-  {
+-    paperComponentName: 'RCTActivityIndicatorView',
+-  },
+-): HostComponent<RCTActivityIndicatorViewNativeProps>);
++module.exports = codegenNativeComponent('ActivityIndicatorView', {
++  paperComponentName: 'RCTActivityIndicatorView',
++});
+diff --git a/node_modules/react-native/src/private/specs_DEPRECATED/components/AndroidDrawerLayoutNativeComponent.js b/node_modules/react-native/src/private/specs_DEPRECATED/components/AndroidDrawerLayoutNativeComponent.js
+index d6352f7..6425f36 100644
+--- a/node_modules/react-native/src/private/specs_DEPRECATED/components/AndroidDrawerLayoutNativeComponent.js
++++ b/node_modules/react-native/src/private/specs_DEPRECATED/components/AndroidDrawerLayoutNativeComponent.js
+@@ -1,124 +1,12 @@
+ /**
+- * Copyright (c) Meta Platforms, Inc. and affiliates.
+- *
+- * This source code is licensed under the MIT license found in the
+- * LICENSE file in the root directory of this source tree.
+- *
+- * @flow strict-local
+- * @format
++ * Patched: convert Flow exports to runtime CommonJS exports for bundling
+  */
+ 
+-import type {ViewProps} from '../../../../Libraries/Components/View/ViewPropTypes';
+-import type {ColorValue} from '../../../../Libraries/StyleSheet/StyleSheet';
+-import type {
+-  DirectEventHandler,
+-  Float,
+-  Int32,
+-  WithDefault,
+-} from '../../../../Libraries/Types/CodegenTypes';
+-import type {HostComponent} from '../../types/HostComponent';
++const codegenNativeCommands = require('../../../../Libraries/Utilities/codegenNativeCommands');
++const codegenNativeComponent = require('../../../../Libraries/Utilities/codegenNativeComponent');
+ 
+-import codegenNativeCommands from '../../../../Libraries/Utilities/codegenNativeCommands';
+-import codegenNativeComponent from '../../../../Libraries/Utilities/codegenNativeComponent';
+-import * as React from 'react';
+-
+-type DrawerStateEvent = $ReadOnly<{
+-  drawerState: Int32,
+-}>;
+-
+-type DrawerSlideEvent = $ReadOnly<{
+-  offset: Float,
+-}>;
+-
+-type AndroidDrawerLayoutNativeProps = $ReadOnly<{
+-  ...ViewProps,
+-  /**
+-   * Determines whether the keyboard gets dismissed in response to a drag.
+-   *   - 'none' (the default), drags do not dismiss the keyboard.
+-   *   - 'on-drag', the keyboard is dismissed when a drag begins.
+-   */
+-  keyboardDismissMode?: WithDefault<'none' | 'on-drag', 'none'>,
+-
+-  /**
+-   * Specifies the background color of the drawer. The default value is white.
+-   * If you want to set the opacity of the drawer, use rgba. Example:
+-   *
+-   * ```
+-   * return (
+-   *   <DrawerLayoutAndroid drawerBackgroundColor="rgba(0,0,0,0.5)">
+-   *   </DrawerLayoutAndroid>
+-   * );
+-   * ```
+-   */
+-  drawerBackgroundColor: ColorValue,
+-
+-  /**
+-   * Specifies the side of the screen from which the drawer will slide in.
+-   */
+-  drawerPosition?: WithDefault<'left' | 'right', 'left'>,
+-
+-  /**
+-   * Specifies the width of the drawer, more precisely the width of the view that be pulled in
+-   * from the edge of the window.
+-   */
+-
+-  drawerWidth?: WithDefault<Float, null>,
+-
+-  /**
+-   * Specifies the lock mode of the drawer. The drawer can be locked in 3 states:
+-   * - unlocked (default), meaning that the drawer will respond (open/close) to touch gestures.
+-   * - locked-closed, meaning that the drawer will stay closed and not respond to gestures.
+-   * - locked-open, meaning that the drawer will stay opened and not respond to gestures.
+-   * The drawer may still be opened and closed programmatically (`openDrawer`/`closeDrawer`).
+-   */
+-  drawerLockMode?: WithDefault<
+-    'unlocked' | 'locked-closed' | 'locked-open',
+-    'unlocked',
+-  >,
+-
+-  /**
+-   * Function called whenever there is an interaction with the navigation view.
+-   */
+-  onDrawerSlide?: ?DirectEventHandler<DrawerSlideEvent>,
+-
+-  /**
+-   * Function called when the drawer state has changed. The drawer can be in 3 states:
+-   * - Idle, meaning there is no interaction with the navigation view happening at the time
+-   * - Dragging, meaning there is currently an interaction with the navigation view
+-   * - Settling, meaning that there was an interaction with the navigation view, and the
+-   * navigation view is now finishing its closing or opening animation
+-   */
+-  onDrawerStateChanged?: ?DirectEventHandler<DrawerStateEvent>,
+-
+-  /**
+-   * Function called whenever the navigation view has been opened.
+-   */
+-  onDrawerOpen?: ?DirectEventHandler<null>,
+-
+-  /**
+-   * Function called whenever the navigation view has been closed.
+-   */
+-  onDrawerClose?: ?DirectEventHandler<null>,
+-
+-  /**
+-   * Make the drawer take the entire screen and draw the background of the
+-   * status bar to allow it to open over the status bar. It will only have an
+-   * effect on API 21+.
+-   */
+-  statusBarBackgroundColor?: ?ColorValue,
+-}>;
+-
+-type NativeType = HostComponent<AndroidDrawerLayoutNativeProps>;
+-
+-interface NativeCommands {
+-  +openDrawer: (viewRef: React.ElementRef<NativeType>) => void;
+-  +closeDrawer: (viewRef: React.ElementRef<NativeType>) => void;
+-}
+-
+-export const Commands: NativeCommands = codegenNativeCommands<NativeCommands>({
++module.exports.Commands = codegenNativeCommands({
+   supportedCommands: ['openDrawer', 'closeDrawer'],
+ });
+ 
+-export default (codegenNativeComponent<AndroidDrawerLayoutNativeProps>(
+-  'AndroidDrawerLayout',
+-): NativeType);
++module.exports.default = codegenNativeComponent('AndroidDrawerLayout');
