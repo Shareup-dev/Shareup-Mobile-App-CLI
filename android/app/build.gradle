@@ -85,6 +85,23 @@ android {
 }
 
 dependencies {
+    // Ensure `hermesEnabled` is defined so CI or environments that skip
+    // the React Native Gradle plugin don't fail when evaluating this file.
+    // This tries several fallbacks (project ext.react, rootProject ext,
+    // or a direct project property) and defaults to `false`.
+    def hermesEnabled = false
+    try {
+        if (project.ext.has('react') && project.ext.react != null) {
+            hermesEnabled = project.ext.react.get('hermesEnabled', false)
+        } else if (rootProject.ext.has('hermesEnabled')) {
+            hermesEnabled = rootProject.ext.hermesEnabled
+        } else if (project.hasProperty('hermesEnabled')) {
+            hermesEnabled = project.getProperty('hermesEnabled').toBoolean()
+        }
+    } catch (Exception e) {
+        hermesEnabled = false
+    }
+
     // The version of react-native is set by the React Native Gradle Plugin
     // When the RN Gradle plugin is skipped (CI), fall back to an explicit
     // artifact version supplied via `rootProject.ext.reactNativeVersion`.
@@ -106,5 +123,32 @@ afterEvaluate {
         t.name.contains('generateAutolinkingNewArchitectureFiles') ||
         t.name.contains('generateCodegenArtifactsFromSchema')
     }.configureEach { it.enabled = false }
+}
+
+// Ensure a local debug keystore exists for local/release signing fallback.
+def debugKeystoreFile = file('debug.keystore')
+if (!debugKeystoreFile.exists()) {
+    tasks.register('generateDebugKeystore') {
+        doLast {
+            println 'Generating local debug.keystore for signing fallback'
+            def javaHome = System.properties['java.home']
+            def keytool = new File(javaHome, 'bin/keytool').absolutePath
+            exec {
+                commandLine keytool,
+                    '-genkeypair',
+                    '-v',
+                    '-keystore', debugKeystoreFile.absolutePath,
+                    '-storepass', 'android',
+                    '-alias', 'androiddebugkey',
+                    '-keypass', 'android',
+                    '-dname', 'CN=Android Debug,O=Android,C=US',
+                    '-keyalg', 'RSA',
+                    '-keysize', '2048',
+                    '-validity', '10000'
+            }
+        }
+    }
+    // Run generator early in the build lifecycle
+    tasks.named('preBuild').configure { dependsOn tasks.named('generateDebugKeystore') }
 }
 

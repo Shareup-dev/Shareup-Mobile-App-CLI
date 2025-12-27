@@ -113,3 +113,5 @@ ios/.xcode.env
 
 # Ignore stray temporary file created accidentally
 --base
+android/gradle-output*.txt
+android/app/src/main/res/drawable-*/
