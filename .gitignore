@@ -115,3 +115,4 @@ ios/.xcode.env
 --base
 android/gradle-output*.txt
 android/app/src/main/res/drawable-*/
+/android/app/shareup-key.keystore
