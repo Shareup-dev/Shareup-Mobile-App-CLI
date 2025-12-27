@@ -81,6 +81,7 @@ android/app/src/main/assets/*.js
 android/app/src/main/assets/*.map
 # Ignore CI artifact folders
 artifacts_*/
+artifacts/
 
 # Cleanup and temporary reports (keep only core docs in root)
 CLEANUP_REPORT.md
