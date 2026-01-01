@@ -1,4 +1,4 @@
-Run the Android debug build locally
+# Run the Android debug build locally
 
 This repo contains a helper script to write `android/local.properties` (if needed) and run a debug Gradle build.
 
@@ -17,6 +17,7 @@ export ANDROID_SDK_ROOT=/path/to/Android/Sdk
 ```
 
 Notes
+
 - The script must be run on a machine with the Android SDK and Java installed.
 - If you want to also start an emulator, use Android Studio or `emulator -avd <name>` before `npx react-native run-android`.
 - If you need help creating an AVD or running on a physical device, ask and I'll provide step-by-step commands.

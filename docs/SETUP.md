@@ -1,4 +1,4 @@
-## Setup (Frontend)
+# Setup (Frontend)
 
 1. Install dependencies
 

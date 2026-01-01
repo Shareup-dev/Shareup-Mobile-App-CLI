@@ -13,6 +13,7 @@ This document explains how we handle Android keystore and other sensitive releas
 - Removed local plaintext password files from `security/keystore-backup/` to avoid secret leakage. These files were not tracked by git (ignored), but having them in the workspace is risky. They have been securely deleted from the repo workspace.
 
 ## Important notes
+
 - Never commit your keystore file (`android/app/shareup-key.keystore`) or passwords to git.
 - Keep keystore files and passwords in a secure secrets manager (GitHub Secrets, Vault, 1Password, etc.).
 - If you accidentally committed secrets to git history, rotate the secrets immediately and (optionally) purge the files from history using `git-filter-repo` or BFG. Contact the team before rewriting history.

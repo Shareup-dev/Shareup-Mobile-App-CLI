@@ -3,9 +3,11 @@
 This document explains the local integration smoke test for auth + profile endpoints.
 
 Files
+
 - `scripts/integration/auth_profile_smoke.js` — simple Node script that logs in with a test account and fetches the current user's profile.
 
 How to run
+
 1. Copy `.env.example` to `.env` and set these environment variables:
 
 ```text

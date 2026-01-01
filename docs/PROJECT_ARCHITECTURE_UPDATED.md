@@ -42,6 +42,7 @@ Purpose: give the team a single, accurate source of truth for the repository str
 - No UI component files were modified; network & socket changes are contained inside `app/services` and `app/hooks`, so visual layouts and navigation transitions are not altered.
 - Manual verification checklist (recommended):
   1. Start Metro: `npm start`
+
  2. Install debug APK: `adb install -r artifacts/app-debug.apk`
  3. Launch app; validate core flows: login screen, feed, open post, open profile, open chat screen.
  4. Verify animations/transitions are unchanged.

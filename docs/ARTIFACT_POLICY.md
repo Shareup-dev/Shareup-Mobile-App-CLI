@@ -32,4 +32,3 @@ Example CI flow:
 - Upload APK to S3/GCS
 - Create GitHub Release (or update release) with presigned download link
 - Keep a small pointer file in repo (e.g., `artifacts/README.md`) with the public link and checksum
-
