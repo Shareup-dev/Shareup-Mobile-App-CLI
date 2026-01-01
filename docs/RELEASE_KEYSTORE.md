@@ -1,9 +1,9 @@
-## Release keystore handling (automated)
+# Release keystore handling (automated)
 
 This project supports an automated local release build flow for development/testing. Key points:
 
 - If a production keystore is provided via Gradle project properties, it will be used:
-  - `-PreleaseStoreFile=/path/to/keystore` 
+  - `-PreleaseStoreFile=/path/to/keystore`
   - `-PreleaseStorePassword=...`
   - `-PreleaseKeyAlias=...`
   - `-PreleaseKeyPassword=...`
@@ -25,6 +25,7 @@ Current automated release:
 If you want a Play-Store-ready release, provide your production keystore via Gradle properties or configure your CI to inject the keystore securely; then rebuild using the instructions above.
 
 Security notes:
+
 - Do NOT commit production keystore or passwords to VCS. Use CI secrets or protected storage for Play Store signing.
 - To produce Play Store–ready artifacts, provide your production keystore via Gradle properties or configure your CI to inject the keystore securely.
 

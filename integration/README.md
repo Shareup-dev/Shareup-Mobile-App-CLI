@@ -9,6 +9,7 @@ Backend canonical README:
 <https://github.com/Shareup-dev/shareuptime-social-media/blob/main/backend/README.md>
 
 Run instructions:
+
 1. Copy `.env.example` to `.env` and set `TEST_EMAIL` and `TEST_PASSWORD`.
 2. Install deps:
 

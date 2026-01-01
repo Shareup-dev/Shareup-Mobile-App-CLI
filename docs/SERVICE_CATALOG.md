@@ -1,5 +1,6 @@
-```markdown
 # Service Catalog
+
+```markdown
 
 This document lists the canonical service modules and legacy variants found in the codebase.
 

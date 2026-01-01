@@ -49,4 +49,3 @@ adb install -r artifacts/app-debug.apk
 
 - Consider adding `artifacts/` to Git LFS for large artifacts.
 - Add a release pipeline to upload debug/release APKs to a shared downloads location (e.g., GitHub Releases or S3).
-

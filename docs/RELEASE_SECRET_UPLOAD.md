@@ -1,4 +1,4 @@
-Release keystore secret upload
+# Release keystore secret upload
 
 This doc explains how to upload the Android release keystore to GitHub Actions secrets.
 
@@ -6,7 +6,8 @@ Recommended: run the helper script `scripts/release/upload_release_secrets.sh` f
 where `gh` is authenticated as a repo admin.
 
 Manual steps (GitHub UI):
-1. Go to https://github.com/Shareup-dev/Shareup-Mobile-App-CLI
+
+1. Go to <https://github.com/Shareup-dev/Shareup-Mobile-App-CLI>
 2. Settings → Secrets and variables → Actions → New repository secret
 3. Add these secrets:
    - `RELEASE_KEYSTORE_BASE64`: base64 content of your keystore file (one-line)

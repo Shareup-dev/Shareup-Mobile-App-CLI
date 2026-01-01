@@ -386,11 +386,11 @@ If you have questions or comments about this Privacy Policy, please contact us:
 - **Website:** <https://www.shareuptime.com>
 - **Address:** [To be added - Physical address required for app store submission]
 
-#### For California Residents:
+#### For California Residents
 
 - **Toll-Free Phone:** [To be added]
 
-#### For EU/UK Residents:
+#### For EU/UK Residents
 
 - **Data Protection Officer:** <d<po@shareuptime.co>m>
 
