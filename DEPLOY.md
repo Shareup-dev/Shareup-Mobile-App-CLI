@@ -10,13 +10,15 @@
 
 ### Required Tools & Accounts
 
-#### For Android:
+#### For Android
+
 - ✅ Google Play Developer account ($25 one-time fee)
 - ✅ Android keystore file (`shareup-key.keystore`) - **CREATED** ✓
 - ✅ Keystore passwords - **CONFIGURED** (Fy@260177) ✓
 - ✅ GitHub repository access with Secrets permissions
 
-#### For iOS:
+#### For iOS
+
 - ⚠️ Apple Developer account ($99/year) - **REQUIRED**
 - ⚠️ Mac with Xcode 15+ - **REQUIRED FOR LOCAL BUILD**
 - ⚠️ Apple certificates & provisioning profiles - **NEED SETUP**

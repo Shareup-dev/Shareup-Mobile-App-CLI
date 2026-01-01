@@ -19,6 +19,7 @@ Production-ready social media platform fully integrated with ShareUpTime.com bac
 ## 🔄 Recent Updates
 
 ### January 1, 2026 - React Native CLI Migration & Optimization
+
 ✅ **Expo Dependencies Removed** - Migrated from Expo to pure React Native CLI  
 ✅ **Error Tracking Updated** - @bugsnag/expo → @bugsnag/react-native  
 ✅ **Build Optimization** - Removed 1.7GB of old build artifacts  
@@ -26,6 +27,7 @@ Production-ready social media platform fully integrated with ShareUpTime.com bac
 ✅ **Production Build** - Android APK successfully built (100MB)
 
 **Key Changes:**
+
 - `@bugsnag/react-native` v8.5.0 for crash reporting
 - `react-native-flipper` moved to devDependencies
 - Logger service updated for React Native compatibility
@@ -33,9 +35,11 @@ Production-ready social media platform fully integrated with ShareUpTime.com bac
 - Fresh build verified on Android (2m 31s build time)
 
 ### December 21, 2025 - Repository Cleanup
+
 - Performed repository cleanup to remove case-duplicate folders, legacy files and noisy node_modules edits
 - Canonical contexts are in `app/contexts/`. Legacy `app/Contexts/` and `app/UserContext.js` were moved/removed
 - A reproducible parser-safe Jest mock for `react-native/jest/mock` was added via `patches/react-native_jest_mock.js` and applied with a `postinstall` helper script. This keeps tests stable without manual node_modules edits
+
 ## 📊 Quick Facts
 
 - **Project Name**: ShareUpTime Mobile App
@@ -51,12 +55,14 @@ Production-ready social media platform fully integrated with ShareUpTime.com bac
 ### Prerequisites
 
 #### Development Requirements
+
 - **Node.js** 20.x or higher (tested with 22.17.0)
 - **npm** 10.x or higher (tested with 9.8.1)
 - **React Native CLI** 15.x (installed globally)
 - **All dependencies updated** (December 12, 2025)
 
 #### Android Development
+
 - **Android Studio** (latest version recommended)
 - **Android SDK 35** (via SDK Manager in Android Studio)
 - **Gradle 8.9** (included via wrapper)
@@ -65,6 +71,7 @@ Production-ready social media platform fully integrated with ShareUpTime.com bac
 - **Build tools 33.0.2** (auto-installed)
 
 #### iOS Development (macOS only)
+
 - **macOS** 12.0 or higher
 - **Xcode** 14.0 or higher
 - **CocoaPods** 1.11 or higher (`gem install cocoapods`)
