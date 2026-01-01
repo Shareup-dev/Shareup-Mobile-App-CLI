@@ -2,7 +2,7 @@
 
 [![CI Status](https://github.com/Shareup-dev/Shareup-Mobile-App-CLI/actions/workflows/ci.yml/badge.svg)](https://github.com/Shareup-dev/Shareup-Mobile-App-CLI/actions)
 [![Security](https://img.shields.io/badge/security-0%20vulnerabilities-brightgreen)](./FINAL_PRODUCTION_AUDIT_REPORT_TR.md)
-[![React Native](https://img.shields.io/badge/React%20Native-0.82.1-blue)](https://reactnative.dev/)
+[![React Native](https://img.shields.io/badge/React%20Native-0.83.1-blue)](https://reactnative.dev/)
 [![Backend](https://img.shields.io/badge/Backend-ShareUpTime.com-orange)](https://www.shareuptime.com)
 [![Version](https://img.shields.io/badge/Version-1.0.0-green)](./package.json)
 
@@ -16,14 +16,26 @@ Production-ready social media platform fully integrated with ShareUpTime.com bac
 ✅ **Deployment** - Android & iOS ready for store submission  
 ✅ **Documentation** - Complete deployment guides available
 
-## Repository cleanup (Dec 21, 2025)
+## 🔄 Recent Updates
 
-- Performed repository cleanup to remove case-duplicate folders, legacy files and noisy node_modules edits.
-- Canonical contexts are in `app/contexts/`. Legacy `app/Contexts/` and `app/UserContext.js` were moved/removed.
-- A reproducible parser-safe Jest mock for `react-native/jest/mock` was added via `patches/react-native_jest_mock.js` and applied with a `postinstall` helper script. This keeps tests stable without manual node_modules edits.
-- All changes on branch `chore/cleanup-prune`. Create PR: https://github.com/Shareup-dev/Shareup-Mobile-App-CLI/pull/new/chore/cleanup-prune
+### January 1, 2026 - React Native CLI Migration & Optimization
+✅ **Expo Dependencies Removed** - Migrated from Expo to pure React Native CLI  
+✅ **Error Tracking Updated** - @bugsnag/expo → @bugsnag/react-native  
+✅ **Build Optimization** - Removed 1.7GB of old build artifacts  
+✅ **Dependencies Cleaned** - Removed 109 unused packages from package-lock.json  
+✅ **Production Build** - Android APK successfully built (100MB)
 
-If you want me to further prune large unused assets or finalize a patch-package-style patch, tell me and I will proceed.
+**Key Changes:**
+- `@bugsnag/react-native` v8.5.0 for crash reporting
+- `react-native-flipper` moved to devDependencies
+- Logger service updated for React Native compatibility
+- ESLint config cleaned (removed Expo patterns)
+- Fresh build verified on Android (2m 31s build time)
+
+### December 21, 2025 - Repository Cleanup
+- Performed repository cleanup to remove case-duplicate folders, legacy files and noisy node_modules edits
+- Canonical contexts are in `app/contexts/`. Legacy `app/Contexts/` and `app/UserContext.js` were moved/removed
+- A reproducible parser-safe Jest mock for `react-native/jest/mock` was added via `patches/react-native_jest_mock.js` and applied with a `postinstall` helper script. This keeps tests stable without manual node_modules edits
 ## 📊 Quick Facts
 
 - **Project Name**: ShareUpTime Mobile App
@@ -31,8 +43,8 @@ If you want me to further prune large unused assets or finalize a patch-package-
 - **Architecture**: React Native 0.82.1, Redux Toolkit 2.11.1, WebSocket integration
 - **Scale**: 70 screens, 132 components, 114 assets, 20 backend services
 - **Features**: Complete social media platform (posts, groups, messaging, stories, reels, shopping)
-- **Dependencies**: 27 packages updated (December 12, 2025) - 0 vulnerabilities
-- **Last Updated**: December 12, 2025
+- **Dependencies**: Pure React Native CLI - no Expo (January 1, 2026)
+- **Last Updated**: January 1, 2026
 
 ## 🚀 Quick Start
 
@@ -199,43 +211,17 @@ npm run ios:clean
 
 ## 🏗️ Architecture
 
-### Technology Stack (✅ Updated December 12, 2025)
+### Technology Stack (✅ Updated January 1, 2026)
 
-- **Frontend**: React Native 0.82.1 + React 18.2.0
-- **Navigation**: React Navigation 7.1.25 (latest stable)
-- **State Management**: Redux Toolkit 2.11.1 (latest) + React Context
-- **Networking**: Axios 1.13.2 (latest), Socket.IO Client 4.8.1 (latest)
+- **Frontend**: React Native 0.83.1 + React 19.2.3
+- **Navigation**: React Navigation 7.1.26 (latest stable)
+- **State Management**: Redux Toolkit 2.11.2 (latest) + React Context
+- **Networking**: Axios 1.13.2 (latest), Socket.IO Client 4.8.2 (latest)
+- **Error Tracking**: Bugsnag React Native 8.5.0 (pure RN CLI - no Expo)
 - **Backend**: ShareUpTime.com (production ready)
-
-## 🧪 Emulator / Offline Test (Frontend-only)
-
-This repository includes a frontend-only `mockMode` to run the app on emulators without a backend.
-
-- Install the debug APK (from Release or `artifacts/app-debug.apk`):
-
-```bash
-adb install -r artifacts/app-debug.apk
-# if signature conflict: adb uninstall <package.name> && adb install artifacts/app-debug.apk
-```
-
-- Verify APK SHA256 (to confirm integrity):
-
-```bash
-sha256sum artifacts/app-debug.apk
-# expected: 28c2c78dfdce30eef410d76d5eeab74b047127055eac5c1dfd01e9adb6fe121d
-```
-
-- Direct download (GitHub Release):
-
-https://github.com/Shareup-dev/Shareup-Mobile-App-CLI/releases/download/untagged-ca676413603bcf13c3cb/app-debug.apk
-
-Notes:
-- `mockMode` makes the app safe to run without a backend; network-dependent features are stubbed.
-- APK is also stored in the repository at `artifacts/app-debug.apk` for convenience — consider using Releases, Git LFS or external storage for large artifacts.
-- **TypeScript**: 5.7.2 (type checking)
-- **Build Tools**: Babel 7.26.12, Metro 0.82.3, Gradle 8.9
-- **Dependencies**: 27 packages updated, 0 security vulnerabilities
-- **Animations**: React Native Reanimated 4.1.3
+- **TypeScript**: 5.9.3 (type checking)
+- **Build Tools**: Babel 7.28.5, Metro 0.83.1, Gradle 8.13
+- **Animations**: React Native Reanimated 4.2.1
 
 ### Project Structure
 

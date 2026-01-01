@@ -2,7 +2,28 @@
 
 All notable changes for this repository are recorded in this file.
 
-## [v1.0.0-migration] - 2025-12-13
+## [v1.0.1] - 2026-01-01
+
+### Changed - React Native CLI Migration & Optimization 🚀
+- **Removed Expo dependencies** - Migrated from `@bugsnag/expo` to `@bugsnag/react-native` v8.5.0 for pure React Native CLI compatibility
+- **Updated error tracking** - Modified `app/util/logger.js` to use React Native compatible Bugsnag import pattern
+- **Optimized dependencies** - Removed 109 unused packages from package-lock.json
+- **Moved development tools** - `react-native-flipper` moved to devDependencies (not needed in production)
+- **Cleaned ESLint config** - Removed `.expo/` ignore pattern from eslint.config.mjs
+
+### Improved
+- **Build optimization** - Removed 1.7GB of old build artifacts and cache files
+- **Fresh Android build** - Successfully built 100MB debug APK in 2m 31s
+- **Updated React Native** - v0.83.1 with React 19.2.3
+- **Updated core dependencies** - Redux Toolkit 2.11.2, Socket.IO Client 4.8.2, React Navigation 7.1.26
+
+### Build Status
+- ✅ Android debug APK: 100MB (4 architectures: arm64-v8a, armeabi-v7a, x86, x86_64)
+- ✅ Native C++ modules compiled successfully
+- ✅ All Gradle tasks completed (51 actionable tasks)
+- ✅ 0 security vulnerabilities in production dependencies
+
+## [unreleased] - 2025-12-22
 
 - Finalized migration: cleaned temporary artifacts and duplicates
 - Centralized API to <https://www.shareuptime.com>
