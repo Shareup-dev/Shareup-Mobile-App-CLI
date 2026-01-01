@@ -14,7 +14,6 @@ export default [
       'ios/**',
       'build/**',
       'dist/**',
-      '.expo/**',
       'coverage/**',
       '__tests__/**/*.snap',
     ],

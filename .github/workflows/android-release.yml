@@ -84,6 +84,24 @@ jobs:
       - name: Apply patches
         run: npx patch-package
 
+      - name: Prepare keystore for signing (if provided)
+        if: always()
+        run: |
+          set -e
+          mkdir -p android/app
+          if [ -n "${{ secrets.RELEASE_KEYSTORE_BASE64 }}" ]; then
+            echo "Decoding release keystore from secrets"
+            echo "${{ secrets.RELEASE_KEYSTORE_BASE64 }}" | base64 -d > android/app/release.keystore
+            echo "storeFile=app/release.keystore" > android/keystore.properties
+            echo "storePassword=${{ secrets.RELEASE_KEYSTORE_PASSWORD }}" >> android/keystore.properties
+            echo "keyAlias=${{ secrets.RELEASE_KEY_ALIAS }}" >> android/keystore.properties
+            echo "keyPassword=${{ secrets.RELEASE_KEY_PASSWORD }}" >> android/keystore.properties
+            echo "Keystore prepared at android/app/release.keystore"
+          else
+            echo "No release keystore secret found; generating temporary debug keystore to allow build"
+            keytool -genkeypair -keystore android/app/debug.keystore -alias androiddebugkey -storepass android -keypass android -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -keysize 2048 -validity 10000 || true
+          fi
+
       - name: Build Android Release
         working-directory: android
         run: |
