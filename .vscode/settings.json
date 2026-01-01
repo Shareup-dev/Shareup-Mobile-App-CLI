@@ -52,6 +52,15 @@
   "typescript.tsdk": "node_modules/typescript/lib",
   "javascript.validate.enable": false,
   
+  // Markdownlint settings
+  "markdownlint.config": {
+    "extends": ".markdownlint.json"
+  },
+  "markdownlint.ignore": [
+    ".markdownlintignore",
+    "docs/DEPCHK_REPORT.md"
+  ],
+  
   // Disable Java language server for node_modules
   "java.configuration.checkProjectSettingsExclusions": false,
   "java.sharedIndexes.enabled": "auto",
