@@ -7,10 +7,9 @@ const settings = {
   // For local frontend-only emulator runs: set API_URL to your local backend
   // or leave empty to enable `mockMode` which provides safe no-op fallbacks.
   dev: {
-    apiUrl: process.env.API_URL || '',
-    // When true (default for dev) the app will not attempt to contact
-    // remote ShareUpTime services and will use local mocks instead.
-    mockMode: true,
+    apiUrl: process.env.API_URL || 'https://www.shareuptime.com',
+    // Always talk to the real backend by default so dev matches staging/prod
+    mockMode: false,
   },
   staging: {
     apiUrl: process.env.API_URL || 'https://www.shareuptime.com',
