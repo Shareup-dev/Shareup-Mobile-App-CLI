@@ -1,13 +1,11 @@
 {
-    "applinks":{
-      "apps": [],
-      "details" : [
-        {
-          "appID" :"25PV64YNV7.com.shareuptime",
-          "paths" : [ "*" ]
-        }
-      ]
-    }
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "25PV64YNV7.com.shareuptime",
+        "paths": ["*"]
+      }
+    ]
+  }
 }
-
-  

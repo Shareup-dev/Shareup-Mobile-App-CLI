@@ -5,12 +5,14 @@ const root = path.join(process.cwd(), 'node_modules', 'react-native');
 
 // Safety guard: require explicit consent to mutate node_modules
 if (process.env.ALLOW_RN_MUTATION !== '1') {
-  console.log('strip-react-native-flow-annotations: RN mutation disabled. Set ALLOW_RN_MUTATION=1 to run.');
+  console.log(
+    'strip-react-native-flow-annotations: RN mutation disabled. Set ALLOW_RN_MUTATION=1 to run.',
+  );
   process.exit(0);
 }
 
 function walk(dir) {
-  const entries = fs.readdirSync(dir, { withFileTypes: true });
+  const entries = fs.readdirSync(dir, {withFileTypes: true});
   for (const e of entries) {
     const full = path.join(dir, e.name);
     if (e.isDirectory()) {
@@ -21,7 +23,8 @@ function walk(dir) {
         let out = src;
 
         // Backup original if not already backed up
-        if (!fs.existsSync(full + '.bak')) fs.writeFileSync(full + '.bak', src, 'utf8');
+        if (!fs.existsSync(full + '.bak'))
+          fs.writeFileSync(full + '.bak', src, 'utf8');
 
         // Remove Flow pragmas
         out = out.replace(/\/\*\s*@flow[^*]*\*\//g, '');
@@ -37,7 +40,10 @@ function walk(dir) {
         out = out.replace(/\/\/\s*\$FlowFixMe[^\n]*\n/g, '\n');
 
         // Aggressively remove simple type annotations like `: Type` before , ) ; = >
-        out = out.replace(/\s*:\s*[A-Za-z0-9_<>\[\]\\.,\s\|&?]+(?=[,\)\];=>;=])/g, '');
+        out = out.replace(
+          /\s*:\s*[A-Za-z0-9_<>\[\]\\.,\s\|&?]+(?=[,\)\];=>;=])/g,
+          '',
+        );
 
         // Also handle pattern before semicolon
         out = out.replace(/\s*:\s*[A-Za-z0-9_<>\[\]\\.,\s\|&?]+;/g, ';');

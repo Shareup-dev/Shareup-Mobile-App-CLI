@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.resolve(__dirname, '..');
-const walk = (dir) => {
+const walk = dir => {
   const results = [];
   for (const f of fs.readdirSync(dir)) {
     const p = path.join(dir, f);
@@ -17,12 +17,23 @@ const walk = (dir) => {
 };
 
 const files = walk(path.join(root, 'app'));
-const importRegex = /import\s+[^'";]+['"](\.\/.+?|\.\/.+?|\.\/.+?|\.\.\/[^'\"]+)['"]/g;
+const importRegex =
+  /import\s+[^'";]+['"](\.\/.+?|\.\/.+?|\.\/.+?|\.\.\/[^'\"]+)['"]/g;
 const missing = new Set();
 
 const resolveImport = (fromFile, imp) => {
   const base = path.resolve(path.dirname(fromFile), imp);
-  const candidates = [base, base + '.js', base + '.jsx', base + '.ts', base + '.tsx', path.join(base, 'index.js'), path.join(base, 'index.jsx'), path.join(base, 'index.ts'), path.join(base, 'index.tsx')];
+  const candidates = [
+    base,
+    base + '.js',
+    base + '.jsx',
+    base + '.ts',
+    base + '.tsx',
+    path.join(base, 'index.js'),
+    path.join(base, 'index.jsx'),
+    path.join(base, 'index.ts'),
+    path.join(base, 'index.tsx'),
+  ];
   for (const c of candidates) if (fs.existsSync(c)) return c;
   return null;
 };

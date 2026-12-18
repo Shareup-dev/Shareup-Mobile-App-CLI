@@ -14,7 +14,7 @@ const OUT_DIR = path.join(ROOT, 'node_modules', 'react-native.transpiled');
 const exts = new Set(['.js', '.jsx', '.ts', '.tsx']);
 
 function ensureDir(dir) {
-  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+  if (!fs.existsSync(dir)) fs.mkdirSync(dir, {recursive: true});
 }
 
 function transformFile(srcPath, destPath) {
@@ -32,7 +32,10 @@ function transformFile(srcPath, destPath) {
       configFile: false,
     };
     if (isTs) {
-      opts.presets = [require('@babel/preset-typescript'), require('metro-react-native-babel-preset')];
+      opts.presets = [
+        require('@babel/preset-typescript'),
+        require('metro-react-native-babel-preset'),
+      ];
       opts.plugins = [
         require('@babel/plugin-proposal-class-properties'),
         require('@babel/plugin-proposal-private-methods'),
@@ -40,7 +43,17 @@ function transformFile(srcPath, destPath) {
         require('@babel/plugin-transform-export-namespace-from'),
         require('@babel/plugin-transform-export-default-from'),
       ];
-      opts.parserOpts = { plugins: ['typescript', 'jsx', 'classPrivateMethods', 'classPrivateProperties', 'decorators-legacy', 'optionalChaining', 'nullishCoalescingOperator'] };
+      opts.parserOpts = {
+        plugins: [
+          'typescript',
+          'jsx',
+          'classPrivateMethods',
+          'classPrivateProperties',
+          'decorators-legacy',
+          'optionalChaining',
+          'nullishCoalescingOperator',
+        ],
+      };
     } else {
       opts.presets = [require('metro-react-native-babel-preset')];
       opts.plugins = [
@@ -52,13 +65,34 @@ function transformFile(srcPath, destPath) {
         require('@babel/plugin-transform-export-default-from'),
       ];
       // ensure parser accepts Flow and modern JS syntax used in RN
-      opts.parserOpts = { plugins: ['flow', 'flowComments', 'jsx', 'classPrivateMethods', 'classPrivateProperties', 'decorators-legacy', 'exportNamespaceFrom', 'exportDefaultFrom', 'optionalChaining', 'nullishCoalescingOperator', 'dynamicImport', 'numericSeparator', 'topLevelAwait'] };
+      opts.parserOpts = {
+        plugins: [
+          'flow',
+          'flowComments',
+          'jsx',
+          'classPrivateMethods',
+          'classPrivateProperties',
+          'decorators-legacy',
+          'exportNamespaceFrom',
+          'exportDefaultFrom',
+          'optionalChaining',
+          'nullishCoalescingOperator',
+          'dynamicImport',
+          'numericSeparator',
+          'topLevelAwait',
+        ],
+      };
     }
     const result = babel.transformSync(code, opts);
     fs.writeFileSync(destPath, result.code, 'utf8');
   } catch (err) {
     // If transform fails (or babel missing), log and copy original to keep build moving
-    console.error('Transform failed for', srcPath, '-', err && err.message ? err.message : err);
+    console.error(
+      'Transform failed for',
+      srcPath,
+      '-',
+      err && err.message ? err.message : err,
+    );
     try {
       fs.writeFileSync(destPath, code, 'utf8');
     } catch (werr) {
@@ -79,7 +113,15 @@ function copyRecursive(src, dest) {
     const ext = path.extname(src);
     // Skip TypeScript declaration files and some RN internal folders that shouldn't be transformed
     const rel = path.relative(RN_DIR, src).replace(/\\/g, '/');
-    if (src.endsWith('.d.ts') || rel.includes('/jest/') || rel.includes('/types_generated/') || rel.includes('/node_modules/') || rel.includes('/__tests__/') || rel.includes('/types/') || rel.includes('/src/')) {
+    if (
+      src.endsWith('.d.ts') ||
+      rel.includes('/jest/') ||
+      rel.includes('/types_generated/') ||
+      rel.includes('/node_modules/') ||
+      rel.includes('/__tests__/') ||
+      rel.includes('/types/') ||
+      rel.includes('/src/')
+    ) {
       ensureDir(path.dirname(dest));
       fs.copyFileSync(src, dest);
       return;
@@ -102,7 +144,8 @@ if (!fs.existsSync(RN_DIR)) {
 
 console.log('Transpiling react-native internals to', OUT_DIR);
 try {
-  if (fs.existsSync(OUT_DIR)) fs.rmSync(OUT_DIR, { recursive: true, force: true });
+  if (fs.existsSync(OUT_DIR))
+    fs.rmSync(OUT_DIR, {recursive: true, force: true});
   copyRecursive(RN_DIR, OUT_DIR);
   console.log('Transpile complete.');
 } catch (e) {

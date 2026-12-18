@@ -43,9 +43,9 @@ Purpose: give the team a single, accurate source of truth for the repository str
 - Manual verification checklist (recommended):
   1. Start Metro: `npm start`
 
- 2. Install debug APK: `adb install -r artifacts/app-debug.apk`
- 3. Launch app; validate core flows: login screen, feed, open post, open profile, open chat screen.
- 4. Verify animations/transitions are unchanged.
+2.  Install debug APK: `adb install -r artifacts/app-debug.apk`
+3.  Launch app; validate core flows: login screen, feed, open post, open profile, open chat screen.
+4.  Verify animations/transitions are unchanged.
 
 If any UI glitch is observed, open an issue referencing the screen and the failing transition.
 
@@ -59,17 +59,18 @@ I scanned for obvious temporary or leftover files created during the build run; 
 
 Recommendation: do not remove any Android or `node_modules` related files automatically. If you want a stricter cleanup, I can:
 
-1. Produce a precise list of candidate files with sizes and last-modified times.  
-2. Remove only the small, confirmed-temporary files (logs, temp tests).  
+1. Produce a precise list of candidate files with sizes and last-modified times.
+2. Remove only the small, confirmed-temporary files (logs, temp tests).
 3. Add a Git history note / changelog entry for deletions.
 
 ## Next actions I can take now (pick an option)
 
-1. Automatically remove the proposed small temporary files and commit the cleanup.  
-2. Leave large or sensitive files (APK) in place and add an action item to move them to Git LFS or CI Release.  
-3. Create a CI job to publish debug APK to GitHub Releases when `dev` is updated.  
+1. Automatically remove the proposed small temporary files and commit the cleanup.
+2. Leave large or sensitive files (APK) in place and add an action item to move them to Git LFS or CI Release.
+3. Create a CI job to publish debug APK to GitHub Releases when `dev` is updated.
 
 If you want me to proceed, tell me which option (1/2/3) or say “all” and I will: remove small temp files, add `.gitattributes` entry for `artifacts/*` (Git LFS hint), and create a draft GitHub Release upload step in `.github/workflows/ci.yml`.
 
 ---
+
 Generated: Dec 17, 2025 by automation — follow-up actions require explicit confirmation.

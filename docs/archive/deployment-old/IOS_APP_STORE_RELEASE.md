@@ -23,7 +23,7 @@
 
 ### A. Open Project
 
-```bash
+````bash
 cd ios
 open shareup.xcworkspace  # Use .xcworkspace, NOT .xcodeproj
 
@@ -362,16 +362,16 @@ Thank you for joining ShareUp! Report issues to <s<upport@shareuptime.co>m>
 
   ```text
   This is a social media app for connecting with friends.
-  
+
   Demo account provided has sample content (posts, friends, messages).
-  
+
   Key features to test:
   - Create post with image
   - React to posts (like, love, wow, etc.)
   - View Reels (video content)
   - Send message in chat
   - Join a group
-  
+
   All features require internet connection.
   Backend API: <https://www.shareuptime.com>
   ```text
@@ -519,7 +519,8 @@ xcodebuild -workspace ios/shareup.xcworkspace \
 
 ---
 
-**Last Updated**: October 21, 2025  
-**Version**: 1.0  
-**Status**: Ready for iOS Build Process  
+**Last Updated**: October 21, 2025
+**Version**: 1.0
+**Status**: Ready for iOS Build Process
 **Note**: Requires macOS and Xcode to proceed
+````

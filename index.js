@@ -15,13 +15,13 @@ import {Text, TextInput} from 'react-native';
 //   requestPermissions: Platform.OS ==="ios",
 // });
 if (Text.defaultProps == null) {
-    Text.defaultProps = {};
-    Text.defaultProps.allowFontScaling = false;
+  Text.defaultProps = {};
+  Text.defaultProps.allowFontScaling = false;
 }
 
 if (TextInput.defaultProps == null) {
-    TextInput.defaultProps = {};
-    TextInput.defaultProps.allowFontScaling = false;
+  TextInput.defaultProps = {};
+  TextInput.defaultProps.allowFontScaling = false;
 }
 
 AppRegistry.registerComponent(appName, () => App);

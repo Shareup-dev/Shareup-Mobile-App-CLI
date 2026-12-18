@@ -56,7 +56,7 @@
 
 ### Step 1: Update app.json
 
-```json
+````json
 {
   "name": "ShareUp",
   "displayName": "ShareUp",
@@ -345,7 +345,7 @@ Terms of Service: <https://www.shareuptime.com/terms>
 
 ### Category
 
-Primary: **Social**  
+Primary: **Social**
 Secondary: **Communication**
 
 ### Content Rating
@@ -509,3 +509,4 @@ Review and fix any issues.
 **Ready to launch?** Follow this guide step-by-step, and ShareUp will be live on Google Play Store! 🚀
 
 **Questions?** Contact the development team or refer to backend documentation for API details.
+````

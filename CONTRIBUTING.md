@@ -6,7 +6,7 @@ Local checks
 
 1. Install dependencies
 
-```bash
+````bash
 npm ci
 
 ```bash
@@ -58,3 +58,4 @@ CI
 - A GitHub Actions workflow runs lint and tests on PRs. Fix any reported issues before merging.
 
 ```text
+````

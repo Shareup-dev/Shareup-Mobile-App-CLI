@@ -3,7 +3,13 @@ const fs = require('fs');
 const path = require('path');
 const babel = require('@babel/core');
 
-const root = path.join(__dirname, '..', 'node_modules', 'react-native', 'Libraries');
+const root = path.join(
+  __dirname,
+  '..',
+  'node_modules',
+  'react-native',
+  'Libraries',
+);
 
 function walk(dir) {
   const entries = fs.readdirSync(dir, {withFileTypes: true});
@@ -20,7 +26,15 @@ function walk(dir) {
           plugins: ['@babel/plugin-transform-flow-strip-types'],
           parserOpts: {
             // Use Flow parser plugins only to avoid combining Flow and TypeScript
-            plugins: ['jsx', 'classProperties', 'classPrivateProperties', 'classPrivateMethods', 'optionalChaining', 'nullishCoalescingOperator', 'flow'],
+            plugins: [
+              'jsx',
+              'classProperties',
+              'classPrivateProperties',
+              'classPrivateMethods',
+              'optionalChaining',
+              'nullishCoalescingOperator',
+              'flow',
+            ],
           },
         });
 

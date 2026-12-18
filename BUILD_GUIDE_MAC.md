@@ -3,6 +3,7 @@
 ## ✅ Ön Gereksinimler
 
 ### 1. Sistem Gereksinimleri
+
 - macOS 12.0 veya üzeri
 - 8GB+ RAM
 - 10GB+ boş disk alanı
@@ -10,6 +11,7 @@
 ### 2. Geliştirme Araçları
 
 #### Node.js ve npm
+
 ```bash
 # Homebrew ile kurulum (önerilen)
 brew install node@20
@@ -20,6 +22,7 @@ npm --version   # 10.x.x olmalı
 ```
 
 #### Xcode (iOS için)
+
 ```bash
 # App Store'dan Xcode 14+ kur
 
@@ -34,6 +37,7 @@ xcodebuild -version  # Xcode 14.0+
 ```
 
 #### CocoaPods (iOS için)
+
 ```bash
 # Ruby gem ile kur
 sudo gem install cocoapods
@@ -43,6 +47,7 @@ pod --version  # 1.11.0+
 ```
 
 #### Android Studio (Android için)
+
 ```bash
 # Android Studio'yu indir
 # https://developer.android.com/studio
@@ -55,6 +60,7 @@ pod --version  # 1.11.0+
 ```
 
 #### JDK 11 (Android için)
+
 ```bash
 # Homebrew ile kur
 brew install openjdk@11
@@ -70,12 +76,14 @@ java -version  # 11.x.x olmalı
 ## 📥 Proje Kurulumu
 
 ### 1. Depoyu Klonla
+
 ```bash
 git clone https://github.com/Shareup-dev/Shareup-Mobile-App-CLI.git
 cd Shareup-Mobile-App-CLI
 ```
 
 ### 2. Node Bağımlılıklarını Kur
+
 ```bash
 # Clean install (önerilen)
 npm ci
@@ -85,6 +93,7 @@ npm install
 ```
 
 ### 3. iOS Bağımlılıklarını Kur
+
 ```bash
 # CocoaPods bağımlılıklarını kur
 cd ios
@@ -96,6 +105,7 @@ npm run ios:pods
 ```
 
 ### 4. Android Ortamını Hazırla
+
 ```bash
 # ANDROID_HOME ortam değişkenini ayarla
 export ANDROID_HOME=$HOME/Library/Android/sdk
@@ -112,6 +122,7 @@ source ~/.zshrc
 ## 🚀 Projeyi Çalıştırma
 
 ### Metro Bundler'ı Başlat
+
 ```bash
 # Yeni terminal penceresi aç
 npm start
@@ -121,6 +132,7 @@ npm start -- --reset-cache
 ```
 
 ### iOS'ta Çalıştır
+
 ```bash
 # Yeni terminal penceresi aç (Metro çalışırken)
 npm run ios
@@ -135,6 +147,7 @@ npm run ios -- --simulator="iPhone 14 Pro"
 ```
 
 ### Android'de Çalıştır
+
 ```bash
 # Android emulator'ü başlat
 # Android Studio > AVD Manager > Play butonuna tıkla
@@ -151,12 +164,14 @@ npm run android
 ### iOS Build
 
 #### Development Build
+
 ```bash
 # Simulator için build
 npm run ios
 ```
 
 #### Release Build (App Store için)
+
 ```bash
 # 1. Xcode'u aç
 open ios/shareup.xcworkspace
@@ -175,6 +190,7 @@ open ios/shareup.xcworkspace
 ### Android Build
 
 #### Debug Build
+
 ```bash
 cd android
 ./gradlew assembleDebug
@@ -185,6 +201,7 @@ cd ..
 ```
 
 #### Release Build
+
 ```bash
 # 1. Keystore oluştur (ilk kez için)
 keytool -genkeypair -v -keystore android/app/my-release-key.keystore \
@@ -216,6 +233,7 @@ cd ..
 ## 🧪 Test ve Lint
 
 ### Testleri Çalıştır
+
 ```bash
 # Tüm testleri çalıştır
 npm test
@@ -228,6 +246,7 @@ npm test -- --coverage
 ```
 
 ### Lint Kontrolü
+
 ```bash
 # ESLint çalıştır
 npm run lint
@@ -240,6 +259,7 @@ npx prettier --write "app/**/*.{js,jsx,ts,tsx}"
 ```
 
 ### Route Validation
+
 ```bash
 # Navigation route'larını kontrol et
 npm run check-routes
@@ -250,6 +270,7 @@ npm run check-routes
 ### iOS Build Hataları
 
 #### "Pod install failed"
+
 ```bash
 # Pod cache'i temizle
 cd ios
@@ -260,6 +281,7 @@ cd ..
 ```
 
 #### "Build Failed - Module not found"
+
 ```bash
 # Node modules ve pods'u temizle
 rm -rf node_modules
@@ -269,6 +291,7 @@ cd ios && pod install && cd ..
 ```
 
 #### "Signing Certificate Error"
+
 ```bash
 # Xcode'da:
 # - Signing & Capabilities
@@ -279,12 +302,14 @@ cd ios && pod install && cd ..
 ### Android Build Hataları
 
 #### "SDK location not found"
+
 ```bash
 # android/local.properties oluştur
 echo "sdk.dir=$HOME/Library/Android/sdk" > android/local.properties
 ```
 
 #### "Gradle build failed"
+
 ```bash
 # Gradle cache'i temizle
 cd android
@@ -297,6 +322,7 @@ cd android && ./gradlew assembleDebug && cd ..
 ```
 
 #### "ANDROID_HOME not set"
+
 ```bash
 # Ortam değişkenlerini ayarla (yukarıda açıklandığı gibi)
 export ANDROID_HOME=$HOME/Library/Android/sdk
@@ -306,6 +332,7 @@ export PATH=$PATH:$ANDROID_HOME/platform-tools
 ### Metro Bundler Hataları
 
 #### "Port 8081 already in use"
+
 ```bash
 # Port'u temizle
 lsof -ti:8081 | xargs kill -9
@@ -315,6 +342,7 @@ npm start
 ```
 
 #### "Unable to resolve module"
+
 ```bash
 # Cache'i temizle
 npm start -- --reset-cache
@@ -327,6 +355,7 @@ npm start -- --reset-cache
 ## 📱 Emulator/Simulator Kurulumu
 
 ### iOS Simulator
+
 ```bash
 # Xcode ile otomatik gelir
 # Simulator listesi:
@@ -337,6 +366,7 @@ open -a Simulator
 ```
 
 ### Android Emulator
+
 ```bash
 # Android Studio > AVD Manager
 # Create Virtual Device > Pixel 5 > API 31 > Finish
@@ -351,6 +381,7 @@ emulator -avd Pixel_5_API_31
 ## 🎯 Build Checklist
 
 ### iOS Build Öncesi
+
 - [ ] macOS 12.0+
 - [ ] Xcode 14+ kurulu
 - [ ] CocoaPods kurulu
@@ -360,6 +391,7 @@ emulator -avd Pixel_5_API_31
 - [ ] Signing certificate ayarlandı
 
 ### Android Build Öncesi
+
 - [ ] JDK 11 kurulu
 - [ ] Android Studio kurulu
 - [ ] Android SDK 31 kurulu
@@ -370,6 +402,7 @@ emulator -avd Pixel_5_API_31
 ## 📞 Yardım
 
 Sorun yaşıyorsan:
+
 1. `npm run lint` - Kod hatalarını kontrol et
 2. `npm test` - Testlerin geçtiğini doğrula
 3. `npm run check-routes` - Route'ları doğrula

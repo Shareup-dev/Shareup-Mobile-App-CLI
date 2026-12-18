@@ -31,7 +31,7 @@ ShareUpTime Mobile App is a comprehensive React Native application integrated wi
 
 ### Auth Endpoints
 
-```http
+````http
 POST /auth/login
 POST /auth/register
 POST /auth/refresh
@@ -247,6 +247,7 @@ export const API_SETTINGS = {
 
 For technical support or integration questions, please contact the ShareUpTime development team.
 
-**Last Updated**: January 2025  
-**Version**: 2.0.0 (new_dev branch)  
+**Last Updated**: January 2025
+**Version**: 2.0.0 (new_dev branch)
 **Backend**: ShareUpTime.com Infrastructure
+````

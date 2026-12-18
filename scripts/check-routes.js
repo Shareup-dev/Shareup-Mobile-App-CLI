@@ -25,7 +25,9 @@ const objMatch = cleanRoutes.match(/Object\.freeze\(\s*\{([\s\S]*?)\}\s*\)/m);
 let mapBody = objMatch ? objMatch[1] : null;
 if (!mapBody) {
   // Fallback: try to extract between export default and ;
-  const fallback = cleanRoutes.match(/export\s+default\s+Object\.freeze\(([\s\S]*)\)\s*;?/m);
+  const fallback = cleanRoutes.match(
+    /export\s+default\s+Object\.freeze\(([\s\S]*)\)\s*;?/m,
+  );
   mapBody = fallback ? fallback[1] : null;
 }
 
@@ -49,7 +51,7 @@ while ((m = keyValRegex.exec(mapBody))) {
 function walk(dir) {
   const results = [];
   const list = fs.readdirSync(dir);
-  list.forEach((file) => {
+  list.forEach(file => {
     const p = path.join(dir, file);
     const stat = fs.statSync(p);
     if (stat && stat.isDirectory()) {
@@ -70,8 +72,9 @@ if (!fs.existsSync(appDir)) {
 const files = walk(appDir);
 const navCalls = [];
 // Match common navigation variable patterns to avoid matching unrelated .replace/.push calls
-const navRegex = /(?:\bnavigation|\bprops\.navigation|this\.props\.navigation|this\.navigation|\bnav|navigationRef\.current)\.(navigate|push|replace|jumpTo)\s*\(\s*([^,\)]+)/g;
-files.forEach((file) => {
+const navRegex =
+  /(?:\bnavigation|\bprops\.navigation|this\.props\.navigation|this\.navigation|\bnav|navigationRef\.current)\.(navigate|push|replace|jumpTo)\s*\(\s*([^,\)]+)/g;
+files.forEach(file => {
   const txt = fs.readFileSync(file, 'utf8');
   let match;
   while ((match = navRegex.exec(txt))) {
@@ -80,24 +83,34 @@ files.forEach((file) => {
     const index = match.index;
     const before = txt.slice(0, index);
     const line = before.split('\n').length;
-    navCalls.push({ file, line, func, firstArg });
+    navCalls.push({file, line, func, firstArg});
   }
 });
 
 const problems = [];
-navCalls.forEach((call) => {
-  const { file, line, firstArg } = call;
+navCalls.forEach(call => {
+  const {file, line, firstArg} = call;
   if (firstArg.startsWith('routes.')) {
     const parts = firstArg.split('.');
     const key = parts[1].replace(/[,\)\s]/g, '');
     if (!routeKeyToValue.has(key)) {
-      problems.push({ file, line, target: firstArg, reason: `routes key '${key}' not found` });
+      problems.push({
+        file,
+        line,
+        target: firstArg,
+        reason: `routes key '${key}' not found`,
+      });
     }
   } else if (/^['\"]/.test(firstArg)) {
     // string literal
     const lit = firstArg.replace(/^['\"]|['\"]$/g, '');
     if (!routeValueSet.has(lit)) {
-      problems.push({ file, line, target: firstArg, reason: `route value '${lit}' not found` });
+      problems.push({
+        file,
+        line,
+        target: firstArg,
+        reason: `route value '${lit}' not found`,
+      });
     }
   } else {
     // Could be variable, expression or routes[VAR]
@@ -107,7 +120,12 @@ navCalls.forEach((call) => {
       if (br) {
         const key = br[1];
         if (!routeKeyToValue.has(key)) {
-          problems.push({ file, line, target: firstArg, reason: `routes key '${key}' not found` });
+          problems.push({
+            file,
+            line,
+            target: firstArg,
+            reason: `routes key '${key}' not found`,
+          });
         }
       } else {
         // dynamic - skip
@@ -124,7 +142,9 @@ if (problems.length === 0) {
 }
 
 console.log('Found navigation targets not defined in routes.js:');
-problems.forEach((p) => {
-  console.log(`- ${path.relative(projectRoot, p.file)}:${p.line} -> ${p.target} (${p.reason})`);
+problems.forEach(p => {
+  console.log(
+    `- ${path.relative(projectRoot, p.file)}:${p.line} -> ${p.target} (${p.reason})`,
+  );
 });
 process.exit(1);
