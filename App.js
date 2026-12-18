@@ -43,7 +43,8 @@ export default function App() {
     <SafeAreaProvider>
       <SafeAreaView
         style={{flex: 1, backgroundColor: colors.background}}
-        edges={['top', 'bottom']}>
+        edges={['top', 'bottom']}
+      >
         <StatusBar
           translucent={false}
           backgroundColor={colors.surface}
