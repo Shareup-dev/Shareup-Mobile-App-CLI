@@ -29,7 +29,7 @@ module.exports = {
       // Some react-native distributions contain src/ files that need transpilation
       test: /node_modules\/(react-native|@react-native)\/.*/,
       // Use metro preset for node_modules that contain modern syntax
-      presets: ['module:metro-react-native-babel-preset'],
+      presets: ['module:@react-native/babel-preset'],
       plugins: ['@babel/plugin-transform-flow-strip-types'],
     },
   ],

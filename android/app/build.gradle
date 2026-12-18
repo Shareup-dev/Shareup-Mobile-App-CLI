@@ -2,6 +2,9 @@ apply plugin: "com.android.application"
 apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "com.facebook.react"
 
+def hermesEnabledProperty = project.findProperty('hermesEnabled')?.toString()?.toBoolean() ?: true
+project.ext.set('hermesEnabled', hermesEnabledProperty)
+
 // Provide explicit paths for native modules to avoid Node resolution during Gradle
 ext {
     REACT_NATIVE_NODE_MODULES_DIR = file("${rootProject.projectDir}/../node_modules/react-native").absolutePath
@@ -53,6 +56,7 @@ android {
         targetSdkVersion = rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
+        missingDimensionStrategy 'react-native-camera', 'general'
         // Provide manifest placeholders required by merged manifests
         manifestPlaceholders = [ usesCleartextTraffic: "true" ]
     }
@@ -136,17 +140,6 @@ dependencies {
     } else {
         implementation(jscFlavor)
     }
-}
-
-// When autolinking plugin or config cannot produce package lists in some CI/dev images,
-// disable the autolinking generation tasks as a safe fallback. This is reversible and
-// only affects environments where the RN Gradle plugin cannot resolve `react-native config`.
-afterEvaluate {
-    tasks.matching { t ->
-        t.name.contains('generateAutolinkingPackageList') ||
-        t.name.contains('generateAutolinkingNewArchitectureFiles') ||
-        t.name.contains('generateCodegenArtifactsFromSchema')
-    }.configureEach { it.enabled = false }
 }
 
 // Ensure a local debug keystore exists for local/release signing fallback.

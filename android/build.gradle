@@ -4,12 +4,14 @@ buildscript {
         minSdkVersion = 24
         compileSdkVersion = 36
         targetSdkVersion = 36
-        ndkVersion = "27.1.12297006"
+        ndkVersion = "27.2.12479018"
         kotlinVersion = "2.1.20"
+        androidxCoreVersion = "1.13.1"
+        androidxActivityVersion = "1.9.3"
         // Explicit React Native artifact version for CI builds when the
         // React Native Gradle plugin is skipped. Keep in sync with package.json
         // React Native version if you upgrade RN.
-        reactNativeVersion = "0.81.4"
+        reactNativeVersion = "0.83.1"
     }
     repositories {
         mavenLocal()
@@ -17,13 +19,9 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        // Use a newer Android Gradle Plugin compatible with compileSdk 36
-        classpath("com.android.tools.build:gradle:8.1.1")
-        // Ensure the React Native Gradle plugin is available via repositories (mavenLocal/mavenCentral).
-        // In CI we may install the plugin into mavenLocal before running the Android build,
-        // so add the classpath unconditionally so Gradle can resolve it from mavenLocal.
-        classpath("com.facebook.react:react-native-gradle-plugin:0.81.4")
+        classpath("com.android.tools.build:gradle:8.13.1")
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:${rootProject.ext.kotlinVersion}")
+        classpath("com.facebook.react:react-native-gradle-plugin:0.83.1")
     }
 }
 
@@ -36,6 +34,8 @@ allprojects {
         // fallback for older plugins
         maven { url = uri('https://jcenter.bintray.com/') }
     }
+
+    apply plugin: "com.facebook.react.rootproject"
 }
 
 // Force compatible AndroidX versions when running with older AGP to avoid
@@ -44,10 +44,12 @@ allprojects {
 subprojects {
     configurations.all {
         resolutionStrategy.force(
-            "androidx.appcompat:appcompat:1.6.1",
-            "androidx.appcompat:appcompat-resources:1.6.1",
-                "androidx.core:core-ktx:1.10.1",
-                "androidx.core:core:1.10.1"
+            "androidx.appcompat:appcompat:1.7.0",
+            "androidx.appcompat:appcompat-resources:1.7.0",
+            "androidx.core:core-ktx:1.13.1",
+            "androidx.core:core:1.13.1",
+            "androidx.activity:activity:1.9.3",
+            "androidx.activity:activity-ktx:1.9.3"
         )
     }
     // Ensure Kotlin JVM target matches Java compilation (17) so Kotlin
@@ -62,7 +64,3 @@ subprojects {
 // Only apply the rootproject plugin when not running in CI to avoid calling
 // plugin code that may rely on newer AGP APIs during CI builds. CI builds
 // will rely on published artifacts and explicit dependency declarations.
-def isCi = System.getenv('CI') == 'true' || System.getenv('GITHUB_ACTIONS') == 'true'
-if (!isCi) {
-    apply plugin: "com.facebook.react.rootproject"
-}
