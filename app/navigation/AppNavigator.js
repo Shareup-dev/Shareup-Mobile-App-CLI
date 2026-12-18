@@ -56,6 +56,24 @@ export default function AppNavigator() {
         screenOptions={{
           tabBarShowLabel: false,
           tabBarHideOnKeyboard: true,
+          tabBarActiveTintColor: colors.primary,
+          tabBarInactiveTintColor: colors.dimGray,
+          tabBarStyle: {
+            height: 68,
+            paddingTop: 8,
+            paddingBottom: 8,
+            backgroundColor: colors.surface,
+            borderTopColor: colors.border,
+            borderTopWidth: StyleSheet.hairlineWidth,
+            elevation: 12,
+            shadowColor: '#000',
+            shadowOffset: {width: 0, height: -3},
+            shadowOpacity: 0.08,
+            shadowRadius: 8,
+          },
+          tabBarItemStyle: {
+            paddingVertical: 2,
+          },
         }}
       >
         <Tab.Screen

@@ -12,6 +12,13 @@
 // };
 
 export default {
+  primary: '#2563EB',
+  accent: '#7C3AED',
+  background: '#F7F8FA',
+  surface: '#FFFFFF',
+  text: '#111827',
+  textSecondary: '#6B7280',
+  border: '#E5E7EB',
   iondigoDye: '#044566', // for icons
   aliceBlue: '#E2EEF6', // for textFields
   dimGray: '#6e6969',
