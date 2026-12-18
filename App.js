@@ -1,5 +1,5 @@
 import React from 'react';
-import {LogBox, StatusBar} from 'react-native';
+import {StatusBar} from 'react-native';
 import {DefaultTheme, NavigationContainer} from '@react-navigation/native';
 import {SafeAreaProvider, SafeAreaView} from 'react-native-safe-area-context';
 import OfflineNotice from './app/components/OfflineNotice';
@@ -7,9 +7,6 @@ import Toast from 'react-native-toast-message';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import ShareupAuthentication from './app/util/ShareupAuthentication';
 import colors from './app/config/colors';
-
-// Disable yellow box warnings in development
-LogBox.ignoreAllLogs();
 
 export default function App() {
   const navigationTheme = {
