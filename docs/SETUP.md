@@ -2,7 +2,7 @@
 
 1. Install dependencies
 
-```bash
+````bash
 npm ci
 
 ```text
@@ -23,3 +23,4 @@ npm run ios
 ```text
 
 Notes: Use Node 20 (recommended) — the project contains packages that expect Node >= 20.
+````

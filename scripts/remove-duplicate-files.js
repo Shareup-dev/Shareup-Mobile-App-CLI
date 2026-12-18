@@ -1,17 +1,20 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const { execSync } = require('child_process');
+const {execSync} = require('child_process');
 
 function run(cmd) {
-  try { return execSync(cmd, { stdio: 'pipe' }).toString().trim(); }
-  catch (e) { return null; }
+  try {
+    return execSync(cmd, {stdio: 'pipe'}).toString().trim();
+  } catch (e) {
+    return null;
+  }
 }
 
 const ROOT = process.cwd();
 const ts = new Date().toISOString().replace(/[:.]/g, '-');
 const BACKUP = path.join(ROOT, 'cleanup', 'removed', ts, 'duplicates');
-fs.mkdirSync(BACKUP, { recursive: true });
+fs.mkdirSync(BACKUP, {recursive: true});
 
 const map = new Map();
 
@@ -21,7 +24,7 @@ function sha1(file) {
 }
 
 function walk(dir) {
-  const entries = fs.readdirSync(dir, { withFileTypes: true });
+  const entries = fs.readdirSync(dir, {withFileTypes: true});
   for (const e of entries) {
     const full = path.join(dir, e.name);
     if (full.includes(path.sep + 'node_modules' + path.sep)) continue;
@@ -42,11 +45,11 @@ function walk(dir) {
 
 walk(ROOT);
 
-const report = { timestamp: ts, removed: [] };
+const report = {timestamp: ts, removed: []};
 for (const [hash, files] of map.entries()) {
   if (files.length <= 1) continue;
   // sort files to keep preferred one: prefer ones under app/ then shorter path
-  files.sort((a,b) => {
+  files.sort((a, b) => {
     const aPref = a.includes(path.join('app', path.sep)) ? 0 : 1;
     const bPref = b.includes(path.join('app', path.sep)) ? 0 : 1;
     if (aPref !== bPref) return aPref - bPref;
@@ -58,21 +61,32 @@ for (const [hash, files] of map.entries()) {
     const rel = path.relative(ROOT, dup);
     const dest = path.join(BACKUP, rel);
     try {
-      fs.mkdirSync(path.dirname(dest), { recursive: true });
+      fs.mkdirSync(path.dirname(dest), {recursive: true});
       // if tracked, use git rm --cached? We'll move the file and git rm it
-      const tracked = run(`git ls-files --error-unmatch -- '${rel.replace(/'/g, "'\\''")} '`) !== null;
+      const tracked =
+        run(
+          `git ls-files --error-unmatch -- '${rel.replace(/'/g, "'\\''")} '`,
+        ) !== null;
       if (tracked) {
         // move file to backup dest and git rm
         fs.renameSync(dup, dest);
         run(`git rm --cached -- '${rel.replace(/'/g, "'\\''")} '`);
-        report.removed.push({ from: rel, to: path.relative(ROOT, dest), tracked: true });
+        report.removed.push({
+          from: rel,
+          to: path.relative(ROOT, dest),
+          tracked: true,
+        });
       } else {
         fs.renameSync(dup, dest);
-        report.removed.push({ from: rel, to: path.relative(ROOT, dest), tracked: false });
+        report.removed.push({
+          from: rel,
+          to: path.relative(ROOT, dest),
+          tracked: false,
+        });
       }
     } catch (e) {
       // log error
-      report.removed.push({ from: rel, error: String(e) });
+      report.removed.push({from: rel, error: String(e)});
     }
   }
 }

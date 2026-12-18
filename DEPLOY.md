@@ -32,7 +32,7 @@
 
 The production keystore has been created at:
 
-```text
+````text
 /android/app/shareup-key.keystore
 
 ```text
@@ -154,7 +154,7 @@ GitHub Actions will automatically:
 6. **Pricing & distribution**: Select countries
 7. **Submit for review**
 
-**First review**: 1-7 days  
+**First review**: 1-7 days
 **Updates**: Usually within 24 hours
 
 ---
@@ -283,7 +283,7 @@ xcodebuild -exportArchive \
    - Privacy policy URL (required)
 7. **Submit for Review**
 
-**First review**: 1-7 days  
+**First review**: 1-7 days
 **Updates**: 24-48 hours
 
 ### Step 7: Configure GitHub Actions Secrets (iOS)
@@ -541,6 +541,7 @@ pod install --repo-update
 
 ---
 
-**Prepared by**: ShareUp Development Team  
-**Date**: November 9, 2025  
+**Prepared by**: ShareUp Development Team
+**Date**: November 9, 2025
 **Status**: Production Ready 🚀
+````

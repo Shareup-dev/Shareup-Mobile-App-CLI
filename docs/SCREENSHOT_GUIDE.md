@@ -143,7 +143,7 @@ For maximum compatibility, capture at **1080x1920 pixels (9:16 aspect ratio)**.
 
 ### Android Screenshot Checklist
 
-```markdown
+````markdown
 - [ ] All 8 screenshots captured at 1080x1920px
 - [ ] No personal or sensitive information visible
 - [ ] Status bar cleaned (time shows 9:41, full battery, good signal)
@@ -154,7 +154,7 @@ For maximum compatibility, capture at **1080x1920 pixels (9:16 aspect ratio)**.
 - [ ] File sizes under 8MB each
 - [ ] Files named: android_screen_01.png through android_screen_08.png
 
-```text
+````text
 
 ---
 
@@ -415,7 +415,7 @@ Add professional device frames to screenshots:
 1. Follow screen order:
    - Start with welcome/login
    - Main feed → Post → Reels → Messages → Profile → Groups
-   
+
 1. Capture technique:
    - Android: Power + Volume Down
    - iOS: Side + Volume Up
@@ -511,7 +511,7 @@ Add professional device frames to screenshots:
 
 ### Issue 1: Wrong Dimensions
 
-**Problem:** Screenshots don't match required dimensions  
+**Problem:** Screenshots don't match required dimensions
 #### Solution:
 
 - Use device-specific emulators
@@ -520,7 +520,7 @@ Add professional device frames to screenshots:
 
 ### Issue 2: File Size Too Large
 
-**Problem:** Screenshots exceed 8MB limit  
+**Problem:** Screenshots exceed 8MB limit
 #### Solution:
 
 - Convert PNG to JPEG
@@ -529,7 +529,7 @@ Add professional device frames to screenshots:
 
 ### Issue 3: Blurry or Pixelated
 
-**Problem:** Screenshots look low quality  
+**Problem:** Screenshots look low quality
 #### Solution:
 
 - Capture on high-res device
@@ -538,7 +538,7 @@ Add professional device frames to screenshots:
 
 ### Issue 4: Inconsistent Status Bar
 
-**Problem:** Different times/battery across screenshots  
+**Problem:** Different times/battery across screenshots
 #### Solution:
 
 - Use developer options to fix status bar
@@ -547,7 +547,7 @@ Add professional device frames to screenshots:
 
 ### Issue 5: Personal Data Visible
 
-**Problem:** Real user information in screenshots  
+**Problem:** Real user information in screenshots
 #### Solution:
 
 - Always use demo account
@@ -684,10 +684,12 @@ After capturing screenshots:
 
 ---
 
-**Document Version:** 1.0  
-**Last Updated:** October 21, 2025  
+**Document Version:** 1.0
+**Last Updated:** October 21, 2025
 **Next Review:** When capture process begins
 
 ---
 
 **READY TO START?** Follow the workflow section step-by-step and refer back to checklists as needed!
+````
+````

@@ -11,7 +11,8 @@ const defaultConfig = getDefaultConfig(__dirname);
 
 const config = {
   transformer: {
-    babelTransformerPath: require.resolve('@react-native/metro-babel-transformer'),
+    babelTransformerPath:
+      require.resolve('@react-native/metro-babel-transformer'),
     getTransformOptions: async () => ({
       transform: {
         experimentalImportSupport: false,

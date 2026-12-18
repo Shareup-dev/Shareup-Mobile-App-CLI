@@ -10,7 +10,7 @@ How to run
 
 1. Copy `.env.example` to `.env` and set these environment variables:
 
-```text
+````text
 API_URL=<https://www.shareuptime.com>
 TEST_EMAIL=<y<ou@example.co>m>
 TEST_PASSWORD=secret
@@ -55,3 +55,4 @@ Verification checklist (what we checked)
 
 If any of the above mappings are out of date, update `app/services/*` to match the backend route paths or patch the backend route aliases.
 
+````

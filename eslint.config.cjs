@@ -1,8 +1,15 @@
-const { FlatCompat } = require('@eslint/eslintrc');
-const compat = new FlatCompat({ baseDirectory: __dirname });
+const {FlatCompat} = require('@eslint/eslintrc');
+const compat = new FlatCompat({baseDirectory: __dirname});
 
 // Files/folders to ignore (use `ignores` instead of `.eslintignore`)
-const ignores = ['node_modules/**', 'android/**', 'ios/**', 'shareuptime-backend/**', '.vscode/**', 'build/**'];
+const ignores = [
+  'node_modules/**',
+  'android/**',
+  'ios/**',
+  'shareuptime-backend/**',
+  '.vscode/**',
+  'build/**',
+];
 
 // Use a minimal set of extensions instead of the full @react-native-community
 // config to avoid a known compatibility mismatch with certain
@@ -12,7 +19,7 @@ const ignores = ['node_modules/**', 'android/**', 'ios/**', 'shareuptime-backend
 // ESLint doesn't invoke Prettier's runtime API (incompatible with Prettier v3).
 
 module.exports = [
-  { ignores },
+  {ignores},
   ...compat.extends('prettier'),
   ...compat.extends('plugin:react-native/all'),
 
@@ -28,11 +35,14 @@ module.exports = [
       // app/screens and app/components below to find UI issues.
       'react-native/no-raw-text': 'off',
       // Allow unused vars that start with underscore (convention for unused params)
-      'no-unused-vars': ['warn', { 
-        argsIgnorePattern: '^_',
-        varsIgnorePattern: '^_',
-        caughtErrorsIgnorePattern: '^_'
-      }],
+      'no-unused-vars': [
+        'warn',
+        {
+          argsIgnorePattern: '^_',
+          varsIgnorePattern: '^_',
+          caughtErrorsIgnorePattern: '^_',
+        },
+      ],
     },
   },
 
@@ -53,7 +63,7 @@ module.exports = [
       parserOptions: {
         ecmaVersion: 2020,
         sourceType: 'module',
-        ecmaFeatures: { jsx: true },
+        ecmaFeatures: {jsx: true},
         // omit `project` to avoid requiring a tsconfig during lint runs
       },
     },

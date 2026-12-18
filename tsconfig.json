@@ -14,14 +14,6 @@
     "noEmit": true,
     "jsx": "react-native"
   },
-  "include": [
-    "app/**/*",
-    "index.js",
-    "App.js"
-  ],
-  "exclude": [
-    "node_modules",
-    "android",
-    "ios"
-  ]
+  "include": ["app/**/*", "index.js", "App.js"],
+  "exclude": ["node_modules", "android", "ios"]
 }

@@ -12,7 +12,7 @@ const files = [
   'CLEANUP_REPORT.md',
   'FINAL_ANALYSIS_REPORT.md',
   'FINAL_PRODUCTION_AUDIT_REPORT_TR.md',
-  'CONTRIBUTING.md'
+  'CONTRIBUTING.md',
 ];
 
 let totalFixed = 0;
@@ -32,7 +32,11 @@ files.forEach(file => {
   content = content.replace(/```\n(?!```)/g, (match, offset) => {
     // Check context to determine language
     const before = content.substring(Math.max(0, offset - 100), offset);
-    if (before.includes('bash') || before.includes('command') || before.includes('terminal')) {
+    if (
+      before.includes('bash') ||
+      before.includes('command') ||
+      before.includes('terminal')
+    ) {
       fixCount++;
       return '```bash\n';
     } else if (before.includes('json') || before.includes('package')) {
@@ -41,7 +45,12 @@ files.forEach(file => {
     } else if (before.includes('javascript') || before.includes('.js')) {
       fixCount++;
       return '```javascript\n';
-    } else if (before.includes('endpoint') || before.includes('API') || before.includes('POST') || before.includes('GET')) {
+    } else if (
+      before.includes('endpoint') ||
+      before.includes('API') ||
+      before.includes('POST') ||
+      before.includes('GET')
+    ) {
       fixCount++;
       return '```http\n';
     }
@@ -58,7 +67,10 @@ files.forEach(file => {
   content = content.replace(/\|\n([^\n|])/g, '|\n\n$1');
 
   // Fix 4: Replace bare URLs with proper markdown links
-  content = content.replace(/(?<![\(\[])(https?:\/\/[^\s\)]+)(?![\)\]])/g, '<$1>');
+  content = content.replace(
+    /(?<![\(\[])(https?:\/\/[^\s\)]+)(?![\)\]])/g,
+    '<$1>',
+  );
 
   // Fix 5: Change emphasis headings to proper headings
   content = content.replace(/^\*\*([^*]+)\*\*$/gm, '#### $1');

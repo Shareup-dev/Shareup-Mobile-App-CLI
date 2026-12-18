@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.resolve(__dirname, '..');
-const walk = (dir) => {
+const walk = dir => {
   const results = [];
   for (const f of fs.readdirSync(dir)) {
     const p = path.join(dir, f);
@@ -17,7 +17,8 @@ const walk = (dir) => {
 };
 
 const files = walk(path.join(root, 'app'));
-const assetRegex = /require\((['\"])(.+?\.(png|jpg|jpeg|gif|svg|ttf|woff2?))\1\)/g;
+const assetRegex =
+  /require\((['\"])(.+?\.(png|jpg|jpeg|gif|svg|ttf|woff2?))\1\)/g;
 const missing = new Set();
 
 for (const file of files) {

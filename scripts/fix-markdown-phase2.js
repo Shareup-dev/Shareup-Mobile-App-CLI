@@ -29,13 +29,16 @@ if (fs.existsSync(cleanupPath)) {
 const apiStatusPath = 'docs/API_INTEGRATION_STATUS.md';
 if (fs.existsSync(apiStatusPath)) {
   let content = fs.readFileSync(apiStatusPath, 'utf8');
-  
+
   // Fix bare URLs
-  content = content.replace(/(?<![\(\[<])(https?:\/\/[^\s\)>\]]+)(?![\)\]>])/g, '<$1>');
-  
+  content = content.replace(
+    /(?<![\(\[<])(https?:\/\/[^\s\)>\]]+)(?![\)\]>])/g,
+    '<$1>',
+  );
+
   // Fix code blocks without language
   content = content.replace(/```\n(?!```)/g, '```javascript\n');
-  
+
   // Fix table issues - add proper table format
   content = content.replace(/\| (.+) \|$/gm, (match, text) => {
     // If it's a single column pretending to be multiple, fix it
@@ -44,7 +47,7 @@ if (fs.existsSync(apiStatusPath)) {
     }
     return match;
   });
-  
+
   fs.writeFileSync(apiStatusPath, content);
   console.log('✅ Fixed docs/API_INTEGRATION_STATUS.md');
 }

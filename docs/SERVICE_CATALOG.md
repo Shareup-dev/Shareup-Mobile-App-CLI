@@ -1,7 +1,6 @@
 # Service Catalog
 
-```markdown
-
+````markdown
 This document lists the canonical service modules and legacy variants found in the codebase.
 
 - `app/services/authService.js` - modern axios-based auth wrappers
@@ -12,17 +11,20 @@ This document lists the canonical service modules and legacy variants found in t
 - `app/services/websocketClient.js`
 
 Legacy / duplicate files (do not import new code from here; gradually migrate):
+
 - `app/services/auth.service.js` (class-based legacy implementation)
 - `app/services/old/*` - older code snapshots
 
 Compatibility note
+
 - We've added `app/services/index.js` as a central aggregator. It exports `authService` (canonical) and also `authServiceLegacy` which re-exports the legacy `auth.service.js` so existing imports don't break immediately.
 
 Migration guidance:
+
 - Prefer `import { authService } from 'app/services'` to keep imports consistent.
 - Replace incremental imports from `auth.service` to `authService` in focused PRs. Use the legacy alias while migrating:
 
-```javascript
+````javascript
 // before
 import AuthService from '../services/auth.service';
 
@@ -51,3 +53,5 @@ Migration guidance:
 - When updating a legacy file, create a small PR that replaces local imports gradually and run CI.
 
 ```text
+````
+````

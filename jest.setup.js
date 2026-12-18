@@ -9,7 +9,9 @@ try {
 
 // Ensure react-native's internal jest helpers are mocked with our safe implementation
 try {
-  jest.doMock('react-native/jest/mock', () => require('./__mocks__/react-native_jest_mock.js'));
+  jest.doMock('react-native/jest/mock', () =>
+    require('./__mocks__/react-native_jest_mock.js'),
+  );
 } catch (e) {
   // do nothing if jest isn't available at runtime
 }
@@ -32,7 +34,9 @@ jest.mock('react-native/Libraries/LogBox/LogBox', () => ({
 }));
 
 // React Native EventEmitter mock (no-op)
-jest.mock('react-native/Libraries/EventEmitter/NativeEventEmitter', () => jest.fn());
+jest.mock('react-native/Libraries/EventEmitter/NativeEventEmitter', () =>
+  jest.fn(),
+);
 
 // Provide fetch for node test environment (optional)
 try {
@@ -45,4 +49,3 @@ try {
 
 // Increase Jest timeout for async/integration style tests
 jest.setTimeout(15000);
-

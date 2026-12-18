@@ -1,8 +1,8 @@
 /**
  * Manual Test Suite for ShareUpTime Social Network
- * 
+ *
  * Run: node scripts/functional-tests.js
- * 
+ *
  * Tests critical social network functionality:
  * - Authentication system
  * - HTTP client (authAxios)
@@ -60,7 +60,7 @@ const results = {
 // ============================================================================
 function testFileStructure() {
   section('TEST 1: File Structure & Critical Files');
-  
+
   const fs = require('fs');
   const criticalFiles = [
     'app/util/ShareupAuthentication.js',
@@ -96,7 +96,7 @@ function testFileStructure() {
 // ============================================================================
 function testDependencies() {
   section('TEST 2: Critical Package Dependencies');
-  
+
   const packageJson = require('../package.json');
   const criticalDeps = [
     'react',
@@ -112,7 +112,7 @@ function testDependencies() {
   ];
 
   const allDeps = {...packageJson.dependencies, ...packageJson.devDependencies};
-  
+
   criticalDeps.forEach(dep => {
     if (allDeps[dep]) {
       pass(`${dep}@${allDeps[dep]}`);
@@ -129,11 +129,15 @@ function testDependencies() {
 // ============================================================================
 function testAuthSystem() {
   section('TEST 3: Authentication System Structure');
-  
+
   const fs = require('fs');
-  const authFile = path.join(__dirname, '..', 'app/util/ShareupAuthentication.js');
+  const authFile = path.join(
+    __dirname,
+    '..',
+    'app/util/ShareupAuthentication.js',
+  );
   const content = fs.readFileSync(authFile, 'utf8');
-  
+
   const authChecks = [
     {pattern: /useReducer/, name: 'useReducer for state management'},
     {pattern: /EncryptedStorage/, name: 'Encrypted storage for tokens'},
@@ -163,10 +167,10 @@ function testAuthSystem() {
 // ============================================================================
 function testBackendServices() {
   section('TEST 4: Backend Service Files');
-  
+
   const fs = require('fs');
   const servicesDir = path.join(__dirname, '..', 'app/services');
-  
+
   const requiredServices = [
     'authAxios.js',
     'post.service.js',
@@ -181,7 +185,7 @@ function testBackendServices() {
     const servicePath = path.join(servicesDir, service);
     if (fs.existsSync(servicePath)) {
       const content = fs.readFileSync(servicePath, 'utf8');
-      
+
       // Check for axios/API usage
       if (content.includes('axios') || content.includes('api.')) {
         pass(`${service} - API integration found`);
@@ -202,11 +206,11 @@ function testBackendServices() {
 // ============================================================================
 function testReduxStore() {
   section('TEST 5: Redux Store Configuration');
-  
+
   const fs = require('fs');
   const storeFile = path.join(__dirname, '..', 'app/redux/store.js');
   const content = fs.readFileSync(storeFile, 'utf8');
-  
+
   const storeChecks = [
     {pattern: /configureStore/, name: 'Redux Toolkit configureStore'},
     {pattern: /reducer/, name: 'Reducers configured'},
@@ -225,9 +229,10 @@ function testReduxStore() {
 
   // Count Redux slices
   const reduxDir = path.join(__dirname, '..', 'app/redux');
-  const slices = fs.readdirSync(reduxDir)
+  const slices = fs
+    .readdirSync(reduxDir)
     .filter(f => f.endsWith('Slice.js') || f.endsWith('slice.js'));
-  
+
   info(`Found ${slices.length} Redux slices: ${slices.join(', ')}`);
   results.passed++;
 }
@@ -237,7 +242,7 @@ function testReduxStore() {
 // ============================================================================
 function testNavigation() {
   section('TEST 6: Navigation Structure');
-  
+
   const fs = require('fs');
   const navFiles = [
     'app/navigation/AppNavigator.js',
@@ -250,7 +255,7 @@ function testNavigation() {
     const fullPath = path.join(__dirname, '..', file);
     if (fs.existsSync(fullPath)) {
       const content = fs.readFileSync(fullPath, 'utf8');
-      
+
       if (content.includes('@react-navigation')) {
         pass(`${file} - React Navigation integration`);
         results.passed++;
@@ -270,13 +275,13 @@ function testNavigation() {
 // ============================================================================
 function testWebSocketIntegration() {
   section('TEST 7: WebSocket & Real-time Features');
-  
+
   const fs = require('fs');
   const wsFile = path.join(__dirname, '..', 'app/services/websocketClient.js');
-  
+
   if (fs.existsSync(wsFile)) {
     const content = fs.readFileSync(wsFile, 'utf8');
-    
+
     const wsChecks = [
       {pattern: /socket\.io-client/, name: 'Socket.IO client import'},
       {pattern: /connect/, name: 'Connection method'},
@@ -322,13 +327,13 @@ function testWebSocketIntegration() {
 // ============================================================================
 function testConfiguration() {
   section('TEST 8: Configuration Files');
-  
+
   const fs = require('fs');
   const configFile = path.join(__dirname, '..', 'app/config/settings.js');
-  
+
   if (fs.existsSync(configFile)) {
     const content = fs.readFileSync(configFile, 'utf8');
-    
+
     if (content.includes('shareuptime.com') || content.includes('API')) {
       pass('Backend API configuration found');
       results.passed++;
@@ -365,19 +370,19 @@ function runAllTests() {
 
     // Final Report
     section('TEST RESULTS SUMMARY');
-    
+
     const total = results.passed + results.failed + results.warnings;
     const passRate = ((results.passed / total) * 100).toFixed(1);
-    
+
     console.log('');
     pass(`Passed: ${results.passed}`);
     if (results.warnings > 0) warn(`Warnings: ${results.warnings}`);
     if (results.failed > 0) fail(`Failed: ${results.failed}`);
-    
+
     console.log('');
     info(`Total Tests: ${total}`);
     info(`Pass Rate: ${passRate}%`);
-    
+
     console.log('');
     if (results.failed === 0) {
       log('🎉 ALL CRITICAL TESTS PASSED!', 'green');
@@ -391,9 +396,8 @@ function runAllTests() {
     }
 
     console.log('\n' + '='.repeat(60) + '\n');
-    
+
     return results.failed === 0;
-    
   } catch (error) {
     console.error('\n❌ Test suite error:', error.message);
     return false;

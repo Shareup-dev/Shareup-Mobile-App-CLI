@@ -57,6 +57,10 @@ buck-out/
 
 # CocoaPods
 /ios/Pods/
+/ios/Podfile.lock
+
+# Xcode environment and local config
+ios/.xcode.env.local
 
 # Ignore local Android SDK properties (keep template in repo)
 android/local.properties

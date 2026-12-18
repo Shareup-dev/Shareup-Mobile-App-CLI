@@ -74,9 +74,9 @@ jest.mock('react-native-image-picker', () => ({
 }));
 
 jest.mock('react-native-safe-area-context', () => ({
-  SafeAreaProvider: ({ children }) => children,
-  SafeAreaView: ({ children }) => children,
-  useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
+  SafeAreaProvider: ({children}) => children,
+  SafeAreaView: ({children}) => children,
+  useSafeAreaInsets: () => ({top: 0, bottom: 0, left: 0, right: 0}),
 }));
 
 // Console warning suppression for tests
@@ -86,7 +86,10 @@ const originalError = console.error;
 beforeAll(() => {
   console.warn = (...args) => {
     if (args[0] && typeof args[0] === 'string') {
-      if (args[0].includes('Warning:') || args[0].includes('VirtualizedLists')) {
+      if (
+        args[0].includes('Warning:') ||
+        args[0].includes('VirtualizedLists')
+      ) {
         return;
       }
     }
@@ -95,7 +98,10 @@ beforeAll(() => {
 
   console.error = (...args) => {
     if (args[0] && typeof args[0] === 'string') {
-      if (args[0].includes('Warning:') || args[0].includes('VirtualizedLists')) {
+      if (
+        args[0].includes('Warning:') ||
+        args[0].includes('VirtualizedLists')
+      ) {
         return;
       }
     }

@@ -27,7 +27,7 @@
 
 ### Option A: Create New Keystore (Production)
 
-```bash
+````bash
 cd android/app
 
 # Generate new keystore with strong password
@@ -195,43 +195,43 @@ Navigate to **Dashboard → Store presence → Main store listing**
 
   ```text
   ShareUp - Your Social Connection Hub
-  
+
   Connect with friends and family through ShareUp, a feature-rich social media platform designed for meaningful interactions.
-  
+
   KEY FEATURES:
-  
+
   📱 NEWS FEED
   Stay updated with posts from friends and groups. Like, comment, and react with multiple emoji reactions.
-  
+
   🎥 REELS & STORIES
   Share short videos and stories that disappear after 24 hours. Watch trending reels from your network.
-  
+
   📸 ALBUMS & MEDIA
   Create photo albums, organize memories, and share them with your friends.
-  
+
   💬 MESSAGING
   Real-time chat with friends. Send text, photos, and videos instantly.
-  
+
   👥 GROUPS
   Create or join groups based on interests. Share posts within communities.
-  
+
   🌍 MAP VIEW
   Discover posts from your location. Connect with nearby users.
-  
+
   🔔 NOTIFICATIONS
   Stay informed with real-time notifications for likes, comments, messages, and friend requests.
-  
+
   ⭐ REACTIONS
   Express yourself with 12 different emoji reactions including like, love, wow, sad, and angry.
-  
+
   🔍 SEARCH & DISCOVER
   Find friends, groups, and trending content easily.
-  
+
   💾 SAVED POSTS
   Bookmark posts to read later. Access your saved content anytime.
-  
+
   ShareUp respects your privacy and gives you control over your data. Customize your profile, manage privacy settings, and enjoy a safe social experience.
-  
+
   Download ShareUp today and start connecting!
   ```text
 
@@ -315,7 +315,7 @@ Navigate to **Dashboard → Release → Production**
 
    ```text
    🎉 Welcome to ShareUp v1.0!
-   
+
    Initial release featuring:
    • News Feed with posts, comments, and reactions
    • Reels and Stories
@@ -326,7 +326,7 @@ Navigate to **Dashboard → Release → Production**
    • Search and Discovery
    • Notifications
    • Profile customization
-   
+
    Thank you for joining ShareUp! Report any issues to <s<upport@shareuptime.co>m>
    ```text
 
@@ -463,6 +463,7 @@ ls -lh android/app/build/outputs/apk/release/
 
 ---
 
-**Last Updated**: October 21, 2025  
-**Version**: 1.0  
+**Last Updated**: October 21, 2025
+**Version**: 1.0
 **Status**: Ready for Release Build
+````
