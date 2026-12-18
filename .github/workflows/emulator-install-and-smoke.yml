@@ -2,7 +2,7 @@ name: Android emulator smoke test
 
 on:
   push:
-    branches: [ dev ]
+    branches: [dev]
   workflow_dispatch:
 
 jobs:

@@ -1,6 +1,6 @@
 # Service Catalog
 
-````markdown
+`````markdown
 This document lists the canonical service modules and legacy variants found in the codebase.
 
 - `app/services/authService.js` - modern axios-based auth wrappers
@@ -54,4 +54,8 @@ Migration guidance:
 
 ```text
 ````
-````
+`````
+
+```
+
+```

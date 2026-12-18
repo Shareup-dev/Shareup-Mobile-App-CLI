@@ -3,7 +3,7 @@ name: CI Android Build (assembleDebug)
 on:
   workflow_dispatch:
   push:
-    branches: [ ci/gradle-downgrade, dev ]
+    branches: [ci/gradle-downgrade, dev]
 
 jobs:
   build-android-debug:
@@ -47,7 +47,7 @@ jobs:
       - name: Node.js setup
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22.22.2'
 
       - name: Install npm deps
         run: |

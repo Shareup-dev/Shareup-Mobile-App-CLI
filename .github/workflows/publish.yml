@@ -14,10 +14,10 @@ jobs:
       - name: Setup Ruby & Node
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22.22.2'
       - name: Install dependencies
         run: |
-          yarn install --frozen-lockfile
+          npm ci --legacy-peer-deps
           gem install fastlane -v 2.220.0 || true
       - name: Decode Android keystore
         if: env.ANDROID_KEYSTORE_BASE64 != ''
@@ -43,10 +43,10 @@ jobs:
       - name: Setup Ruby & Node
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22.22.2'
       - name: Install dependencies
         run: |
-          yarn install --frozen-lockfile
+          npm ci --legacy-peer-deps
           gem install fastlane -v 2.220.0 || true
       - name: Run fastlane ios release
         run: |

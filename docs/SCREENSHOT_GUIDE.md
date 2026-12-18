@@ -143,7 +143,7 @@ For maximum compatibility, capture at **1080x1920 pixels (9:16 aspect ratio)**.
 
 ### Android Screenshot Checklist
 
-````markdown
+`````markdown
 - [ ] All 8 screenshots captured at 1080x1920px
 - [ ] No personal or sensitive information visible
 - [ ] Status bar cleaned (time shows 9:41, full battery, good signal)
@@ -692,4 +692,8 @@ After capturing screenshots:
 
 **READY TO START?** Follow the workflow section step-by-step and refer back to checklists as needed!
 ````
-````
+`````
+
+```
+
+```
