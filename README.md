@@ -6,15 +6,24 @@
 [![Backend](https://img.shields.io/badge/Backend-ShareUpTime.com-orange)](https://www.shareuptime.com)
 [![Version](https://img.shields.io/badge/Version-1.0.0-green)](./package.json)
 
-Production-ready social media platform fully integrated with ShareUpTime.com backend
+React Native social media client with ShareUpTime.com backend integration
 
 ## 🎯 Project Status
 
-⚠️ **Baseline Status** - Jest and ESLint pass; native builds require current verification
+⚠️ **Baseline Status** - Jest, ESLint, routes, assets, and imports pass; native build verification is ongoing
 ✅ **Backend Integration** - ShareUpTime.com integration is present; live health is environment-dependent
 ⚠️ **Security** - Run `npm audit` before release; the current baseline reports vulnerabilities
 ⚠️ **Deployment** - Android/iOS release readiness requires a fresh platform build
 ✅ **Documentation** - Deployment and architecture guides are available
+
+### Current mobile stack
+
+- React Native 0.83.1 / React 19.2.3
+- Hermes JavaScript runtime for Android
+- React Navigation 7
+- Redux Toolkit 2
+- Android New Architecture / Fabric and TurboModules
+- Android Gradle Plugin 8.13.1 and Gradle 8.13
 
 ## 🔄 Recent Updates
 

@@ -24,8 +24,6 @@ import chatService from '../services/chat.service';
 import routes from '../navigation/routes';
 import Screen from '../components/Screen';
 
-// import  PushNotification from 'react-native-push-notification';
-
 const {width, height} = Dimensions.get('window');
 
 function ChatScreen({navigation, route}) {
@@ -63,13 +61,7 @@ function ChatScreen({navigation, route}) {
       .catch(e => console.error(e.message));
   };
 
-  const clearChatHandler = () => {
-    // PushNotification.localNotification({
-    //   channelId:'shareup-id',
-    //   title:"Test Notification",
-    //   message:"works...",
-    // })
-  };
+  const clearChatHandler = () => undefined;
 
   const viewProfileHandler = () => {
     navigation.navigate(routes.FRIEND_PROFILE, {user});

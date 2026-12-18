@@ -1,4 +1,7 @@
-import moment from 'moment';
+import dayjs from 'dayjs';
+import calendar from 'dayjs/plugin/calendar';
+
+dayjs.extend(calendar);
 
 const calendarFormatter = (day, month, year, hour, minute, second) => {
   let date = new Date();
@@ -9,7 +12,7 @@ const calendarFormatter = (day, month, year, hour, minute, second) => {
   date.setUTCMinutes(minute);
   date.setUTCSeconds(second);
 
-  const splitResult = moment(date).calendar().split('at');
+  const splitResult = dayjs(date).calendar().split('at');
   let formattedDate = '';
 
   if (splitResult[0].search('Today') === 0) {

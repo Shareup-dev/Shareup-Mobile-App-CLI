@@ -66,5 +66,6 @@
   "java.sharedIndexes.enabled": "auto",
   "remote.autoForwardPortsFallback": 0,
   "java.compile.nullAnalysis.mode": "automatic",
-  "cmake.sourceDirectory": "/workspaces/Shareup-Mobile-App-CLI/node_modules/react-native-reanimated/android"
+  "cmake.sourceDirectory": "/workspaces/Shareup-Mobile-App-CLI/node_modules/react-native-reanimated/android",
+  "java.configuration.updateBuildConfiguration": "disabled"
 }
