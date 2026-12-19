@@ -3,7 +3,7 @@
 `````markdown
 This document lists the canonical service modules and legacy variants found in the codebase.
 
-- `app/services/authService.js` - modern axios-based auth wrappers
+- `app/services/auth.service.js` - canonical authentication and password recovery API
 - `app/services/userService.js`
 - `app/services/postService.js`
 - `app/services/messageService.js`
@@ -37,7 +37,7 @@ import { authService } from '../services';
 ```text
 
 When updating a legacy file, create a small PR that replaces local imports gradually and run CI.
-- `app/services/authService.js` - modern axios-based auth wrappers
+- `app/services/auth.service.js` - canonical authentication and password recovery API
 - `app/services/userService.js`
 - `app/services/postService.js`
 - `app/services/messageService.js`

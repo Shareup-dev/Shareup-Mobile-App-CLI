@@ -48,7 +48,7 @@ This frontend is intended to work with the ShareUpTime backend documented at:
 Status note: the modernization work integrating the frontend with the backend has been merged into the `dev` branch. Use `dev` for the latest integration-ready code.
 
 Verification checklist (what we checked)
-- Auth: frontend `app/services/authService.js` uses `authAxios` which posts to `/auth/login` and `/auth/verify` — backend exposes `authRoutes` with JWT-based auth.
+- Auth: frontend `app/services/auth.service.js` is the canonical authentication service used by the auth screens.
 - Users: frontend `app/services/userService.js` calls `/users/*` endpoints; backend includes `userRoutes` and profile endpoints (e.g., `/users/me`).
 - Posts: frontend `app/services/postService.js` calls `/posts` endpoints; backend has `postRoutes` with CRUD and media upload support.
 - WebSocket: frontend `app/services/websocketClient.js` uses `settings.apiUrl` converted to ws/wss and connects to the backend default socket endpoint; backend README documents Socket.IO on the same host.
