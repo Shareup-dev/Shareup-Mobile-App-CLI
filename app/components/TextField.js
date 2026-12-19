@@ -21,7 +21,7 @@ export default React.forwardRef(function AppTextField({
   style,
   endComponent,
   ...otherProps
-}) {
+}, _ref) {
   return (
     <View style={[styles.container, {width, height, backgroundColor}, style]}>
       {(iconName || iconImage) && (
@@ -35,6 +35,7 @@ export default React.forwardRef(function AppTextField({
         />
       )}
       <TextInput
+        ref={_ref}
         placeholderTextColor={colors.dimGray}
         style={[
           styles.text,

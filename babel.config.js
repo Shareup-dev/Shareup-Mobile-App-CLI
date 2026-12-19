@@ -5,6 +5,7 @@ module.exports = {
     '@babel/plugin-transform-export-namespace-from',
     '@babel/plugin-proposal-optional-chaining',
     '@babel/plugin-proposal-nullish-coalescing-operator',
+    'react-native-worklets/plugin',
   ],
   env: {
     production: {

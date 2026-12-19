@@ -82,12 +82,24 @@ export default function ShareupAuthentication() {
     () => ({
       //   retrieving Token from the secure
       retrieveToken: async () => {
-        const session = await EncryptedStorage.getItem('auth_session');
-        if (session) {
-          const {username, userToken} = JSON.parse(session);
+        try {
+          const storageResult = await Promise.race([
+            EncryptedStorage.getItem('auth_session'),
+            new Promise(resolve =>
+              setTimeout(() => resolve('__SHAREUP_STORAGE_TIMEOUT__'), 3000),
+            ),
+          ]);
+
+          if (!storageResult || storageResult === '__SHAREUP_STORAGE_TIMEOUT__') {
+            dispatch({type: actions.CLEAR_STATE});
+            return;
+          }
+
+          const {username, userToken} = JSON.parse(storageResult);
           setAxiosToken(userToken);
           await gettingUserInfo(username, userToken);
-        } else {
+        } catch (error) {
+          console.warn('Unable to restore authentication session', error);
           dispatch({type: actions.CLEAR_STATE});
         }
       },
