@@ -1,0 +1,312 @@
+{
+  "generatedAt": "2026-12-19T09:35:15.280Z",
+  "services": [
+    {
+      "file": "app/services/EmployeeService.js",
+      "stem": "EmployeeService",
+      "referencingFiles": [],
+      "referenceCount": 0
+    },
+    {
+      "file": "app/services/FriendService.js",
+      "stem": "FriendService",
+      "referencingFiles": [
+        "app/screens/AllFriendsScreen.js",
+        "app/screens/ReceivedRequests.js"
+      ],
+      "referenceCount": 2
+    },
+    {
+      "file": "app/services/GroupService.js",
+      "stem": "GroupService",
+      "referencingFiles": [],
+      "referenceCount": 0
+    },
+    {
+      "file": "app/services/Reels.service.js",
+      "stem": "Reels.service",
+      "referencingFiles": [
+        "app/components/Reels/ReelPlayerBottomCard.js",
+        "app/screens/AddNewReel.js",
+        "app/screens/MyReelsScreen.js",
+        "app/screens/addCommentsOnReels.js"
+      ],
+      "referenceCount": 4
+    },
+    {
+      "file": "app/services/auth.service.js",
+      "stem": "auth.service",
+      "referencingFiles": [
+        "app/screens/LoginScreen.js",
+        "app/screens/ResetPassword.js",
+        "app/screens/SignupVerification.js",
+        "app/services/index.js"
+      ],
+      "referenceCount": 4
+    },
+    {
+      "file": "app/services/authAxios.js",
+      "stem": "authAxios",
+      "referencingFiles": [
+        "app/services/EmployeeService.js",
+        "app/services/FriendService.js",
+        "app/services/GroupService.js",
+        "app/services/Reels.service.js",
+        "app/services/auth.service.js",
+        "app/services/authHeader.js",
+        "app/services/followService.js",
+        "app/services/friends.service.js",
+        "app/services/group.service.js",
+        "app/services/hangShare.service.js",
+        "app/services/index.js",
+        "app/services/messageService.js",
+        "app/services/notificationService.js",
+        "app/services/order.service.js",
+        "app/services/post.service.js",
+        "app/services/postService.js",
+        "app/services/profile.service.js",
+        "app/services/story.service.js",
+        "app/services/swap.service.js",
+        "app/services/user.service.js",
+        "app/services/userService.js"
+      ],
+      "referenceCount": 21
+    },
+    {
+      "file": "app/services/authHeader.js",
+      "stem": "authHeader",
+      "referencingFiles": [
+        "app/util/ShareupAuthentication.js"
+      ],
+      "referenceCount": 1
+    },
+    {
+      "file": "app/services/chat.service.js",
+      "stem": "chat.service",
+      "referencingFiles": [
+        "app/screens/ArchivedChatScreen.js",
+        "app/screens/ChatScreen.js",
+        "app/screens/MessagesScreen.js"
+      ],
+      "referenceCount": 3
+    },
+    {
+      "file": "app/services/chatAxios.js",
+      "stem": "chatAxios",
+      "referencingFiles": [
+        "app/services/authHeader.js",
+        "app/services/chat.service.js"
+      ],
+      "referenceCount": 2
+    },
+    {
+      "file": "app/services/followService.js",
+      "stem": "followService",
+      "referencingFiles": [],
+      "referenceCount": 0
+    },
+    {
+      "file": "app/services/friends.service.js",
+      "stem": "friends.service",
+      "referencingFiles": [
+        "app/components/profile/ProfileTop.js",
+        "app/screens/AddNewFriendScreen.js",
+        "app/screens/FriendsProfileScreen.js"
+      ],
+      "referenceCount": 3
+    },
+    {
+      "file": "app/services/group.service.js",
+      "stem": "group.service",
+      "referencingFiles": [
+        "app/components/lists/GroupJoinCard.js",
+        "app/components/lists/JoinGroupList.js",
+        "app/screens/CreateNewGroup.js",
+        "app/screens/EditGroupScreen.js",
+        "app/screens/GroupFeedScreen.js",
+        "app/screens/GroupsScreen.js",
+        "app/screens/InviteGroupMembers.js",
+        "app/screens/ListOfMemberRequests.js",
+        "app/screens/ListOfMembers.js",
+        "app/screens/ManageGroups.js",
+        "app/screens/MyGroups.js",
+        "app/screens/SetGroupPhoto.js",
+        "app/screens/UpdateGroupImage.js"
+      ],
+      "referenceCount": 13
+    },
+    {
+      "file": "app/services/hangShare.service.js",
+      "stem": "hangShare.service",
+      "referencingFiles": [
+        "app/components/drawers/GiftDrawer.js",
+        "app/screens/AddPostScreen.js",
+        "app/screens/HangFlowScreen.js",
+        "app/screens/PostById.js",
+        "app/screens/SavedPostsScreen.js",
+        "app/screens/ShippingAddress.js"
+      ],
+      "referenceCount": 6
+    },
+    {
+      "file": "app/services/index.js",
+      "stem": "index",
+      "referencingFiles": [],
+      "referenceCount": 0
+    },
+    {
+      "file": "app/services/messageService.js",
+      "stem": "messageService",
+      "referencingFiles": [
+        "app/services/index.js"
+      ],
+      "referenceCount": 1
+    },
+    {
+      "file": "app/services/notificationService.js",
+      "stem": "notificationService",
+      "referencingFiles": [
+        "app/services/index.js"
+      ],
+      "referenceCount": 1
+    },
+    {
+      "file": "app/services/order.service.js",
+      "stem": "order.service",
+      "referencingFiles": [
+        "app/screens/Checkout.js"
+      ],
+      "referenceCount": 1
+    },
+    {
+      "file": "app/services/post.service.js",
+      "stem": "post.service",
+      "referencingFiles": [
+        "app/components/Reactions/Reactions.js",
+        "app/components/comments/CommentCard.js",
+        "app/components/comments/CommentItem.js",
+        "app/components/comments/CommentTextOld.js",
+        "app/components/lists/Card.js",
+        "app/components/lists/ReplyList.js",
+        "app/components/lists/SavedListItem.js",
+        "app/components/lists/SharedPostCard.js",
+        "app/components/lists/SwapCard.js",
+        "app/screens/AddPostScreen.js",
+        "app/screens/AlbumListScreen.js",
+        "app/screens/CommentsScreen.js",
+        "app/screens/CreateAlbumScreen.js",
+        "app/screens/FriendsProfileScreen.js",
+        "app/screens/ListOfReactions.screen.js",
+        "app/screens/NewsFeedScreen.js",
+        "app/screens/PostById.js",
+        "app/screens/PostDetailScreen.js",
+        "app/screens/SavedPostsScreen.js",
+        "app/screens/ShareListScreen.js",
+        "app/screens/UserProfileScreen.js",
+        "app/screens/addCommentsOnReels.js"
+      ],
+      "referenceCount": 22
+    },
+    {
+      "file": "app/services/postService.js",
+      "stem": "postService",
+      "referencingFiles": [
+        "app/services/index.js"
+      ],
+      "referenceCount": 1
+    },
+    {
+      "file": "app/services/profile.service.js",
+      "stem": "profile.service",
+      "referencingFiles": [
+        "app/components/PersonalInformation/manageEmail.js",
+        "app/components/PersonalInformation/updateEmail.js",
+        "app/screens/FriendsProfileScreen.js",
+        "app/screens/UserProfileScreen.js"
+      ],
+      "referenceCount": 4
+    },
+    {
+      "file": "app/services/story.service.js",
+      "stem": "story.service",
+      "referencingFiles": [
+        "app/components/lists/StoriesList.js",
+        "app/screens/AddStoryScreen.js",
+        "app/screens/StoryViewScreen.js"
+      ],
+      "referenceCount": 3
+    },
+    {
+      "file": "app/services/swap.service.js",
+      "stem": "swap.service",
+      "referencingFiles": [
+        "app/components/lists/SwapCard.js",
+        "app/screens/AddPostScreen.js",
+        "app/screens/CommentsScreen.js",
+        "app/screens/HangFlowScreen.js",
+        "app/screens/PostById.js",
+        "app/screens/SavedPostsScreen.js",
+        "app/screens/SwapShipping.js"
+      ],
+      "referenceCount": 7
+    },
+    {
+      "file": "app/services/user.service.js",
+      "stem": "user.service",
+      "referencingFiles": [
+        "app/components/PersonalInformation/UpdateName.js",
+        "app/components/PersonalInformation/manageEmail.js",
+        "app/components/PersonalInformation/updateDOB.js",
+        "app/components/PersonalInformation/updateEmail.js",
+        "app/components/PersonalInformation/updateGender.js",
+        "app/components/PersonalInformation/updatePassword.js",
+        "app/screens/ActivityScreen.js",
+        "app/screens/AddNewFriendScreen.js",
+        "app/screens/AllFriendsScreen.js",
+        "app/screens/EditProfileScreen.js",
+        "app/screens/FriendsProfileScreen.js",
+        "app/screens/InviteGroupMembers.js",
+        "app/screens/ListOfFriendsAndFollowers.js",
+        "app/screens/MessagesScreen.js",
+        "app/screens/ReceivedRequests.js",
+        "app/screens/SearchScreen.js",
+        "app/screens/SentRequests.js",
+        "app/screens/UserProfileScreen.js",
+        "app/screens/tagPeople.js",
+        "app/util/ShareupAuthentication.js"
+      ],
+      "referenceCount": 20
+    },
+    {
+      "file": "app/services/userService.js",
+      "stem": "userService",
+      "referencingFiles": [
+        "app/screens/SignUpScreen.js",
+        "app/services/index.js"
+      ],
+      "referenceCount": 2
+    },
+    {
+      "file": "app/services/websocketClient.js",
+      "stem": "websocketClient",
+      "referencingFiles": [
+        "app/services/index.js"
+      ],
+      "referenceCount": 1
+    }
+  ],
+  "likelyDuplicates": {
+    "groupservice": [
+      "app/services/GroupService.js",
+      "app/services/group.service.js"
+    ],
+    "postservice": [
+      "app/services/post.service.js",
+      "app/services/postService.js"
+    ],
+    "userservice": [
+      "app/services/user.service.js",
+      "app/services/userService.js"
+    ]
+  }
+}
