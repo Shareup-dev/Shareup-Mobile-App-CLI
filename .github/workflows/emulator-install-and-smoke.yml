@@ -22,6 +22,14 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.22.2'
+
+      - name: Install node modules
+        run: npm ci --legacy-peer-deps
+
       - name: Export JAVA_HOME (ensure Java 17 is used)
         run: |
           echo "JAVA_HOME=$(dirname $(dirname $(readlink -f $(which java))))" >> $GITHUB_ENV
@@ -55,6 +63,11 @@ jobs:
             ~/.gradle/caches
             ~/.gradle/wrapper
           key: ${{ runner.os }}-gradle-${{ hashFiles('**/gradle-wrapper.properties') }}-v-${{ hashFiles('ci/CACHE_VERSION') }}
+
+      - name: Publish React Native Gradle plugins
+        run: |
+          chmod +x scripts/ci_publish_rngp.sh
+          ./scripts/ci_publish_rngp.sh
 
       - name: Build debug APK
         working-directory: android

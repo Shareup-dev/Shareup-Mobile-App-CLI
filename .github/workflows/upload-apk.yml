@@ -60,6 +60,11 @@ jobs:
         run: |
           npm ci --legacy-peer-deps
 
+      - name: Publish React Native Gradle plugins
+        run: |
+          chmod +x scripts/ci_publish_rngp.sh
+          ./scripts/ci_publish_rngp.sh
+
       - name: Build debug APK
         working-directory: android
         run: |
