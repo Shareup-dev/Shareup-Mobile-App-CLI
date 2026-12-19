@@ -6,6 +6,9 @@ This document lists the canonical service modules and legacy variants found in t
 - `app/services/auth.service.js` - canonical authentication and password recovery API
 - `app/services/userService.js`
 - `app/services/postService.js`
+- `app/services/group.service.js` - canonical group API used by group screens
+- `app/services/user.service.js` - canonical legacy-compatible user/group/friend API
+- `app/services/post.service.js` - canonical legacy-compatible post/comment/reaction API
 - `app/services/messageService.js`
 - `app/services/notificationService.js`
 - `app/services/websocketClient.js`
