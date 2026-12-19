@@ -30,7 +30,7 @@ import DownModal from '../components/drawers/DownModal';
 import storyService from '../services/story.service';
 import AuthContext from '../contexts/authContext';
 import UserProfilePicture from '../components/UserProfilePicture';
-import moment from 'moment';
+import {fromShareupDate} from '../dates/shareupDate';
 import {Texts, Title} from '../Materials/Text';
 import feelings from '../Constants/reactions.constants';
 import Screen from '../components/Screen';
@@ -306,10 +306,10 @@ function StoryViewScreen({navigation, route}) {
               >{`${firstName} ${lastName}`}</Title>
 
               <Texts style={[styles.textShadow]} color="#fff" opacity={0.6}>
-                {moment(
+                {fromShareupDate(
                   data[activeIndex].date,
                   'DD MMMM YYYY hh:mm:ss',
-                ).fromNow()}
+                )}
               </Texts>
             </View>
           </View>

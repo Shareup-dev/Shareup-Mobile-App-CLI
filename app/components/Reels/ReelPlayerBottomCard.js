@@ -1,4 +1,4 @@
-import moment from 'moment';
+import {fromShareupDate} from '../../dates/shareupDate';
 import React, {useContext, useState} from 'react';
 import {View, StyleSheet, TouchableOpacity, Text} from 'react-native';
 import AuthContext from '../../contexts/authContext';
@@ -26,7 +26,7 @@ const BottomCard = React.memo(
 
     // const [date, setDate] = useState(
     const date = useState(
-      moment(publishedDate, 'DD MMMM YYYY hh:mm:ss').fromNow(),
+      fromShareupDate(publishedDate, 'DD MMMM YYYY hh:mm:ss'),
       // null
     )[0];
     const [like, setLike] = useState(Boolean(reelLiked));
