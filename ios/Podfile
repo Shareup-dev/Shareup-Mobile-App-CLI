@@ -37,6 +37,10 @@ target 'shareup' do
     installer.pods_project.targets.each do |target|
       target.build_configurations.each do |config|
         config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.1'
+        if target.name == 'fmt'
+          config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] =
+            '$(inherited) FMT_CONSTEVAL='
+        end
       end
     end
   end

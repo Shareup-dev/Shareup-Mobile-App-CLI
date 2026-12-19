@@ -40,6 +40,10 @@ cat > "$M2/shared/$RN_VERSION/shared-$RN_VERSION.pom" <<POM
   <artifactId>shared</artifactId>
   <version>$RN_VERSION</version>
   <packaging>jar</packaging>
+  <dependencies>
+    <dependency><groupId>com.google.code.gson</groupId><artifactId>gson</artifactId><version>2.8.9</version></dependency>
+    <dependency><groupId>com.google.guava</groupId><artifactId>guava</artifactId><version>31.0.1-jre</version></dependency>
+  </dependencies>
 </project>
 POM
 
@@ -61,6 +65,9 @@ cat > "$M2/settings-plugin/$RN_VERSION/settings-plugin-$RN_VERSION.pom" <<POM
       <version>$RN_VERSION</version>
       <scope>compile</scope>
     </dependency>
+    <dependency><groupId>com.google.code.gson</groupId><artifactId>gson</artifactId><version>2.8.9</version></dependency>
+    <dependency><groupId>com.google.guava</groupId><artifactId>guava</artifactId><version>31.0.1-jre</version></dependency>
+    <dependency><groupId>com.squareup</groupId><artifactId>javapoet</artifactId><version>1.13.0</version></dependency>
   </dependencies>
 </project>
 POM
@@ -83,6 +90,11 @@ cat > "$M2/react-native-gradle-plugin/$RN_VERSION/react-native-gradle-plugin-$RN
       <version>$RN_VERSION</version>
       <scope>compile</scope>
     </dependency>
+    <dependency><groupId>com.google.code.gson</groupId><artifactId>gson</artifactId><version>2.8.9</version></dependency>
+    <dependency><groupId>com.google.guava</groupId><artifactId>guava</artifactId><version>31.0.1-jre</version></dependency>
+    <dependency><groupId>com.squareup</groupId><artifactId>javapoet</artifactId><version>1.13.0</version></dependency>
+    <dependency><groupId>org.jetbrains.kotlin</groupId><artifactId>kotlin-gradle-plugin</artifactId><version>2.1.20</version></dependency>
+    <dependency><groupId>com.android.tools.build</groupId><artifactId>gradle</artifactId><version>8.12.0</version></dependency>
   </dependencies>
 </project>
 POM

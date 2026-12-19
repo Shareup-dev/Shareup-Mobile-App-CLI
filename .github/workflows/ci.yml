@@ -83,6 +83,10 @@ jobs:
           if [ -d ./patches ]; then
             npx patch-package || true
           fi
+      - name: Publish React Native Gradle plugins
+        run: |
+          chmod +x scripts/ci_publish_rngp.sh
+          ./scripts/ci_publish_rngp.sh
       - name: Build Android
         run: |
           cd android
@@ -157,6 +161,10 @@ jobs:
           if [ -d ./patches ]; then
             npx patch-package || true
           fi
+      - name: Publish React Native Gradle plugins
+        run: |
+          chmod +x scripts/ci_publish_rngp.sh
+          ./scripts/ci_publish_rngp.sh
       - name: Build Android debug APK
         run: |
           cd android

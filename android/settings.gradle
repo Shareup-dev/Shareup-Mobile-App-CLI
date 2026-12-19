@@ -1,10 +1,16 @@
 pluginManagement {
-  includeBuild("../node_modules/@react-native/gradle-plugin")
   repositories {
     mavenLocal()
     gradlePluginPortal()
     mavenCentral()
     google()
+  }
+  resolutionStrategy {
+    eachPlugin {
+      if (requested.id.id == "com.facebook.react.settings") {
+        useModule("com.facebook.react:settings-plugin:0.83.1")
+      }
+    }
   }
 }
 
