@@ -90,7 +90,10 @@ export default function ShareupAuthentication() {
             ),
           ]);
 
-          if (!storageResult || storageResult === '__SHAREUP_STORAGE_TIMEOUT__') {
+          if (
+            !storageResult ||
+            storageResult === '__SHAREUP_STORAGE_TIMEOUT__'
+          ) {
             dispatch({type: actions.CLEAR_STATE});
             return;
           }

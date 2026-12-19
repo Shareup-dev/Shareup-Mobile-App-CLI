@@ -2,8 +2,7 @@ import AuthAxios from './authAxios';
 
 class UserService {
   search = keyword => AuthAxios.get(`search?keyword=${keyword}`);
-  searchUsers = q =>
-    AuthAxios.get(`users/search`, {params: {q}});
+  searchUsers = q => AuthAxios.get(`users/search`, {params: {q}});
 
   /*..............User..............*/
   getUserByEmail = email => AuthAxios.get(`users/email/${email}`);
