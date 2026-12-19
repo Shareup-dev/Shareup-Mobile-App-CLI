@@ -1,0 +1,133 @@
+{
+  "generatedAt": "2026-12-19T08:10:26.204Z",
+  "package": {
+    "name": "shareuptime",
+    "version": "1.0.0"
+  },
+  "inventory": {
+    "appSourceFiles": 290,
+    "jsSourceFiles": 285,
+    "tsSourceFiles": 5,
+    "screens": 68,
+    "components": 133,
+    "navigationFiles": 14,
+    "services": 26,
+    "reduxFiles": 19,
+    "contexts": 4,
+    "hooks": 9,
+    "appAssets": 108
+  },
+  "assetExtensions": {
+    ".png": 80,
+    ".gif": 14,
+    ".jpg": 14
+  },
+  "navigationRouteRegistrations": [
+    {
+      "file": "app/navigation/ActivityNavigator.js",
+      "registrations": 6
+    },
+    {
+      "file": "app/navigation/AppNavigator.js",
+      "registrations": 5
+    },
+    {
+      "file": "app/navigation/AuthNavigator.js",
+      "registrations": 7
+    },
+    {
+      "file": "app/navigation/GroupNavigator.js",
+      "registrations": 11
+    },
+    {
+      "file": "app/navigation/HomeNavigator.js",
+      "registrations": 28
+    },
+    {
+      "file": "app/navigation/MessagesNavigator.js",
+      "registrations": 3
+    },
+    {
+      "file": "app/navigation/NewsFeedNavigator.js",
+      "registrations": 24
+    }
+  ],
+  "navigationRegistrationTotal": 84,
+  "registeredScreensFromNavigationImports": [
+    "AccountScreen",
+    "AccountSettingsScreen",
+    "ActivityScreen",
+    "AddNewFriendScreen",
+    "AddNewReel",
+    "AddPostScreen",
+    "AddStoryScreen",
+    "AlbumListScreen",
+    "AllFriendsScreen",
+    "ArchivedChatScreen",
+    "ChatRoomScreen",
+    "ChatScreen",
+    "Checkout",
+    "CheckoutComplete",
+    "CommentsScreen",
+    "CreateAlbumScreen",
+    "CreateNewGroup",
+    "EditGroupScreen",
+    "EditProfileScreen",
+    "ForgotPassword",
+    "FriendsProfileScreen",
+    "GroupFeedScreen",
+    "GroupsScreen",
+    "HangFlowScreen",
+    "HelpAndSupportScreen",
+    "InviteGroupMembers",
+    "KeepHangScreen",
+    "ListOfFriendsAndFollowers",
+    "ListOfMemberRequests",
+    "ListOfMembers",
+    "ListOfReactions.screen",
+    "LoginScreen",
+    "ManageGroups",
+    "MapViewScreen",
+    "MessagesScreen",
+    "MyGroups",
+    "MyReelsScreen",
+    "NewsFeedScreen",
+    "PasswordResetOTP",
+    "PersonalInfoSettings",
+    "PostById",
+    "PostDetailScreen",
+    "ReceivedRequests",
+    "ReelPlayer",
+    "ResetPassword",
+    "SavedPostsScreen",
+    "SearchScreen",
+    "SentRequests",
+    "SetGroupPhoto",
+    "SetPostAudience",
+    "SettingPrivacyScreen",
+    "ShareListScreen",
+    "ShareupCameraScreen",
+    "ShippingAddress",
+    "SignUpScreen",
+    "SignupStepTwo",
+    "SignupVerification",
+    "StoryViewScreen",
+    "SwapDisplay",
+    "SwapScreen",
+    "SwapShipping",
+    "UpdateGroupImage",
+    "UserProfileScreen",
+    "addCommentsOnReels",
+    "feelingAndActivity",
+    "tagPeople"
+  ],
+  "screensNotFoundInDirectNavigationImports": [
+    "ChangePassword",
+    "StoryViewerScreen"
+  ],
+  "tests": [
+    "__tests__/SwapShipping.test.js",
+    "__tests__/order.service.test.js",
+    "__tests__/swap.service.test.js"
+  ]
+}
