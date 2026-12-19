@@ -36,7 +36,7 @@ jobs:
           if ! command -v sdkmanager >/dev/null 2>&1; then
             echo "sdkmanager not found — installing Android commandline tools"
             cd /tmp
-            curl -sSL https://dl.google.com/android/repository/commandlinetools-linux-9212546_latest.zip -o cmdline-tools.zip
+            curl -fL https://dl.google.com/android/repository/commandlinetools-linux-9477386_latest.zip -o cmdline-tools.zip
             unzip -q cmdline-tools.zip -d "$ANDROID_SDK_ROOT/cmdline-tools"
             if [ -d "$ANDROID_SDK_ROOT/cmdline-tools/cmdline-tools" ]; then
               mv "$ANDROID_SDK_ROOT/cmdline-tools/cmdline-tools" "$ANDROID_SDK_ROOT/cmdline-tools/latest" || true
