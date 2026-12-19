@@ -36,10 +36,7 @@ export default function CommentCard(props) {
   const {setSelectedComment, setIsReply, focusTextField, isReplied} =
     useContext(CommentsContext);
   const {comment, replyComment, onRefreshing, navigation} = props;
-  const time = fromShareupDate(
-    comment.published,
-    'DD MMMM YYYY hh:mm:ss',
-  );
+  const time = fromShareupDate(comment.published, 'DD MMMM YYYY hh:mm:ss');
 
   const [openModal, setOpenModal] = useState(false);
   const [editable, setEditable] = useState(false);
