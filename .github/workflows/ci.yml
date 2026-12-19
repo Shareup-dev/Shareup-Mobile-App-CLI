@@ -123,7 +123,7 @@ jobs:
       - name: Build iOS
         run: |
           cd ios
-          xcodebuild -workspace shareup.xcworkspace -scheme shareup -sdk iphonesimulator -destination 'platform=iOS Simulator,name=iPhone 14' build
+          xcodebuild -workspace shareup.xcworkspace -scheme shareup -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' build
       - name: Upload iOS build log
         uses: actions/upload-artifact@v4
         with:
