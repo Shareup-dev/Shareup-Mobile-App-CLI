@@ -15,7 +15,7 @@ import {
 import AuthContext from '../contexts/authContext';
 import CommentTextField from '../components/comments/CommentTextField';
 import {HeaderWithBackArrow} from '../components/headers';
-import moment from 'moment';
+import {fromShareupDate} from '../dates/shareupDate';
 import UserProfilePicture from '../components/UserProfilePicture';
 import postService from '../services/post.service';
 import ReelsService from '../services/Reels.service';
@@ -149,7 +149,7 @@ export default function AddCommentsOnReels({navigation, route}) {
     } = item;
 
     const [date, setDate] = useState(
-      moment(published, 'DD MMMM YYYY hh:mm:ss').fromNow(),
+      fromShareupDate(published, 'DD MMMM YYYY hh:mm:ss'),
       // null
     );
 

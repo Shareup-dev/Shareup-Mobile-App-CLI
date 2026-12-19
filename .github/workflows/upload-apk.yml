@@ -36,7 +36,7 @@ jobs:
           if ! command -v sdkmanager >/dev/null 2>&1; then
             echo "sdkmanager not found — installing Android commandline tools"
             cd /tmp
-            curl -sSL https://dl.google.com/android/repository/commandlinetools-linux-9212546_latest.zip -o cmdline-tools.zip
+            curl -fL https://dl.google.com/android/repository/commandlinetools-linux-9477386_latest.zip -o cmdline-tools.zip
             unzip -q cmdline-tools.zip -d "$ANDROID_SDK_ROOT/cmdline-tools"
             if [ -d "$ANDROID_SDK_ROOT/cmdline-tools/cmdline-tools" ]; then
               mv "$ANDROID_SDK_ROOT/cmdline-tools/cmdline-tools" "$ANDROID_SDK_ROOT/cmdline-tools/latest" || true
@@ -46,11 +46,8 @@ jobs:
             echo "sdkmanager found"
           fi
           export PATH="$ANDROID_SDK_ROOT/cmdline-tools/latest/bin:$PATH"
-          yes | sdkmanager --sdk_root="$ANDROID_SDK_ROOT" "platform-tools" "platforms;android-33" "build-tools;33.0.2"
-        env:
-          JAVA_HOME: /usr/lib/jvm/java-17-openjdk-amd64
-          ANDROID_SDK_ROOT: ${{ runner.home }}/Android/Sdk
-
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager --sdk_root="$ANDROID_SDK_ROOT" "platform-tools" "platforms;android-33" "build-tools;33.0.2"
       - name: Cache Gradle
         uses: actions/cache@v4
         with:
@@ -62,6 +59,11 @@ jobs:
       - name: Install node modules
         run: |
           npm ci --legacy-peer-deps
+
+      - name: Publish React Native Gradle plugins
+        run: |
+          chmod +x scripts/ci_publish_rngp.sh
+          ./scripts/ci_publish_rngp.sh
 
       - name: Build debug APK
         working-directory: android

@@ -6,13 +6,13 @@ import {
   TouchableWithoutFeedback,
   Animated,
 } from 'react-native';
-import moment from 'moment';
+import {formatCurrentDate} from '../../dates/shareupDate';
 import colors from '../../config/colors';
 import AuthContext from '../../contexts/authContext';
 import UserProfilePicture from '../UserProfilePicture';
 
 export default function MessageItem({item, profilePicture}) {
-  const [time] = useState(moment().format('llll'));
+  const [time] = useState(formatCurrentDate());
   const [showTime, setShowTime] = useState(false);
 
   const {user} = useContext(AuthContext);

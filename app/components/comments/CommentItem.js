@@ -9,7 +9,7 @@ import {
   Alert,
   Keyboard,
 } from 'react-native';
-import moment from 'moment';
+import {fromShareupDate} from '../../dates/shareupDate';
 import colors from '../../config/colors';
 import Separator from '../Separator';
 import UserProfilePicture from '../UserProfilePicture';
@@ -40,7 +40,7 @@ export default function CommentItem({
   const [isEdit, setIsEdit] = useState(false);
   // const [time, setTime] = useState(
   const time = useState(
-    moment(comment.published, 'DD MMMM YYYY hh:mm:ss').fromNow(),
+    fromShareupDate(comment.published, 'DD MMMM YYYY hh:mm:ss'),
   )[0];
 
   const options = [

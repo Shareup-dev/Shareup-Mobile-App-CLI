@@ -8,7 +8,7 @@ import {
   TouchableOpacity,
   StyleSheet,
 } from 'react-native';
-import moment from 'moment';
+import {fromShareupDate} from '../dates/shareupDate';
 import colors from '../config/colors';
 import constants from '../config/constants';
 import Tab from './buttons/Tab';
@@ -41,7 +41,7 @@ const PostActions = ({
     userState: {userData},
   } = useContext(AuthContext);
   const [date, setDate] = useState(
-    moment(postData.published, 'DD MMMM YYYY hh:mm:ss').fromNow(),
+    fromShareupDate(postData.published, 'DD MMMM YYYY hh:mm:ss'),
     // null
   );
 

@@ -14,7 +14,7 @@ import colors from '../../config/colors';
 import defaultStyles from '../../config/GlobalStyles';
 import routes from '../../navigation/routes';
 import Card from './Card';
-import moment from 'moment';
+import {fromShareupDate} from '../../dates/shareupDate';
 import postService from '../../services/post.service';
 import Icon from '../Icon';
 import PostOptionDrawer from '../drawers/PostOptionsDrawer';
@@ -151,7 +151,7 @@ export default function SharedPostCard(props) {
   } = React.useContext(AuthContext);
 
   const [date, setDate] = useState(
-    moment(postData.published, 'DD MMMM YYYY hh:mm:ss').fromNow(),
+    fromShareupDate(postData.published, 'DD MMMM YYYY hh:mm:ss'),
     // null
   );
 

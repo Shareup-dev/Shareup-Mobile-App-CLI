@@ -11,7 +11,7 @@ import {
   Alert,
   TextInput,
 } from 'react-native';
-import moment from 'moment';
+import {fromShareupDate} from '../../dates/shareupDate';
 
 import colors from '../../config/colors';
 import LinkButton from '../buttons/LinkButton';
@@ -36,7 +36,7 @@ export default function CommentCard(props) {
   const {setSelectedComment, setIsReply, focusTextField, isReplied} =
     useContext(CommentsContext);
   const {comment, replyComment, onRefreshing, navigation} = props;
-  const time = moment(comment.published, 'DD MMMM YYYY hh:mm:ss').fromNow();
+  const time = fromShareupDate(comment.published, 'DD MMMM YYYY hh:mm:ss');
 
   const [openModal, setOpenModal] = useState(false);
   const [editable, setEditable] = useState(false);
