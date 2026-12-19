@@ -9,19 +9,22 @@ import {View, TextInput, StyleSheet} from 'react-native';
 import Icon from '../components/Icon';
 import colors from '../config/colors.js';
 
-export default React.forwardRef(function AppTextField({
-  iconName,
-  iconType,
-  iconImage,
-  width = '100%',
-  height = 40,
-  // centerText = false, // unused prop
-  backgroundColor = colors.lighterGray,
-  isCenterTextAlign = false,
-  style,
-  endComponent,
-  ...otherProps
-}, _ref) {
+export default React.forwardRef(function AppTextField(
+  {
+    iconName,
+    iconType,
+    iconImage,
+    width = '100%',
+    height = 40,
+    // centerText = false, // unused prop
+    backgroundColor = colors.lighterGray,
+    isCenterTextAlign = false,
+    style,
+    endComponent,
+    ...otherProps
+  },
+  _ref,
+) {
   return (
     <View style={[styles.container, {width, height, backgroundColor}, style]}>
       {(iconName || iconImage) && (

@@ -9,10 +9,7 @@ import routes from '../navigation/routes';
 import defaultStyles from '../config/GlobalStyles';
 import RegistrationContainer from '../components/forms/RegistrationContainer';
 import LinkButton from '../components/buttons/LinkButton';
-// authService kept for future use in signup flow - intentionally unused
-// eslint-disable-next-line no-unused-vars
-import {authService} from '../services';
-import userService from '../services/userService';
+import userService from '../services/user.service';
 import colors from '../config/colors';
 import AlternativeRegistrationContainer from '../components/AlternativeRegistrationContainer';
 
@@ -31,8 +28,9 @@ export default function SignUpScreen({navigation}) {
     const {setFieldError} = props;
     try {
       const res = await userService.searchUsers(values.email);
+      const users = res.data?.data || res.data || [];
       // if search returns results, email already used
-      if (res && res.data && res.data.length > 0) {
+      if (users.length > 0) {
         setFieldError('email', 'The Email you provide is already in used.');
       } else {
         navigation.navigate(routes.SIGNUP_STEP2, {...values});

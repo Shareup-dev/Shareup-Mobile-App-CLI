@@ -83,6 +83,10 @@ jobs:
           if [ -d ./patches ]; then
             npx patch-package || true
           fi
+      - name: Publish React Native Gradle plugins
+        run: |
+          chmod +x scripts/ci_publish_rngp.sh
+          ./scripts/ci_publish_rngp.sh
       - name: Build Android
         run: |
           cd android
@@ -123,7 +127,7 @@ jobs:
       - name: Build iOS
         run: |
           cd ios
-          xcodebuild -workspace shareup.xcworkspace -scheme shareup -sdk iphonesimulator -destination 'platform=iOS Simulator,name=iPhone 14' build
+          xcodebuild -workspace shareup.xcworkspace -scheme shareup -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' build
       - name: Upload iOS build log
         uses: actions/upload-artifact@v4
         with:
@@ -157,6 +161,10 @@ jobs:
           if [ -d ./patches ]; then
             npx patch-package || true
           fi
+      - name: Publish React Native Gradle plugins
+        run: |
+          chmod +x scripts/ci_publish_rngp.sh
+          ./scripts/ci_publish_rngp.sh
       - name: Build Android debug APK
         run: |
           cd android
